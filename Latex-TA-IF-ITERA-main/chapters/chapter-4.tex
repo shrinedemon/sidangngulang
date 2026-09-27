@@ -1,0 +1,1070 @@
+\newpage
+\chapter{HASIL DAN PEMBAHASAN} \label{Bab IV}
+
+
+
+\section{Hasil Penelitian}
+Pada tahap ini, penulis akan memaparkan hasil dari implementasi sistem \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) yang telah dibangun menggunakan metode \textit{Rapid Application Development} (RAD). Hasil yang diperoleh mencakup gambaran umum sistem, implementasi fitur utama, kapabilitas luring (\textit{offline}), serta tampilan antarmuka pengguna (UI) yang telah dirancang secara khusus untuk mendigitalisasi proses pencatatan penjualan dan pengelolaan stok barang pada Koperasi SMAN 2 Bandar Lampung.
+
+\subsection{Gambaran Umum Sistem}
+
+Sistem Informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) ini dirancang secara khusus untuk mendigitalisasi proses operasional pada Koperasi Siswa SMAN 2 Bandar Lampung. Pengembangan sistem ini dilatarbelakangi oleh berbagai inefisiensi yang timbul akibat metode pencatatan transaksi secara konvensional, seperti tingginya tingkat kesalahan manusia (\textit{human error}) pada jam istirahat yang padat, ketidaksesuaian antara stok fisik dengan data di buku, serta lamanya waktu yang dibutuhkan untuk rekapitulasi harian. Melalui sistem ini, seluruh proses bisnis mulai dari manajemen inventaris, transaksi penjualan, hingga penyusunan laporan keuangan dapat diintegrasikan ke dalam satu platform digital yang terpusat dan beroperasi secara waktu nyata (\textit{real-time}).
+
+Keunggulan utama dari sistem ini terletak pada penerapan arsitektur \textit{Progressive Web App} (PWA) yang memberikan kapabilitas luring (\textit{offline-first}). Mengingat area koperasi sering mengalami instabilitas jaringan internet, teknologi \textit{Service Worker} dan \textit{IndexedDB} diimplementasikan untuk memastikan operasional kasir tidak terhenti seketika saat koneksi terputus. Ketika terjadi gangguan jaringan, data transaksi akan ditampung sementara di memori lokal peramban (\textit{browser}) dan antarmuka akan memunculkan indikator status luring secara visual. Setelah koneksi internet kembali stabil, sistem akan secara otomatis mengeksekusi sinkronisasi data di latar belakang (\textit{background sync}) menuju pangkalan data peladen (\textit{server}), sehingga integritas dan keamanan data transaksi tetap terjaga utuh.
+
+Secara fungsional, sistem ini membagi hak akses ke dalam tiga peran pengguna utama yang berinteraksi sesuai dengan batasan tugas dan tanggung jawabnya masing-masing. Admin bertindak sebagai pemegang kendali utama yang memiliki wewenang penuh untuk mengelola data master pengguna, mengonfigurasi metode pembayaran, mencatat arus kas pengeluaran operasional, serta memantau laporan keuangan secara komprehensif. Kasir bertugas di garda terdepan untuk melayani transaksi pelanggan secara langsung melalui antarmuka mesin kasir yang responsif. Sementara itu, pengelola gudang berfokus pada manajemen inventaris, termasuk penyesuaian kuantitas fisik barang, pencatatan barang masuk (\textit{restock}), dan pemantauan riwayat mutasi stok untuk mencegah terjadinya defisit ketersediaan produk.
+
+Pada modul operasional inti, antarmuka kasir dirancang secara spesifik untuk mengoptimalkan kecepatan pelayanan guna mengurai antrean siswa yang membeludak pada jam operasional sibuk. Sistem ini telah diintegrasikan dengan fitur pemindai kode batang (\textit{barcode scanner}) berbasis HTML5 yang secara langsung memanfaatkan kamera perangkat keras, sehingga proses identifikasi rincian barang dapat dilakukan secara instan. Saat produk dipindai, sistem akan memvalidasi ketersediaan stok, menghitung subtotal belanja, serta mengalkulasi nominal uang kembalian secara presisi dan otomatis. Setiap transaksi yang berhasil diselesaikan akan langsung memotong kuantitas stok di pangkalan data secara dinamis, meminimalisasi secara drastis risiko terjadinya selisih barang di akhir hari.
+
+Selain menangani transaksi reguler, sistem ini juga mengakomodasi karakteristik model bisnis koperasi sekolah yang unik, yaitu pengelolaan barang titipan (konsinyasi) yang bersumber dari pihak guru maupun staf. Sistem ini memisahkan secara logis antara aset murni yang dimiliki oleh koperasi dan aset milik pihak ketiga melalui pengaturan parameter penanda (\textit{flagging}) di dalam skema relasional pangkalan data. Ketika barang titipan berhasil terjual di modul kasir, sistem akan secara otomatis mengakumulasikan nominal harga pokok penjualan tersebut sebagai kewajiban pembayaran (utang) koperasi kepada entitas pemilik barang. Mekanisme pencatatan terpisah ini menjamin transparansi perhitungan bagi hasil dan menyederhanakan proses rekonsiliasi keuangan dengan mitra penitip.
+
+Sebagai bentuk dukungan terhadap fungsionalitas pengawasan dan pengambilan keputusan manajerial, sistem dilengkapi dengan dasbor analitik dan modul pelaporan yang komprehensif. Antarmuka dasbor admin memanfaatkan pustaka \textit{Chart.js} untuk merender visualisasi data operasional secara interaktif, seperti grafik tren transaksi mingguan, perbandingan total pendapatan, dan akumulasi nilai inventori yang tersedia. Modul pelaporan juga memungkinkan admin untuk menyaring data berdasarkan parameter periode waktu tertentu guna menghasilkan dokumen rekapitulasi yang valid untuk kemudian dicetak atau diunduh. Dengan ketersediaan fitur pelaporan yang terotomatisasi ini, pengurus Koperasi SMAN 2 Bandar Lampung dapat mengevaluasi performa bisnis harian secara transparan serta menjaga tingkat akuntabilitas finansial dengan sangat efektif.
+
+%\paragraph{Iterasi Pertama: Digitalisasi Proses Operasional Utama}
+%Fokus utama pada iterasi pertama adalah menyelesaikan permasalahan mendasar terkait inefisiensi dan risiko kehilangan data akibat sistem pencatatan yang masih dilakukan secara manual. Pada tahapan ini, pengembangan dikonsentrasikan untuk membangun fondasi sistem informasi basis data dan modul transaksional inti. Purwarupa awal yang dihasilkan mencakup fitur manajemen data barang, pengelolaan akun pengguna, serta antarmuka dasar halaman kasir untuk memproses penjualan. Hasil pengujian pada iterasi ini menunjukkan bahwa digitalisasi pencatatan telah berhasil mempercepat proses rekapitulasi data penjualan harian, namun pengguna akhir memberikan umpan balik bahwa sistem belum dapat mengakomodasi pencatatan arus kas untuk barang-barang yang bukan milik koperasi secara spesifik.
+
+%\paragraph{Iterasi Kedua: Pengembangan Modul Barang Titipan (Konsinyasi)}
+%Menindaklanjuti umpan balik dari iterasi pertama, iterasi kedua difokuskan pada pengembangan logika bisnis khusus untuk mengakomodasi alur kerja barang konsinyasi atau titipan. Karena sebagian besar inventaris di koperasi bersumber dari penitipan pihak luar seperti dewan guru dan staf sekolah, sistem basis data dirancang ulang secara dinamis untuk mengikat entitas barang dengan identitas penitip. Pada iterasi ini, pengembang menambahkan modul manajemen pemilik barang titipan, penyesuaian perhitungan harga pokok penjualan, serta fitur akumulasi utang otomatis saat barang titipan berhasil terjual di modul kasir. Evaluasi purwarupa kedua menunjukkan bahwa pencatatan pembagian hasil dan transparansi keuangan telah teratasi dengan sangat baik, akan tetapi kendala baru muncul terkait kecepatan pelayanan saat jam istirahat dan masalah putusnya koneksi peladen ketika jaringan internet sekolah tidak stabil.
+
+%\paragraph{Iterasi Ketiga: Implementasi Progressive Web App dan Pemindai Kode Batang}
+%Iterasi ketiga sekaligus tahap penyempurnaan difokuskan pada optimalisasi kinerja antarmuka dan penyelesaian kendala infrastruktur jaringan. Untuk mempercepat proses identifikasi barang saat antrean siswa membeludak pada jam istirahat, pengembang mengintegrasikan modul pemindai kode batang yang memanfaatkan kamera perangkat keras melalui pustaka HTML5-QRCode. Selanjutnya, guna mengatasi fluktuasi jaringan internet, arsitektur sistem ditingkatkan dengan mengimplementasikan teknologi Progressive Web App. Pekerja latar belakang atau Service Worker didaftarkan untuk menyimpan aset sistem ke dalam memori lokal, sementara skrip manajer sinkronisasi diprogram untuk menahan data transaksi di IndexedDB ketika sistem mendeteksi status luring. Purwarupa final dari iterasi ketiga ini berhasil memenuhi seluruh kebutuhan fungsional dan non-fungsional koperasi, menghadirkan sistem kasir yang tangguh, cepat, dan adaptif terhadap kondisi lapangan.
+
+\subsection{Desain Sistem}
+
+Perancangan antarmuka sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) Koperasi SMAN 2 Bandar Lampung dikembangkan berdasarkan hasil perancangan yang telah disusun pada Bab III. Proses ini meliputi transformasi dari rancangan \textit{low-fidelity} sebagai kerangka tata letak awal menjadi desain \textit{high-fidelity} sebagai representasi visual yang interaktif dan menyerupai sistem sesungguhnya. Mengacu pada alur penelitian sistem, proses desain ini berada pada fase siklus prototipe yang dilakukan secara iteratif mengikuti metodologi \textit{Rapid Application Development} (RAD). Setiap siklus iterasi menghasilkan penyempurnaan antarmuka dan penambahan fungsionalitas sistem berdasarkan tahapan pengujian (\textit{Test}) serta umpan balik langsung dari pihak pengguna akhir, yaitu admin, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung.
+
+Pendekatan iteratif ini memungkinkan sistem untuk berkembang secara adaptif, bertahap, dan presisi dalam menjawab permasalahan pencatatan transaksi manual serta kendala jaringan internet di lapangan. Sesuai dengan alur perancangan sistem, setiap iterasi diawali dengan mendemonstrasikan purwarupa (\textit{Prototype}) kepada pengguna untuk diuji (\textit{Test}). Apabila hasil pengujian memunculkan indikator perbaikan (Ya), maka sistem akan masuk ke tahap Penyempurnaan (\textit{Refine}) dan kembali menjadi purwarupa baru. Siklus ini terus berputar hingga pengguna menyatakan bahwa fitur telah sesuai dan tidak ada perbaikan lanjutan (Tidak), sehingga proses dapat diteruskan ke tahap Implementasi dan Pengembangan Sistem secara utuh. Proses perancangan sistem POS PWA ini diselesaikan melalui tiga iterasi pengembangan utama yang masing-masing akan dijelaskan secara lebih rinci pada subbab di bawah ini.
+
+\subsubsection{Iterasi 1}
+Iterasi 1 merupakan tahap awal pengembangan antarmuka sistem yang mengacu pada rancangan \textit{low-fidelity} yang telah disusun pada Bab III. Pada tahap ini, seluruh elemen visual dari rancangan \textit{low-fidelity} ditransformasikan menjadi desain \textit{high-fidelity} dengan fokus utama pada digitalisasi untuk menyelesaikan permasalahan inefisiensi pencatatan manual di Koperasi SMAN 2 Bandar Lampung. Transformasi tersebut mencakup penerapan identitas visual sistem yang bersih dan responsif, penyesuaian tata letak untuk mempercepat proses pelayanan kasir, serta struktur tabel inventaris yang sistematis. Iterasi 1 ini mencakup pembangunan halaman operasional dasar sistem sebagai berikut:
+
+\noindent{A. \textit{Prototype}}
+
+\noindent 1. Halaman \textit{Login}
+
+Tampilan antarmuka halaman \textit{login} dapat dilihat pada Gambar 4.1 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/loginfix.pdf}}
+    \caption{Iterasi 1 Halaman Login}
+    \label{fig:halaman_login}
+\end{figure}
+
+Berdasarkan Gambar 4.1, halaman \textit{login} merupakan antarmuka pertama yang akan dijumpai oleh pengguna saat mengakses sistem \textit{Point of Sale} (POS) SMANDAMART. Desain \textit{high-fidelity} pada halaman ini mengusung tata letak berupa kartu terpusat (\textit{centered card}) yang dibalut dengan latar belakang gradien biru keunguan bernuansa modern. Di dalam kartu tersebut, termuat identitas visual sistem berupa ikon toko dan teks SMANDAMART, yang terintegrasi dengan formulir autentikasi berisi kolom \textit{Username}, \textit{Password}, serta tombol \textit{Login}. Meskipun secara struktur dasar masih mempertahankan konsep \textit{low-fidelity} yang menempatkan formulir di tengah layar, implementasi akhir ini telah mengalami peningkatan desain yang signifikan. Penyempurnaan tersebut diwujudkan melalui penambahan elemen visual pendukung, panduan aksesibilitas (seperti instruksi penggunaan tombol \textit{Enter} dan informasi kredensial \textit{login}), fitur visibilitas kata sandi, hingga penempatan \textit{footer} pengembang, guna menciptakan antarmuka pengguna yang jauh lebih interaktif dan profesional.
+
+\noindent 2. Halaman \textit{Dashboard Admin}
+
+Halaman \textit{Dashboard Admin} merupakan antarmuka pusat kendali yang dikembangkan pada iterasi 1 untuk menyajikan ringkasan metrik operasional koperasi secara terpadu. Implementasi visual dari antarmuka ini, yang telah ditransformasikan menjadi desain fungsional, dapat dilihat secara detail pada Gambar 4.2 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Dashboard Admin.pdf}} \\
+    \caption{Iterasi 1 Dashboard Admin}
+    \label{fig:dashboard_admin}
+\end{figure}
+
+Berdasarkan Gambar 4.2, halaman \textit{dashboard} merupakan antarmuka utama yang langsung ditampilkan setelah admin berhasil melakukan proses \textit{login}, yang berfungsi untuk menyajikan ringkasan informasi sistem secara \textit{real-time} dan akurat. Antarmuka ini memuat empat \textit{stat card} utama (Penjualan Hari Ini, Penjualan Bulan Ini, Nilai Inventori, dan Peringatan Stok), visualisasi grafik tren 7 hari terakhir, rincian transaksi terbaru, serta panel \textit{Quick Actions} untuk akses instan ke berbagai modul operasional esensial. Berbeda secara signifikan dari rancangan \textit{low-fidelity} yang sebelumnya hanya berupa kerangka dasar abu-abu polos, desain \textit{high-fidelity} ini mengimplementasikan palet warna yang representatif, ikonografi intuitif, serta tipografi yang tajam. Penyempurnaan elemen visual tersebut dirancang secara khusus untuk mengoptimalkan hierarki informasi dan tingkat keterbacaan, sehingga admin dapat memantau seluruh kondisi operasional Koperasi SMANDAMART secara cepat, mudah, dan komprehensif melalui satu layar utama.
+
+
+
+\noindent 3. Penjualan - Riwayat Penjualan
+
+Halaman Riwayat Penjualan dikembangkan pada iterasi 1 untuk mendokumentasikan secara rinci setiap aktivitas transaksi yang telah diproses oleh kasir. Implementasi visual dari antarmuka untuk pelacakan dan evaluasi data penjualan ini dapat dilihat lebih jelas pada Gambar 4.3 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.97\textwidth]{figure/History Transaksi.pdf}}
+    \caption{Iterasi 1 Penjualan - Riwayat Penjualan}
+    \label{fig:halaman_penjualan}
+\end{figure}
+
+
+Berdasarkan Gambar 4.3, halaman riwayat penjualan atau \textit{History Transaksi} merupakan antarmuka yang dirancang untuk memantau dan melacak seluruh rekam jejak aktivitas transaksi pada sistem SMANDAMART. Pada iterasi 1, pengembangan halaman ini sangat mengedepankan kelengkapan fungsionalitas penyaringan data guna memudahkan pengelola. Bagian atas halaman menyediakan fitur Filter Cepat berupa tombol pintasan rentang waktu, mulai dari Hari Ini, Kemarin, 7 Hari, 30 Hari, hingga 3 Bulan. Tepat di bawahnya, terdapat panel Filter Transaksi komprehensif yang memberikan kendali penuh kepada administrator (ditandai dengan label \textit{Mode Admin: Akses Penuh}) untuk melakukan pencarian spesifik menggunakan parameter Tanggal Mulai, Tanggal Akhir, Status, nama Kasir, serta pengaturan \textit{Items per Page}. Hasil penyaringan tersebut akan ditampilkan pada panel Daftar Transaksi. Selain itu, antarmuka ini telah dibekali penanganan \textit{empty state} yang responsif; apabila parameter filter tidak menemukan kecocokan data, sistem akan memberikan umpan balik langsung melalui ilustrasi visual dan pesan informatif yang menyatakan "Tidak ada transaksi untuk periode yang dipilih".
+
+
+
+
+
+
+
+\noindent 4. Penjualan - Mode Kasir
+
+Halaman Penjualan Mode Kasir merupakan antarmuka operasional utama yang memfasilitasi kasir dalam memproses transaksi secara langsung, dengan tampilan sebagai berikut pada Gambar 4.4. Pada desain \textit{high-fidelity} ini, antarmuka telah bertransformasi menjadi area kerja \textit{Point of Sale} (POS) yang fungsional dan interaktif, berkembang signifikan dari rancangan \textit{low-fidelity} awalnya yang sekadar menampilkan blok menu statis tanpa alur spesifik. Desain tersebut menerapkan tata letak terbagi yang sangat efisien; panel kiri dikhususkan untuk pencarian barang melalui teks maupun \textit{barcode} beserta informasi harga dan sisa stok secara \textit{real-time}, sedangkan panel kanan difungsikan sebagai keranjang belanja untuk menampung rincian item. Penyempurnaan ini juga ditandai dengan hadirnya \textit{header} sistem berwarna biru cerah yang menampilkan ringkasan jumlah transaksi dan pendapatan harian, guna mendukung kecepatan, akurasi, serta kenyamanan visual kasir saat menangani antrean pelanggan.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Admin Mode Kasir2.pdf}}
+    \caption{Iterasi 1 Kasir - Mode Kasir}
+    \label{fig:halaman_kasir}
+\end{figure}
+
+
+\noindent 5. Kasir - Print Struk
+
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Printstruk.pdf}}
+    \caption{Iterasi 1 Kasir - Print Struk}
+    \label{fig:halaman_kasir}
+\end{figure}
+
+Halaman Bukti Transaksi berfungsi sebagai konfirmasi akhir bagi kasir setelah pembayaran berhasil diselesaikan pada sistem SMANDAMART. Pada perancangan \textit{low-fidelity}, antarmuka ini hanya disajikan melalui kerangka dasar yang memuat ringkasan nominal akhir. Sebaliknya, pada implementasi desain \textit{high-fidelity}, halaman ini ditransformasikan menjadi representasi struk digital yang komprehensif. Area struk kini menampilkan rincian spesifik seperti status transaksi, nomor \textit{invoice}, waktu, serta identitas kasir yang melayani. Sistem juga secara jelas merinci detail pembelian barang beserta kalkulasi finansial yang mencakup subtotal, total bayar, nominal tunai, dan kembalian. Guna memaksimalkan efisiensi operasional kasir, desain ini mengintegrasikan tombol aksi \textit{Print Struk} untuk pencetakan fisik, serta tombol \textit{Transaksi Baru} untuk langsung beralih melayani antrean pelanggan berikutnya. Tampilan antarmuka ini dapat dilihat dari Gambar 4.5 berikut.
+
+\newpage
+\noindent 6. Barang - Daftar Barang
+
+Halaman Manajemen Barang berfungsi sebagai pusat kendali bagi administrator untuk mengelola seluruh data inventaris pada sistem SMANDAMART. Pada perancangan \textit{low-fidelity}, antarmuka ini disajikan secara konseptual melalui kerangka dasar abu-abu yang hanya memuat tata letak elemen utama, seperti penempatan kolom pencarian teks, tombol aksi Tambah Barang, dan sebuah blok kosong besar yang merepresentasikan area daftar barang. Sebaliknya, pada implementasi desain \textit{high-fidelity}, halaman ini telah ditransformasikan secara komprehensif menjadi antarmuka pengelolaan data yang fungsional dan kaya informasi. Area daftar barang kini direpresentasikan dalam bentuk tabel data terstruktur yang menampilkan rincian spesifik seperti kode, nama barang, harga pokok, harga jual, jumlah sisa stok, kategori kepemilikan, serta kolom aksi interaktif untuk memodifikasi atau menghapus rincian data. Guna memaksimalkan efisiensi pemantauan inventaris, desain \textit{high-fidelity} mengintegrasikan indikator visual berupa \textit{badge} warna peringatan pada baris stok yang berstatus rendah, serta menambahkan empat kartu statistik ringkasan di bagian bawah layar yang secara \textit{real-time} menampilkan metrik komprehensif terkait Total Barang, Stok Aman, Stok Menipis, dan Stok Habis. Tampilan antarmuka ini dapat dilihat dari Gambar 4.6 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Barangdaftarbarang.pdf}}
+    \caption{Iterasi 1 Barang - Daftar Barang}
+    \label{fig:halaman_barang}
+\end{figure}
+
+\noindent 7. Barang - Tambah Barang
+
+Halaman Tambah Barang Baru merupakan antarmuka formulir yang disediakan bagi administrator untuk mendaftarkan inventaris baru ke dalam sistem basis data SMANDAMART. Halaman ini didesain menggunakan tata letak kartu terpusat yang rapi, memuat berbagai kolom isian atau \textit{input fields} esensial seperti Kode Barang, Nama Barang, Harga Pokok, Harga Jual, dan Stok Awal. Untuk mengoptimalkan efisiensi dan akurasi proses entri data, sistem menyediakan fitur integrasi pemindaian \textit{barcode} secara langsung serta tombol otomatisasi Generate untuk pembuatan kode barang unik. Selain itu, antarmuka ini dilengkapi dengan teks panduan informatif dan mekanisme validasi \textit{real-time}, seperti kemunculan pesan peringatan visual apabila nominal harga jual yang diinputkan lebih rendah dari harga pokok. Sebagai fitur spesifik yang mengakomodasi alur bisnis koperasi, formulir ini juga menyertakan opsi kotak centang atau \textit{checkbox} Barang Titipan untuk membedakan pencatatan antara aset milik mandiri dengan barang konsinyasi secara presisi. Keseluruhan proses entri data kemudian dapat dieksekusi melalui tombol aksi utama Tambah Barang, atau dibatalkan menggunakan tombol navigasi Kembali. Tampilan antarmuka ini dapat dilihat dari Gambar 4.7 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Barangtambahbarang.pdf}}
+    \caption{Iterasi 1 Barang - Tambah Barang}
+    \label{fig:halaman_barang}
+\end{figure}
+
+\noindent 8. Barang - Riwayat Stok
+
+Halaman \textit{History} Perubahan Stok merupakan antarmuka log audit yang difungsikan untuk mencatat dan memantau setiap rekam jejak aktivitas pergerakan kuantitas inventaris pada sistem SMANDAMART. Desain \textit{high-fidelity} halaman ini menyajikan data dalam bentuk tabel terstruktur yang memuat informasi komprehensif, meliputi Waktu pencatatan, nama Barang, jumlah stok awal (Before), selisih perubahan stok (Difference), jumlah stok akhir (After), Jenis pergerakan stok, Keterangan transaksi, hingga identitas \textit{User} atau administrator yang bertanggung jawab atas pembaruan tersebut. Untuk mempermudah proses pelaporan dan audit, halaman ini dilengkapi dengan tombol aksi utama pada sudut kanan atas, yaitu tombol Filter untuk menyaring riwayat berdasarkan rentang data tertentu, serta tombol Excel yang memungkinkan pengelola untuk mengunduh dan mengekspor seluruh rekaman ke dalam format \textit{spreadsheet}. Sistem juga dirancang secara komunikatif melalui penerapan \textit{empty state}; apabila sistem belum mencatat aktivitas apapun atau kriteria pencarian tidak ditemukan, antarmuka akan menampilkan ilustrasi visual berupa kotak arsip kosong yang disertai teks informatif Tidak ada data history stok, sehingga memberikan umpan balik status sistem yang jelas kepada pengguna. Tampilan antarmuka ini dapat dilihat dari Gambar 4.8 berikut.
+
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/barangriwayatstok.pdf}}
+    \caption{Iterasi 1 Barang - Riwayat Stok}
+    \label{fig:halaman_barang}
+\end{figure}
+
+
+\noindent 9. Barang - Update Stok
+
+Halaman Penyesuaian Stok atau \textit{Update} Stok merupakan antarmuka khusus yang dirancang untuk memfasilitasi administrator dalam melakukan sinkronisasi atau modifikasi jumlah kuantitas inventaris secara manual. Halaman ini menerapkan alur kerja yang terstruktur secara vertikal untuk meminimalisasi kesalahan entri data. Pada bagian paling atas, terdapat kolom pencarian responsif untuk menemukan barang secara spesifik berdasarkan nama maupun kode. Setelah barang dipilih, pengguna diharuskan menentukan kategori modifikasi melalui panel Jenis Penyesuaian. Modul operasional utama terletak pada panel Data Stok, yang secara transparan menampilkan angka Stok Sistem saat ini dan menyediakan kolom input untuk Stok Baru. Guna mempercepat interaksi pengguna, antarmuka ini mengintegrasikan fitur Penyesuaian Cepat berupa deretan tombol pintasan untuk menambah atau mengurangi jumlah barang dalam kelipatan tertentu, mulai dari rentang minus sepuluh hingga plus sepuluh. Untuk kebutuhan dokumentasi audit, sistem menyediakan panel Keterangan sebagai area pencatatan alasan modifikasi, seperti keperluan \textit{stok opname} fisik, pelaporan barang rusak, atau \textit{restock} manual. Sebagai lapisan validasi akhir sebelum data direkam melalui tombol Simpan Penyesuaian Stok, terdapat panel \textit{Preview} Perubahan yang mengkalkulasi dan menampilkan perbandingan visual secara \textit{real-time} antara angka Stok Sebelum, Stok Baru, dan nilai Selisihnya. Tampilan antarmuka ini dapat dilihat dari Gambar 4.9 berikut.
+
+% Jika Anda menggunakan [H], pastikan ada \usepackage{float} di preamble (bagian atas sebelum \begin{document})
+
+\begin{figure}[!h] 
+    \centering
+
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/updatestok.pdf}}       
+    \caption{Iterasi 1 Barang - Update Stok}
+    \label{fig:halaman_barang}
+\end{figure}
+
+\newpage
+\noindent 10. Keuangan - Pengeluaran
+
+Tampilan antarmuka halaman pengeluaran dapat dilihat pada Gambar 4.10 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/keuanganpengeluaran.pdf}}
+    \caption{Iterasi 1 Keuangan - Pengeluaran}
+    \label{fig:halaman_keuangan}
+\end{figure}
+
+Berdasarkan Gambar 4.10, Halaman Data Pengeluaran pada modul Keuangan dirancang sebagai pusat pencatatan dan pemantauan arus kas keluar operasional pada sistem SMANDAMART. Antarmuka \textit{high-fidelity} ini menyajikan informasi secara terstruktur dan komprehensif, diawali dengan tiga \textit{stat card} informatif di bagian atas yang merangkum metrik finansial utama secara \textit{real-time}. Ketiga kartu tersebut meliputi \textit{Total Records} untuk menampilkan jumlah entri transaksi, Total Pengeluaran untuk akumulasi keseluruhan nominal dana yang keluar, serta Rata-rata/Hari untuk mengukur rata-rata pengeluaran harian. Di bawah panel statistik, terdapat bilah informasi periode yang menunjukkan rentang tanggal data yang sedang dimuat beserta parameter paginasi halaman. Rincian pengeluaran disajikan melalui tabel data terintegrasi dengan atribut kolom yang mencakup Tanggal, Jenis pengeluaran, Keterangan, Jumlah nominal, identitas \textit{User} pencatat, dan kolom Aksi untuk keperluan modifikasi. Untuk kemudahan operasional, halaman ini dilengkapi dengan tombol navigasi Filter dan Tambah di sudut kanan atas. Selain itu, desain juga menerapkan penanganan \textit{empty state} yang proaktif; ketika belum ada data yang terekam, sistem akan menampilkan ilustrasi arsip kosong yang disertai tombol aksi Tambah Pengeluaran Pertama guna memandu pengguna untuk segera memulai pencatatan kas keluar.
+
+
+
+\noindent 11. Keuangan - Tambah Pengeluaran
+
+Antarmuka halaman tambah pengeluaran dapat dilihat pada Gambar 4.11 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/tambahpengeluaran.pdf}}
+    \caption{Iterasi 1 Keuangan - Tambah Pengeluaran}
+    \label{fig:tambah_pengeluaran}
+\end{figure}
+
+Berdasarkan Gambar 4.11, Halaman Tambah Pengeluaran Baru merupakan antarmuka formulir di dalam modul Keuangan yang difungsikan untuk mencatat setiap transaksi arus kas keluar operasional pada sistem SMANDAMART. Halaman ini dapat diakses secara praktis melalui menu \textit{dropdown} pada bilah navigasi utama. Desain antarmuka dirancang menggunakan tata letak kartu yang bersih dan terstruktur untuk memudahkan proses entri data. Pengelola diwajibkan untuk melengkapi beberapa parameter \textit{input fields} esensial, yang meliputi Tanggal Pengeluaran dengan dukungan fitur pemilih kalender atau \textit{date picker}, Jenis Pengeluaran melalui menu \textit{dropdown}, serta kolom Keterangan berupa \textit{text area} komprehensif untuk mendeskripsikan rincian alokasi dana secara spesifik. Selain itu, terdapat kolom Jumlah Pengeluaran yang dikhususkan untuk memasukkan nominal transaksi dalam format mata uang Rupiah. Guna meminimalkan kesalahan pengisian, formulir ini dilengkapi dengan teks panduan dan \textit{placeholder} yang memberikan contoh konkret pencatatan, seperti pembayaran gaji kasir, tagihan listrik, maupun pembelian perlengkapan kemasan. Alur pengisian data kemudian diakhiri dengan tombol aksi utama Tambah Pengeluaran untuk menyimpan rekam jejak finansial tersebut ke dalam basis data, atau pengguna dapat menekan tombol navigasi Kembali untuk membatalkan proses dan kembali ke halaman sebelumnya.
+
+
+\noindent 12. Keuangan - Metode Bayar
+
+Halaman Metode Pembayaran merupakan antarmuka pada modul Keuangan yang dirancang untuk mengelola dan mengonfigurasi berbagai opsi pembayaran yang diakomodasi oleh sistem SMANDAMART. Desain \textit{high-fidelity} ini menyajikan ringkasan status operasional secara langsung melalui tiga \textit{stat card} di bagian atas, yaitu metrik Total Metode dengan latar biru, jumlah metode berstatus Aktif dengan warna hijau, serta jumlah metode yang Nonaktif dengan warna abu-abu. Detail opsi pembayaran disusun dalam format tabel yang mencakup beberapa kolom atribut esensial, seperti Nama Metode, Kode identifikasi, penyesuaian biaya tambahan melalui persentase (\textit{Charge} \%) maupun nominal tetap (\textit{Charge Flat}), indikator Status, dan kolom Aksi untuk keperluan manajemen modifikasi data. Untuk menambahkan opsi pembayaran baru, administrator dapat menggunakan tombol Tambah Metode yang terletak di sudut kanan atas layar. Selain itu, halaman ini juga mengimplementasikan penanganan \textit{empty state} yang proaktif; apabila belum ada data yang tersimpan di dalam basis data, area tabel akan memuat ikon visual kartu pembayaran beserta teks informatif Tidak ada data metode pembayaran, yang terintegrasi dengan tombol aksi Tambah Metode Pertama guna memandu administrator melakukan inisialisasi data dengan cepat. Tampilan antarmuka ini dapat dilihat sebagai berikut pada Gambar 4.12.
+
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/keuanganmetodebayar.pdf}}
+    \caption{Iterasi 1 Keuangan - Metode Bayar}
+    \label{fig:halaman_keuangan}
+\end{figure}
+
+
+\noindent 13. Laporan - Laporan Penjualan
+
+Sebagai pusat kendali analitik, Halaman Laporan Penjualan pada sistem SMANDAMART dirancang untuk melacak kinerja pendapatan dan transaksi. Pada tahap \textit{low-fidelity}, antarmuka ini berupa sketsa konseptual dengan blok-blok abu-abu statis guna memetakan posisi elemen esensial, seperti empat kartu statistik, kerangka grafik tren, panel metode pembayaran, serta tombol navigasi filter dan ekspor di sudut kanan atas. Namun, melalui implementasi \textit{high-fidelity}, halaman tersebut bertransformasi menjadi dasbor pelaporan visual yang interaktif. Peningkatan visual paling mencolok terlihat pada keempat kartu metrik utama yang kini mengadopsi palet warna solid kontras beserta ikonografi khusus—meliputi warna biru untuk Total Transaksi, hijau untuk Total Penjualan, \textit{cyan} untuk Rata-rata/Transaksi, dan kuning untuk Biaya \textit{Charge}. Tampilan antarmuka ini dapat dilihat sebagai berikut pada Gambar 4.13.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/laporanpenjualan.pdf}} \\
+
+    \caption{Iterasi 1 Laporan - Laporan Penjualan}
+    \label{fig:halaman_laporan}
+\end{figure}
+
+\newpage
+
+\noindent 14. Laporan - Laporan Stok
+
+Antarmuka halaman laporan stok dapat dilihat pada Gambar 4.14 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/laporanstok.pdf}}
+    \caption{Iterasi 1 Laporan - Laporan Stok}
+    \label{fig:halaman_laporan}
+\end{figure}
+
+
+Berdasarkan Gambar 4.14, Halaman Laporan Stok \& Inventory merupakan dasbor analitik yang dirancang khusus untuk memantau ketersediaan inventaris dan pergerakan aset finansial pada sistem SMANDAMART. Antarmuka \textit{high-fidelity} ini menyajikan ringkasan data secara komprehensif melalui enam kartu metrik utama di bagian atas, yang secara berurutan menginformasikan Total Barang, Total Stok, Nilai Investasi, Potensi Penjualan, serta peringatan kritis untuk Stok Habis dan Stok Menipis. Pemahaman data diakselerasi oleh representasi visual berupa grafik lingkaran (\textit{donut chart} dan \textit{pie chart}) yang mengklasifikasikan persentase status stok dan kategori barang. Pada area bawah dasbor, kapabilitas analitik diperluas dengan kehadiran dua tabel laporan terperinci. Tabel pertama memuat metrik Pergerakan Stok selama 30 hari terakhir untuk melacak dinamika barang masuk dan keluar, sementara tabel kedua menyajikan Detail Stok Barang secara spesifik—mencakup rincian kepemilikan, harga pokok, kalkulasi potensi keuntungan, hingga status ketersediaan. Untuk mempermudah navigasi dan pengelolaan data, tabel detail ini telah dilengkapi dengan tombol \textit{sorting} kustom, yang didukung pula oleh fitur \textit{Filter} dan \textit{Export} di sudut kanan atas halaman guna menunjang kelancaran pelaporan manajerial.
+
+
+
+
+
+\noindent 15. Laporan - Laporan Kas
+
+Halaman Laporan Kas merupakan modul analitik finansial yang difungsikan untuk memantau sirkulasi likuiditas dan metrik arus kas (\textit{cash flow}) pada sistem SMANDAMART. Desain \textit{high-fidelity} halaman ini menyajikan evaluasi metrik secara komprehensif melalui empat \textit{stat card} berwarna kontras di bagian atas, yang meliputi akumulasi Total Pemasukan (hijau), Total Pengeluaran (merah), kalkulasi Saldo Bersih (biru), dan rekapitulasi Total Transaksi (cyan). Untuk memperdalam analisis visual, antarmuka ini mengintegrasikan panel Grafik Arus Kas berupa visualisasi garis (\textit{line chart}) yang memetakan tren pemasukan, pengeluaran, dan saldo akumulasi seiring berjalannya waktu. Selain itu, terdapat panel Komposisi Pembayaran di sebelah kanan grafik untuk membedah proporsi metode transaksi yang digunakan. Pada bagian bawah halaman, sistem menyediakan tabel Detail Arus Kas yang menjabarkan rincian finansial secara kronologis berdasarkan periode. Halaman ini juga dilengkapi dengan fungsionalitas navigasi esensial berupa tombol \textit{Filter} dan \textit{Excel} di sudut kanan atas, serta penanganan \textit{empty state} yang informatif pada area tabel untuk memberitahukan pengguna apabila tidak terdapat pencatatan arus kas pada rentang periode yang dipilih. Tampilan antarmuka ini dapat dilihat sebagai berikut pada Gambar 4.15.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/laporankas.pdf}} \\
+
+    \caption{Iterasi 1 Laporan - Laporan Kas}
+    \label{fig:halaman_laporan}
+\end{figure}
+
+
+\noindent 16. Laporan - Laporan Keuntungan
+
+Halaman Laporan Keuntungan berfungsi sebagai modul analitik utama untuk memantau dan mengevaluasi profitabilitas operasional pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menampilkan empat kartu metrik visual di bagian atas untuk mempercepat pemahaman data, yaitu Total Penjualan (biru), Keuntungan Kotor (hijau), Keuntungan Bersih (\textit{cyan}), dan \textit{Performance} transaksi (kuning). Tepat di bawahnya, terdapat tiga panel sekunder yang membedah elemen finansial secara lebih terperinci, mencakup Harga Pokok Penjualan, Total Pengeluaran, dan kalkulasi Rata-rata/Transaksi. Guna mendukung analisis tren komersial, antarmuka ini menyediakan grafik \textit{Trend} Keuntungan dan panel Komposisi Pendapatan di bagian tengah layar. Sebagai pelengkap, tabel Detail Keuntungan per Periode ditempatkan di bagian bawah untuk mendokumentasikan rincian data secara kronologis. Halaman ini juga dilengkapi dengan penanganan \textit{empty state} visual yang informatif, serta fungsionalitas \textit{Filter} dan ekspor \textit{Excel} di sudut kanan atas untuk mempermudah penyusunan laporan manajerial. Tampilan antarmuka ini dapat dilihat sebagai berikut pada Gambar 4.16.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/laporankeuntungan.pdf}} \\
+
+    \caption{Iterasi 1 Laporan - Laporan Keuntungan}
+    \label{fig:halaman_laporan}
+\end{figure}
+
+
+\newpage
+\noindent 17. Laporan - Laporan Laba Rugi
+
+Halaman Laporan Laba Rugi merupakan instrumen analitik untuk menyajikan ringkasan kinerja finansial SMANDAMART. Desain \textit{high-fidelity} ini menampilkan empat kartu metrik visual di bagian atas, yakni Total Penjualan berwarna biru, Harga Pokok Penjualan berwarna kuning, Laba Kotor berwarna \textit{cyan}, dan Laba Bersih berwarna hijau. Pada bagian bawah, area tabel membedah elemen finansial secara rinci yang mencakup Pendapatan, Harga Pokok Penjualan, Biaya Operasional, hingga kalkulasi Laba Bersih. Untuk mendukung analisis komersial, antarmuka dilengkapi bagan Komposisi Keuangan dan panel Statistik Cepat di sisi kanan yang memuat metrik lanjutan seperti margin laba kotor. Sebagai pelengkap, halaman ini memiliki penanganan \textit{empty state} yang informatif serta fitur \textit{Filter} dan ekspor \textit{Excel} di sudut kanan atas untuk mempermudah penyusunan laporan manajerial. Tampilan antarmuka ini dapat dilihat sebagai berikut pada Gambar 4.17.
+
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Laporan Rugi.pdf}} \\
+
+    \caption{Iterasi 1 Laporan - Laporan Laba Rugi}
+    \label{fig:halaman_laporan}
+\end{figure}
+
+
+\noindent 18. Laporan - Laporan User
+
+Antarmuka halaman laporan user dapat dilihat pada Gambar 4.18 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/LaporanUser.pdf}}
+    \caption{Iterasi 1 Laporan - Laporan User}
+    \label{fig:laporan_user}
+\end{figure}
+
+Berdasarkan Gambar 4.18, Halaman Laporan User dan Karyawan merupakan instrumen analitik untuk menyajikan ringkasan aktivitas dan kinerja pengelola pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menampilkan enam kartu metrik visual di bagian atas, yakni Total User berwarna biru, Admin berwarna hijau, Kasir berwarna \textit{cyan}, Gudang berwarna kuning, serta indikator status pengguna Aktif dan metrik akses harian. Pada bagian tengah, antarmuka menyediakan bagan distribusi pengguna berdasarkan level otorisasi dan grafik tren aktivitas masuk sistem guna mendukung pengawasan operasional. Area bawah memuat dua tabel analitik terperinci yang membedah peringkat pengguna paling aktif beserta persentase performanya, serta daftar detail karyawan lengkap dengan rekam jejak transaksi hingga riwayat otentikasi. Sebagai pelengkap, halaman ini memiliki fitur pengurutan data kustom serta fungsionalitas \textit{Filter} dan ekspor di sudut kanan atas untuk mempermudah penyusunan laporan manajerial.
+
+
+\noindent 19. User dan System - Daftar User
+
+Antarmuka halaman daftar user dapat dilihat pada Gambar 4.19 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Daftaruser.pdf}}
+    \caption{Iterasi 1 User dan System - Daftar User}
+    \label{fig:daftar_user}
+\end{figure}
+
+Berdasarkan Gambar 4.19, Halaman Manajemen User dan Karyawan berfungsi sebagai pusat pengawasan dan pengelolaan hak akses operator pada sistem SMANDAMART. Pada perancangan \textit{low-fidelity}, antarmuka ini disketsakan secara konseptual menggunakan blok abu-abu statis yang murni merepresentasikan penempatan elemen utama, yakni enam tata letak kartu metrik di bagian atas, tombol penyaringan dan penambahan pengguna, serta satu area kerangka kosong berukuran besar untuk tabel data. Pada implementasi desain \textit{high-fidelity}, halaman ini bertransformasi menjadi antarmuka visual yang terstruktur dan interaktif. Keenam kartu metrik tersebut kini diaplikasikan menggunakan palet warna solid yang kontras guna mempercepat asimilasi informasi terkait pembagian peran manajerial. Area kerangka utama telah diwujudkan menjadi tabel daftar akun terperinci yang mencakup rincian identitas, tingkatan otorisasi keamanan berbalut label visual, indikator status, hingga rekapitulasi riwayat transaksi. Sebagai penyempurnaan fungsionalitas, desain \textit{high-fidelity} juga menambahkan menu navigasi berbasis \textit{tab} di atas tabel untuk mengakses log sistem, serta melengkapi setiap baris data dengan kolom aksi guna memodifikasi atau menghapus kredensial pengguna secara langsung.
+
+
+\noindent 20. User dan System - Tambah User
+
+Antarmuka halaman tambah user dapat dilihat pada Gambar 4.20 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Tambahuser.pdf}}
+    \caption{Iterasi 1 User dan System - Tambah User}
+    \label{fig:tambah_user}
+\end{figure}
+
+Berdasarkan Gambar 4.20, Halaman Tambah User Baru merupakan instrumen administratif untuk meregistrasikan akun operator dan mengatur hak akses pengelola pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menstrukturkan alur pengisian data melalui panel Informasi Login untuk menginput kredensial dasar, serta panel Keamanan dan \textit{Role} untuk mengatur kata sandi otentikasi. Pada bagian tengah, antarmuka menyediakan panel \textit{Role} dan Status yang memungkinkan administrator menetapkan tingkat otorisasi spesifik dan mengonfigurasi indikator operasional akun guna mendukung manajemen wewenang. Area bawah memuat tiga kartu informasi visual yang mendeskripsikan ruang lingkup tugas secara terperinci untuk peran Kasir, Gudang, dan Admin guna menghindari kesalahan delegasi hak akses. Sebagai pelengkap, halaman ini memiliki teks panduan validasi pengisian serta deretan fungsionalitas aksi Tambah User, \textit{Reset}, dan navigasi kembali di sudut bawah untuk mempermudah eksekusi registrasi manajerial.
+
+
+\noindent 21. User dan System - Log Login
+
+Antarmuka halaman log login dapat dilihat pada Gambar 4.21 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Laporanloglogin.pdf}}
+    \caption{Iterasi 1 User dan System - Log Login}
+    \label{fig:log_login}
+\end{figure}
+
+Berdasarkan Gambar 4.21, Halaman Log Login User merupakan instrumen pengawasan keamanan untuk mendokumentasikan riwayat otentikasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menyediakan panel Filter Log Login di bagian atas guna menyaring riwayat berdasarkan tanggal, nama pengguna, dan status. Pada bagian tengah, tabel Riwayat Login System mencatat identitas, tingkatan akses, waktu, durasi, alamat IP, serta status keberhasilan akses. Area bawah memuat empat kartu metrik yang merangkum akumulasi akses sukses, gagal, sesi berakhir, dan sesi aktif. Sebagai pelengkap, halaman ini dilengkapi label indikator visual serta fitur segarkan data dan ekspor CSV di sudut kanan atas untuk mempermudah pengarsipan.
+
+
+
+
+\noindent 22. User dan System - Log Aktivitas
+
+Halaman Log Aktivitas Sistem merupakan instrumen pengawasan komprehensif untuk memantau seluruh rekam jejak operasional pengguna pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menampilkan enam kartu metrik evaluasi di bagian atas yang mencakup Total Aktivitas, User Aktif, riwayat Login, Data Dibuat, Data Diubah, serta akumulasi tindakan Hari Ini. Pada area tengah, antarmuka menyajikan visualisasi Distribusi Aktivitas berupa grafik lingkaran yang memetakan persentase interaksi sistem beserta panel daftar pengguna paling aktif guna mengidentifikasi intensitas kinerja operator. Bagian bawah halaman memuat tabel Daftar Aktivitas terperinci yang mendokumentasikan setiap tindakan secara kronologis melalui kolom waktu, identitas pengguna, tipe interaksi, deskripsi aktivitas, hingga alamat IP. Sebagai pelengkap fungsionalitas, tabel ini dilengkapi dengan tombol aksi untuk meninjau detail spesifik, didukung oleh fitur penyaringan dan ekspor dokumen di sudut kanan atas untuk memfasilitasi kebutuhan audit manajerial. Tampilan antarmuka ini dapat dilihat sebagai berikut pada Gambar 4.22.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/logaktivitas.pdf}} \\
+
+    \caption{Iterasi 1 User dan System - Log Aktivitas}
+    \label{fig:halaman_User dan System}
+\end{figure}
+
+\newpage
+\noindent 23. Halaman Logout
+
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/logoutfix.png}}
+    \caption{Iterasi 1 Halaman - Log Logout}
+    \label{fig:halaman_logout}
+\end{figure}
+
+
+Fungsionalitas \textit{Logout} pada sistem SMANDAMART dirancang sebagai mekanisme keamanan esensial untuk mengakhiri sesi otentikasi pengguna secara aman. Proses ini diinisiasi ketika pengguna menekan tombol \textit{Logout} yang terletak di sudut kanan atas bilah navigasi utama. Sebagai langkah pencegahan terhadap ketidaksengajaan klik yang dapat mengganggu alur kerja, sistem tidak serta-merta menutup akses, melainkan menampilkan sebuah kotak dialog konfirmasi peringatan di tengah layar terlebih dahulu. Kotak dialog tersebut memuat pesan validasi yang menanyakan keyakinan pengguna untuk keluar dari sistem, disertai dengan dua tombol pilihan tindakan. Tombol \textit{OK} difungsikan untuk menyetujui instruksi dan menghapus sesi aktif, sementara tombol \textit{Cancel} disediakan untuk membatalkan proses dan menahan pengguna agar tetap berada di dalam halaman dasbor operasional. Desain antarmuka visual dari kotak dialog peringatan \textit{logout} sistem ini dapat dilihat secara lebih terperinci sebagai berikut pada Gambar 4.23.
+
+
+\newpage
+\noindent{B. \textit{Test}}
+
+Menyusul selesainya pembuatan \textit{prototype} antarmuka pada iterasi 1, proses pengujian langsung dilaksanakan dengan melibatkan pengguna akhir dari Koperasi SMAN 2 Bandar Lampung, yakni admin, kasir, dan pengelola gudang. Uji coba ini bertujuan untuk mengukur sejauh mana keselarasan fungsi sistem dan tata letak visual dengan prosedur operasional harian. Para pengguna dipersilakan untuk menelusuri setiap halaman dan menjalankan skenario alur kerja, lalu memberikan masukan (\textit{feedback}) terkait kenyamanan desain, kelengkapan informasi, serta kemudahan pengoperasian aplikasi POS. Seluruh hasil evaluasi dan catatan perbaikan yang diperoleh pada iterasi 1 ini kemudian dirangkum di dalam Tabel 4.1 berikut.
+
+
+
+\setlength\LTpre{5pt} 
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|p{0.05\textwidth}|p{0.18\textwidth}|p{0.30\textwidth}|p{0.31\textwidth}|}
+    
+    \caption{Hasil Pengujian dan Perubahan Sistem Iterasi 1} \label{table:pengujian_iterasi1} \\
+    \hline
+
+    \textbf{No} & \textbf{Halaman} & \textbf{Perubahan} & \textbf{Alasan Perubahan} \\
+    \hline
+    \endfirsthead
+
+    \hline
+
+    \textbf{No} & \textbf{Halaman} & \textbf{Perubahan} & \textbf{Alasan Perubahan} \\
+    \hline
+    \endhead
+
+    \hline 
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+% --- ISI DATA TAMPILAN ITERASI 1 ---
+    1 & Halaman Titipan - Data Pemilik & Pembuatan antarmuka untuk mencatat dan mengelola data identitas pihak ketiga (guru/staf) yang menitipkan barang. & Koperasi membutuhkan pencatatan profil penitip yang terpusat agar mudah didata dan dilacak saat proses bagi hasil. \\ 
+    \hline
+    2 & Halaman Titipan - Barang Titipan & Pembuatan antarmuka khusus untuk mendata barang-barang konsinyasi yang terpisah dari inventaris utama koperasi. & Memudahkan admin dalam membedakan aset murni milik koperasi dengan barang milik pihak ketiga secara sistematis. \\ 
+    \hline
+    3 & Halaman Titipan - Saldo Hutang & Pembuatan antarmuka yang mengakumulasikan nominal penjualan barang titipan secara otomatis menjadi utang koperasi. & Menghindari perhitungan bagi hasil yang rumit, memakan waktu, dan rentan salah jika direkap secara manual di akhir jam operasional. \\ 
+    \hline
+    4 & Halaman Titipan - Bayar Pemilik & Penambahan antarmuka untuk memproses pelunasan tagihan kepada pihak penitip secara langsung berdasarkan saldo yang terkumpul. & Membantu admin meminimalisir kesalahan nominal saat menyerahkan uang hasil penjualan kepada pemilik barang. \\ 
+    \hline
+    5 & Halaman Titipan - History Pembayaran & Penambahan tabel riwayat yang merekam seluruh jejak transaksi pelunasan kepada pihak penitip secara rinci. & Admin membutuhkan dokumentasi setiap uang kas yang keluar untuk melunasi barang titipan agar pembukuan tetap seimbang (\textit{balance}) dan transparan. \\
+    \hline 
+    6 & \textit{Navbar Dashboard} & Mengubah skema warna antarmuka pada \textit{navbar} atas menjadi warna biru. & Mempertegas hierarki visual antara menu navigasi utama dengan area konten, serta memberikan tampilan yang lebih profesional dan segar. \\
+    \hline
+    7 & Antarmuka Sistem (Keseluruhan) & Penyempurnaan tata letak elemen antarmuka (UI \textit{design}) agar lebih rapi, terstruktur, dan presisi. & Meningkatkan kenyamanan visual dan kemudahan pengguna (\textit{user experience}) dalam membaca data dan menavigasi sistem. \\
+    \hline 
+
+\end{longtable}
+
+
+
+
+
+
+\noindent{C. \textit{Refine}}
+
+Berdasarkan hasil pengujian \textit{prototype} pada iterasi 1, diperoleh 7 poin masukan utama dari para pengguna yang berfokus pada kebutuhan integrasi model bisnis konsinyasi. Evaluasi tersebut menunjukkan bahwa rancangan sistem awal belum mengakomodasi pencatatan barang titipan, yang merupakan salah satu aktivitas operasional penting di Koperasi SMAN 2 Bandar Lampung. Perhatian utama dari masukan ini adalah urgensi untuk memisahkan secara logis antara pendataan aset murni milik koperasi dengan barang milik pihak ketiga (guru atau staf). Oleh karena itu, perbaikan langsung difokuskan pada pembangunan modul "Titipan" secara komprehensif di \textit{Dashboard} Admin, penambahan indikator status barang pada layar transaksi kasir, serta otomatisasi pencatatan saldo hutang, riwayat pelunasan, dan penyempurnaan design website . Seluruh masukan konstruktif ini langsung diimplementasikan guna memastikan akurasi pembagian hasil dan keseimbangan pembukuan kas sebelum sistem dikembangkan lebih lanjut pada iterasi 2.
+
+
+\subsubsection{Iterasi 2}
+
+Iterasi 2 merupakan tahap pengembangan lanjutan yang berpedoman pada hasil evaluasi dan catatan masukan pengguna dari pengujian iterasi sebelumnya. Pada tahap ini, fokus utama dialihkan pada penyempurnaan antarmuka \textit{high-fidelity} guna memastikan fungsionalitas sistem semakin adaptif terhadap dinamika operasional di Koperasi SMAN 2 Bandar Lampung. Penyempurnaan tersebut mencakup optimalisasi tata letak visual, peningkatan responsivitas desain, serta penambahan elemen interaktif untuk memaksimalkan kecepatan pelayanan transaksi kasir dan akurasi pengelolaan data inventaris. Adapun cakupan perbaikan dan pembaruan halaman sistem pada iterasi 2 ini adalah sebagai berikut:
+
+\noindent{A. \textit{Prototype}}
+
+\noindent 1. Halaman Titipan - Data Pemilik
+
+Halaman Pemilik Barang Titipan berfungsi sebagai modul manajemen utama untuk mengelola data pemasok konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menampilkan empat kartu metrik visual di bagian atas yang menyajikan ringkasan entitas, yakni Total Pemilik berwarna biru, status Aktif berwarna hijau, Total Barang berwarna \textit{cyan}, serta Total Stok berwarna kuning. Pada area utama, antarmuka menyediakan struktur tabel pendataan terperinci yang mencakup kolom data pemasok, status operasional, jumlah barang, akumulasi total stok, hingga estimasi nilai barang titipan beserta kolom aksi. Bagian tabel ini mengimplementasikan penanganan \textit{empty state} yang intuitif dengan menampilkan ilustrasi visual informatif beserta tombol aksi langsung berwarna biru di bagian tengah untuk menambahkan entri pemasok perdana ketika data masih kosong. Sebagai pelengkap fungsionalitas administratif, halaman ini turut menyertakan tombol Tambah Pemilik berwarna hijau di sudut kanan atas guna memfasilitasi kelancaran registrasi mitra konsinyasi ke dalam basis data manajerial secara efisien.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/titipanfix.png}} \\
+    \caption{Iterasi 1 Titipan - Data Pemilik}
+    \label{fig:halaman_titipan}
+\end{figure}
+
+\noindent 2. Halaman Titipan - Barang Titipan
+
+Halaman Barang Titipan merupakan modul antarmuka untuk mengelola inventaris produk konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menampilkan empat kartu metrik visual di bagian atas, yakni Total Barang berwarna biru, Total Stok berwarna \textit{cyan}, Pemilik Aktif berwarna hijau, dan Potensi Keuntungan berwarna kuning. Pada bagian tengah, tabel data menstrukturkan informasi produk secara terperinci melalui kolom nama barang, pemilik, stok, harga pokok, harga jual, estimasi keuntungan per item, dan total potensi keuntungan. Tabel ini mengimplementasikan penanganan \textit{empty state} yang informatif dengan menampilkan ilustrasi visual beserta tombol aksi biru untuk mendaftarkan data perdana. Sebagai pelengkap operasional, halaman ini dilengkapi fungsionalitas \textit{Filter} dan Tambah Barang di sudut kanan atas guna mempermudah penyaringan data serta penambahan inventaris secara efisien.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/barangtitipanfix.png}} \\
+    \caption{Iterasi 1 Titipan - Barang Titipan}
+    \label{fig:halaman_titipan}
+\end{figure}
+
+\noindent 3. Halaman Titipan - Saldo Hutang
+
+Halaman Saldo Hutang ke Pemilik berfungsi sebagai modul finansial utama untuk memantau dan mengelola seluruh kewajiban pembayaran kepada mitra konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menampilkan tiga kartu metrik visual secara proporsional di bagian atas, yakni Total Penjualan dengan warna biru, Total Dibayar dengan warna hijau, serta indikator kritikal Total Hutang dengan warna merah yang sangat tegas. Pada area tengah, antarmuka menyediakan struktur tabel pendataan yang merinci informasi kewajiban melalui kolom nama pemilik, akumulasi penjualan, nominal yang telah dibayarkan, sisa saldo hutang, status pelunasan, hingga kolom aksi operasional. Area tabel ini mengimplementasikan penanganan \textit{empty state} yang informatif berupa ilustrasi laci arsip kosong untuk menandakan belum adanya rekam jejak kewajiban finansial yang tercatat. Sebagai pelengkap fungsionalitas administratif, halaman ini menyertakan tombol Bayar berwarna hijau untuk mengeksekusi proses pelunasan tagihan secara tepat dan akurat, serta tombol ekspor \textit{Excel} berwarna biru di sudut kanan atas guna memfasilitasi kebutuhan dokumentasi laporan keuangan secara efisien.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/saldohutangfix.png}} \\
+    \caption{Iterasi 1 Titipan - Saldo Hutang}
+    \label{fig:halaman_titipan}
+\end{figure}
+
+\noindent 4. Halaman Titipan - Bayar Pemilik
+
+Halaman Pembayaran ke Pemilik Barang berfungsi sebagai antarmuka formulir transaksional untuk memproses pelunasan kewajiban finansial kepada mitra konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menstrukturkan alur input data ke dalam sebuah panel formulir terpusat yang memuat empat area pengisian utama. Pada bagian atas, sistem menyediakan menu \textit{dropdown} Pilih Pemilik untuk menentukan entitas pemasok secara spesifik yang berdampingan dengan kolom kalender Tanggal Pembayaran. Pada bagian selanjutnya, terdapat kolom Jumlah Pembayaran untuk memasukkan nominal uang yang diserahkan, serta area teks lebar untuk Keterangan guna melampirkan catatan tambahan terkait rincian transaksi. Setiap kolom isian esensial telah dilengkapi dengan indikator bintang wajib isi beserta teks panduan bantuan di bagian bawahnya untuk meminimalisasi kesalahan ketik dari operator. Alur operasional ini diakhiri dengan dua tombol aksi di sudut kanan bawah, yakni tombol Kembali berwarna abu-abu untuk membatalkan proses dan tombol Simpan Pembayaran berwarna biru untuk merekam data pelunasan ke dalam pembukuan manajerial. Implementasi formulir pencatatan ini dirancang secara khusus dengan tingkat kehati-hatian yang sangat tinggi guna memastikan seluruh pergerakan arus kas keluar terekam secara presisi, terstruktur, dan transparan. Selain itu, setiap penyelesaian transaksi finansial melalui halaman ini akan secara langsung tersinkronisasi untuk memperbarui status riwayat saldo hutang pada basis data utama, sehingga mampu mencegah potensi terjadinya selisih perhitungan ganda sekaligus menjaga integritas keseluruhan siklus laporan keuangan operasional.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/bayarpemilikfix.png}} \\
+    \caption{Iterasi 1 Titipan - Bayar Pemilik}
+    \label{fig:halaman_titipan}
+\end{figure}
+
+\noindent 5. Halaman Titipan - History Pembayaran
+
+Halaman Pembayaran ke Pemilik Barang berfungsi sebagai antarmuka formulir transaksional untuk memproses pelunasan kewajiban finansial kepada mitra konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menstrukturkan alur input data ke dalam sebuah panel formulir terpusat yang memuat empat area pengisian utama. Pada bagian atas, sistem menyediakan menu \textit{dropdown} Pilih Pemilik untuk menentukan entitas pemasok secara spesifik yang berdampingan dengan kolom kalender Tanggal Pembayaran. Pada bagian selanjutnya, terdapat kolom Jumlah Pembayaran untuk memasukkan nominal uang yang diserahkan, serta area teks lebar untuk Keterangan guna melampirkan catatan tambahan terkait rincian transaksi. Setiap kolom isian esensial telah dilengkapi dengan indikator bintang wajib isi beserta teks panduan bantuan di bagian bawahnya untuk meminimalisasi kesalahan ketik dari operator. Alur operasional ini diakhiri dengan dua tombol aksi di sudut kanan bawah, yakni tombol Kembali berwarna abu abu untuk membatalkan proses dan tombol Simpan Pembayaran berwarna biru untuk merekam data pelunasan ke dalam pembukuan manajerial.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/historypembahyaranfix.png}} \\
+    \caption{Iterasi 1 Titipan - History pembayaran}
+    \label{fig:halaman_titipan}
+\end{figure}
+
+\noindent{B. \textit{Test}}
+
+Berdasarkan hasil evaluasi pada iterasi pertama, seluruh perbaikan pada modul dasar telah diterapkan. Pengembangan selanjutnya pada iterasi 2 difokuskan untuk mengakomodasi karakteristik model bisnis koperasi sekolah, yaitu penambahan modul Barang Titipan (Konsinyasi). Pengujian pada iterasi ini melibatkan admin dan pengelola gudang untuk memastikan sistem mampu memisahkan secara logis aset milik koperasi dengan aset milik pihak ketiga, serta kelancaran proses perhitungan pembagian hasil. Hasil pengujian dan masukan dari pengguna pada iterasi 2 disajikan pada Tabel 4.2.
+
+\setlength\LTpre{5pt} 
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|p{0.05\textwidth}|p{0.18\textwidth}|p{0.35\textwidth}|p{0.32\textwidth}|}
+    
+    \caption{Hasil Pengujian dan Perubahan Sistem Iterasi 2 (PWA)} \label{table:pengujian_iterasi2} \\
+    \hline
+
+    \textbf{No} & \textbf{Halaman} & \textbf{Perubahan} & \textbf{Alasan Perubahan} \\
+    \hline
+    \endfirsthead
+
+    \hline
+
+    \textbf{No} & \textbf{Halaman} & \textbf{Perubahan} & \textbf{Alasan Perubahan} \\
+    \hline
+    \endhead
+
+    \hline 
+    \endfoot
+
+    \hline
+    \endlastfoot
+
+% --- ISI DATA TAMPILAN ITERASI 2 ---
+    1 & Seluruh Halaman (Mode \textit{Offline}) & Implementasi \textit{Service Worker} dan \textit{caching} (arsitektur PWA) agar antarmuka sistem tetap dapat diakses dan digunakan secara penuh meskipun tanpa koneksi internet. & Menjawab kendala ketidakstabilan sinyal di area operasi yang kerap menghambat pelayanan, sehingga kasir dapat terus bekerja tanpa henti. \\ 
+    \hline
+    2 & Modul Kasir (Sinkronisasi Data) & Pembuatan fitur penyimpanan transaksi lokal sementara, yang secara otomatis akan mengirimkan (\textit{sync}) data ke \textit{database} peladen sesaat setelah koneksi internet kembali pulih (\textit{online}). & Memastikan tidak ada data penjualan yang hilang saat transaksi terjadi secara luring, dan membebaskan kasir dari keharusan mencatat/menginput ulang secara manual. \\ 
+    \hline
+
+\end{longtable}
+
+
+
+
+
+\noindent{C. \textit{Refine}}
+
+
+Setelah seluruh perbaikan pada modul operasional dasar diimplementasikan dengan stabil pada iterasi 1, pengembangan \textit{prototype} dilanjutkan ke iterasi 2 dengan fokus utama pada modul Barang Titipan (Konsinyasi). Berdasarkan hasil pengujian pada tahap ini, diperoleh 3 poin masukan esensial dari admin dan pengelola gudang guna mengakomodasi karakteristik model bisnis koperasi sekolah yang melibatkan pihak ketiga. Evaluasi menunjukkan perlunya penyesuaian alur kerja, yang mencakup penambahan pembeda status kepemilikan secara spesifik saat registrasi barang baru, otomatisasi akumulasi kewajiban bayar pada halaman saldo utang, serta pemunculan informasi sisa tagihan untuk mencegah kesalahan input saat pelunasan kepada pemasok. Seluruh masukan ini langsung diterapkan untuk menjamin transparansi pembagian hasil dan akurasi rekonsiliasi keuangan, sekaligus mempersiapkan sistem menuju penyempurnaan aspek teknis dan visual di iterasi 3.
+
+\subsubsection{Iterasi 3}
+
+Iterasi 3 merupakan tahap akhir dari siklus pengembangan sistem yang dilaksanakan berdasarkan evaluasi dan masukan pengguna pada pengujian iterasi kedua. Pada tahap final ini, fokus utama diarahkan pada stabilisasi keseluruhan fungsionalitas sistem agar sepenuhnya siap dan andal untuk diimplementasikan pada lingkungan operasional Koperasi SMAN 2 Bandar Lampung. Penyempurnaan akhir tersebut mencakup optimalisasi performa aplikasi secara menyeluruh, pemastian kelancaran fitur sinkronisasi data dari mode luring ke daring (PWA), serta finalisasi antarmuka pengguna guna menjamin kecepatan pelayanan kasir dan keamanan data inventaris. Adapun cakupan perbaikan dan pembaruan akhir pada iterasi 3 ini adalah sebagai berikut:
+
+\noindent{A. \textit{Prototype}}
+
+\noindent 1. Halaman Barang - Barcode
+
+Halaman Pembayaran ke Pemilik Barang berfungsi sebagai antarmuka formulir transaksional untuk memproses pelunasan kewajiban finansial kepada mitra konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menstrukturkan alur input data ke dalam sebuah panel formulir terpusat yang memuat empat area pengisian utama. Pada bagian atas, sistem menyediakan menu \textit{dropdown} Pilih Pemilik untuk menentukan entitas pemasok secara spesifik yang berdampingan dengan kolom kalender Tanggal Pembayaran. Pada bagian selanjutnya, terdapat kolom Jumlah Pembayaran untuk memasukkan nominal uang yang diserahkan, serta area teks lebar untuk Keterangan guna melampirkan catatan tambahan terkait rincian transaksi. Setiap kolom isian esensial telah dilengkapi dengan indikator bintang wajib isi beserta teks panduan bantuan di bagian bawahnya untuk meminimalisasi kesalahan ketik dari operator. Alur operasional ini diakhiri dengan dua tombol aksi di sudut kanan bawah, yakni tombol Kembali berwarna abu abu untuk membatalkan proses dan tombol Simpan Pembayaran berwarna biru untuk merekam data pelunasan ke dalam pembukuan manajerial.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/historypembahyaranfix.png}} \\
+    \caption{Iterasi 1 Titipan - Bayar Pemilik}
+    \label{fig:halaman_titipan}
+\end{figure}
+
+
+
+\noindent{B. \textit{Test}}
+
+Setelah seluruh \textit{prototype} pada iterasi 3 selesai dikembangkan, pengujian kembali dilakukan secara langsung oleh pihak Koperasi SMAN 2 Bandar Lampung untuk memastikan seluruh perbaikan yang diterapkan berdasarkan masukan iterasi sebelumnya telah berjalan optimal. Berdasarkan hasil pengujian akhir tersebut, pengguna menyatakan bahwa pembaruan pada iterasi 3 telah sepenuhnya memenuhi kebutuhan operasional koperasi, sehingga tidak ada lagi masukan tambahan yang perlu ditindaklanjuti. Implementasi kapabilitas \textit{Progressive Web App} (PWA) dinilai sangat membantu menjaga kelancaran operasional kasir saat terjadi gangguan sinyal (\textit{offline}) beserta sinkronisasi datanya secara otomatis, sementara penyempurnaan visual antarmuka kini dirasa lebih merepresentasikan identitas institusi. Dengan demikian, seluruh siklus iterasi pengembangan dinyatakan selesai dan sistem siap untuk melangkah ke tahap \textit{Construction} (konstruksi).
+
+
+
+
+
+\subsection{Pengembangan Sistem}
+
+Pengembangan sistem informasi \textit{Point of Sales} (POS) pada Koperasi SMAN 2 Bandar Lampung dilakukan menggunakan pendekatan PHP \textit{Native} tanpa \textit{framework}, yang dipadukan dengan basis data MySQL melalui peladen lokal XAMPP. Antarmuka pengguna dibangun menggunakan kombinasi HTML, CSS, dan JavaScript, serta memanfaatkan pustaka Chart.js untuk menampilkan visualisasi data secara interaktif pada halaman laporan. Sistem ini dikembangkan dengan mengacu pada rancangan desain yang telah disusun sebelumnya untuk memastikan setiap fitur dapat berjalan sesuai dengan spesifikasi kebutuhan fungsional yang telah ditetapkan.
+Hak akses di dalam sistem ini dibagi ke dalam tiga peran pengguna utama, yaitu admin, kasir, dan pengelola gudang, di mana setiap aktor memiliki batasan wewenang yang spesifik terhadap modul yang tersedia. Proses pengembangan perangkat lunak dilakukan secara bertahap dengan menerapkan metodologi \textit{Rapid Application Development} (RAD). Melalui pendekatan tersebut, setiap modul antarmuka dibangun, diuji, dan disempurnakan melalui siklus iteratif bersama pengguna, hingga menghasilkan sebuah sistem \textit{Progressive Web App} (PWA) yang benar-benar selaras dengan dinamika operasional harian koperasi. Berikut ini merupakan penjabaran mengenai implementasi antarmuka dan fungsi dari masing-masing halaman yang terdapat pada sistem.
+
+
+Melalui implementasi tersebut, halaman Laporan Keuangan mampu menyajikan informasi finansial Koperasi SMAN 2 Bandar Lampung secara komprehensif. Sistem secara otomatis mengintegrasikan seluruh kalkulasi arus kas, mulai dari pendapatan penjualan, harga pokok, beban operasional, hingga rekonsiliasi kewajiban atas barang konsinyasi (titipan). Selain itu, halaman ini juga diperkaya dengan visualisasi grafik tren pendapatan berbagai periode menggunakan Chart.js, serta fitur ekspor data yang sangat mendukung kebutuhan analisis manajerial dan transparansi pelaporan bagi pengurus koperasi.
+
+\subsection{Implementasi Sistem}
+
+Pada bagian ini akan dijelaskan implementasi dari sistem \textit{Point of Sales} (POS) yang telah dibangun, meliputi rancangan antarmuka pengguna (UI) untuk setiap tingkatan akses pengguna, serta potongan kode program yang mendemonstrasikan logika utama dalam proses transaksi kasir dan pengelolaan inventaris koperasi.
+
+
+
+\subsubsection{Deployment Sistem}
+
+\subsubsection{Konfigurasi Perangkat}
+
+\subsubsection{Pengisian Data Awal}
+
+\subsubsection{Pelatihan Penggunaan}
+
+\subsection{Pengujian Sistem}
+
+\subsubsection{Hasil Pengujian Black Box Testing}
+
+\subsubsection{Hasil Pengujian User Acceptance Testing}
+
+\subsection{Analisis Hasil Penelitian}
+
+\subsubsection{Analisis Metode Penelitian}
+
+\subsubsection{Analisis Implementasi Sistem}
+
+\subsubsection{Analisis Implementasi Database}
+
+\subsubsection{Analisis Pengujian Black Box Testing}
+
+\subsubsection{Analisis Pengujian User Acceptance Testing}
+
+
+
+
+Halaman \textit{login} berfungsi sebagai gerbang autentikasi utama bagi pengguna untuk dapat mengakses sistem \textit{Point of Sales} (POS) sesuai dengan kewenangan hak akses yang dimilikinya. Pada lingkungan operasional Koperasi SMAN 2 Bandar Lampung, halaman ini diakses secara khusus oleh \textit{admin}, \textit{kasir}, dan pengelola \textit{gudang} untuk masuk ke dalam sistem menggunakan akun kredensial yang telah didaftarkan sebelumnya oleh administrator.
+
+Antarmuka halaman \textit{login} dirancang secara fungsional dan responsif agar dapat beradaptasi dengan berbagai ukuran layar perangkat yang digunakan oleh petugas koperasi, baik itu komputer meja (\textit{desktop}) di ruang tata usaha maupun gawai seluler (\textit{mobile}) di area gudang. Halaman ini memprioritaskan kemudahan interaksi pengguna dengan menampilkan formulir autentikasi yang terpusat. Formulir tersebut terdiri dari kolom masukan \textit{username} dan \textit{password}, serta tombol aksi utama yang didesain menonjol untuk memandu fokus pengguna.
+
+Tombol \textit{Login} pada antarmuka ini digunakan untuk memicu sistem agar melakukan eksekusi validasi data kredensial secara langsung terhadap pangkalan data. Apabila kombinasi nama pengguna dan kata sandi yang dimasukkan dinyatakan valid, sistem akan langsung menginisialisasi sesi (\textit{session}) pengguna. Sistem kemudian akan memverifikasi tingkat peran (\textit{level}) dari akun tersebut dan secara otomatis mengarahkan pengguna menuju halaman \textit{dashboard} masing-masing yakni \textit{dashboard admin} untuk kontrol penuh, \textit{dashboard kasir} untuk pelayanan transaksi, atau \textit{dashboard gudang} untuk manajemen inventaris.
+
+Sebaliknya, guna memastikan pengalaman pengguna (\textit{user experience}) yang baik, apabila terjadi kesalahan pada saat memasukkan kredensial, sistem dirancang untuk memberikan umpan balik berupa pesan peringatan (\textit{error message}). Pesan ini akan menginformasikan bahwa kombinasi akun tidak ditemukan atau kata sandi salah, sehingga pengguna dapat segera melakukan perbaikan input. Sebagai representasi visual dari penjelasan tersebut, implementasi antarmuka halaman \textit{login} pada sistem POS Koperasi SMAN 2 Bandar Lampung dapat dilihat pada Gambar 4.1 berikut.
+
+\begin{figure}[htbp]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/loginfix.png}}
+    \caption{Halaman Login}
+    \label{fig:halaman_login}
+\end{figure}
+
+Implementasi fitur pengamanan dan pencatatan aktivitas masuk pada sistem ini dirancang secara terstruktur di dalam berkas pemrosesan \textit{login}. Skrip ini bertugas memvalidasi kredensial yang dikirimkan oleh pengguna dengan melakukan pencarian data berdasarkan \textit{username} pada tabel \textit{user} di pangkalan data. Sebelum memberikan akses masuk, sistem melakukan verifikasi kecocokan \textit{password} menggunakan fungsi enkripsi yang aman. Apabila proses autentikasi gagal akibat kesalahan pengetikan kata sandi atau akun tidak ditemukan, sistem akan merekam kejadian tersebut ke dalam tabel \textit{log\_login} dengan status \textit{failed} beserta keterangan dan alamat IP pengguna. Sebaliknya, jika proses autentikasi dinyatakan berhasil, sistem akan mencatatkan status \textit{success} pada riwayat masuk, memperbarui waktu akses terakhir (\textit{last\_login}), menginisialisasi variabel sesi, dan mengarahkan pengguna secara otomatis menuju halaman utama sesuai dengan tingkat hak akses atau peran masing-masing.
+
+Halaman \textit{log login} merupakan modul pengawasan (\textit{audit trail}) yang dirancang khusus untuk peran \textit{admin} guna memantau riwayat aktivitas autentikasi pengguna pada sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung. Antarmuka halaman ini menampilkan rekapitulasi data rekam jejak \textit{login} dan \textit{logout} pengguna secara terstruktur, memuat informasi entitas pengguna, peran (\textit{level}), waktu masuk, waktu keluar, durasi sesi aktif, alamat IP (\textit{IP address}), status autentikasi (\textit{success} atau \textit{failed}), serta keterangan tambahan.
+
+Untuk memudahkan pemantauan aktivitas sistem, halaman ini dilengkapi dengan fitur penyaringan (\textit{filtering}) data berdasarkan rentang tanggal, nama pengguna, dan status autentikasi. Selain itu, pada bagian bawah tabel disajikan \textit{widget} statistik yang menampilkan jumlah kumulatif transaksi masuk yang berhasil (\textit{login success}), upaya masuk yang gagal (\textit{login failed}), sesi yang telah diakhiri (\textit{logout}), serta pengguna yang sedang aktif (\textit{still active}). Halaman ini juga mendukung pengunduhan rekapitulasi data ke dalam format CSV (\textit{Export CSV}) serta fitur penyegaran otomatis (\textit{auto-refresh}) setiap 30 detik untuk menjamin validitas pemantauan data secara \textit{real-time}. Implementasi antarmuka halaman \textit{log login} pengguna dapat dilihat pada Kode 4.1 berikut.
+
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login}]
+// Mengambil parameter filter dari permintaan GET
+$filter_tanggal = $_GET['tanggal'] ?? '';
+$filter_user = $_GET['user'] ?? '';
+$filter_status = $_GET['status'] ?? '';
+
+// Membangun klausa WHERE secara dinamis
+$where_conditions = [];
+$params = [];
+
+if (!empty($filter_tanggal)) {
+    $where_conditions[] = "DATE(ll.login_time) = ?";
+    $params[] = $filter_tanggal;
+}
+
+if (!empty($filter_user)) {
+    $where_conditions[] = "ll.nama_user LIKE ?";
+    $params[] = "%$filter_user%";
+}
+
+if (!empty($filter_status) && $filter_status != 'all') {
+    $where_conditions[] = "ll.status = ?";
+    $params[] = $filter_status;
+}
+
+// Eksekusi kueri penarikan log login
+$query = "SELECT ll.*, u.login as username, u.level 
+          FROM log_login ll 
+          LEFT JOIN user u ON ll.id_user = u.id_user 
+          $where_sql ORDER BY ll.login_time DESC LIMIT 200";
+$stmt = $db->prepare($query);
+$stmt->execute($params);
+$logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Fitur ekspor rekapitulasi log login ke format CSV
+if (isset($_GET['export']) && $_GET['export'] == 'csv') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename=log_login_' . date('Y-m-d') . '.csv');
+    
+    $output = fopen('php://output', 'w');
+    fputcsv($output, ['User', 'Level', 'Login Time', 'Logout Time', 'IP Address', 'Status', 'Keterangan']);
+    
+    foreach ($logs as $log) {
+        fputcsv($output, [
+            $log['nama_user'], $log['level'], $log['login_time'],
+            $log['logout_time'] ?? '', $log['ip_address'], $log['status'], $log['keterangan'] ?? ''
+        ]);
+    }
+    fclose($output);
+    exit;
+}
+\end{lstlisting}
+
+
+
+
+
+
+
+% MASUKKAN GAMBAR HALAMAN KASIR ITERASI 2 DI SINI
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.8\textwidth]{gambar/iterasi2_kasir.png}
+% \caption{Antarmuka Halaman Transaksi Kasir (Iterasi 2)}
+% \end{figure}
+
+
+
+
+
+% MASUKKAN GAMBAR LAPORAN / INDIKATOR ONLINE-OFFLINE ITERASI 3 DI SINI
+% \begin{figure}[H]
+% \centering
+% \includegraphics[width=0.8\textwidth]{gambar/iterasi3_laporan.png}
+% \caption{Indikator Status Jaringan dan Modul Laporan (Iterasi 3)}
+% \end{figure}
+
+\subsubsection{Halaman Dashboard Admin}
+
+
+
+
+
+\subsection{Gambaran Umum Sistem}
+
+Sistem yang dibangun merupakan aplikasi kasir (\textit{Point of Sales}) berbasis \textit{web} yang terintegrasi dengan kapabilitas \textit{Progressive Web App} (PWA). Sistem ini dirancang secara khusus untuk mendigitalisasi dan mengoptimalkan proses operasional pada Koperasi Siswa SMAN 2 Bandar Lampung. Pengembangan sistem ini bertujuan untuk mengatasi berbagai inefisiensi yang sebelumnya terjadi akibat pencatatan manual, seperti tingginya tingkat kesalahan manusia (\textit{human error}) pada jam sibuk, ketidaksesuaian antara stok fisik dengan data buku, lamanya waktu rekapitulasi harian, serta kendala jaringan internet yang tidak stabil di area kasir.
+
+Secara umum, sistem ini melibatkan tiga aktor utama yang berinteraksi sesuai dengan batasan dan hak aksesnya masing-masing, yaitu admin, kasir, dan petugas gudang. Admin bertindak sebagai pemegang kendali utama yang bertugas mengelola data pengguna, mengonfigurasi metode pembayaran, mencatat pengeluaran operasional, mengelola sistem barang titipan (konsinyasi), serta memantau laporan penjualan dan keuangan secara komprehensif. Kasir berperan di garda terdepan untuk memproses pelayanan transaksi pelanggan melalui antarmuka kasir yang responsif dan didukung oleh fitur pemindaian \textit{barcode}. Sementara itu, petugas gudang berfokus pada manajemen inventaris, meliputi penambahan stok, penyesuaian fisik barang, serta pencatatan riwayat mutasi stok.
+
+Alur kerja utama pada sistem ini berpusat di modul penjualan kasir. Saat melayani siswa, kasir memindai produk menggunakan \textit{barcode scanner} atau mencarinya secara manual. Sistem akan secara otomatis menghitung subtotal, total akhir, serta nominal kembalian, yang kemudian dilanjutkan dengan pembaruan sisa stok di pangkalan data secara \textit{real-time}. Keunggulan arsitektur dari sistem ini terletak pada penerapan \textit{Service Worker} dan \textit{IndexedDB}. Apabila koneksi internet di area koperasi tiba-tiba terputus, aplikasi tidak akan mengalami \textit{crash}. Kasir tetap dapat memproses transaksi yang datanya akan ditampung sementara di memori lokal peramban (\textit{browser}), lalu sistem akan menyinkronkan data tersebut ke \textit{server} secara otomatis (\textit{background sync}) begitu jaringan internet kembali tersedia.
+
+Selain mengotomatisasi proses transaksi dasar, sistem ini juga mengakomodasi model bisnis spesifik koperasi melalui modul barang titipan. Sistem ini memisahkan manajemen barang milik koperasi dengan barang milik pihak ketiga (seperti guru atau staf yang menitipkan produk), serta menghitung kewajiban bayar (\textit{payable}) secara otomatis berdasarkan volume barang titipan yang laku terjual. Dengan kehadiran sistem POS PWA yang terintegrasi ini, alur operasional Koperasi SMAN 2 Bandar Lampung menjadi jauh lebih terstruktur, transparan, dan kebal terhadap gangguan jaringan, sehingga mampu meminimalisir kerugian finansial akibat kesalahan pendataan.
+
+\subsection{Implementasi Sistem}
+
+Pada bagian ini akan dijelaskan implementasi sistem dari rancangan \textit{low-fidelity design} menjadi aplikasi fungsional yang utuh, beserta penjelasan logika kode program utama yang membangun sistem tersebut. Implementasi ini mencakup pembuatan antarmuka pengguna (\textit{User Interface}) dan pengembangan logika \textit{back-end} menggunakan bahasa pemrograman PHP \textit{Native}, serta penerapan teknologi \textit{Progressive Web App} (PWA) di sisi \textit{client}.
+
+\subsubsection{Halaman Login}
+Halaman \textit{login} bertindak sebagai gerbang autentikasi untuk membatasi akses sistem agar hanya dapat digunakan oleh pihak internal Koperasi SMAN 2 Bandar Lampung yang telah terdaftar. Antarmuka halaman ini terdiri dari formulir input \textit{username} dan \textit{password}, serta tombol \textit{login}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/Login v3.png}
+    \caption{Halaman Login Sistem}
+    \label{fig:halaman_login}
+\end{figure}
+
+Proses autentikasi pada sistem ini dibangun menyatu di dalam berkas \textit{login.php} menggunakan bahasa pemrograman PHP \textit{Native}. Saat pengguna memasukkan kredensial dan menekan tombol \textit{login}, sistem akan menangkap data melalui metode POST. Sistem kemudian melakukan pengecekan keamanan menggunakan \textit{Prepared Statements} untuk mencari data pengguna berdasarkan \textit{username} yang dimasukkan. Jika pengguna ditemukan, sistem memvalidasi kata sandi menggunakan fungsi \textit{password\_verify}. Apabila seluruh kredensial dinyatakan valid, sistem akan menginisialisasi sesi (\textit{session}) dan menyimpan data identitas serta level akses pengguna sebelum mengarahkannya ke halaman utama (\textit{index.php}).
+
+\begin{lstlisting}[language=PHP, caption=Implementasi Autentikasi Pengguna pada login.php, label=kode:login]
+<?php
+require_once 'config.php';
+
+// Jika sudah login, redirect ke dashboard
+if (isLoggedIn()) {
+    header('Location: index.php');
+    exit();
+}
+
+$error = '';
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $login = trim($_POST['login']);
+    $password = $_POST['password'];
+    
+    if (empty($login) || empty($password)) {
+        $error = 'Username dan password harus diisi!';
+    } else {
+        // Query dengan Prepared Statement untuk mencari user
+        $stmt = $conn->prepare("SELECT id_user, login, nama_user, password, level FROM user WHERE login = ?");
+        $stmt->bind_param("s", $login);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result->num_rows > 0) {
+            $user = $result->fetch_assoc();
+            
+            // Verifikasi password keamanan hash
+            if (password_verify($password, $user['password'])) {
+                // Set session untuk hak akses
+                startSession();
+                $_SESSION['user_id'] = $user['id_user'];
+                $_SESSION['user_login'] = $user['login'];
+                $_SESSION['user_nama'] = $user['nama_user'];
+                $_SESSION['user_level'] = $user['level'];
+                
+                header('Location: index.php');
+                exit();
+            } else {
+                $error = 'Password salah!';
+            }
+        } else {
+            $error = 'Username tidak ditemukan!';
+        }
+        $stmt->close();
+    }
+}
+?>
+\end{lstlisting}
+
+\subsubsection{Implementasi Progressive Web App (PWA)}
+Implementasi Progressive Web App (PWA) diterapkan secara khusus pada modul kasir untuk mengatasi permasalahan stabilitas jaringan internet di lingkungan Koperasi SMAN 2 Bandar Lampung. Fitur ini mengubah sistem informasi berbasis web agar dapat beroperasi layaknya aplikasi mandiri tanpa bergantung sepenuhnya pada koneksi peladen. Antarmuka halaman kasir dilengkapi dengan deteksi status jaringan secara langsung, di mana sistem akan memunculkan indikator luring berwarna merah apabila perangkat tiba-tiba kehilangan koneksi internet saat proses pelayanan berlangsung.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figure/Mobilepwa.jpeg}
+    \caption{Antarmuka Halaman Kasir pada Mode Luring}
+    \label{fig:halaman_pwa_offline}
+\end{figure}
+
+Proses pengelolaan mode luring pada sistem ini dibangun menggunakan antarmuka pemrograman aplikasi Service Worker yang diletakkan di dalam berkas sw.js dengan bahasa pemrograman JavaScript. Saat pengguna pertama kali memuat halaman kasir, sistem akan mendaftarkan pekerja latar belakang ini untuk mencegat seluruh permintaan jaringan. Melalui kejadian instalasi, sistem memuat seluruh aset statis yang krusial seperti halaman tata letak, berkas penata gaya, dan berkas audio pemindai ke dalam memori lokal peramban. Selanjutnya, apabila transaksi dilakukan dalam keadaan luring, berkas pengelola sinkronisasi akan menahan pengiriman data ke peladen dan menyimpannya secara sementara ke dalam IndexedDB klien. Transaksi luring tersebut akan dikirim dan disinkronkan secara otomatis ke basis data utama ketika koneksi internet kembali stabil.
+
+\begin{lstlisting}[language=JavaScript, caption=Implementasi Logika Penyimpanan Lokal pada sw.js, label=kode:service_worker]
+// Mendefinisikan nama ruang penyimpanan lokal dan daftar aset statis
+const CACHE_NAME = 'kasir-cache-v3';
+const STATIC_ASSETS = [
+    'kasir.php',
+    'kasir.css',
+    'kasir.js',
+    'includes/idb-manager.js',
+    'includes/sync-manager.js',
+    '../../assets/sound/scan.mp3'
+];
+
+// Event Install: Menyimpan seluruh aset ke memori cache browser pengguna
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => {
+            console.log('[SW] Caching static assets');
+            return cache.addAll(STATIC_ASSETS);
+        })
+    );
+    self.skipWaiting();
+});
+
+// Event Fetch: Mencegat permintaan jaringan saat transaksi dilakukan
+self.addEventListener('fetch', (event) => {
+    const url = new URL(event.request.url);
+
+    // Membiarkan panggilan API transaksi ditangani oleh skrip sinkronisasi
+    if (url.pathname.includes('ajax_kasir.php') || url.pathname.includes('sync.php')) {
+        return;
+    }
+
+    // Strategi Cache First untuk memuat antarmuka saat koneksi terputus
+    event.respondWith(
+        caches.match(event.request).then((cachedResponse) => {
+            const fetchPromise = fetch(event.request).then((networkResponse) => {
+                // Memperbarui cache lokal jika terdapat versi aset jaringan terbaru
+                if (networkResponse && networkResponse.status === 200) {
+                    const responseToCache = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => {
+                        cache.put(event.request, responseToCache);
+                    });
+                }
+                return networkResponse;
+            }).catch(() => {
+                // Mencatat log kegagalan jika jaringan benar-benar terputus
+                console.log('[SW] Network failed for:', event.request.url);
+            });
+
+            // Mengembalikan tampilan dari memori lokal atau hasil jaringan
+            return cachedResponse || fetchPromise;
+        })
+    );
+});
+\end{lstlisting}
+
+\subsubsection{Halaman Transaksi Kasir}
+Halaman transaksi kasir merupakan modul operasional utama yang dirancang untuk mempercepat proses pelayanan penjualan, khususnya pada saat jam istirahat sekolah yang memiliki intensitas antrean tinggi. Antarmuka halaman ini mengintegrasikan fitur pemindaian kode batang melalui kamera perangkat keras serta mendukung fungsi pencarian manual berbasis teks.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/kasirweb.png}
+    \caption{Antarmuka Halaman Transaksi Penjualan Kasir}
+    \label{fig:halaman_kasir}
+\end{figure}
+
+Ketika sebuah barang berhasil dipindai atau ditambahkan secara manual, sistem tidak akan memuat ulang halaman secara keseluruhan. Pengelolaan keranjang belanja beroperasi secara asinkron menggunakan kombinasi pustaka jQuery dan antarmuka pemrograman aplikasi internal. Data barang yang dipilih akan dikirim menuju peladen melalui metode pemanggilan AJAX untuk divalidasi ketersediaan stoknya di dalam pangkalan data. Apabila stok mencukupi, sistem akan memperbarui data sesi keranjang belanja di sisi peladen, menghitung subtotal secara otomatis, dan mengembalikan respons berformat JSON. Respons tersebut kemudian ditangkap oleh peramban untuk memperbarui daftar belanjaan dan nominal kembalian secara waktu nyata.
+
+\begin{lstlisting}[language=PHP, caption=Implementasi Logika Penambahan Keranjang Belanja secara Asinkron, label=kode:tambah_keranjang]
+// Menangani aksi penambahan barang ke dalam keranjang belanja
+case 'tambah_keranjang':
+    $id_barang = $_POST['id_barang'] ?? '';
+    $qty = intval($_POST['qty'] ?? 1);
+
+    // Mengambil data barang dan ketersediaan stok dari basis data
+    $stmt = $db->prepare("SELECT kode_barang, nama_barang, harga_jual, stok, is_titipan FROM barang WHERE id_barang = ?");
+    $stmt->execute([$id_barang]);
+    $barang = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    // Validasi ketersediaan stok sebelum dimasukkan ke keranjang
+    if ($barang['stok'] < $qty) {
+        sendResponse(false, 'Stok tidak mencukupi. Stok tersedia: ' . $barang['stok']);
+    }
+
+    // Memperbarui kuantitas jika barang sudah ada di keranjang
+    if (isset($_SESSION['keranjang'][$id_barang])) {
+        $newQty = $_SESSION['keranjang'][$id_barang]['qty'] + $qty;
+        
+        if ($barang['stok'] < $newQty) {
+            sendResponse(false, 'Stok tidak mencukupi.');
+        }
+        
+        $_SESSION['keranjang'][$id_barang]['qty'] = $newQty;
+        $_SESSION['keranjang'][$id_barang]['subtotal'] = $_SESSION['keranjang'][$id_barang]['harga'] * $newQty;
+    } else {
+        // Menambahkan entitas barang baru ke dalam sesi keranjang
+        $_SESSION['keranjang'][$id_barang] = [
+            'id' => $id_barang,
+            'kode' => $barang['kode_barang'],
+            'nama' => $barang['nama_barang'],
+            'harga' => floatval($barang['harga_jual']),
+            'qty' => $qty,
+            'subtotal' => floatval($barang['harga_jual']) * $qty,
+            'is_titipan' => $barang['is_titipan']
+        ];
+    }
+
+    // Mengirimkan respons sukses beserta data keranjang terbaru
+    sendResponse(true, 'Barang berhasil ditambahkan', [
+        'keranjang' => $_SESSION['keranjang']
+    ]);
+    break;
+\end{lstlisting}
+
+\subsubsection{Halaman Manajemen Barang dan Titipan (Konsinyasi)}
+Halaman manajemen barang merupakan modul esensial yang digunakan oleh admin dan pengelola gudang untuk mengontrol keseluruhan inventaris koperasi. Sistem ini dirancang secara khusus untuk mengakomodasi pengelolaan barang titipan atau konsinyasi, yaitu produk-produk yang dititipkan oleh pihak luar seperti dewan guru maupun staf sekolah. Antarmuka pengelolaan ini memisahkan secara logis antara aset milik koperasi dan aset titipan guna mencegah terjadinya kerancuan pencatatan arus kas operasional.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/gambar_barang_titipan.png}
+    \caption{Antarmuka Halaman Manajemen Barang dan Titipan}
+    \label{fig:barang_titipan}
+\end{figure}
+
+Berdasarkan arsitektur basis data relasional yang dibangun, pemisahan entitas ini ditangani secara dinamis melalui parameter penanda (flagging) dan relasi kunci tamu. Ketika pengelola menambahkan data barang konsinyasi, sistem akan mengikat identitas pemilik barang tersebut ke dalam entitas barang. Mekanisme ini memastikan bahwa setiap kali barang titipan terjual pada modul kasir, sistem dapat secara otomatis mengakumulasikan nominal harga pokok penjualan tersebut sebagai kewajiban pembayaran (utang) koperasi terhadap pemilik barang. Pencatatan yang terintegrasi ini mempermudah admin dalam memantau transparansi keuangan dan melakukan perhitungan bagi hasil secara presisi.
+
+\begin{lstlisting}[language=PHP, caption=Implementasi Logika Penyimpanan Data Barang Titipan pada tambah.php, label=kode:tambah_barang]
+// Menangkap parameter input status titipan dari antarmuka pengguna
+$is_titipan = isset($_POST['is_titipan']) ? 1 : 0;
+
+// Menetapkan relasi ID pemilik jika barang berstatus titipan
+$id_pemilik = $is_titipan ? (int)($_POST['id_pemilik'] ?? 0) : null;
+
+// Validasi integritas data relasional sebelum disimpan ke basis data
+if ($is_titipan && empty($id_pemilik)) {
+    $error = 'Pemilik harus dipilih untuk barang titipan!';
+} else {
+    try {
+        // Memasukkan entitas barang dengan mengikat relasi kepemilikan konsinyasi
+        $stmt = $db->prepare("
+            INSERT INTO barang (
+                kode_barang, nama_barang, harga_pokok, harga_jual, stok, 
+                is_titipan, id_pemilik
+            ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ");
+        
+        $result = $stmt->execute([
+            $kode_barang, 
+            $nama_barang, 
+            $harga_pokok, 
+            $harga_jual, 
+            $stok,
+            $is_titipan, 
+            $id_pemilik
+        ]);
+        
+        // Mengalihkan halaman jika data barang dan relasi berhasil disimpan
+        if ($result) {
+            Functions::redirect(BASE_URL . 'modules/barang/index.php', 'Barang berhasil ditambahkan!', 'success');
+        }
+    } catch(PDOException $e) {
+        $error = 'Gagal menambah barang: ' . $e->getMessage();
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Halaman Dasbor Admin dan Laporan}
+Halaman dasbor admin dan laporan berfungsi sebagai pusat informasi visual yang menyajikan data operasional harian secara komprehensif. Antarmuka ini dirancang secara khusus untuk memfasilitasi staf tata usaha dan pimpinan koperasi dalam memantau performa penjualan, mengevaluasi ketersediaan inventaris, serta menganalisis arus kas secara waktu nyata. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/laporanlaporan.png}
+    \caption{Antarmuka Halaman Dasbor Admin dengan Visualisasi Grafik}
+    \label{fig:dashboard_admin}
+\end{figure}
+
+Visualisasi data analitik pada halaman ini diimplementasikan menggunakan pustaka antarmuka JavaScript, yaitu Chart.js. Skrip tersebut secara dinamis merender hasil rekapitulasi data tren penjualan tujuh hari terakhir dari pangkalan data MySQL yang sebelumnya telah ditarik dan dikonversi ke dalam format JSON melalui perantara PHP. Laporan yang disajikan mencakup berbagai indikator kinerja utama, meliputi grafik garis perbandingan total pendapatan dengan jumlah transaksi mingguan, persentase kontribusi barang terlaris, serta kalkulasi akumulasi kas berjalan. Antarmuka ini juga dilengkapi fungsi penyegaran halaman otomatis untuk memastikan data yang ditampilkan senantiasa akurat.
+
+\begin{lstlisting}[language=JavaScript, caption=Implementasi Visualisasi Grafik Tren Penjualan dengan Chart.js, label=kode:chart_dashboard]
+// Menerima data array JSON dari pemrosesan query PHP (PDO)
+const salesTrendData = <?= json_encode($sales_trend) ?>;
+    
+if (salesTrendData.length > 0) {
+    // Memetakan data tanggal, nominal penjualan, dan jumlah transaksi
+    const dates = salesTrendData.map(item => {
+        const date = new Date(item.tanggal);
+        return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    }).reverse();
+    
+    const sales = salesTrendData.map(item => item.total_penjualan || 0).reverse();
+    const transactions = salesTrendData.map(item => item.total_transaksi || 0).reverse();
+
+    // Inisialisasi kanvas grafik Chart.js
+    const ctx = document.getElementById('salesTrendChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'line', // Menggunakan tipe grafik garis (line chart)
+        data: {
+            labels: dates,
+            datasets: [
+                {
+                    label: 'Total Penjualan (Rp)',
+                    data: sales,
+                    borderColor: '#0d6efd',
+                    backgroundColor: 'rgba(13, 110, 253, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: 'Jumlah Transaksi',
+                    data: transactions,
+                    borderColor: '#198754',
+                    backgroundColor: 'rgba(25, 135, 84, 0.1)',
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'top' },
+                tooltip: { mode: 'index', intersect: false }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+}
+\end{lstlisting}
+\section{Hasil Pengujian} \label{IV.Hasil_Uji}
+Berikan hasil pengujian berdasarkan rancangan \& skenario yang sudah direncanakan sebelumnya pada Subbab \ref{III.Rancang_Uji}. \par
+
+\begin{longtable}{|c|c|c|c|c|c|c|c|c|}
+	\caption{Data \textit{dummy} Pengujian}
+	\label{table:4.dummy}\\
+	\hline
+	\multirow{2}{*}{\textbf{Subjek}} & \multicolumn{7}{|c|}{\textbf{Hasil Prediksi (BPM)}} & \multirow{2}{*}{\textbf{GT}} \\ \cline{2-8}
+	& \textbf{F} & \textbf{NA} & \textbf{NO} & \textbf{RC} & \textbf{LC} & \textbf{M} & \textbf{C} & \\ 
+	\hline
+	\endfirsthead
+	\hline
+	\multirow{2}{*}{\textbf{Subjek}} & \multicolumn{7}{|c|}{\textbf{Hasil Prediksi (BPM)}} & \multirow{2}{*}{\textbf{GT}} \\ \cline{2-8}
+	& \textbf{F} & \textbf{NA} & \textbf{NO} & \textbf{RC} & \textbf{LC} & \textbf{M} & \textbf{C} & \\ 
+	\hline
+	\endhead
+	\hline
+	\endfoot
+	\hline
+	\endlastfoot
+	1 & 68 & 69 & 68 & 70 & 68 & 71 & 69 & 68 \\ 
+	\hline
+	2 & 69 & 69 & 68 & 70 & 68 & 71 & 69 & 69 \\
+	\hline
+	3 & 70 & 70 & 69 & 71 & 68 & 73 & 69 & 70\\
+	\hline
+	4 & 71 & 70 & 70 & 72 & 69 & 73 & 70 & 71 \\
+	\hline
+	5 & 72 & 72 & 70 & 72 & 70 & 74 & 70 & 72 \\
+\end{longtable}
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.7\textwidth]{figure/zeta.png}
+	\caption{Contoh Graf Pengujian}
+	\label{fig:4.graf}
+\end{figure}
+
+\section{Analisis Hasil Penelitian} \label{IV.Analisis}
+Berikan analisis hasil penelitian \& pengujian, berupa data yang didapatkan dari penelitian \& pengujian Tugas Akhir yang sudah anda kerjakan. Gunakan gambar dan tabel sebagai alat bantu menjelaskan analisis hasil. Data luaran penelitian yang dapat dianalisis berupa: \par
+\begin{enumerate}[noitemsep]
+	\item Hasil pengujian
+	\item Hasil kuesioner
+	\item Aplikasi yang dikembangkan
+\end{enumerate}
+Analisis dapat membandingkan dengan hasil penelitian sebelumnya yang memiliki kemiripan topik. \par

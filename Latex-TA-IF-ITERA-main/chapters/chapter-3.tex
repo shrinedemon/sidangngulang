@@ -1,0 +1,829 @@
+\newpage
+\chapter{METODE PENELITIAN} \label{Bab III}
+
+
+\section{Alur Penelitian}
+Penelitian ini dilaksanakan melalui serangkaian tahapan yang sistematis dan terstruktur, mulai dari tahap identifikasi masalah hingga penarikan kesimpulan. Secara garis besar, kerangka kerja dan tahapan penyelesaian penelitian ini direpresentasikan secara visual pada Gambar \ref{fig:3.alur} berikut. Penjabaran lebih rinci mengenai masing-masing langkah dalam alur tersebut akan diuraikan setelah gambar ini.
+
+\begin{figure}[H] 
+    \centering
+    \fbox{\includegraphics[width=\textwidth, height=0.55\textheight, keepaspectratio]{figure/Alurpenelitian.jpg}}
+    \caption{Alur Penelitian}
+    \label{fig:3.alur}
+\end{figure}
+
+
+
+\section{Penjabaran Langkah Penelitian}
+Penelitian ini dilaksanakan melalui rangkaian tahapan yang sistematis dan terstruktur. Proses diawali dengan tahap identifikasi masalah untuk menetapkan tujuan penelitian, yang kemudian dilanjutkan dengan analisis kebutuhan sistem melalui proses pengumpulan data yang mencakup wawancara, studi pustaka, serta identifikasi kebutuhan pengguna. Hasil dari analisis ini menjadi landasan dalam penerapan metodologi \textit{Rapid Application Development} (RAD) yang terdiri dari tiga tahapan utama. Tahap pertama adalah \textit{Requirements Analysis}, yaitu memetakan spesifikasi fungsional dan non-fungsional sistem berdasarkan data yang telah dikumpulkan. Tahap kedua adalah \textit{System Design}, di mana dilakukan perancangan \textit{prototype} yang kemudian melalui pengujian (\textit{testing}) dan penyempurnaan secara iteratif. Siklus iterasi dalam fase ini memiliki kriteria pemberhentian yang ketat; tahap ini dinyatakan berhenti apabila seluruh kebutuhan fungsional telah terpenuhi, tidak terdapat lagi permintaan perubahan alur kerja yang mendasar, serta fungsi utama sistem telah tervalidasi secara stabil oleh pengguna. Hal ini dilakukan untuk meminimalisir risiko ketidaksesuaian sistem dengan prosedur standar yang berlaku sebelum memasuki tahap pengembangan penuh.
+
+Tahap ketiga adalah \textit{Implementation}, di mana setelah desain dinyatakan valid, dilakukan pengembangan sistem secara penuh hingga tahap \textit{deployment}. Kualitas sistem pada fase ini dipastikan melalui pengujian \textit{Black Box Testing} untuk validasi fungsi teknis secara menyeluruh dan \textit{User Acceptance Testing} (UAT) berdasarkan standar ISO/IEC 25010 untuk mengukur tingkat penerimaan pengguna. Apabila hasil pengujian menunjukkan masih terdapat kekurangan, dilakukan proses evaluasi dan perbaikan hingga sistem benar-benar memenuhi kriteria kelayakan operasional. Tahap akhir penelitian adalah analisis hasil dan penarikan kesimpulan yang mencakup evaluasi terhadap efektivitas sistem dalam menyelesaikan masalah, yang kemudian didokumentasikan secara komprehensif ke dalam laporan akhir penelitian sebagai dokumentasi dari keseluruhan proses penelitian yang telah dilakukan.
+\subsection{Identifikasi Masalah}
+
+Berdasarkan hasil observasi dan wawancara yang dilakukan di Koperasi Siswa SMA Negeri 2 Bandar Lampung, teridentifikasi beberapa permasalahan utama dalam sistem operasional yang berjalan saat ini. Proses pencatatan transaksi masih dilakukan secara manual menggunakan buku, sehingga rentan terhadap kesalahan pencatatan (\textit{human error}), terutama pada saat jam operasional yang padat. Selain itu, proses rekapitulasi transaksi harian memerlukan waktu yang cukup lama, bahkan dapat mencapai satu jam setiap harinya, sehingga menurunkan efisiensi kerja dan memperlambat penyusunan laporan keuangan. Permasalahan juga ditemukan pada pengelolaan stok barang yang belum terintegrasi dengan baik, sehingga sering terjadi ketidaksesuaian antara stok fisik dan data yang tercatat. Di sisi lain, pengelola koperasi mengalami kesulitan dalam memantau data penjualan, stok, dan laporan secara \textit{real-time}, yang berdampak pada kurang optimalnya pengambilan keputusan. Selain itu, keterbatasan jaringan internet di area koperasi menjadi kendala dalam penerapan sistem berbasis \textit{online} secara penuh, sehingga diperlukan solusi sistem yang tetap dapat berjalan secara optimal meskipun dalam kondisi \textit{offline}.
+
+\subsubsection{BPMN} \label{II.Teori2}
+Operasional harian di Koperasi Siswa SMA Negeri 2 Bandar Lampung saat ini masih menerapkan sistem konvensional yang mengandalkan pencatatan fisik. Alur kerja dimulai ketika siswa memilih barang, yang kemudian diserahkan kepada kasir untuk dibawa ke meja pembayaran guna dihitung total harganya menggunakan kalkulator. Seluruh rincian transaksi tersebut dicatat secara manual ke dalam buku penjualan, yang pada akhir hari akan dikumpulkan oleh pengelola untuk proses rekapitulasi selama kurang lebih satu jam. Gambar 3.2 menyajikan BPMN Proses Bisnis Manual yang mengidentifikasi adanya titik inefisiensi waktu dan risiko selisih stok akibat metode pencatatan yang belum terintegrasi secara digital\cite{Hamijaya2024BPMN}.
+
+\begin{figure}[htbp]
+    \centering
+    % Hapus keepaspectratio agar gambar bisa ditarik memanjang ke bawah
+    \includegraphics[width=1\textwidth, height=0.3\textheight]{figure/bpmn svg sempro.pdf} 
+    \caption{BPMN Proses Bisnis Manual}
+    \label{fig:bpmn_manual}
+\end{figure}
+
+\subsection{Analisis Kebutuhan Sistem}
+
+Berdasarkan hasil identifikasi masalah yang telah dilakukan, sistem yang akan dikembangkan perlu mampu memenuhi kebutuhan operasional Koperasi Siswa SMA Negeri 2 Bandar Lampung secara efektif dan efisien. Sistem harus menyediakan fitur pencatatan transaksi secara otomatis untuk mengurangi kesalahan pencatatan manual serta mempercepat proses pelayanan pada saat jam sibuk. Selain itu, sistem perlu dilengkapi dengan manajemen stok yang terintegrasi secara \textit{real-time} agar dapat meminimalisir ketidaksesuaian antara stok fisik dan data sistem. Sistem juga harus mampu menghasilkan laporan penjualan dan keuangan secara otomatis dan akurat untuk mendukung pengambilan keputusan oleh pengelola koperasi. Mengingat keterbatasan jaringan internet di lokasi penelitian, sistem perlu dirancang berbasis Progressive Web App (PWA) yang memiliki kemampuan \textit{offline} sehingga tetap dapat digunakan tanpa koneksi internet dan melakukan sinkronisasi data ketika jaringan tersedia. Selain itu, sistem harus memiliki antarmuka yang sederhana dan mudah digunakan oleh pengguna seperti kasir, admin, dan pengelola stok, serta mendukung fitur tambahan seperti pemindaian barcode untuk meningkatkan efisiensi transaksi.
+
+\subsubsection{Wawancara}
+
+Wawancara dalam penelitian ini dilakukan secara langsung dengan pihak pengelola Koperasi Siswa SMA Negeri 2 Bandar Lampung sebagai narasumber utama. Pelaksanaan wawancara dilaksanakan pada tanggal 10 November 2025. Wawancara ini bertujuan untuk memperoleh informasi yang mendalam mengenai kondisi operasional koperasi, permasalahan yang dihadapi dalam sistem yang sedang berjalan, serta kebutuhan pengguna terhadap sistem informasi kasir yang akan dikembangkan. Proses wawancara dilakukan secara semi-terstruktur dengan menggunakan daftar pertanyaan yang telah disusun sebelumnya, sehingga memungkinkan peneliti untuk menggali informasi secara lebih fleksibel dan komprehensif sesuai dengan kondisi di lapangan.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.55\textwidth}|m{0.3\textwidth}|}
+\caption{Daftar Pertanyaan Wawancara} \label{table:wawancara} \\
+\hline
+\textbf{No} & \textbf{Pertanyaan} & \textbf{Jawaban} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Pertanyaan} & \textbf{Jawaban} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+1 & Bagaimana alur operasional koperasi siswa mulai dari buka hingga tutup? & "Warung atau koperasi SMA 2 ini dibuka pukul 07.30. Isi warungnya macam-macam, ada \textit{print} atau cetak tugas, jajan-jajan juga ada, ATK. Siswa bisa berbelanja untuk jajanan atau \textit{snack} waktu istirahat, tapi kalau untuk tugas pada saat jam belajar itu diperbolehkan. Tutup warung pukul 3 sampai setengah 4." \\
+\hline
+2 & Siapa saja yang bertugas sebagai kasir dan apakah terdapat sistem pergantian \textit{shift}? & "Tidak ada pergantian \textit{shift}. Di awal ada pergantian tapi harinya, misalnya Senin siapa, Selasa siapa. Tapi setelah berjalan waktu, yang menjaga hanya 1 orang." \\
+\hline
+3 & Kapan waktu terdapat jam sibuk dalam operasional koperasi? & "Jam sibuk itu pada saat istirahat." \\
+\hline
+4 & Berapa rata-rata jumlah transaksi penjualan dalam satu hari kira-kira? & "Rata-rata kalau siswa aktif, kalau siswa banyak tugas bisa sampai 700 transaksi." \\
+\hline
+5 & Bagaimana proses pencatatan transaksi penjualan saat ini dilakukan? & "Pencatatannya secara manual dicatat di buku tulis. Barang apa yang terbeli misal buku dicatat, kalau ada yang cetak hitam putih 20 lembar dicatat 20 lembar. Dicatat di buku secara manual." \\
+\hline
+6 & Berapa lama waktu yang dibutuhkan untuk melayani satu transaksi? & "Karena harus dicatat, ya lumayan butuh waktunya, jadi lumayan antri. Kurang mengukur berapa menitnya, tapi lumayan antri." \\
+\hline
+7 & Apakah sering terjadi kesalahan dalam perhitungan total atau kembalian? & "Iya, karena manual tadi dan kalau masih jam istirahat ramai, kadang-kadang ada yang tidak tercatat atau terlewat." \\
+\hline
+8 & Bagaimana cara menangani antrean panjang untuk sendiri di saat manual saat jam sibuk? & "Manual ini ya siswanya disuruh sabar, disuruh menunggu ketika sedang mencatat apa yang dibelanjakan temannya. Sistemnya menunggu. Kalau jam ramai biasanya saya sendiri, atau ada bagian keuangan juga bantu. Lebih dari 1 orang." \\
+\hline
+9 & Untuk pembayaran apakah tunai saja atau apakah ada QRIS? & "Sementara ini masih tunai. Rencananya mau ada, menggunakan QRIS." \\
+\hline
+10 & Bagaimana cara pengecekan ketersediaan stok barang yang dilakukan saat ini? & "Di pukul 3 ketika warung mau tutup, tidak menerima transaksi lagi, itu semua ditotalkan. \textit{Print} warna berapa ditotalkan semua, baru dicek sisa kertas ada berapa, pena laku berapa ditotalkan semua dari catatan, lalu dicocokkan dengan jumlah di etalase. Secara manual." \\
+\hline
+11 & Seberapa sering untuk \textit{stock opname} dan apakah sering terjadi selisih data? & "Karena manual tadi, ya setiap hari itu ada, pasti ada (selisih)." \\
+\hline
+12 & Bagaimana proses pencatatan penambahan barang di saat \textit{restock}? & "Dicatat juga di buku manual. Dari buku manual dicatat tanggal berapa penambahan barang, dari catatan itu baru dipindahkan ke Excel. Dimasukkan berapa barang masuk." \\
+\hline
+13 & Apakah terdapat kesulitan dalam memantau barang laris atau kedaluwarsa? & "Kalau kadaluarsa ketika belanja langsung dicek untuk makanan. Kalau ngecek barang laris atau tidak dari catatan manual tadi, dimasukkan data ke Excel baru terlihat, tapi lumayan sulit melihatnya." \\
+\hline
+14 & Bagaimana proses pembuatan laporan keuangan dilakukan saat ini? & "Laporan keuangannya ada pembukuan yang manual dan ada juga yang dipindahkan ke Excel. Ada dua laporan: Excel dan buku manual pembukuan." \\
+\hline
+15 & Apakah pihak pengelola dapat memantau penjualan secara \textit{real-time}? & "Karena masih manual, jadi di akhir bulan saya laporkan hasil \textit{print out} yang di Excel itu ke pimpinan." \\
+\hline
+16 & Informasi apa yang sulit diperoleh secara cepat saat dibutuhkan dalam penjualan kasir? & "Yang sulitnya stok barang. Untuk dapat informasinya harus masukkan data dulu ke Excel dari catatan. Keuntungan juga, harus masukkan data dulu baru terhitung keuntungannya berapa." \\
+\hline
+17 & Perangkat apa yang digunakan dan tersedia untuk operasional kasir? & "Karena masih manual ya hanya buku tulis, pena, dan kalkulator." \\
+\hline
+18 & Bagaimana kondisi jaringan internet di area koperasi, apakah ada Wi-Fi? & "Saat ini ada. Sudah ada Wi-Fi di koperasinya langsung." \\
+\hline
+19 & Fitur apa yang paling dibutuhkan dalam sistem kasir yang akan dikembangkan? & "Untuk \textit{restock} barang, \textit{stock opname}, melihat keuntungan penjualan, dan melihat sisa barang atau stok menipis." \\
+\hline
+20 & Fitur di saat Wi-Fi susah atau \textit{offline} apakah dibutuhkan? & "Dibutuhkan sekali, kalau jaringan tidak ada atau Wi-Fi bermasalah tidak ada koneksi." \\
+\hline
+21 & Terkait keamanan, apakah dibutuhkan pembedaan akses antara kasir, gudang, dan admin? & "Iya, kalau bisa di aplikasi ada kasir sendiri, gudang sendiri, admin sendiri (saya) yang bisa memantau semuanya." \\
+\hline
+22 & Apakah bersedia mencoba \textit{prototype} sistem untuk memberikan masukan nanti? & "Iya, bisa, bersedia." \\
+\hline
+\end{longtable}
+
+
+
+
+
+
+
+
+\subsubsection{Studi Pustaka}
+
+Studi pustaka dalam penelitian ini dilakukan dengan mengkaji berbagai referensi yang relevan sebagai landasan teoritis dan konseptual dalam pengembangan sistem. Sumber yang digunakan meliputi buku, jurnal ilmiah, serta artikel yang berkaitan dengan sistem informasi kasir, Progressive Web App (PWA), dan metode Rapid Application Development (RAD). Studi pustaka ini bertujuan untuk memperoleh pemahaman yang lebih mendalam mengenai konsep, metode, serta teknologi yang digunakan, sekaligus sebagai acuan dalam merancang dan mengembangkan sistem agar sesuai dengan kebutuhan penelitian.
+
+\subsubsection{Daftar Pengguna}
+
+Daftar pengguna dalam sistem ini mengidentifikasi aktor-aktor yang berinteraksi secara langsung dengan sistem informasi kasir yang dikembangkan. Setiap pengguna memiliki peran dan hak akses yang berbeda sesuai dengan tugas dan tanggung jawabnya dalam operasional koperasi. Secara umum, pengguna dalam sistem ini terdiri dari admin, kasir, dan pengelola stok, yang masing-masing memiliki fungsi dalam pengelolaan data, transaksi penjualan, serta pengawasan persediaan barang. Rincian peran dan hak akses masing-masing pengguna akan dijelaskan lebih lanjut pada tabel berikut.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.3\textwidth}|m{0.55\textwidth}|}
+\caption{Daftar Pengguna Sistem} \label{table:pengguna} \\
+\hline
+\textbf{No} & \textbf{Nama Pengguna} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Nama Pengguna} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+1 & Admin & Bertanggung jawab dalam mengelola seluruh data sistem, seperti data pengguna, data barang, serta mengakses laporan penjualan dan keuangan secara keseluruhan. \\ \hline
+
+2 & Kasir & Bertugas melakukan proses transaksi penjualan, menginput barang yang dibeli, serta melayani pembayaran pelanggan secara langsung. \\ \hline
+
+3 & Pengelola Stok & Bertanggung jawab dalam mengelola persediaan barang, melakukan pengecekan stok, serta mencatat proses penambahan dan pengurangan barang. \\ \hline
+
+\end{longtable}
+
+\subsubsection{Kebutuhan Fungsional}
+
+Tahapan ini dilakukan untuk mengidentifikasi serta menganalisis kebutuhan sistem informasi yang akan diterapkan dalam pengembangan proyek teknologi informasi. Proses ini mencakup beberapa langkah yang bertujuan untuk memastikan sistem yang dibangun sesuai dengan kebutuhan pengguna. Kebutuhan fungsional dalam penelitian ini disajikan pada Tabel 3.3 yang memuat berbagai fitur atau fungsi utama yang dapat digunakan secara langsung oleh pengguna dalam sistem informasi.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.3\textwidth}|m{0.55\textwidth}|}
+\caption{Kebutuhan Fungsional Sistem} \label{table:fungsional} \\
+\hline
+\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+F01 & Login Sistem & Sistem menyediakan fitur autentikasi bagi pengguna a admin, kasir, dan pengelola stok untuk mengakses sistem sesuai hak akses. (Pertanyaan 21) \\ \hline
+
+F02 & Manajemen Data Pengguna & Admin dapat menambah, mengubah, dan menghapus data pengguna serta mengatur hak akses. (Pertanyaan 2, 21) \\ \hline
+
+F03 & Manajemen Data Barang & Sistem memungkinkan pengelolaan data barang seperti nama, harga, stok, dan kategori. (Pertanyaan 1, 10) \\ \hline
+
+F04 & Transaksi Penjualan & Kasir dapat melakukan proses transaksi penjualan secara otomatis termasuk perhitungan total. (Pertanyaan 5, 9) \\ \hline
+
+F05 & Perhitungan Otomatis & Sistem secara otomatis menghitung total belanja dan kembalian untuk mengurangi kesalahan manual. (Pertanyaan 6, 7) \\ \hline
+
+F06 & Scan Barcode/QR & Sistem mendukung pemindaian barcode atau QR code untuk mempercepat input barang. (Pertanyaan 4, 6, 8) \\ \hline
+
+F07 & Manajemen Stok & Sistem secara otomatis memperbarui jumlah stok setiap terjadi transaksi atau penambahan barang. (Pertanyaan 10, 11, 19) \\ \hline
+
+F08 & Pencatatan Restock & Pengelola stok dapat mencatat penambahan barang ke dalam sistem. (Pertanyaan 12, 19)\\ \hline
+
+F09 & Laporan Penjualan & Sistem dapat menghasilkan laporan penjualan harian, mingguan, dan bulanan. (Pertanyaan 13, 15) \\ \hline
+
+F10 & Laporan Keuangan & Sistem menyediakan laporan pemasukan dan pengeluaran secara otomatis. (Pertanyaan 14, 16, 19) \\ \hline
+
+F11 & Pencarian Data & Sistem menyediakan fitur pencarian untuk memudahkan pengguna menemukan data barang atau transaksi. (Pertanyaan 8, 16) \\ \hline
+
+F12 & Mode Offline (PWA) & Sistem tetap dapat digunakan tanpa koneksi internet dan melakukan sinkronisasi saat online. (Pertanyaan 20) \\ \hline
+
+F13 & Dashboard Informasi & Sistem menampilkan ringkasan informasi seperti total penjualan dan stok pada dashboard pengguna. (Pertanyaan 13, 15, 16) \\ \hline
+
+\end{longtable}
+
+\subsubsection{Kebutuhan Non-Fungsional}
+
+Kebutuhan non-fungsional dalam penelitian ini digunakan untuk mendefinisikan aspek kualitas sistem yang harus dipenuhi agar sistem dapat berjalan secara optimal dan sesuai dengan kebutuhan pengguna. Kebutuhan ini mencakup faktor seperti keamanan, kinerja, keandalan, serta kemudahan penggunaan sistem. Selain itu, kebutuhan non-fungsional juga mempertimbangkan kondisi operasional koperasi yang memiliki keterbatasan infrastruktur, sehingga sistem dirancang agar tetap stabil dan dapat digunakan dalam berbagai kondisi. Rincian kebutuhan non-fungsional disajikan pada Tabel 3.4.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|>{\centering\arraybackslash}m{0.25\textwidth}|m{0.53\textwidth}|}
+\caption{Kebutuhan Non-Fungsional Sistem} \label{table:nonfungsional} \\
+\hline
+\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+NF01 & \textit{Usability} & Antarmuka sistem harus sederhana, konsisten, dan mudah dipahami agar dapat digunakan oleh pengguna dengan cepat. \\ \hline
+
+NF02 & \multirow[c]{2}*[-2.5em]{\centering\shortstack{\textit{Performance}\\\textit{Efficiency}}} & Sistem harus memberikan respon cepat pada proses utama (login, transaksi, pencarian) sehingga tidak menghambat pelayanan saat jam sibuk. \\ \cline{1-1} \cline{3-3}
+
+NF07 &  & Sistem harus dapat menangani peningkatan jumlah data barang, transaksi, dan pengguna tanpa menurunkan performa secara signifikan. \\ \hline
+
+NF03 &  & Sistem harus berjalan stabil dan meminimalkan terjadinya error saat digunakan dalam operasional harian koperasi. \\ \cline{1-1} \cline{3-3}
+
+NF04 & \centering\textit{Reliability} & Sistem harus tetap dapat diakses dan digunakan dalam kondisi tanpa internet melalui mekanisme \textit{offline capability}. \\ \cline{1-1} \cline{3-3}
+
+NF06 &  & Data transaksi dan stok harus tersimpan dengan konsisten serta tidak menimbulkan duplikasi saat sinkronisasi online. \\ \hline
+
+NF05 & \textit{Compatibility} & Sistem harus dapat berjalan pada berbagai perangkat \textit{(desktop dan mobile)} serta kompatibel pada browser umum. \\ \hline
+
+NF08 & \textit{Maintainability} & Struktur kode dan database harus mudah dipelihara serta memungkinkan pengembangan fitur di masa mendatang. \\ \hline
+
+\end{longtable}
+
+\subsection{\textit{System Design}}
+
+Pada tahap ini, perancangan sistem dilakukan berdasarkan hasil analisis kebutuhan yang telah diperoleh sebelumnya. Tahapan ini bertujuan untuk menggambarkan struktur dan alur kerja sistem yang akan dikembangkan agar sesuai dengan kebutuhan pengguna. Proses perancangan meliputi pembuatan \textit{use case diagram} untuk menggambarkan interaksi antara aktor dengan sistem, penyusunan \textit{activity diagram} untuk menjelaskan alur proses sistem secara menyeluruh, serta perancangan \textit{entity relationship diagram} (ERD) untuk memvisualisasikan hubungan antar entitas dalam basis data. Adapun rincian dari perancangan sistem yang dikembangkan dijelaskan pada bagian berikut.
+
+\subsubsection{\textit{Prototype}}
+
+Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem diawali dengan penyusunan \textit{use case diagram}, \textit{activity diagram}, dan \textit{entity relationship diagram} (ERD) untuk menggambarkan kebutuhan fungsional serta hubungan antar entitas dalam sistem. \textit{Use case diagram} digunakan untuk mengidentifikasi aktor dan interaksinya dengan sistem, sedangkan \textit{activity diagram} berfungsi untuk memvisualisasikan alur proses bisnis secara menyeluruh. Selanjutnya, ERD digunakan untuk merancang struktur basis data yang akan digunakan. Setelah itu, rancangan antarmuka dikembangkan menggunakan Figma guna meningkatkan kualitas interaksi pengguna. Desain ini bertujuan untuk menciptakan sistem yang efisien, mudah digunakan, dan memiliki pengalaman pengguna yang lebih intuitif. Rancangan diagram tersebut menjadi dasar dalam pembuatan \textit{low-fidelity} (lo-fi), yang selanjutnya akan dikembangkan menjadi desain antarmuka yang lebih detail dan interaktif.
+
+\noindent \textbf{A. \textit{Use Case Diagram}}\par
+
+Use case diagram merupakan salah satu diagram dalam Unified Modeling Language (UML) yang digunakan untuk menggambarkan interaksi antara aktor dengan sistem secara umum. Diagram ini berfungsi untuk memodelkan kebutuhan fungsional serta menunjukkan batasan sistem yang akan dikembangkan. Setiap use case direpresentasikan melalui hubungan dengan aktor menggunakan notasi garis, yang menggambarkan skenario utama dari aktivitas yang dilakukan oleh pengguna terhadap sistem. Dengan adanya use case diagram, hubungan antara pengguna dan fitur sistem dapat dipahami secara lebih jelas dan terstruktur sebelum memasuki tahap perancangan yang lebih detail. Pada Gambar 3.2 ditampilkan use case diagram yang menggambarkan interaksi antara setiap pengguna (user) dengan sistem yang dibangun.
+
+\begin{figure}[H]
+    \centering
+\fbox{\includegraphics[width=0.8\textwidth]{figure/usecasediagram.pdf}}
+    \caption{Use Case Diagram Sistem Informasi Kasir PWA}
+    \label{fig:usecase}
+\end{figure}
+
+Use case diagram pada Gambar 3.2 menggambarkan interaksi antara tiga aktor utama, yaitu Admin, Kasir, dan Gudang, dengan Sistem Informasi Kasir berbasis Progressive Web App (PWA) dalam lingkup fungsional yang terstruktur. Admin memiliki hak akses penuh terhadap seluruh fitur sistem, meliputi manajemen user dan audit untuk mengelola data pengguna serta aktivitas sistem, pengelolaan laporan untuk memantau kinerja operasional dan keuangan, pengeluaran untuk mencatat biaya operasional, penjualan sebagai inti proses transaksi, metode pembayaran untuk mengatur jenis pembayaran yang digunakan, serta modul titipan yang berkaitan dengan pengelolaan barang titipan. Selain itu, Admin juga dapat mengakses fitur autentikasi (login dan logout), manajemen barang dan stok untuk mengatur data serta ketersediaan produk, dan dashboard sebagai pusat informasi sistem. Kasir berperan dalam proses operasional transaksi dengan mengakses fitur penjualan (core), metode pembayaran, serta modul titipan untuk transaksi terkait, serta memiliki akses ke autentikasi, manajemen barang (terbatas pada melihat data), dan dashboard untuk memantau aktivitas harian. Sementara itu, aktor Gudang berfokus pada pengelolaan barang dan stok serta memiliki akses ke modul titipan yang berkaitan dengan barang, serta dapat mengakses autentikasi dan dashboard. Diagram ini menunjukkan bahwa setiap aktor memiliki batasan akses sesuai dengan perannya masing-masing, sehingga sistem dapat berjalan secara terkontrol, terorganisir, dan sesuai dengan kebutuhan operasional.
+
+\noindent \textbf{B. \textit{Activity Diagram}}\par
+
+Activity diagram digunakan untuk memvisualisasikan alur proses bisnis secara detail dari awal hingga akhir. Diagram ini menunjukkan urutan aktivitas, keputusan, dan aliran kerja antar peran, misalnya alur transaksi mulai dari pemilihan barang, pemindaian barcode, perhitungan total, pembayaran, hingga pencetakan struk dan pembaruan stok. Melalui activity diagram, proses operasional dapat dianalisis untuk memastikan alur kerja efisien dan minim kesalahan.
+
+
+\noindent \textbf{1. Login}\par
+
+Activity diagram pada proses login akun melibatkan dua aktor utama, yaitu user dan admin. Kedua aktor tersebut mengakses sistem dengan memasukkan kredensial berupa akun yang telah terdaftar. Sistem kemudian melakukan proses validasi terhadap data yang dimasukkan. Apabila proses autentikasi berhasil, pengguna akan diarahkan ke halaman dashboard sesuai dengan perannya. Namun, jika terjadi kesalahan dalam pengisian data, maka pengguna akan dikembalikan ke halaman login untuk melakukan input ulang. Gambar 3.3 menunjukkan activity diagram yang merepresentasikan alur proses login pada sistem.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/loginsvg.pdf}
+    \caption{Activity Diagram Login}
+    \label{fig:activity-login}
+\end{figure}
+
+\noindent \textbf{2. Logout}\par
+
+Activity diagram pada proses logout melibatkan pengguna yang telah berhasil masuk ke dalam sistem, baik sebagai user maupun admin. Proses dimulai ketika pengguna memilih atau menekan tombol logout pada sistem. Selanjutnya, sistem akan memproses permintaan tersebut dengan menghapus sesi pengguna yang sedang aktif serta melakukan pencatatan aktivitas logout. Setelah proses logout berhasil dilakukan, pengguna akan diarahkan kembali ke halaman login sehingga tidak dapat mengakses sistem tanpa melakukan autentikasi ulang. Gambar 3.4 menunjukkan activity diagram yang merepresentasikan alur proses logout pada sistem.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/Logout.jpg}
+    \caption{Activity Diagram Logout}
+    \label{fig:activity-logout}
+\end{figure}
+
+\noindent \textbf{3. Penjualan kasir}\par
+
+Activity diagram pada modul penjualan kasir melibatkan aktor kasir yang telah berhasil melakukan autentikasi untuk mengelola transaksi harian koperasi secara digital. Proses dimulai ketika kasir mengakses antarmuka transaksi dan melakukan input atau pemindaian kode barang yang selanjutnya divalidasi oleh sistem terhadap ketersediaan stok fisik. Selama proses berlangsung, sistem secara otomatis menghitung subtotal belanja dan memperbarui jumlah stok barang secara real-time. Alur ini diakhiri dengan finalisasi pembayaran serta pembuatan bukti transaksi sebagai output fisik bagi pelanggan. Gambar 3.5 merepresentasikan alur operasional penjualan kasir ini secara komprehensif agar selaras dengan kebutuhan efisiensi koperasi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.61\textwidth]{figure/penjualankasirsvg.pdf}
+    \caption{Activity Diagram Penjualan Kasir}
+    \label{fig:activity-penjualan-kasir}
+\end{figure}
+
+
+\noindent \textbf{4. Manajemen Barang}\par
+
+Activity diagram pada modul manajemen barang melibatkan aktor admin atau petugas koperasi yang telah melewati proses autentikasi untuk mengelola inventaris produk secara digital. Proses dimulai saat pengguna mengakses antarmuka manajemen barang untuk melakukan input data baru atau memperbarui informasi barang yang sudah ada melalui fitur edit. Setiap perubahan data, baik penambahan stok maupun penyesuaian harga, divalidasi oleh sistem untuk memastikan konsistensi informasi dalam basis data. Selama operasional berlangsung, sistem secara otomatis mengategorikan jenis barang, termasuk pengelolaan barang titipan, serta memantau status ketersediaan stok secara real-time. Alur ini diakhiri dengan pembaruan daftar inventaris dan pemberian notifikasi keberhasilan sebagai konfirmasi bahwa data telah tersimpan dengan akurat. Gambar 3.6 merepresentasikan alur operasional manajemen barang ini secara komprehensif guna mendukung transparansi dan akurasi stok di Koperasi SMAN 2 Bandar Lampung.
+
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{figure/manajemenbarangsvg.pdf}
+    \caption{Activity Diagram Manajemen Barang}
+    \label{fig:activity-manajemen-barang}
+\end{figure}
+
+
+\noindent \textbf{5. Kelola Stok}\par
+
+Activity diagram pada modul kelola stok melibatkan aktor petugas gudang atau admin yang telah terautentikasi untuk melakukan penyesuaian kuantitas fisik barang secara akurat. Proses dimulai ketika petugas memilih item barang tertentu dari daftar inventaris dan menginput jumlah perubahan stok, baik berupa penambahan dari pemasok maupun pengurangan akibat barang keluar atau rusak. Sistem kemudian melakukan validasi data untuk memastikan bahwa perubahan stok tersebut sesuai dengan prosedur operasional koperasi. Secara simultan, sistem menjalankan dua fungsi utama yaitu memperbarui saldo stok pada tabel barang dan merekam jejak aktivitas tersebut ke dalam tabel riwayat mutasi history, secara otomatis. Integrasi ini memastikan adanya transparansi data sehingga setiap pergerakan stok dapat ditelusuri kembali untuk kebutuhan audit. Alur ini diakhiri dengan pembaruan tampilan informasi stok secara real-time dan pemberian notifikasi keberhasilan kepada petugas. Gambar 3.7 merepresentasikan mekanisme kontrol inventori ini guna menjamin validitas stok fisik terhadap data sistem di Koperasi SMAN 2 Bandar Lampung.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figure/kelolastoksvg.pdf}
+    \caption{Activity Diagram Kelola Stok}
+    \label{fig:activity-kelola-stok}
+\end{figure}
+
+
+\noindent \textbf{6. Laporan}\par
+Activity diagram pada modul laporan melibatkan aktor admin atau manajer koperasi yang telah terautentikasi untuk melakukan pemantauan kinerja operasional secara digital. Proses dimulai ketika pengguna mengakses antarmuka laporan dan memilih kategori informasi yang dibutuhkan, seperti laporan penjualan, posisi stok, kas, hingga analisis laba rugi. Untuk mendapatkan data yang spesifik, pengguna melakukan input filter periode berdasarkan rentang tanggal tertentu yang kemudian diproses oleh sistem melalui mekanisme rekapitulasi data dari basis data secara real-time. Hasil pengolahan data tersebut ditampilkan secara transparan pada layar untuk ditinjau lebih lanjut. Alur ini juga menyediakan fitur opsional bagi pengguna untuk melakukan finalisasi dokumen berupa cetak atau unduh dalam format fisik sebagai bahan laporan manajerial. Gambar 3.8 merepresentasikan mekanisme pelaporan ini guna mendukung pengambilan keputusan yang akurat bagi pengurus Koperasi SMAN 2 Bandar Lampung.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.48\textwidth]{figure/laporansvg.pdf}
+    \caption{Activity Diagram Laporan}
+    \label{fig:activity-laporan}
+\end{figure}
+
+
+
+
+
+\noindent \textbf{7. Pengeluaran}\par
+
+Activity diagram pada modul pengeluaran melibatkan aktor admin atau bendahara koperasi yang telah terautentikasi untuk melakukan pencatatan biaya operasional secara digital. Proses dimulai saat pengguna mengakses antarmuka pengeluaran dan melakukan input data transaksi, mencakup kategori pengeluaran, keterangan, serta nominal biaya yang dikeluarkan. Setiap entri data divalidasi oleh sistem untuk memastikan akurasi sebelum disimpan ke dalam basis data. Secara simultan, sistem melakukan sinkronisasi data untuk memperbarui laporan arus kas dan laporan laba rugi secara otomatis. Integrasi ini memungkinkan pengurus koperasi memantau pengeluaran bulanan secara transparan dan akurat. Alur ini diakhiri dengan pemberian notifikasi keberhasilan dan pembaruan daftar pengeluaran pada layar. Gambar 3.9 merepresentasikan mekanisme pengendalian biaya ini guna mendukung akuntabilitas finansial di Koperasi SMAN 2 Bandar Lampung.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/pengeluaran.jpg}
+    \caption{Activity Diagram Pengeluaran}
+    \label{fig:activity-pengeluaran}
+\end{figure}
+
+\noindent \textbf{8. Titipan}\par
+
+Activity diagram pada modul titipan melibatkan aktor admin atau petugas koperasi yang telah terautentikasi untuk mengelola skema barang titipan,consignment secara digital. Proses dimulai ketika pengguna mengakses antarmuka manajemen titipan untuk mengidentifikasi pemilik barang atau supplier yang terdaftar dalam sistem. Selanjutnya, petugas melakukan input transaksi pembayaran titipan berdasarkan akumulasi barang yang telah terjual pada periode tertentu. Sistem kemudian melakukan validasi data dan kalkulasi secara otomatis terhadap saldo titipan yang tersedia. Secara simultan, sistem memperbarui posisi saldo titipan dan merekam seluruh log transaksi ke dalam tabel riwayat pembayaran guna menjamin transparansi antara pihak koperasi dan pemilik barang. Alur ini diakhiri dengan penyimpanan data ke basis data serta pemberian notifikasi keberhasilan yang dapat diikuti dengan pencetakan bukti transaksi. Gambar 3.10 merepresentasikan mekanisme pengelolaan dana pihak ketiga ini guna mendukung akuntabilitas kemitraan di Koperasi SMAN 2 Bandar Lampung.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{figure/titipansvg.pdf}
+    \caption{Activity Diagram Titipan}
+    \label{fig:activity-titipan}
+\end{figure}
+
+
+\noindent \textbf{9. Metode Pembayaran}\par
+
+Activity diagram pada modul metode pembayaran melibatkan aktor admin yang telah terautentikasi untuk melakukan konfigurasi opsi transaksi secara digital. Proses dimulai ketika pengguna mengakses antarmuka manajemen pembayaran untuk menambahkan atau memperbarui pilihan metode bayar, seperti tunai, transfer bank, maupun dompet digital. Admin dapat menentukan status operasional setiap metode melalui fitur aktivasi atau nonaktivasi sesuai dengan kebijakan koperasi yang berlaku. Sistem kemudian memvalidasi perubahan tersebut dan menyimpannya ke dalam basis data guna memastikan sinkronisasi data pada antarmuka transaksi kasir secara real-time. Alur ini diakhiri dengan pemberian notifikasi keberhasilan, yang menandakan bahwa metode pembayaran telah siap digunakan oleh petugas kasir untuk memproses transaksi pelanggan. Gambar 3.11 merepresentasikan mekanisme pengaturan fleksibilitas pembayaran ini guna mendukung efisiensi layanan transaksi di Koperasi SMAN 2 Bandar Lampung.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figure/pembayaransvg.pdf}
+    \caption{Activity Diagram Metode Pembayaran}
+    \label{fig:activity-metode-pembayaran}
+\end{figure}
+
+\noindent \textbf{10. Progressive Web App (offline)}\par
+
+Activity diagram pada modul sinkronisasi PWA melibatkan mekanisme background processing yang memungkinkan aplikasi tetap beroperasi meskipun dalam kondisi tanpa koneksi internet, offline. Proses dimulai saat kasir melakukan input transaksi; jika sistem mendeteksi kegagalan koneksi, data penjualan tidak akan hilang melainkan disimpan sementara ke dalam basis data lokal browser menggunakan IndexedDB. Komponen Service Worker, sw.js secara cerdas memantau status jaringan secara real-time. Begitu koneksi internet kembali tersedia, sistem secara otomatis menjalankan proses sinkronisasi untuk mengirimkan seluruh antrean data lokal ke database server pusat melalui file sync.php. Integrasi ini menjamin kelangsungan operasional Koperasi SMAN 2 Bandar Lampung tanpa bergantung sepenuhnya pada stabilitas jaringan internet, sekaligus memastikan integritas data antara perangkat kasir dan server tetap terjaga. Gambar 3.12 merepresentasikan arsitektur PWA yang tangguh guna mendukung produktivitas layanan koperasi.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/activitypwa.jpg}
+    \caption{Activity Diagram PWA}
+    \label{fig:activity-pwa}
+\end{figure}
+
+\noindent \textbf{C. ERD (Entity Relationship Diagram)}\par
+
+Rancangan basis data pada sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung direpresentasikan melalui \textit{Entity Relationship Diagram} (ERD) yang mengintegrasikan berbagai entitas operasional secara terstruktur. Entitas utama dalam sistem ini terdiri dari User, Barang, dan Penjualan sebagai fondasi utama dalam siklus transaksi. Pemanfaatan entitas Kategori berfungsi untuk mengelompokkan barang berdasarkan jenisnya sehingga memudahkan admin dalam manajemen inventaris serta mempercepat proses pencarian produk pada antarmuka kasir saat transaksi berlangsung.
+
+Aspek krusial dalam perancangan ini adalah adanya entitas Stok\_History yang terhubung langsung dengan entitas Barang dan User. Entitas ini berfungsi sebagai buku besar digital yang mencatat setiap mutasi stok, baik barang masuk maupun keluar, lengkap dengan keterangan waktu dan aktor yang bertanggung jawab. Dengan adanya pemisahan log riwayat ini, sistem dapat menjamin integritas data dan meminimalisasi risiko manipulasi stok fisik, yang merupakan salah satu kebutuhan utama dalam transparansi pengelolaan gudang koperasi sekolah.
+
+Pada sisi transaksi, entitas Penjualan dirancang memiliki relasi \textit{one-to-many} terhadap entitas Penjualan Detail. Struktur ini memungkinkan setiap satu nomor faktur (\textit{invoice}) menampung banyak item barang dalam satu kali transaksi pembayaran. Selain itu, entitas Metode Bayar diintegrasikan untuk memberikan fleksibilitas opsi pembayaran kepada pelanggan, baik secara tunai maupun digital. Pengaturan status aktif atau nonaktif pada metode pembayaran ini dikendalikan sepenuhnya oleh admin guna menjaga sinkronisasi dengan akun keuangan resmi koperasi.
+
+Terakhir, sistem ini mengakomodasi model bisnis konsinyasi melalui entitas Titipan\_Pemilik yang memiliki relasi khusus dengan entitas Barang. Melalui skema ini, koperasi dapat mengelola saldo kewajiban kepada pemilik barang secara otomatis berdasarkan volume penjualan barang titipan tersebut. Hubungan antarentitas ini memastikan bahwa setiap transaksi yang melibatkan barang titipan akan langsung berdampak pada pembaruan saldo pemilik sehingga proses rekonsiliasi keuangan antara koperasi dan mitra pemasok menjadi lebih akurat, transparan, dan efisien.
+
+Perancangan basis data pada sistem informasi ini diawali dengan pemodelan konseptual menggunakan \textit{Entity Relationship Diagram} (ERD). Pemodelan ini bertujuan untuk memetakan entitas utama yang terlibat dalam proses bisnis koperasi, beserta atribut dasar dan relasi kardinalitasnya. ERD konseptual dari sistem ini dapat dilihat pada Gambar 3.13.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/ERD CHENNN.drawio.pdf}}
+    \caption{ERD}
+    \label{fig:erd}
+\end{figure}
+
+
+\subsection{\textit{Physical Data Model} (PDM)}
+
+Berdasarkan rancangan konseptual ERD yang telah didefinisikan sebelumnya, \textit{Physical Data Model} (PDM) untuk sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung diimplementasikan menggunakan arsitektur basis data relasional MySQL. Transformasi fisik ini memetakan seluruh entitas beserta atributnya ke dalam bentuk tabel yang saling berelasi dengan spesifikasi tipe data dan batasan (\textit{constraint}) yang disesuaikan untuk mengoptimalkan proses baca-tulis (\textit{read/write}) data, khususnya saat sistem melakukan sinkronisasi setelah mode \textit{offline}.
+
+Pada modul autentikasi dan otorisasi, sistem menggunakan tabel \texttt{user}. Tabel ini dirancang dengan kunci utama (\textit{Primary Key}) \texttt{id\_user} bertipe data \textit{Integer} yang bersifat \textit{Auto Increment}. Untuk menjaga keamanan akses, data kredensial disimpan dalam kolom \texttt{password} menggunakan tipe data \textit{Varchar} dengan algoritma \textit{hashing}, serta kolom \texttt{level} bertipe \textit{Enum} untuk mengidentifikasi hak akses pengguna sebagai admin, kasir, atau bagian gudang.
+
+Sebagai \textit{master data} inventaris, tabel \texttt{barang} bertindak sebagai pusat pengelolaan stok. Tabel ini menggunakan \texttt{kode\_barang} (\textit{Varchar}) sebagai \textit{Primary Key} agar kompatibel dengan input dari pemindai \textit{barcode}. Tabel ini menyimpan atribut esensial seperti nama barang, kuantitas stok (\textit{Integer}), serta nilai finansial berupa harga pokok dan harga jual (\textit{Integer} atau \textit{Decimal}). 
+
+Untuk menangani proses transaksi harian, PDM merancang dua tabel yang saling terikat erat, yaitu tabel \texttt{penjualan} dan \texttt{detail\_penjualan}. Tabel \texttt{penjualan} merekam informasi umum nota, seperti \texttt{id\_penjualan} (PK), tanggal transaksi (\textit{Datetime}), total harga, dan \texttt{id\_user} (sebagai \textit{Foreign Key}) untuk melacak kasir yang memproses pesanan. Rincian spesifik dari setiap barang yang dibeli pada nota tersebut dipecah ke dalam tabel \texttt{detail\_penjualan} menggunakan \textit{Foreign Key} \texttt{id\_penjualan} dan \texttt{kode\_barang}. Pemisahan fisik ini dilakukan untuk menghindari anomali data serta mempercepat proses perhitungan (\textit{trigger}) pemotongan stok barang.
+
+Mengingat karakteristik Koperasi SMAN 2 Bandar Lampung yang menerima sistem konsinyasi (barang titipan guru/staf), dirancang pula tabel \texttt{pemilik\_barang\_titipan} dan tabel \texttt{pembayaran\_titipan}. Tabel \texttt{pemilik\_barang\_titipan} menyimpan data entitas penitip barang dengan \texttt{id\_pemilik} (PK). Sementara itu, tabel \texttt{pembayaran\_titipan} mencatat arus kas kewajiban koperasi kepada penitip, yang berelasi langsung melalui \textit{Foreign Key} \texttt{id\_pemilik}. Struktur relasional ini memastikan perhitungan bagi hasil dapat diakumulasi secara presisi tanpa tercampur dengan pendapatan utama koperasi.
+
+Sebagai pelengkap pencatatan akuntansi dan audit keamanan, PDM juga mendefinisikan tabel \texttt{pengeluaran} untuk mencatat arus kas keluar operasional, serta tabel \texttt{log}. Tabel \texttt{log} dirancang secara independen untuk merekam jejak rekam (\textit{audit trail}) setiap aktivitas krusial, memuat \textit{timestamp}, ID pengguna yang melakukan aksi, dan deskripsi kejadian (\textit{Text}), sehingga admin dapat melakukan pemantauan terhadap seluruh pergerakan data di dalam sistem POS.
+Berdasarkan ERD konseptual pada Gambar 3.13, terdapat relasi \textit{Many-to-Many} (M:N) antara entitas Penjualan dan Barang (ditandai dengan relasi 'terdiri\_dari'). Dalam implementasi basis data relasional seperti MySQL, relasi M:N tidak dapat direpresentasikan secara langsung. Oleh karena itu, dilakukan transformasi model konseptual menjadi \textit{Physical Data Model} (PDM) atau skema relasional. Pada tahap transformasi ini, relasi M:N dipecah menjadi entitas fisik baru, yaitu tabel \texttt{detail\_penjualan}, yang berfungsi sebagai \textit{bridging table} untuk menyimpan \textit{Foreign Key} dari kedua entitas tersebut. Selain itu, PDM juga telah dilengkapi dengan pendefinisian tipe data spesifik (seperti \texttt{VARCHAR}, \texttt{INT}, \texttt{TIMESTAMP}) dan penentuan \textit{Primary Key} yang siap diimplementasikan ke dalam kode program. Rancangan PDM hasil transformasi tersebut disajikan pada Gambar 3.14.
+
+
+
+\begin{figure}[H]
+    \centering
+    % Ubah 0.55 menjadi 0.8 agar gambar lebih memanjang ke bawah.
+    % Karena keepaspectratio aktif, saat gambarnya ditarik ke bawah, 
+    % lebarnya akan otomatis ikut melebar ke margin kanan-kiri secara proporsional.
+    \fbox{\includegraphics[width=0.95\textheight, height=0.96\textwidth,  angle=90]{figure/erdfinal.jpg}}
+    \caption{Skema Relasional}
+    \label{fig:Skema_Relasional}
+\end{figure}
+
+\clearpage 
+
+
+
+\noindent \textbf{D. Rancangan Antarmuka {\textit{Low Fidelity}} }\par
+Perancangan antarmuka merupakan representasi konseptual atau draf visual awal yang memiliki tingkat presisi rendah (low-fidelity) untuk mendeskripsikan struktur umum sebuah sistem. Tahapan ini umumnya diimplementasikan dalam bentuk sketsa tangan, wireframe, maupun mockup sederhana. Tujuan utama dari pembuatan rancangan kasar ini adalah untuk memvisualisasikan tata letak dan fungsionalitas sistem secara efisien, sehingga pengembang dapat mengoptimalkan waktu dalam proses transisi menuju desain final yang lebih kompleks. Berikut merupakan visualisasi rancangan \textit{low-fidelity} yang diterapkan pada halaman sistem informasi ini.
+
+\noindent \textbf{1. Tampilan Dashboard Login}\par
+
+Gambar 3.14 merupakan tampilan \textit{low-fidelity} dashboard login yang difokuskan pada gerbang autentikasi pengguna. Halaman ini memprioritaskan fitur keamanan melalui formulir input kredensial dan tombol aksi utama untuk memberikan hak akses ke dalam sistem sesuai dengan level pengguna yang terdaftar.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure/Dashboard Login.jpg}
+    \caption{Dashboard Login}
+    \label{fig:dashboard-login}
+\end{figure}
+
+\noindent \textbf{2. Tampilan Dashboard Admin}\par
+
+Gambar 3.15 merupakan tampilan low-fidelity dashboard admin yang berfungsi sebagai halaman utama untuk memantau ringkasan data transaksi dan navigasi sistem secara keseluruhan.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Admin Dekstop.jpg}}
+    \caption{Dashboard Admin}
+    \label{fig:dashboard-admin}
+\end{figure}
+
+
+
+\noindent \textbf{3. Tampilan Dashboard Kasir}\par
+
+Gambar 3.16 merupakan tampilan low-fidelity dashboard kasir yang dirancang untuk memprioritaskan kecepatan alur kerja operasional. Halaman ini menyederhanakan navigasi dengan menonjolkan fitur utama seperti pembuatan transaksi baru, pengecekan riwayat transaksi harian kasir, dan informasi status shift yang sedang berjalan.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Kasir.jpg}}
+    \caption{Dashboard Kasir}
+    \label{fig:dashboard-kasir}
+\end{figure}
+
+
+\noindent \textbf{4. Tampilan Dashboard Penjaga Gudang}\par
+
+Gambar 3.16 merupakan tampilan low-fidelity dashboard gudang yang difokuskan pada manajemen inventaris. Halaman ini memprioritaskan fitur pengelolaan stok barang secara cepat melalui tombol aksi utama dan menu pintasan untuk memantau arus barang serta laporan stok.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Gudang.jpg}}
+    \caption{Dashboard Gudang}
+    \label{fig:dashboard-gudang}
+\end{figure}
+
+\noindent \textbf{5. Tampilan Dashboard Manajemen Barang}\par
+
+Gambar 3.17 merupakan tampilan \textit{low-fidelity} halaman manajemen barang yang difokuskan pada pengelolaan data \textit{master} produk. Halaman ini memprioritaskan fitur pendataan informasi barang secara cepat melalui tombol aksi utama untuk menambah, mengubah, dan menghapus rincian data secara komprehensif, seperti nama barang, harga, serta kategori.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Manajemen Barang.jpg}}
+    \caption{Dashboard Manajemen Barang}
+    \label{fig:dashboard-manajemen-barang}
+\end{figure}
+
+\noindent \textbf{6. Tampilan Dashboard Laporan Penjualan}\par
+
+Gambar 3.18 merupakan tampilan \textit{low-fidelity} halaman laporan penjualan yang difokuskan pada pemantauan dan rekapitulasi riwayat transaksi. Halaman ini memprioritaskan fitur penyajian informasi keuangan secara terstruktur melalui opsi penyaringan (\textit{filtering}) berdasarkan periode waktu tertentu, guna memudahkan admin dalam melihat rincian data secara komprehensif, seperti daftar barang yang terjual, tanggal transaksi, serta akumulasi total pendapatan.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Laporan Penjualan.jpg}}
+    \caption{Dashboard Laporan Penjualan}
+    \label{fig:dashboard-laporan-penjualan}
+\end{figure}
+
+\noindent \textbf{7. Tampilan Dashboard Kelola User}\par
+
+Gambar 3.19 merupakan tampilan \textit{low-fidelity} halaman manajemen pengguna yang difokuskan pada pengelolaan data akun dan hak akses sistem. Halaman ini memprioritaskan fitur penyajian daftar pengguna secara terstruktur melalui ketersediaan tombol aksi utama untuk menambah, mengubah, dan menghapus data akun, guna memudahkan admin dalam mengatur rincian akses secara komprehensif, seperti nama pengguna, penetapan peran (\textit{role}) sebagai kasir atau pengelola stok, serta status keaktifan akun.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Kelola User.jpg}}
+    \caption{Dashboard Kelola User}
+    \label{fig:dashboard-Kelola-User}
+\end{figure}
+
+\noindent \textbf{8. Tampilan Dashboard Barang Titipan}\par
+
+Gambar 3.20 merupakan tampilan \textit{low-fidelity} halaman manajemen barang titipan yang difokuskan pada pengelolaan data konsinyasi dan pelacakan barang dari pihak penitip (vendor). Halaman ini memprioritaskan fitur penyajian daftar barang titipan secara terstruktur melalui ketersediaan tombol aksi utama untuk menambah, mengubah, dan menghapus rincian data konsinyasi, guna memudahkan admin dalam mencatat informasi secara komprehensif, seperti identitas penitip, nama barang, penentuan sistem bagi hasil (\textit{profit sharing}) atau \textit{charge}, serta status ketersediaan barang tersebut di koperasi.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Barang Titipan.jpg}}
+    \caption{Dashboard Barang Titipan}
+    \label{fig:dashboard-Barang-Titipan}
+\end{figure}
+
+
+
+\noindent \textbf{9. Tampilan Dashboard Admin Mobile}\par
+
+Gambar 3.21 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama admin versi \textit{mobile} yang difokuskan pada penyajian ringkasan aktivitas operasional koperasi secara menyeluruh. Halaman ini memprioritaskan fitur visualisasi data operasional yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan admin dalam memantau kinerja koperasi secara komprehensif, seperti total pendapatan harian, ringkasan transaksi, metrik ketersediaan stok barang, serta pintasan menuju modul manajemen sistem lainnya.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\textwidth]{figure/Dashboard Admin Mobile.jpg}}
+    \caption{Dashboard Admin Mobile}
+    \label{fig:dashboard-Admin-Mobile}
+\end{figure}
+
+
+
+\noindent \textbf{10. Tampilan Dashboard Gudang Mobile}\par
+
+Gambar 3.22 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama pengelola gudang versi \textit{mobile} yang difokuskan pada penyajian ringkasan status persediaan barang koperasi. Halaman ini memprioritaskan fitur visualisasi data inventaris yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan petugas gudang dalam memantau pergerakan barang secara komprehensif, seperti metrik ketersediaan stok terkini, peringatan barang menipis (\textit{low stock alert}), riwayat mutasi stok, serta pintasan menuju modul pembaruan jumlah barang.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\textwidth]{figure/Dashboard Gudang Mobile.jpg}}
+    \caption{Dashboard Gudang Mobile}
+    \label{fig:dashboard-gudang-mobile}
+\end{figure}
+
+\noindent \textbf{11. Tampilan Dashboard Kasir Mobile}\par
+
+Gambar 3.23 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama kasir versi \textit{mobile} yang difokuskan pada kelancaran operasional transaksi penjualan harian koperasi. Halaman ini memprioritaskan fitur antarmuka pelayanan yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan kasir dalam memantau aktivitas penjualan secara komprehensif, seperti ringkasan pendapatan pada sif (\textit{shift}) berjalan, riwayat transaksi terakhir, pengecekan ketersediaan stok barang, serta pintasan utama menuju modul mesin kasir (\textit{Point of Sale}).
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\textwidth]{figure/Dashboard Kasir Mobile.jpg}}
+    \caption{Dashboard Kasir Mobile}
+    \label{fig:dashboard-kasir-mobile}
+\end{figure}
+
+\noindent \textbf{12. Tampilan Dashboard Kasir Cari Barang}\par
+
+Gambar 3.24 merupakan tampilan \textit{low-fidelity} halaman pencarian barang versi \textit{mobile} yang difokuskan pada percepatan proses identifikasi dan pemilihan produk saat transaksi penjualan berlangsung. Halaman ini memprioritaskan fitur navigasi katalog yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kolom pencarian (\textit{search bar}) serta penyaringan kategori (\textit{filtering}), guna memudahkan kasir dalam menemukan dan memilih barang secara komprehensif, seperti menampilkan nama produk, harga jual, ketersediaan stok secara \textit{real-time}, serta tombol aksi untuk memasukkan item tersebut ke dalam keranjang belanja (\textit{cart}).
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\textwidth]{figure/Dashboard Kasir Cari Barang.jpg}}
+    \caption{Dashboard Kasir Cari Barang}
+    \label{fig:dashboard-kasir-cari-barang}
+\end{figure}
+
+\noindent \textbf{13. Tampilan Dashboard Kasir Scan Produk}\par
+
+Gambar 3.25 merupakan tampilan \textit{low-fidelity} halaman pemindaian produk versi \textit{mobile} yang difokuskan pada otomatisasi dan percepatan proses identifikasi barang saat transaksi penjualan berlangsung. Halaman ini memprioritaskan antarmuka pemindai (\textit{scanner}) yang terintegrasi langsung dengan kamera perangkat genggam, melalui ketersediaan area pembacaan kode batang (\textit{barcode}), guna memudahkan kasir dalam mendata barang secara instan, seperti mengenali rincian produk secara otomatis, menampilkan harga secara \textit{real-time}, serta langsung memasukkan item tersebut ke dalam keranjang belanja (\textit{cart}) tanpa harus melakukan pencarian manual.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\textwidth]{figure/Dashboard Kasir Scan Produk.jpg}}
+    \caption{Dashboard Kasir Scan Produk}
+    \label{fig:dashboard-kasir-scan-produk}
+\end{figure}
+
+\noindent \textbf{14. Tampilan Dashboard Kasir History Transaksi}\par
+
+Gambar 3.26 merupakan tampilan \textit{low-fidelity} halaman riwayat transaksi versi \textit{mobile} yang difokuskan pada pelacakan dan peninjauan ulang data penjualan yang telah diselesaikan. Halaman ini memprioritaskan fitur penyajian log transaksi yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan daftar riwayat penjualan serta opsi pencarian nomor referensi (\textit{invoice}), guna memudahkan kasir dalam memvalidasi rincian transaksi secara komprehensif, seperti menampilkan tanggal dan waktu transaksi, rincian item barang yang terjual, metode pembayaran, serta total nominal transaksi dari setiap pesanan.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.4\textwidth]{figure/Dashboard Kasir History Transaksi.jpg}}
+    \caption{Dashboard Kasir History Transaksi}
+    \label{fig:dashboard-kasir-history-transaksi}
+\end{figure}
+
+
+
+
+
+
+
+
+
+
+
+\subsubsection{\textit{Analysis and Quick Design}}
+
+Tahap ini merupakan fase awal untuk mengidentifikasi kebutuhan sistem secara cepat melalui observasi dan wawancara dengan pihak Koperasi SMAN 2 Bandar Lampung. Fokus utama pada tahap ini adalah menentukan alur kerja operasional, mulai dari manajemen barang hingga pelaporan keuangan, yang kemudian diterjemahkan ke dalam rancangan kasar atau wireframe. Desain cepat ini berfungsi sebagai kerangka dasar untuk memastikan bahwa seluruh fitur fungsional yang direncanakan telah selaras dengan kebutuhan pengguna sebelum masuk ke tahap pengembangan prototipe.
+
+\subsubsection{\textit{Prototype Cycles}}
+
+Fase siklus prototipe merupakan proses iteratif di mana rancangan low-fidelity dikembangkan menjadi modul-modul fungsional yang dapat dioperasikan. Dalam tahap ini, sistem dibangun secara bertahap mulai dari modul manajemen barang, stok, hingga transaksi penjualan menggunakan teknologi PWA. Setiap iterasi prototipe dipresentasikan kepada pengguna untuk mendapatkan masukan langsung, sehingga perbaikan desain dan penambahan fitur dapat dilakukan secara fleksibel dan cepat sesuai dengan umpan balik yang diterima selama proses demonstrasi.
+
+\subsubsection{\textit{Testing}}
+
+Tahap pengujian dilakukan dengan mendemonstrasikan prototipe yang telah dibangun kepada pengguna akhir untuk mengevaluasi kesesuaian alur sistem. Langkah ini bertujuan untuk mengukur pengalaman pengguna dan mengidentifikasi kendala teknis maupun fungsional yang mungkin muncul saat sistem dioperasikan. Melalui sesi uji coba ini, pengembang dapat memperoleh data valid mengenai tingkat kepuasan dan efektivitas antarmuka, yang kemudian digunakan sebagai landasan untuk menyempurnakan sistem agar mencapai standar operasional yang diharapkan.
+
+\subsection{\textit{Implementation}}
+
+Fase implementasi merupakan tahapan akhir yang berfokus pada integrasi keseluruhan sistem dan peluncurannya ke dalam lingkungan operasional yang sesungguhnya. Pada fase ini, modul-modul program yang telah disempurnakan melalui siklus prototipe digabungkan menjadi satu aplikasi utuh yang siap rilis, diiringi dengan proses pengaturan dan migrasi basis data. Guna menjamin kelayakan perangkat lunak sebelum diserahkan, dilakukan pengujian akhir secara komprehensif menggunakan dua pendekatan utama. Pertama, \textit{Black Box Testing} dilakukan untuk memverifikasi bahwa setiap fungsionalitas sistem berjalan tanpa galat (\textit{error}) secara teknis. Kedua, \textit{User Acceptance Testing} (UAT) dilaksanakan secara langsung oleh pihak koperasi untuk memvalidasi bahwa aplikasi telah sepenuhnya memenuhi kebutuhan bisnis dan standar operasional pengguna akhir. Fase ini ditutup dengan serah terima sistem secara resmi sebagai solusi digital \textit{Point of Sales} terintegrasi yang siap dioperasikan penuh di Koperasi SMAN 2 Bandar Lampung.
+
+\noindent \textbf{a) Black Box Testing}\par
+Evaluasi sistem pada penelitian ini menerapkan metode Black Box Testing untuk memverifikasi fungsionalitas dan performa perangkat lunak secara komprehensif. Pendekatan pengujian ini berfokus pada validasi output yang dihasilkan guna memastikan bahwa seluruh fitur beroperasi secara optimal dan telah memenuhi spesifikasi kebutuhan pengguna. Adapun rincian skenario pengujian fungsionalitas berdasarkan metode Black Box Testing ini didokumentasikan lebih lanjut pada Tabel 3.5.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.21\textwidth}|m{0.27\textwidth}|m{0.33\textwidth}|}
+\caption{Skenario \textit{Black Box Testing}} \label{table:blackbox-skenario} \\
+\hline
+\textbf{Kode} & \textbf{Skenario} & \textbf{Masukan} & \textbf{Hasil yang Diharapkan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Kode} & \textbf{Skenario} & \textbf{Masukan} & \textbf{Hasil yang Diharapkan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+F01 & Login Sistem & Memasukkan username dan password yang valid pada halaman autentikasi. & Sistem memverifikasi kredensial dan mengarahkan pengguna ke dashboard sesuai dengan hak akses (admin/kasir/gudang). \\ \hline
+
+F02 & Manajemen Pengguna & UAdmin mengisi formulir tambah pengguna baru dan mengatur hak aksesnya. & Data pengguna baru tersimpan di basis data dan akun dapat digunakan untuk login. \\ \hline
+
+F03 & Manajemen Barang & Menambahkan dan menyimpan data barang baru (nama, harga, stok, kategori). & Data barang berhasil tersimpan dan tampil pada tabel daftar master barang \\ \hline
+
+F04 & Transaksi Penjualan & Memilih barang ke dalam keranjang dan menekan tombol proses transaksi. & Transaksi penjualan berhasil dicatat dan faktur/struk dibuat oleh sistem.\\ \hline
+
+F05 & Kalkulasi Otomatis & Menginput nominal uang bayar yang diberikan oleh pelanggan pada saat transaksi. & Sistem secara presisi menghitung total belanja dan menampilkan nominal kembalian secara otomatis tanpa galat (error). \\ \hline
+
+F06 & Scan Barcode/QR & Memindai kode barcode atau QR barang pada modul kasir menggunakan alat pemindai atau kamera. & Barang yang dipindai langsung masuk ke dalam daftar keranjang belanja secara otomatis. \\ \hline
+
+F07 & Manajemen Stok & Menyelesaikan satu transaksi penjualan secara penuh hingga tahap pembayaran. & Sistem secara otomatis memotong jumlah stok barang sesuai dengan kuantitas yang terjual. \\ \hline
+
+F08 & Pencatatan Restock & Pengelola stok menginput jumlah barang masuk beserta tanggalnya pada modul inventaris. & Riwayat barang masuk tercatat di sistem dan kuantitas stok bertambah secara otomatis. \\ \hline
+
+F09 & Laporan Penjualan & Memilih filter waktu harian, mingguan, bulanan dan menekan tombol cetak atau unduh. & Sistem menyajikan rekapitulasi data penjualan secara akurat sesuai dengan rentang waktu yang dipilih. \\ \hline
+
+F10 & Laporan Keuangan & Mengakses menu laporan keuangan, mengatur filter periode berjalan, lalu menekan tombol tampilkan laporan. & Sistem menyajikan rekapitulasi total pemasukan (dari penjualan) dan pengeluaran operasional secara akurat. \\ \hline
+
+F11 & Pencarian Data & Mengetikkan kata kunci (contoh: nama barang atau kode transaksi) pada kolom pencarian dan menekan Enter. & Sistem secara cepat menyaring dan menampilkan hanya data barang atau transaksi yang relevan dengan kata kunci tersebut. \\ \hline
+
+F12 & Mode Offline (PWA) & Memutuskan koneksi internet, memproses transaksi baru, lalu menyambungkan kembali jaringan internet. & Transaksi berhasil dilakukan saat offline (tersimpan di IndexedDB), lalu otomatis terkirim (sync) ke server saat online. \\ \hline
+
+F13 & Dashboard Informasi & Membuka halaman utama (dashboard) sesaat setelah proses login berhasil. & Sistem menampilkan widget ringkasan data secara real-time, seperti total pendapatan penjualan dan indikator sisa stok barang \\ \hline
+
+\end{longtable}
+
+\noindent \textbf{b) User Acceptance Testing (UAT)}\par
+Dalam penelitian ini, penulis melakukan pengujian terhadap kebutuhan non-fungsional sistem menggunakan metode \textit{User Acceptance Testing} (UAT), di mana penjelasan teoritis terkait metode tersebut telah dipaparkan pada Bab II sub-bab 2.3.24. Proses pengujian UAT ini melibatkan responden yang merupakan representasi dari setiap \textit{role} atau aktor yang berinteraksi langsung dengan sistem yang dikembangkan, yakni admin, kasir, dan petugas gudang di Koperasi SMAN 2 Bandar Lampung.
+
+Evaluasi \textit{User Acceptance Testing} (UAT) dalam penelitian ini dikembangkan berdasarkan standar kualitas perangkat lunak ISO/IEC 25010. Standar ini pada dasarnya memiliki delapan karakteristik utama. Namun, dalam pelaksanaannya, instrumen kuesioner UAT yang dibagikan kepada responden disesuaikan (\textit{tailoring}) dan hanya difokuskan pada lima karakteristik, yaitu \textit{Usability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}. Pemilihan kelima aspek tersebut didasarkan pada relevansinya dengan persepsi dan pengalaman interaksi pengguna akhir (kasir, pengelola gudang, dan admin) terhadap operasional sistem \textit{Point of Sales} (POS) \textit{Progressive Web App} (PWA).
+
+Tiga karakteristik lainnya tidak diikutsertakan dalam instrumen pengujian UAT dengan beberapa justifikasi objektif. Karakteristik pertama yang dieksklusi adalah Kesesuaian Fungsional (\textit{Functional Suitability}). Aspek ini tidak diuji melalui kuesioner pengguna karena telah dievaluasi secara komprehensif dan terukur pada tahap pengujian teknis menggunakan metode \textit{Black Box Testing}. Hal ini dilakukan untuk menghindari redudansi pengujian fungsionalitas pada tahap UAT.
+
+Karakteristik kedua yang tidak diikutsertakan adalah Keamanan (\textit{Security}). Sistem POS ini ditujukan untuk lingkungan operasional intranet koperasi sekolah yang bersifat tertutup, sehingga pengujian keamanan teknis tingkat lanjut (seperti \textit{penetration testing}) berada di luar batasan masalah penelitian. Sistem ini telah menerapkan keamanan dasar berupa autentikasi akses berdasarkan level pengguna, yang validasinya sudah diwakilkan pada pengujian \textit{Black Box}. Selain itu, aspek keamanan dari sisi peladen (\textit{server-side}) cukup sulit untuk diukur secara objektif oleh responden non-teknis melalui sebuah kuesioner.
+
+Karakteristik terakhir yang tidak dimasukkan ke dalam kuesioner adalah Portabilitas (\textit{Portability}). Teknologi PWA pada dasarnya memiliki keunggulan utama dalam kemampuannya untuk berjalan melintasi berbagai platform (\textit{cross-platform}) tanpa memerlukan proses instalasi \textit{native} yang rumit. Fleksibilitas ini secara fungsional telah terwakili dan diuji secara langsung di dalam aspek \textit{Compatibility}, yakni kapabilitas sistem untuk berjalan di berbagai peramban (\textit{browser}) dan perangkat. Oleh karena itu, variabel portabilitas dinilai sudah tercakup dan tidak perlu diuji secara terpisah.
+
+Instrumen pengujian terdiri dari serangkaian butir pertanyaan yang dirancang untuk mewakili variabel kualitas perangkat lunak berdasarkan standar internasional, mencakup aspek \textit{Usability} untuk mengukur kemudahan antarmuka, \textit{Performance Efficiency} terkait kecepatan akses data, \textit{Reliability} guna menguji keandalan fitur \textit{offline} PWA, \textit{Compatibility} untuk pengujian lintas perangkat, serta \textit{Maintainability} terkait kemudahan pengelolaan sistem. Daftar pertanyaan yang diberikan kepada para responden guna mengevaluasi tingkat penerimaan pengguna melalui metode UAT dalam penelitian ini secara terperinci dapat dilihat pada Tabel 3.6. Dan Interpretasi Skor dapat dilihat pada Tabel 3.7.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.20\textwidth}|m{0.20\textwidth}|m{0.45\textwidth}|}
+\caption{Simbol \textit{Pertanyaan Pengujian UAT} (Berdasarkan Kebutuhan Non-Fungsional)} \label{table:erd-simbol} \\
+\hline
+\textbf{No} & \textbf{Variabel} & \textbf{Kode NF} & \textbf{Pertanyaan Pengujian} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Variabel} & \textbf{Kode NF} & \textbf{Pertanyaan Pengujian} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- ISI ---
+1 &
+\centering
+\textit{Usability}
+&
+\centering NF01
+&
+Apakah antarmuka sistem terasa sederhana, konsisten, dan mudah dipahami untuk penggunaan operasional sehari-hari?
+\\ \hline
+
+2 & \centering \multirow{2}*[-3em]{\begin{tabular}[c]{@{}c@{}}\textit{Performance}\\\textit{Efficiency}\end{tabular}} & \centering NF02 & Apakah sistem memberikan respon yang cepat saat melakukan proses utama seperti \textit{login}, input transaksi, dan pencarian barang? \\ \cline{1-1} \cline{3-4}
+
+3 &
+& \centering NF07
+& Apakah performa sistem tetap stabil dan tidak menurun secara signifikan meskipun jumlah data barang dan transaksi terus bertambah?
+\\ \hline
+
+4 & & \centering NF03 & Apakah sistem berjalan dengan stabil dan jarang mengalami kesalahan (\textit{error}) saat digunakan dalam operasional rutin koperasi? \\ \cline{1-1} \cline{3-4}
+
+5 & \centering \textit{Reliability} & \centering NF04 & Apakah sistem tetap dapat diakses dan digunakan untuk mencatat transaksi meskipun perangkat dalam kondisi tanpa koneksi internet? \\ \cline{1-1} \cline{3-4}
+
+6 &
+& \centering NF06
+& Apakah data transaksi dan stok tersimpan dengan konsisten serta tidak terjadi duplikasi data saat proses sinkronisasi dari \textit{offline} ke \textit{online}?
+\\ \hline
+
+7 &
+\centering
+\textit{Compatibility}
+&
+\centering NF05
+&
+Apakah sistem dapat berfungsi dengan normal saat diakses melalui berbagai perangkat (\textit{desktop} dan \textit{mobile}) serta berbagai jenis \textit{browser}?
+\\ \hline
+
+8 &
+\centering
+\textit{Maintainability}
+&
+\centering NF08
+&
+Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam melakukan pemeliharaan maupun pengembangan fitur di masa mendatang?
+\\ \hline
+
+\end{longtable}
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.2\textwidth}|m{0.54\textwidth}|}
+\caption{Kriteria Interpretasi Skor UAT} \label{table:interpretasi_uat} \\
+\hline
+\textbf{Rentang (\%)} & \textbf{Kriteria Kelayakan} & \textbf{Interpretasi Penerimaan Sistem} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Rentang (\%)} & \textbf{Kriteria Kelayakan} & \textbf{Interpretasi Penerimaan Sistem} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+0\% -- 20\% & Sangat Tidak Layak & Sistem sangat buruk, tidak dapat digunakan, dan pengguna menolak sistem. \\ \hline
+
+21\% -- 40\% & Tidak Layak & Sistem buruk, banyak fungsi gagal, dan pengguna kesulitan menggunakan sistem. \\ \hline
+
+41\% -- 60\% & Cukup Layak & Sistem cukup baik, namun masih memerlukan banyak perbaikan pada beberapa fitur. \\ \hline
+
+61\% -- 80\% & Layak & Sistem berjalan dengan baik, fungsionalitas terpenuhi, dan dapat diterima pengguna. \\ \hline
+
+81\% -- 100\% & Sangat Layak & Sistem sangat baik, sangat mempermudah operasional, dan sangat diterima pengguna. \\ \hline
+
+\end{longtable}
+
+\subsection {Perbaikan} 
+
+Tahap perbaikan dilaksanakan setelah proses pengujian \textit{Black Box Testing} dan \textit{User Acceptance Testing} (UAT) selesai, serta sebelum memasuki tahap analisis hasil. Fase ini bertujuan untuk menyempurnakan kekurangan, galat (\textit{error}), atau ketidaksesuaian yang teridentifikasi selama masa pengujian, baik dari segi fungsionalitas, antarmuka pengguna (\textit{user interface}), maupun kinerja kapabilitas \textit{offline} PWA. Proses perbaikan dilakukan secara presisi dengan mengacu pada umpan balik (\textit{feedback}) yang diberikan oleh para aktor utama, yaitu admin, kasir, dan petugas gudang, guna memastikan sistem dapat mendukung operasional Koperasi SMAN 2 Bandar Lampung secara optimal. Setelah modifikasi kode dan penyempurnaan fitur diterapkan, sistem akan melalui siklus pengujian ulang untuk memvalidasi bahwa seluruh permasalahan sebelumnya telah teratasi sepenuhnya sebelum berlanjut ke tahap analisis hasil dan pembahasan.
+
+\subsection {Analisa Hasil dan Pembahasan} 
+
+Tahap analisis dan pembahasan merupakan fase akhir yang bertujuan untuk mendokumentasikan keseluruhan alur penelitian secara komprehensif. Pada tahap ini, seluruh proses yang telah diimplementasikan dituangkan ke dalam sebuah laporan tertulis yang disusun secara sistematis. Struktur pelaporan tersebut mencakup bagian pendahuluan, tinjauan pustaka, metodologi penelitian, penjabaran hasil dan pembahasan, serta diakhiri dengan penarikan kesimpulan dan saran.
+
+\section{Alat dan Bahan Penelitian}
+Dalam pelaksanaan penelitian ini, diperlukan sejumlah instrumen pendukung yang berfungsi sebagai sumber daya utama untuk merancang sistem dan mencapai tujuan penelitian. Instrumen tersebut mencakup spesifikasi perangkat keras (\textit{hardware}) dan perangkat lunak (\textit{software}) yang digunakan sepanjang proses pengembangan. Adapun rincian alat dan bahan penelitian tersebut adalah sebagai berikut:
+
+\subsection{Alat}
+Alat yang digunakan untuk melakukan penelitian yaitu:
+
+\begin{enumerate}
+    \item \textit{Operation System}: Windows 11
+    \item Code Editor: Visual Studio Code
+    \item \textit{Web} Hosting: Cpanel
+    \item \textit{Database}: MySQL
+    \item Diagram \texttt{Design}: Draw.io
+    \item \textit{User Interface Design}: Figma
+    \item \textit{Frontend Library}: Bootstrap 5, jQuery, Chart.js
+    \item \textit{Backend Runtime}: PHP (PHP 8.4)
+    \item \textit{Backend Framework}: Tidak ada (Menggunakan PHP Native)
+\end{enumerate}
+
+\subsection{Bahan}
+Bahan baku utama yang dimanfaatkan dalam pelaksanaan penelitian ini bersumber dari pengumpulan data primer dan sekunder. Data tersebut mencakup hasil observasi lapangan, wawancara mendalam dengan pengurus koperasi, serta kajian literatur yang relevan. Selain itu, bahan penelitian ini juga meliputi sekumpulan informasi spesifikasi kebutuhan sistem yang menjadi landasan fundamental dalam tahapan perancangan dan pengembangan aplikasi POS PWA.

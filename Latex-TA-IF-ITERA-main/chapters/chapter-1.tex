@@ -1,0 +1,97 @@
+\newpage
+\chapter{PENDAHULUAN} \label{Bab I}
+
+%\section{Tinjauan Pustaka}
+
+%Penelitian ini dikembangkan dengan merujuk pada lima literatur terdahulu &yang memiliki relevansi pada bidang pengembangan sistem informasi kasir, teknologi \textit{Progressive Web App} (PWA), dan metodologi \textit{Rapid Application Development} (RAD). Tinjauan terhadap penelitian terdahulu ini dilakukan untuk menemukan celah penelitian (\textit{research gap}) serta memposisikan pembaruan yang diusulkan pada sistem ini.
+
+%\section{Penelitian Terdahulu}
+
+%Penelitian ini dikembangkan dengan merujuk pada lima literatur terdahulu yang memiliki relevansi pada bidang pengembangan sistem informasi kasir, teknologi Progressive Web App (PWA), dan metodologi Rapid Application Development (RAD). Tinjauan terhadap penelitian terdahulu ini dilakukan untuk menemukan celah penelitian (research gap) serta memposisikan pembaruan yang diusulkan pada sistem ini.
+
+%Penelitian yang dilakukan oleh I. D. Prayudha, dkk. (2024) berfokus pada rancang bangun aplikasi Point of Sale (POS) berbasis PWA untuk sektor UMKM menggunakan metode Extreme Programming (XP). Penelitian tersebut berhasil membuktikan bahwa teknologi PWA mampu memudahkan transaksi dan pengelolaan data secara responsif di berbagai perangkat. Analisis dari literatur ini menunjukkan bahwa PWA sangat efektif untuk operasional transaksi, namun penelitian tersebut belum menyertakan pengujian kelayakan standar internasional yang spesifik untuk lingkungan pendidikan. Skripsi ini mengadaptasi keberhasilan teknologi PWA tersebut untuk menyelesaikan masalah infrastruktur jaringan internet yang tidak stabil di lingkungan Koperasi SMAN 2 Bandar Lampung.
+
+%Penelitian oleh A. Muawwal (2024) mengkaji implementasi teknologi PWA untuk meningkatkan performa website dan aksesibilitas mobile. Hasil dari eksperimen tersebut mengonfirmasi bahwa PWA secara signifikan meningkatkan kecepatan pemuatan (loading) dan aksesibilitas aplikasi dibandingkan website konvensional. Literatur ini dijadikan landasan analitis dalam skripsi ini untuk mengatasi lambatnya proses rekapitulasi data akibat sistem manual. Dengan mengadopsi PWA, sistem kasir di koperasi dapat tetap memuat halaman antarmuka transaksi secara instan tanpa harus menunggu respons peladen (server) yang lambat akibat gangguan sinyal.
+
+%Penelitian oleh M. A. Sumarto (2023) menganalisis dan merancang aplikasi POS berbasis mobile menggunakan framework Flutter dengan pendekatan Rapid Application Development (RAD). Penelitian ini menunjukkan bahwa metode RAD sangat efisien dalam mempercepat pembuatan fitur transaksi dan pemantauan stok. Meskipun sangat adaptif, solusi berbasis Flutter mobile menuntut spesifikasi perangkat gawai yang memadai dan instalasi aplikasi secara native. Skripsi ini mengambil keunggulan fleksibilitas metode RAD dari penelitian tersebut, namun mengubah pendekatan platformnya dari Mobile Native menjadi Web PWA agar aplikasi POS dapat diakses langsung melalui peramban (browser) PC, laptop, maupun gawai kasir koperasi tanpa perlu instalasi aplikasi yang memberatkan memori perangkat.
+
+%Penelitian dari A. Handini, dkk. (2025) mengembangkan sistem informasi pemesanan berbasis web menggunakan metode RAD. Penelitian tersebut berfokus pada minimalisasi kesalahan manusia (human error) dalam mencatat pesanan pelanggan yang sebelumnya tidak teratur. Analisis dari literatur ini membuktikan bahwa metode RAD sangat tangguh dalam melibatkan pengguna akhir selama proses iterasi perancangan untuk menemukan alur antarmuka yang paling minim kesalahan. Skripsi ini menerapkan prinsip tersebut pada penyusunan antarmuka kasir dan manajemen barang titipan (konsinyasi) di koperasi, di mana staf tata usaha dilibatkan langsung dalam memvalidasi purwarupa (prototype) sistem agar alur pemindaian barcode dapat menekan tingkat kesalahan input saat jam istirahat siswa yang padat.
+
+%Penelitian oleh N. R. Feta dan M. P. Camyla (2024) tentang pembangunan aplikasi perpustakaan digital berbasis web menggunakan PHP Native dengan metode Waterfall. Hasil penelitian ini menyoroti bahwa penggunaan PHP Native mampu mempercepat proses sirkulasi dan pelaporan data karena arsitekturnya yang ringan tanpa overhead dari framework besar. Literatur ini memberikan justifikasi yang kuat bagi skripsi ini untuk menggunakan PHP Native pada sisi back-end sistem POS koperasi. Namun, skripsi ini menutupi celah dari penelitian tersebut dengan mengganti metode Waterfall yang kaku dengan metode RAD, sehingga perubahan alur pengelolaan stok koperasi dapat diakomodasi dengan cepat di tengah proses pengembangan tanpa harus merombak sistem dari awal.
+
+\section{Latar Belakang} \label{I.Latar Belakang}
+Koperasi Siswa (Kopsis) merupakan unit usaha strategis di lingkungan sekolah yang berfungsi sebagai penyedia kebutuhan harian sekaligus sarana pembelajaran kewirausahaan. Di SMA Negeri 2 Bandar Lampung, operasional Kopsis yang melayani ratusan transaksi harian masih sepenuhnya mengandalkan sistem pencatatan manual menggunakan buku fisik. Berdasarkan hasil wawancara dengan Kepala Tata Usaha, Ibu Lestari Cipta Wati, pendekatan konvensional ini memicu berbagai inefisiensi operasional. Proses rekapitulasi transaksi memakan waktu hingga satu jam setiap harinya, dan tingkat kesalahan pencatatan \textit{human error} sangat tinggi, terutama pada jam istirahat. Akibatnya, sering terjadi ketidaksesuaian antara stok yang tercatat di buku dengan fisik barang di rak \cite{Saidah2024SIMKopsis}. \par
+
+% --- Sisipkan setelah paragraf yang menjelaskan kondisi Koperasi SMAN 2 Bandar Lampung secara umum ---
+
+Kondisi operasional yang masih mengandalkan pencatatan konvensional ini menciptakan berbagai inefisiensi yang bermuara pada kerugian materiil dan non-materiil. Pada jam operasional sibuk, khususnya saat waktu istirahat siswa yang sangat terbatas, tingginya volume transaksi tidak sebanding dengan kecepatan pelayanan manual. Kasir harus menghitung total belanja menggunakan kalkulator dan menuliskannya ke dalam buku besar, yang sering kali memicu antrean panjang dan tingginya tingkat kesalahan manusia (\textit{human error}). Lebih jauh lagi, koperasi sekolah memiliki karakteristik bisnis yang unik dengan adanya sistem barang titipan (konsinyasi) dari pihak guru maupun staf. Pencatatan manual membuat proses rekonsiliasi data barang titipan yang terjual menjadi sangat rumit, sering kali menimbulkan selisih antara stok fisik di etalase dengan data di buku, serta menghambat transparansi perhitungan bagi hasil dengan pihak penitip.
+
+Dalam upaya melakukan digitalisasi, penerapan sistem \textit{Point of Sale} (POS) konvensional berbasis \textit{web} sering kali dihadapkan pada kendala infrastruktur di lingkungan sekolah. Area koperasi SMAN 2 Bandar Lampung memiliki stabilitas jaringan internet dan Wi-Fi yang fluktuatif. Penggunaan aplikasi \textit{web} standar akan sangat berisiko, karena ketika koneksi internet terputus, seluruh aktivitas kasir akan lumpuh total dan proses pelayanan siswa akan terhenti. Oleh karena itu, diperlukan sebuah terobosan teknologi arsitektur perangkat lunak yang tidak hanya responsif, tetapi juga memiliki tingkat reliabilitas tinggi terhadap gangguan jaringan. 
+
+Berdasarkan urgensi tersebut, penelitian ini mengusulkan pengembangan sistem POS menggunakan teknologi \textit{Progressive Web App} (PWA). PWA dipilih bukan sekadar sebagai pelengkap antarmuka, melainkan sebagai solusi teknis untuk menghadirkan kapabilitas \textit{offline-first}. Melalui implementasi \textit{Service Worker} sebagai \textit{proxy} jaringan dan \textit{IndexedDB} sebagai media penyimpanan lokal, sistem kasir dapat tetap memproses transaksi meskipun perangkat kehilangan koneksi internet. Data transaksi akan ditampung sementara di penyimpanan peramban (\textit{browser}) dan akan disinkronisasikan kembali secara otomatis (\textit{background sync}) ke pangkalan data \textit{server} sesaat setelah koneksi kembali stabil. Pendekatan ini jauh lebih efisien dibandingkan membangun aplikasi \textit{mobile native} (seperti Android atau iOS) karena PWA bersifat lintas platform (\textit{cross-platform}) dan tidak memerlukan instalasi penyimpanan yang besar pada perangkat operasional koperasi.
+
+Dari sisi \textit{back-end}, sistem ini dibangun menggunakan arsitektur PHP \textit{Native} yang dikombinasikan dengan basis data MySQL. Analisis pemilihan PHP \textit{Native} didasarkan pada kebutuhan akan eksekusi kode yang ringan dan cepat tanpa beban (\textit{overhead}) dari \textit{framework} besar. Selain itu, arsitektur yang disederhanakan ini memberikan fleksibilitas tinggi dalam perancangan skema relasional, serta memudahkan proses pemeliharaan (\textit{maintainability}) oleh staf tata usaha sekolah di masa mendatang yang mungkin memiliki keterbatasan dalam mengelola arsitektur \textit{framework} yang kompleks.
+
+Untuk memastikan sistem yang dibangun benar-benar presisi menjawab permasalahan operasional yang dinamis, pengembangan perangkat lunak ini menerapkan metodologi \textit{Rapid Application Development} (RAD). Berbeda dengan metode konvensional seperti \textit{Waterfall} yang bersifat linier dan kaku, RAD menawarkan siklus hidup pengembangan yang iteratif, cepat, dan berpusat pada pengguna (\textit{user-centric}). Melalui tahapan perancangan purwarupa (\textit{prototyping}), pemangku kepentingan di Koperasi SMAN 2 Bandar Lampung, yang meliputi admin, kasir, dan pengelola gudang, dilibatkan secara langsung untuk menguji dan memberikan umpan balik terhadap antarmuka dan alur kerja sistem. Hal ini secara signifikan meminimalisir risiko penolakan perangkat lunak dan memastikan bahwa fitur-fitur spesifik, seperti manajemen barang titipan dan sinkronisasi \textit{offline}, dapat beroperasi sesuai dengan ekspektasi di lapangan.
+
+Pengembangan sistem POS PWA ini juga didasarkan pada celah penelitian (\textit{research gap}) dari berbagai studi terdahulu terkait sistem informasi kasir. Beberapa penelitian sebelumnya telah berhasil mengimplementasikan aplikasi POS untuk UMKM maupun layanan jasa, namun mayoritas sistem tersebut sangat bergantung pada koneksi internet yang stabil dan mengabaikan kompleksitas manajemen konsinyasi yang sering terjadi di lingkungan koperasi sekolah. Selain itu, banyak penelitian terdahulu yang tidak dilengkapi dengan pengujian kelayakan standar operasional secara menyeluruh. Oleh karena itu, penelitian ini hadir untuk melengkapi celah tersebut dengan mengintegrasikan arsitektur PWA yang kebal terhadap gangguan jaringan, memfasilitasi manajemen barang titipan secara terotomatisasi, serta menguji tingkat fungsionalitas dan penerimaan sistem menggunakan \textit{Black Box Testing} dan \textit{User Acceptance Testing} (UAT) berdasarkan standar kualitas perangkat lunak.
+
+% --- Lanjut ke paragraf Rumusan Masalah ---
+
+Ketidakakuratan data persediaan ini secara langsung berdampak pada kesalahan stok dan memicu potensi kerugian material yang berulang. Jika dievaluasi secara ekonomi, investasi awal untuk pengembangan sistem informasi secara digital memang membutuhkan alokasi biaya operasional. Namun, akumulasi potensi kerugian finansial akibat hilangnya barang, serta beban waktu administratif yang terbuang setiap harinya, pada kenyataannya jauh melebihi biaya investasi sistem tersebut. Oleh karena itu, digitalisasi transaksi di Koperasi SMAN 2 Bandar Lampung bukan lagi sekadar opsi pelengkap, melainkan kebutuhan mendesak untuk mencegah kerugian keberlanjutan dan menjamin efisiensi manajemen keuangan. \par
+
+Sistem \textit{Point of Sale} (POS) digital umumnya menjadi solusi standar untuk mengotomatisasi pencatatan dan mengelola stok secara \textit{real-time}. Akan tetapi, penerapan POS konvensional sering terkendala oleh keterbatasan infrastruktur jaringan internet di area kasir, di mana petugas seringkali harus mengandalkan kuota pribadi \cite{Dewi2021POS}. Untuk mengatasi masalah spesifik tersebut, penelitian ini mengusulkan pengembangan sistem informasi kasir berbasis \textit{Progressive Web App} (PWA). PWA dipilih karena memiliki kapabilitas \textit{offline} yang memungkinkan transaksi tetap berjalan stabil tanpa koneksi internet, dan secara otomatis melakukan sinkronisasi data saat jaringan kembali tersedia \cite{Nugraha2022PWA}. Selain itu, sistem ini dibangun menggunakan arsitektur \textit{PHP Native} agar menghasilkan sistem yang ringan, meminimalisir biaya langganan \textit{shared hosting}, serta memudahkan proses pemeliharaan (\textit{maintainability}) oleh pihak sekolah di masa mendatang. \par
+
+Guna menjamin keberhasilan implementasi, sistem ini dikembangkan menggunakan metodologi \textit{Rapid Application Development} (RAD). Pendekatan RAD dinilai paling ideal karena sifatnya yang iteratif dan berfokus pada kecepatan pengiriman melalui prototipe fungsional. Dibandingkan dengan metode tradisional seperti \textit{Waterfall} yang kaku, RAD memungkinkan pengembang untuk mengakomodasi umpan balik secara langsung dan cepat dari pihak koperasi (sebagai pengguna akhir), sehingga sistem yang dihasilkan benar-benar presisi menjawab kebutuhan lapangan \cite{Supianti2022RAD}. Tahap validasi akhir akan menggunakan \textit{Black Box Testing} untuk memastikan fungsionalitas fitur berjalan tanpa galat (\textit{error}), serta \textit{User Acceptance Testing} (UAT) untuk mengukur tingkat kelayakan sistem di lingkungan operasional koperasi \cite{Fitriastuti2024UAT}. \par
+
+
+
+%\begin{enumerate}[noitemsep]
+	%\item Deskripsi yang luas dan longgar yang berkaitan dengan bidang/masalah di masyarakat, industry dan atau bidang-bidang lainnya. Deskripsi ini mewakili bidang/masalah secara umum yang berkaitan dengan Teknik Informatika, bekerja dan akan terlibat di dalamnya. Sangat disarankan di sini, sebisa mungkin tidak ada Batasan tentang pilihan teknologi yang akan digunakan. Contoh: bidang transportasi, bidang telekomunikasi, bidang Pendidikan, bidang manufaktur, bidang renewable energi, pariwisata, militer, transportasi, kesehatan, pertanian, pengelolaan infrastruktur dan sebagainya.
+	%\item Deskripsi lebih khusus dan mendetail yang didapatkan dari poin 1 di atas. Dari deskripsi umum di atas, selanjutkan fokuskan pada fenomena masalah yang akan diangkat. Pendetailan harus mampu membawa masalah kepada masalah yang mennjukkan peran Anda dalam penelitian
+%\end{enumerate}
+
+\section{Rumusan Masalah} \label{I.Rumusan Masalah}
+%Merumuskan masalah secara konkrit, bentuk pertanyaan fakta / kebenaran yang masih dipertanyakan \par
+
+Berdasarkan uraian latar belakang yang telah dipaparkan, permasalahan utama dalam penelitian ini adalah inefisiensi operasional dan potensi kerugian material akibat sistem pencatatan manual, serta keterbatasan infrastruktur jaringan internet di area kasir Koperasi SMAN 2 Bandar Lampung. Oleh karena itu, rumusan masalah dalam penelitian ini adalah sebagai berikut:
+
+\begin{enumerate}[noitemsep]
+\item Bagaimana merancang dan membangun sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) yang mampu beroperasi secara \textit{offline} pada Koperasi SMAN 2 Bandar Lampung? \par
+
+\item Bagaimana menerapkan metodologi \textit{Rapid Application Development} (RAD) agar pengembangan sistem dapat mengakomodasi umpan balik pengguna secara cepat dan tepat?\par
+
+\item Bagaimana hasil pengujian kelayakan sistem berdasarkan fungsionalitas menggunakan \textit{Black Box Testing} dan tingkat penerimaan pengguna menggunakan \textit{User Acceptance Testing} (UAT)?\par
+\end{enumerate}
+
+\section{Tujuan Penelitian} \label{I.Tujuan}
+Merujuk pada rumusan masalah yang telah diuraikan sebelumnya, penelitian ini dilaksanakan dengan sasaran penyelesaian yang spesifik dan terukur. Secara garis besar, tujuan utama dari penelitian ini adalah untuk membangun dan mengevaluasi solusi sistem informasi kasir yang adaptif terhadap kondisi infrastruktur di koperasi sekolah. Adapun rincian tujuan dari penelitian ini dijabarkan sebagai berikut:
+\begin{enumerate}[label=\alph*.]
+\item Menghasilkan sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) yang dapat beroperasi pada kondisi jaringan internet yang tidak stabil di Koperasi SMAN 2 Bandar Lampung.\par
+
+\item Mengimplementasikan metodologi \textit{Rapid Application Development} (RAD) untuk menghasilkan prototipe sistem yang sesuai dengan kebutuhan operasional staf koperasi melalui proses iteratif.\par
+
+\item Mengetahui tingkat keberhasilan dan kelayakan sistem melalui pengujian fungsional dengan \textit{Black Box Testing} serta mengevaluasi tingkat penerimaan pengguna melalui \textit{User Acceptance Testing} (UAT).\par
+\end{enumerate}
+
+\section{Batasan Masalah} \label{I.Batasan}
+Guna menghindari meluasnya ruang lingkup pembahasan dan menjaga agar penelitian tetap fokus, terarah, serta sesuai dengan tujuan yang telah ditetapkan, maka diperlukan adanya pembatasan masalah yang jelas. Adapun batasan masalah dalam pengembangan sistem informasi \textit{Point of Sales} (POS) pada penelitian ini adalah sebagai berikut:
+\begin{enumerate}[noitemsep]
+\item Sistem yang dikembangkan mencakup fitur manajemen barang, transaksi kasir, pengelolaan stok, laporan penjualan, dan operasi offline dengan fokus pada kebutuhan Koperasi Siswa SMA Negeri 2 Bandar Lampung.\par
+
+\item Penelitian ini hanya berfokus pada pengembangan sistem informasi kasir berbasis website dengan fitur PWA, tidak termasuk pengembangan versi aplikasi native untuk mobile atau desktop.\par
+
+\item Sistem informasi kasir hanya dapat diakses oleh pengguna yang memiliki akun terdaftar dengan peran tertentu, seperti admin, kasir, dan manajer stok.\par
+\end{enumerate}
+
+\section{Manfaat Penelitian} \label{I.Manfaat}
+Keberhasilan dalam melaksanakan penelitian dan mengimplementasikan sistem yang dibangun diharapkan dapat memberikan dampak positif serta kontribusi nyata, khususnya dalam mendukung kegiatan operasional mitra. Adapun manfaat yang diharapkan dari pengembangan sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) ini adalah sebagai berikut:
+\begin{enumerate}[label=\alph*.]
+\item Menghasilkan sistem kasir yang disesuaikan dengan kebutuhan operasional Koperasi Siswa SMA Negeri 2 Bandar Lampung dan mampu beroperasi dalam kondisi jaringan terbatas.\par
+
+\item Meningkatkan efisiensi waktu transaksi, akurasi pencatatan stok, serta mengurangi kesalahan manual dalam pengelolaan koperasi.\par
+\end{enumerate}
+
+\section{Sistematika Penulisan} \label{I.Sistematika}
+Sistematika penulisan disusun agar pembahasan terfokus pada pokok permasalahan. Penulisan tugas akhir ini disusun dalam lima bab yang saling terkait. Bab I Pendahuluan membahas latar belakang, rumusan masalah, tujuan penelitian, batasan masalah, dan sistematika penulisan. Bab II Tinjauan Pustaka membahas penelitian terdahulu terkait sistem POS, PWA, dan RAD, serta dasar teori yang mendukung pengembangan sistem. Bab III Metode Penelitian menjelaskan metode-metode yang digunakan, mulai dari analisis kebutuhan, desain sistem, implementasi, hingga rancangan pengujian. Bab IV Hasil dan Pembahasan memaparkan hasil implementasi sistem, pengujian fungsionalitas, dan analisis penerimaan pengguna. Bab V Kesimpulan dan Saran berisi kesimpulan dari penelitian serta saran untuk pengembangan lebih lanjut. \par
+

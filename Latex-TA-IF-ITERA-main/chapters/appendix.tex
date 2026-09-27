@@ -1,0 +1,107 @@
+\section{Izin Penelitian}
+
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Izin Penelitian.pdf}}
+    \caption{Izin Penelitian}
+    \label{fig:Izin Penelitian}
+\end{figure}
+
+\section{Figma}
+\href{https://www.figma.com/design/gjx1yajO4BXUGiBYJm4asf/Figma-Iterasi-1---3?node-id=0-1\&p=f\&t=v5StSbXVaJexJx7n-0}{\textcolor{blue}{\underline{Figma Design Prototype}}}
+
+
+\section{Surat pernyataan penyelesaian ta}
+
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Surat pernyataan penyelesaian ta.pdf}}
+    \caption{Surat pernyataan penyelesaian ta}
+    \label{Surat pernyataan penyelesaian ta}
+\end{figure}
+
+\section{Surat pernyataan kesanggupan mitra}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Surat pernyataan kesanggupan mitra.pdf}}
+    \caption{Surat pernyataan kesanggupan mitra}
+    \label{Surat pernyataan kesanggupan mitra}
+\end{figure}
+
+
+
+\section{Fungsionalitas Sistem sesuai Wawancara}
+\end{center}
+\vspace{1em}
+
+Berikut adalah matriks keterlacakan (traceability matrix) yang memetakan permasalahan operasional berdasarkan hasil wawancara, dengan solusi fitur yang dikembangkan, serta skenario pengujian fungsionalitas (Black Box Testing) yang telah dilakukan.
+
+\vspace{1em}
+
+% Memperkecil ukuran font khusus untuk tabel ini agar teks tidak terlalu sesak
+\begingroup
+\small
+% Menyesuaikan lebar p{...} agar totalnya tidak melebihi ~14cm
+\begin{longtable}{|c|p{2cm}|p{1.8cm}|p{2.3cm}|p{2cm}|}
+\caption{Matriks Kesesuaian Pengujian Fungsional Sistem} \label{tab:matriks_pengujian} \\
+\hline
+\centering\textbf{Kode} & 
+\centering\textbf{Kebutuhan Fungsional} & 
+\centering\textbf{Ref. Wawancara} & 
+\centering\textbf{Skenario Black Box Testing} & 
+\centering\arraybackslash\textbf{Bukti Lampiran} \\
+\hline
+\endfirsthead
+
+\multicolumn{5}{c}%
+{{\bfseries Tabel \ref{tab:matriks_pengujian} Lanjutan dari halaman sebelumnya}} \\
+\hline
+\centering\textbf{Kode} & 
+\centering\textbf{Kebutuhan Fungsional} & 
+\centering\textbf{Ref. Wawancara} & 
+\centering\textbf{Skenario Black Box Testing} & 
+\centering\arraybackslash\textbf{Bukti Lampiran} \\
+\hline
+\endhead
+
+\hline
+\multicolumn{5}{|r|}{{Berlanjut ke halaman berikutnya...}} \\
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% ---------------- ISI TABEL ----------------
+
+F01 & Login Sistem & Pertanyaan 21 & Memasukkan \textit{username} dan \textit{password} valid pada halaman autentikasi. & Lihat Gambar 4.3 (Bab IV) \\ \hline
+
+F02 & Manajemen Data Pengguna & Pertanyaan 2, 21 & Admin mengisi formulir tambah pengguna baru dan mengatur hak aksesnya. & Gambar L.1 \\ \hline
+
+F03 & Manajemen Data Barang & Pertanyaan 1, 10 & Menambahkan dan menyimpan data barang baru (nama, harga, stok, kategori). & Lihat Gambar 4.6 (Bab IV) \\ \hline
+
+F04 & Transaksi Penjualan & Pertanyaan 5, 9 & Memilih barang ke dalam keranjang dan menekan tombol proses transaksi. & Lihat Gambar 4.5 (Bab IV) \\ \hline
+
+F05 & Perhitungan Otomatis & Pertanyaan 6, 7 & Menginput nominal uang bayar yang diberikan pelanggan pada saat transaksi. & Gambar L.2 \\ \hline
+
+F06 & Scan Barcode/QR & Pertanyaan 4, 6, 8 & Memindai kode \textit{barcode} atau QR barang pada modul kasir menggunakan alat pemindai atau kamera. & Gambar L.3 \\ \hline
+
+F07 & Manajemen Stok & Pertanyaan 10, 11, 19 & Menyelesaikan satu transaksi penjualan secara penuh hingga tahap pembayaran. & Gambar L.4 \\ \hline
+
+F08 & Pencatatan Restock & Pertanyaan 12, 19 & Pengelola stok menginput jumlah barang masuk beserta tanggalnya pada modul inventaris. & Gambar L.5 \\ \hline
+
+F09 & Laporan Penjualan & Pertanyaan 13, 15 & Memilih filter waktu (harian, mingguan, bulanan) dan menekan tombol cetak atau unduh. & Gambar L.6 \\ \hline
+
+F10 & Laporan Keuangan & Pertanyaan 14, 16, 19 & Mengakses menu laporan keuangan, mengatur filter periode berjalan, lalu menekan tombol tampilkan laporan. & Gambar L.7 \\ \hline
+
+F11 & Pencarian Data & Pertanyaan 8, 16 & Mengetikkan kata kunci (contoh: nama barang atau kode transaksi) pada kolom pencarian dan menekan \textit{Enter}. & Gambar L.8 \\ \hline
+
+F12 & Mode Offline (PWA) & Pertanyaan 20 & Memutuskan koneksi internet, memproses transaksi baru, lalu menyambungkan kembali jaringan internet. & Lihat Gambar 4.4 (Bab IV) \\ \hline
+
+F13 & Dashboard Informasi & Pertanyaan 13, 15, 16 & Membuka halaman utama (\textit{dashboard}) sesaat setelah proses login berhasil. & Lihat Gambar 4.7 (Bab IV) \\ 
+
+\end{longtable}
+\endgroup

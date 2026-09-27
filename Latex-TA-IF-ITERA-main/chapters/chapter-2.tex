@@ -1,0 +1,639 @@
+\newpage
+\chapter{TINJAUAN PUSTAKA} \label{Bab II}
+
+\section{Tinjauan Pustaka}
+
+Penelitian ini dikembangkan dengan merujuk pada lima literatur terdahulu yang memiliki relevansi pada bidang pengembangan sistem informasi kasir, teknologi Progressive Web App (PWA), dan metodologi Rapid Application Development (RAD). Tinjauan terhadap penelitian terdahulu ini dilakukan untuk menemukan celah penelitian (research gap) serta memposisikan pembaruan yang diusulkan pada sistem ini.
+
+Penelitian yang dilakukan oleh I. D. Prayudha, dkk. (2024) berfokus pada rancang bangun aplikasi Point of Sale (POS) berbasis PWA untuk sektor UMKM menggunakan metode Extreme Programming (XP). Penelitian tersebut berhasil membuktikan bahwa teknologi PWA mampu memudahkan transaksi dan pengelolaan data secara responsif di berbagai perangkat. Analisis dari literatur ini menunjukkan bahwa PWA sangat efektif untuk operasional transaksi, namun penelitian tersebut belum menyertakan pengujian kelayakan standar internasional yang spesifik untuk lingkungan pendidikan. Skripsi ini mengadaptasi keberhasilan teknologi PWA tersebut untuk menyelesaikan masalah infrastruktur jaringan internet yang tidak stabil di lingkungan Koperasi SMAN 2 Bandar Lampung.
+
+Penelitian oleh A. Muawwal (2024) mengkaji implementasi teknologi PWA untuk meningkatkan performa website dan aksesibilitas mobile. Hasil dari eksperimen tersebut mengonfirmasi bahwa PWA secara signifikan meningkatkan kecepatan pemuatan (loading) dan aksesibilitas aplikasi dibandingkan website konvensional. Literatur ini dijadikan landasan analitis dalam skripsi ini untuk mengatasi lambatnya proses rekapitulasi data akibat sistem manual. Dengan mengadopsi PWA, sistem kasir di koperasi dapat tetap memuat halaman antarmuka transaksi secara instan tanpa harus menunggu respons peladen (server) yang lambat akibat gangguan sinyal.
+
+Penelitian oleh M. A. Sumarto (2023) menganalisis dan merancang aplikasi POS berbasis mobile menggunakan framework Flutter dengan pendekatan Rapid Application Development (RAD). Penelitian ini menunjukkan bahwa metode RAD sangat efisien dalam mempercepat pembuatan fitur transaksi dan pemantauan stok. Meskipun sangat adaptif, solusi berbasis Flutter mobile menuntut spesifikasi perangkat gawai yang memadai dan instalasi aplikasi secara native. Skripsi ini mengambil keunggulan fleksibilitas metode RAD dari penelitian tersebut, namun mengubah pendekatan platformnya dari Mobile Native menjadi Web PWA agar aplikasi POS dapat diakses langsung melalui peramban (browser) PC, laptop, maupun gawai kasir koperasi tanpa perlu instalasi aplikasi yang memberatkan memori perangkat.
+
+Penelitian dari A. Handini, dkk. (2025) mengembangkan sistem informasi pemesanan berbasis web menggunakan metode RAD. Penelitian tersebut berfokus pada minimalisasi kesalahan manusia (human error) dalam mencatat pesanan pelanggan yang sebelumnya tidak teratur. Analisis dari literatur ini membuktikan bahwa metode RAD sangat tangguh dalam melibatkan pengguna akhir selama proses iterasi perancangan untuk menemukan alur antarmuka yang paling minim kesalahan. Skripsi ini menerapkan prinsip tersebut pada penyusunan antarmuka kasir dan manajemen barang titipan (konsinyasi) di koperasi, di mana staf tata usaha dilibatkan langsung dalam memvalidasi purwarupa (prototype) sistem agar alur pemindaian barcode dapat menekan tingkat kesalahan input saat jam istirahat siswa yang padat.
+
+Penelitian oleh N. R. Feta dan M. P. Camyla (2024) tentang pembangunan aplikasi perpustakaan digital berbasis web menggunakan PHP Native dengan metode Waterfall. Hasil penelitian ini menyoroti bahwa penggunaan PHP Native mampu mempercepat proses sirkulasi dan pelaporan data karena arsitekturnya yang ringan tanpa overhead dari framework besar. Literatur ini memberikan justifikasi yang kuat bagi skripsi ini untuk menggunakan PHP Native pada sisi back-end sistem POS koperasi. Namun, skripsi ini menutupi celah dari penelitian tersebut dengan mengganti metode Waterfall yang kaku dengan metode RAD, sehingga perubahan alur pengelolaan stok koperasi dapat diakomodasi dengan cepat di tengah proses pengembangan tanpa harus merombak sistem dari awal.
+
+
+\section{Dasar Teori} \label{II.Teori}
+
+
+
+
+\subsection{Sistem Informasi Kasir dan Point of Sale (POS)} \label{II.Teori1}
+Sistem informasi kasir atau Point of Sale (POS) merupakan sistem terintegrasi 
+yang digunakan untuk mencatat transaksi penjualan, mengelola inventaris, dan 
+menghasilkan laporan keuangan secara otomatis. Dalam 
+konteks modern, POS tidak hanya berfungsi sebagai mesin kasir, tetapi 
+sebagai pusat data bisnis yang terintegrasi dengan manajemen inventaris, analitik 
+penjualan, dan pelaporan keuangan. Keberhasilan implementasi sistem POS 
+bergantung pada faktor-faktor seperti kemudahan penggunaan, keandalan sistem, 
+dan kemampuan beradaptasi dengan kebutuhan spesifik pengguna \cite{Prayudha2024POS}. 
+
+
+
+
+
+\subsection{Sistem Titipan (\textit{Consignment System})}
+Sistem titipan atau \textit{consignment system} merupakan model bisnis di mana pemilik barang (\textit{consignor}) menitipkan produknya kepada pihak penjual (\textit{consignee}) untuk dipasarkan dan dijual, dengan pembayaran kepada pemilik dilakukan setelah barang tersebut berhasil terjual. Dalam konteks koperasi sekolah, sistem ini memungkinkan guru atau staf menitipkan barang untuk dijual melalui koperasi tanpa harus mengelola proses penjualan secara langsung. Implementasi sistem titipan memerlukan pencatatan kepemilikan barang yang jelas, pengelolaan stok terpisah antara barang milik koperasi dan barang titipan, serta perhitungan pembayaran otomatis berdasarkan jumlah barang yang terjual. Selain itu, sistem juga harus mampu menghasilkan laporan saldo atau kewajiban pembayaran kepada pemilik barang secara transparan dan akurat untuk menjaga akuntabilitas pengelolaan keuangan koperasi\cite{Ahunanya2022Consignment}.
+
+\subsection{Progressive Web App (PWA)} \label{II.teori2}
+
+\textit{Progressive Web App} (PWA) merupakan teknologi \textit{web} modern yang memungkinkan sebuah \textit{website} berfungsi menyerupai aplikasi \textit{native} pada perangkat \textit{mobile}. PWA dirancang untuk memberikan pengalaman pengguna yang optimal melalui berbagai karakteristik utama, antara lain bersifat \textit{installable} sehingga dapat dipasang pada \textit{homescreen} perangkat tanpa melalui toko aplikasi, memiliki kemampuan \textit{offline capability} melalui pemanfaatan \textit{service worker} yang memungkinkan aplikasi tetap berjalan meskipun tanpa koneksi internet, serta bersifat \textit{responsive} sehingga mampu beradaptasi dengan berbagai ukuran layar dan jenis perangkat. Selain itu, PWA menghadirkan \textit{app-like experience} dengan antarmuka dan interaksi yang menyerupai aplikasi \textit{native}, serta tetap \textit{discoverable} karena dapat ditemukan dan diindeks oleh mesin pencari seperti \textit{website} pada umumnya. Dengan karakteristik tersebut, PWA menjadi solusi yang relevan untuk lingkungan dengan keterbatasan infrastruktur internet, seperti yang sering dijumpai di lingkungan sekolah, karena mampu menjaga ketersediaan layanan sistem meskipun koneksi jaringan tidak selalu stabil\cite{Muawwal2024PWA}.
+\subsection{Arsitektur Web Sistem}
+
+Secara arsitektural, sistem ini menggunakan model \textit{client-server architecture}, di mana \textit{browser} pengguna berperan sebagai \textit{client} yang menampilkan antarmuka dan menjalankan JavaScript, sementara \textit{server} menjalankan PHP Native untuk memproses logika bisnis serta mengelola basis data MySQL. Komunikasi antara \textit{client} dan \textit{server} dilakukan menggunakan teknik AJAX untuk memungkinkan pertukaran data secara \textit{asynchronous} tanpa perlu memuat ulang halaman. Arsitektur ini juga mendukung implementasi \textit{Progressive Web App} (PWA) dengan memanfaatkan \textit{Service Worker} untuk pengelolaan \textit{cache} dan kemampuan \textit{offline}. Kombinasi PHP Native sebagai \textit{backend} dan JavaScript/jQuery sebagai \textit{frontend} menghasilkan sistem yang ringan, mudah dipelihara, kompatibel dengan berbagai perangkat, serta sesuai untuk kebutuhan operasional koperasi sekolah dengan infrastruktur jaringan yang terbatas \cite{Singgrit2022Arsitektur}.
+
+\subsection{PHP Native}
+
+PHP Native merupakan pendekatan pengembangan \textit{backend} yang menggunakan bahasa pemrograman PHP secara langsung tanpa memanfaatkan \textit{framework} tambahan seperti Laravel atau CodeIgniter. PHP adalah bahasa pemrograman \textit{server-side} yang dijalankan pada sisi \textit{server} untuk memproses logika bisnis, menangani permintaan pengguna, serta berinteraksi dengan basis data seperti MySQL. Dalam penelitian ini, PHP Native digunakan untuk mengelola autentikasi pengguna, memproses transaksi penjualan, melakukan pembaruan stok barang secara real-time, serta menghasilkan laporan penjualan dan rekapitulasi data. Pendekatan ini dipilih karena bersifat ringan, tidak memerlukan dependensi tambahan, mudah diimplementasikan pada layanan \textit{shared hosting}, serta lebih sederhana dalam proses pemeliharaan sistem, sehingga sesuai untuk kebutuhan koperasi sekolah dengan skala operasional menengah\cite{Maulana2025PHPNative}.
+
+\subsection{Bootstrap 5}
+
+Bootstrap 5 merupakan \textit{framework} CSS \textit{open-source} yang dirancang untuk pengembangan antarmuka web yang responsif dan \textit{mobile-first}. Framework ini menyediakan sistem grid, komponen antarmuka, serta utilitas CSS yang mempermudah perancangan tampilan web secara konsisten di berbagai perangkat dan ukuran layar. Dalam penelitian ini, Bootstrap 5 digunakan untuk membangun \textit{interface} sistem yang profesional dan terstruktur, memastikan kompatibilitas lintas perangkat, serta mempercepat proses pengembangan \textit{frontend} melalui pemanfaatan komponen siap pakai seperti \textit{navbar}, \textit{modal}, \textit{card}, dan \textit{form control}. Penggunaan Bootstrap membantu menjaga konsistensi desain sekaligus meningkatkan pengalaman pengguna pada sistem informasi kasir berbasis web\cite{Alfiansyah2024Bootstrap}.
+
+\subsection{Chart.js}
+
+Chart.js merupakan \textit{library} JavaScript yang digunakan untuk membuat grafik dan visualisasi data secara interaktif pada halaman web. Library ini memungkinkan penyajian data dalam berbagai bentuk grafik seperti \textit{bar chart}, \textit{line chart}, dan \textit{pie chart} dengan tampilan yang responsif dan mudah dipahami. Dalam sistem yang dikembangkan, Chart.js digunakan untuk menampilkan visualisasi data penjualan, grafik tren transaksi pada periode tertentu, serta \textit{dashboard} statistik bagi admin koperasi. Pemanfaatan grafik interaktif ini membantu pengguna dalam menganalisis performa penjualan dan pengelolaan keuangan secara lebih efektif dan informatif\cite{Sutono2025ChartJS}.
+
+\subsection{\textit{HTML5 QR Code Scanner}}
+
+\textit{HTML5 QR Code Scanner} merupakan teknologi berbasis JavaScript yang memanfaatkan API \textit{getUserMedia} pada HTML5 untuk mengakses kamera perangkat secara langsung melalui \textit{browser} tanpa memerlukan aplikasi tambahan. Teknologi ini memungkinkan sistem membaca kode QR atau \textit{barcode} secara real-time sehingga mempercepat proses identifikasi produk. Dalam penelitian ini, fitur pemindaian \textit{barcode} digunakan untuk mengurangi kesalahan \textit{input} manual, meningkatkan efisiensi proses transaksi, serta mempercepat proses \textit{checkout} pada sistem kasir. Implementasi fitur ini mendukung pengalaman penggunaan yang lebih praktis dan modern dalam lingkungan koperasi sekolah\cite{Santoro2024QRCode}.
+
+\subsection{JavaScript (Vanilla JavaScript)}
+
+JavaScript merupakan bahasa pemrograman \textit{client-side} yang dijalankan pada \textit{browser} pengguna dan berfungsi untuk menciptakan interaktivitas pada halaman web. Dalam implementasinya, digunakan \textit{Vanilla JavaScript}, yaitu JavaScript murni tanpa bantuan \textit{framework frontend} seperti React atau Vue. Vanilla JavaScript memungkinkan pengelolaan \textit{event} pengguna, manipulasi elemen HTML (\textit{Document Object Model/DOM}), validasi input, serta komunikasi \textit{asynchronous} dengan \textit{server}. Penggunaan JavaScript murni memberikan keuntungan dari sisi performa yang lebih ringan, fleksibilitas tinggi, serta kompatibilitas yang luas tanpa memerlukan proses \textit{build} atau konfigurasi tambahan, sehingga sesuai untuk pengembangan sistem berbasis web dengan kebutuhan yang tidak terlalu kompleks\cite{Fatikasari2025JavaScript}.
+
+\subsection{jQuery}
+
+jQuery merupakan \textit{library} JavaScript yang dirancang untuk menyederhanakan manipulasi \textit{Document Object Model} (DOM), penanganan \textit{event}, serta proses komunikasi \textit{asynchronous} menggunakan AJAX. Dengan sintaks yang lebih ringkas dibandingkan JavaScript murni, jQuery dapat mempercepat proses pengembangan antarmuka interaktif serta meminimalkan kompleksitas kode. Dalam sistem ini, jQuery digunakan untuk menangani proses transaksi secara dinamis, memperbarui total harga secara \textit{real-time}, serta mengirim dan menerima data dari \textit{server} tanpa perlu melakukan \textit{reload} halaman. Penggunaan jQuery dipilih karena kemudahan implementasi, kompatibilitas lintas \textit{browser}, serta efisiensi dalam pengembangan sistem berbasis web dengan kebutuhan interaktivitas menengah\cite{Mau2023JqueryAJAX}.
+
+
+\subsection{Database SQL (Structured Query Language)}
+
+Database SQL merupakan sistem manajemen basis data yang menggunakan model relasional untuk menyimpan dan mengelola data dalam bentuk tabel yang saling terhubung melalui relasi tertentu. Sistem ini menggunakan Structured Query Language (SQL) sebagai bahasa standar untuk melakukan manipulasi data seperti \textit{query}, \textit{insert}, \textit{update}, dan \textit{delete}, serta pengelolaan struktur basis data. Database relasional memiliki karakteristik utama berupa skema yang terstruktur dan tetap (\textit{schema-based}), sehingga setiap tabel memiliki atribut dan tipe data yang telah ditentukan sejak tahap perancangan. Selain itu, database SQL mendukung integritas referensial melalui penggunaan \textit{primary key} dan \textit{foreign key} untuk menjaga konsistensi hubungan antar tabel. Sistem ini juga menerapkan prinsip ACID (\textit{Atomicity, Consistency, Isolation, Durability}) yang menjamin keamanan dan konsistensi transaksi, sehingga sangat sesuai untuk sistem yang membutuhkan tingkat keakuratan data tinggi seperti sistem informasi kasir dan sistem keuangan. Keunggulan utama database SQL terletak pada kestabilan struktur data, kemampuan menangani transaksi kompleks, serta pengelolaan relasi antar entitas secara terkontrol\cite{Ramadhan2025SQLNoSQL}.
+
+\subsection{Database NoSQL (Non-Structured Query Language)}
+
+Database NoSQL merupakan sistem manajemen basis data yang tidak menggunakan model relasional tradisional dan tidak bergantung pada struktur tabel tetap seperti pada database SQL. NoSQL dirancang untuk menangani data dalam jumlah besar dengan struktur yang fleksibel dan dapat berubah sesuai kebutuhan aplikasi. Model penyimpanan data pada NoSQL dapat berupa \textit{document-based}, \textit{key-value store}, \textit{column-based}, maupun \textit{graph-based}. Berbeda dengan SQL yang menekankan konsistensi kuat (\textit{strong consistency}), sebagian besar sistem NoSQL mengutamakan skalabilitas horizontal dan performa tinggi dalam lingkungan terdistribusi dengan pendekatan BASE (\textit{Basically Available, Soft state, Eventually consistent}). NoSQL sering digunakan pada aplikasi berbasis \textit{big data}, media sosial, sistem real-time, atau aplikasi yang membutuhkan fleksibilitas struktur data yang tinggi. Keunggulan utama NoSQL adalah kemampuannya dalam menangani data semi-terstruktur maupun tidak terstruktur serta kemudahan dalam melakukan pengembangan sistem tanpa perlu perubahan skema yang kompleks.\cite{Bhaswara2017SQLNoSQL}.
+
+\subsection{Database MySQL}
+
+MySQL merupakan salah satu sistem manajemen basis data relasional (\textit{Relational Database Management System}) berbasis SQL yang bersifat \textit{open-source} dan banyak digunakan dalam pengembangan aplikasi berbasis web. MySQL mendukung transaksi berdasarkan prinsip ACID melalui penggunaan \textit{storage engine} seperti InnoDB, sehingga mampu menjaga konsistensi dan integritas data dalam sistem yang memerlukan keakuratan tinggi. Fitur utama MySQL meliputi dukungan terhadap \textit{primary key} dan \textit{foreign key} untuk menjaga integritas referensial, \textit{stored procedures} dan \textit{triggers} untuk implementasi logika bisnis pada tingkat basis data, \textit{indexing} untuk meningkatkan performa \textit{query}, serta \textit{transaction support} untuk menjamin konsistensi operasi data yang saling berkaitan. MySQL juga memiliki performa yang stabil, dokumentasi yang luas, serta kompatibilitas tinggi dengan berbagai bahasa pemrograman seperti PHP, sehingga sering digunakan dalam arsitektur web LAMP (\textit{Linux, Apache, MySQL, PHP}). Dalam penelitian ini, MySQL dipilih karena mampu mengelola data transaksi penjualan, pengelolaan stok barang, data pengguna, serta laporan keuangan secara terstruktur dan konsisten sesuai kebutuhan sistem informasi kasir yang dikembangkan\cite{Rahim2019POS}.
+
+\subsection{\textit{Entity Relationship Diagram} (ERD)}
+
+\textit{Entity Relationship Diagram} (ERD) merupakan alat pemodelan yang digunakan untuk menggambarkan struktur data serta hubungan antar entitas dalam suatu basis data secara konseptual. ERD membantu dalam mengidentifikasi entitas utama beserta atributnya, menentukan jenis hubungan antar entitas seperti \textit{one-to-one}, \textit{one-to-many}, dan \textit{many-to-many}, serta merancang skema basis data yang terstruktur dan memenuhi prinsip normalisasi. Selain itu, ERD berperan dalam memastikan integritas referensial melalui penggunaan kunci utama (\textit{primary key}) dan kunci tamu (\textit{foreign key}) sehingga konsistensi data dapat terjaga. Dalam sistem informasi kasir yang dikembangkan pada penelitian ini, entitas utama yang dimodelkan meliputi \textit{user}, barang, penjualan, \textit{detail\_penjualan}, \textit{pemilik\_barang\_titipan}, \textit{pembayaran\_titipan}, pengeluaran, serta beberapa tabel \textit{log} yang mendukung pencatatan aktivitas sistem\cite{Akbar2021ERD}.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.23\textwidth}|m{0.18\textwidth}|m{0.44\textwidth}|}
+\caption{Simbol \textit{Entity Relationship Diagram} (ERD)} \label{table:erd-simbol} \\
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- ISI ---
+
+1 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/onetomandatory.png}
+&
+\centering \textit{One to Mandatory}
+&
+One-to-Mandatory adalah aturan hubungan yang mewajibkan satu data di entitas asal terhubung tepat dengan satu data di entitas tujuan. Simbol ini menjamin integritas data agar tidak ada rekaman yang berdiri tanpa pasangan sah.
+\\ \hline
+
+2 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/bulet.png}
+&
+\centering \textit{Atribute}
+&
+Merepresentasikan karakteristik, properti, atau rincian data yang mendeskripsikan sebuah entitas. Jika teks di dalam oval memiliki garis bawah (underline), itu menandakan bahwa atribut tersebut adalah kunci utama (Primary Key).
+\\ \hline
+
+3 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/kotakril.png}
+&
+\centering \textit{Entity}
+&
+Merepresentasikan objek fisik, kejadian, atau konsep di dunia nyata yang informasinya akan dicatat dan disimpan di dalam basis data. Entitas biasanya berupa kata benda.
+\\ \hline
+
+4 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/segilima.png}
+&
+\centering \textit{Relationship}
+&
+Merepresentasikan hubungan atau interaksi yang terjadi antara dua entitas atau lebih. Relasi biasanya berupa kata kerja. Dalam standar asli Notasi Chen, simbol ini berbentuk belah ketupat (diamond), namun pada beberapa perangkat lunak pemodelan (seperti PlantUML), simbol ini sering digambarkan sebagai heksagon.
+\\ \hline
+
+\end{longtable}
+
+
+\subsection{\textit{Physical Data Model} (PDM)}
+
+\textit{Physical Data Model} (PDM) merupakan tahap perancangan basis data tingkat lanjut yang merepresentasikan struktur fisik aktual dari data sebagaimana akan diimplementasikan secara langsung pada sebuah \textit{Relational Database Management System} (RDBMS), seperti MySQL. Berbeda dengan ERD yang berfokus pada rancangan konseptual, PDM mendefinisikan secara teknis dan spesifik mengenai nama tabel, nama kolom (atribut), tipe data, panjang karakter, batasan keamanan (\textit{constraint}), serta penetapan relasi fisik antar tabel melalui penggunaan kunci utama (\textit{primary key}) dan kunci tamu (\textit{foreign key}). Tujuan utama dari perancangan PDM adalah untuk memberikan panduan teknis yang komprehensif bagi eksekusi \textit{Data Definition Language} (DDL), sehingga integritas referensial dan efisiensi kueri dapat tercapai. Pada pengembangan sistem POS ini, PDM menstrukturkan entitas konseptual menjadi tabel fisik operasional yang meliputi tabel \textit{user}, barang, penjualan, \textit{detail\_penjualan}, \textit{pemilik\_barang\_titipan}, \textit{pembayaran\_titipan}, pengeluaran, serta tabel \textit{log} untuk perekaman aktivitas sistem.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.23\textwidth}|m{0.18\textwidth}|m{0.44\textwidth}|}
+\caption{Simbol \textit{Physical Data Model} (PDM)} \label{table:erd-simbol} \\
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- ISI ---
+
+
+1 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/list.png}
+&
+\centering \textit{List}
+&
+Entitas adalah objek utama dalam basis data yang merepresentasikan benda atau konsep dunia nyata. Dalam ERD, elemen ini berfungsi sebagai kerangka tabel untuk menyimpan atribut data yang sejenis secara terstruktur.
+\\ \hline
+
+2 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/onetomandatory.png}
+&
+\centering \textit{One to Mandatory}
+&
+One-to-Mandatory adalah aturan hubungan yang mewajibkan satu data di entitas asal terhubung tepat dengan satu data di entitas tujuan. Simbol ini menjamin integritas data agar tidak ada rekaman yang berdiri tanpa pasangan sah.
+\\ \hline
+
+
+
+\end{longtable}
+
+
+\subsection{\textit{Software Development Life Cycle} (SDLC)}
+
+\textit{Software Development Life Cycle} (SDLC) merupakan pendekatan sistematis dalam pengembangan perangkat lunak yang bertujuan untuk menghasilkan sistem yang terstruktur, terkontrol, dan berkualitas. SDLC mencakup serangkaian tahapan yang saling berkaitan, mulai dari perencanaan kebutuhan, analisis sistem, perancangan, implementasi, pengujian, hingga pemeliharaan sistem setelah digunakan. Setiap tahapan dalam SDLC dirancang untuk memastikan bahwa perangkat lunak yang dikembangkan sesuai dengan kebutuhan pengguna serta memenuhi standar kualitas yang ditetapkan. Pendekatan ini membantu meminimalkan risiko kesalahan pengembangan, meningkatkan efisiensi proses, serta memberikan dokumentasi yang jelas dalam setiap fase proyek. Dalam konteks penelitian ini, SDLC menjadi kerangka konseptual yang mendasari proses pengembangan sistem informasi kasir berbasis web\cite{Christanto2023SDLC}.
+
+\subsection{\textit{Rapid Application Development} (RAD)}
+
+Model RAD merupakan model pengembangan perangkat lunak dalam SDLC yang menekankan kecepatan melalui pendekatan \textit{prototyping} dan iterasi berulang dengan keterlibatan pengguna secara aktif, sebagaimana diilustrasikan dalam alur kerja pada Gambar 2.2. Proses ini diawali dengan tahap \textit{Analysis and Quick Design} yang setara dengan fase \textit{Requirements Planning}, di mana dilakukan identifikasi masalah dan perancangan cepat untuk memetakan kebutuhan sistem informasi kasir. Memasuki tahapan inti yang ditunjukkan pada Gambar 2.2, yaitu \textit{Prototype Cycles} yang mencakup fase \textit{User Design} dan \textit{Construction}, pengembang melakukan siklus berulang yang terdiri dari \textit{demonstrate}, \textit{build}, dan \textit{refine} hingga prototipe sistem memenuhi ekspektasi pengguna. Setelah prototipe dinyatakan valid, dilakukan tahap \textit{Testing} untuk menguji fungsionalitas secara menyeluruh sebelum akhirnya masuk ke tahap \textit{Implementation} atau fase \textit{Cutover}, di mana sistem siap dioperasikan secara nyata. Melalui tahapan yang terstruktur pada Gambar 2.2 tersebut, pendekatan ini terbukti sangat efektif untuk menghasilkan solusi digital yang tangguh dalam batasan waktu yang singkat \cite{Faatihah2025POSRAD}.
+
+Pemilihan metodologi RAD pada penelitian ini didasarkan pada tinjauan komparatif terhadap beberapa metode pengembangan \textit{Software Development Life Cycle} (SDLC) lainnya, seperti \textit{Waterfall} dan \textit{Agile Scrum}. Metode \textit{Waterfall} dinilai kurang relevan untuk diimplementasikan karena pendekatannya yang bersifat sekuensial linier dan kaku, sehingga akan sangat menyulitkan adaptasi apabila terdapat perubahan kebutuhan operasional dari pihak koperasi di tengah berjalannya proses pengembangan. Di sisi lain, meskipun metode \textit{Agile Scrum} menawarkan tingkat fleksibilitas yang tinggi, kerangka kerja tersebut lebih ideal dirancang untuk tim pengembang berskala besar yang membutuhkan ritme koordinasi harian (\textit{daily stand-up}) serta manajemen \textit{sprint} yang kompleks. Mengingat penelitian ini berskala individu dengan batasan waktu yang spesifik, penerapan \textit{Scrum} secara utuh dinilai kurang efisien (\textit{overkill}). Oleh karena itu, RAD menjadi pilihan metodologi yang paling rasional dan optimal, karena mampu menjembatani kebutuhan akan kecepatan pengiriman perangkat lunak (\textit{rapid delivery}) dan fleksibilitas perubahan melalui iterasi \textit{prototype}, sekaligus memastikan sistem yang dibangun benar-benar presisi dengan umpan balik pengguna akhir.
+
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.60\textwidth]{figure/RAD.jpg}}
+    \caption*{\small\textit{Sumber: \url{https://mekari.com/blog/rapid-application-development/}}}
+    \caption{Tahapan \textit{Rapid Application Development} (RAD)}
+    \label{fig:2.rad}
+\end{figure}
+
+
+
+\subsection{\textit{Unified Modeling Language} (UML)}
+
+\textit{Unified Modeling Language} (UML) merupakan bahasa pemodelan standar yang digunakan untuk memvisualisasikan, merancang, serta mendokumentasikan sistem perangkat lunak secara terstruktur. UML menyediakan berbagai jenis diagram yang membantu pengembang dalam menggambarkan struktur maupun perilaku sistem sebelum tahap implementasi dilakukan. Dengan menggunakan UML, proses perancangan sistem menjadi lebih sistematis karena setiap komponen sistem dapat direpresentasikan secara visual, sehingga memudahkan komunikasi antara pengembang dan pemangku kepentingan. Dalam penelitian ini, UML digunakan untuk memodelkan interaksi pengguna dengan sistem, alur proses bisnis, serta struktur data yang mendukung sistem informasi kasir berbasis web\cite{Narulita2024UML}\cite{Chen2022ClassDiagram}.
+
+\subsection{\textit{Use Case Diagram}}
+
+\textit{Use Case Diagram} merupakan diagram UML yang digunakan untuk menggambarkan hubungan antara aktor dan sistem serta mendefinisikan fungsionalitas utama yang tersedia. Diagram ini menunjukkan siapa saja yang berinteraksi dengan sistem dan fitur apa saja yang dapat diakses oleh masing-masing aktor. Dalam sistem informasi kasir yang dikembangkan, aktor yang terlibat meliputi admin, kasir, dan pengelola gudang, dengan berbagai use case seperti login, pengelolaan data barang, proses transaksi, manajemen stok, serta pembuatan laporan. Use Case Diagram membantu mengidentifikasi kebutuhan fungsional sistem secara menyeluruh sebelum proses implementasi dilakukan\cite{Nurshadrina2022UMLUseCase}.
+
+
+% --- di preamble ---
+% \usepackage{longtable}
+% \usepackage{array}
+% \usepackage{graphicx}
+% \usepackage{float}
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.28\textwidth}|m{0.13\textwidth}|m{0.44\textwidth}|}
+\caption{Simbol \textit{Use Case Diagram}} \label{table:usecase-simbol} \\
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- ISI ---
+1 &
+\centering
+\includegraphics[width=0.18\textwidth]{figure/usecase1.jpeg} % <-- ganti file
+&
+\centering \textit{Use Case}
+&
+Merepresentasikan fungsi atau layanan yang disediakan oleh sistem yang dapat diakses oleh aktor. \textit{Use case} menggambarkan interaksi antara pengguna dengan sistem dalam mencapai tujuan tertentu.
+\\ \hline
+
+2 &
+\centering
+\includegraphics[width=0.16\textwidth]{figure/actor1.jpeg} % <-- ganti file
+&
+\centering \textit{Actor}
+&
+Mewakili entitas yang berinteraksi dengan sistem, baik berupa manusia (pengguna) maupun sistem lain, yang berperan dalam menjalankan atau menerima layanan dari sistem.
+\\ \hline
+
+3 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/extend1.jpeg} % <-- ganti file
+&
+\centering \textit{Extend}
+&
+Menunjukkan hubungan ekstensi, yaitu \textit{use case} tambahan yang bersifat opsional dan hanya dijalankan pada kondisi tertentu sebagai perluasan dari \textit{use case} utama.
+\\ \hline
+
+4 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/include1.jpeg} % <-- ganti file
+&
+\centering \textit{Include}
+&
+Menunjukkan hubungan inklusi, yaitu \textit{use case} yang selalu dijalankan sebagai bagian dari \textit{use case} lain untuk mendukung fungsionalitas utama secara terstruktur.
+\\ \hline
+
+5 &
+\centering
+\includegraphics[width=0.22\textwidth]{figure/association1.jpeg} % <-- ganti file
+&
+\centering \textit{Associ-ation}
+&
+Menunjukkan hubungan komunikasi antara aktor dengan \textit{use case}, yang menggambarkan bahwa aktor tersebut berinteraksi langsung dengan fungsi yang tersedia dalam sistem.
+\\ \hline
+
+
+6 &
+\centering
+\includegraphics[width=0.22\textwidth]{figure/frame.png} % <-- ganti file
+&
+\centering \textit{Frame}
+&
+Menetapkan batasan \textit{system boundary} atau \textit{frame} untuk memisahkan interaksi aktor (\textit{external}) dengan proses aplikasi (\textit{internal}) guna memperjelas ruang lingkup (\textit{scope}) fungsionalitas sistem yang dirancang.
+\\ \hline
+
+\end{longtable}
+
+
+\subsection{\textit{Activity Diagram}}
+
+\textit{Activity Diagram} merupakan diagram UML yang digunakan untuk memodelkan alur proses atau workflow suatu sistem dari awal hingga akhir. Diagram ini menggambarkan urutan aktivitas, percabangan keputusan, serta kondisi yang mungkin terjadi dalam suatu proses bisnis. Pada penelitian ini, Activity Diagram digunakan untuk memodelkan proses transaksi penjualan, mulai dari input barang oleh kasir, perhitungan total pembayaran, hingga pembaruan stok dan pencatatan laporan. Dengan Activity Diagram, alur kerja sistem dapat dipahami secara lebih jelas sehingga meminimalkan kesalahan dalam implementasi\cite{Wayahdi2023UML}.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.23\textwidth}|m{0.18\textwidth}|m{0.44\textwidth}|}
+\caption{Simbol \textit{Activity Diagram}} \label{table:activity-simbol} \\
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- ISI ---
+1 &
+\centering
+\includegraphics[width=0.18\textwidth]{figure/activity1.jpeg}
+&
+\centering \textit{Activity}
+&
+Merepresentasikan suatu aktivitas/tindakan yang dilakukan dalam proses sistem. Simbol ini digunakan untuk menggambarkan langkah kerja atau proses yang dijalankan oleh aktor/komponen tertentu pada alur aktivitas.
+\\ \hline
+
+2 &
+\centering
+\includegraphics[width=0.16\textwidth]{figure/controlflow1.jpeg}
+&
+\centering \textit{Control Flow}
+&
+Menunjukkan aliran kontrol atau urutan proses dari satu aktivitas ke aktivitas lainnya. Panah pada \textit{control flow} memperlihatkan arah perpindahan langkah sehingga urutan proses dapat dipahami dengan jelas.
+\\ \hline
+
+3 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/decision1.jpeg}
+&
+\centering \textit{Decision Node}
+&
+Menunjukkan titik pengambilan keputusan yang menyebabkan alur proses bercabang berdasarkan kondisi tertentu. Setiap cabang biasanya diberi label kondisi, misalnya Ya atau Tidak.
+\\ \hline
+
+4 &
+\centering
+\includegraphics[width=0.20\textwidth]{figure/finalnode1.jpeg}
+&
+\centering \textit{Final Node}
+&
+Menandai akhir dari keseluruhan alur aktivitas. Simbol ini menunjukkan bahwa proses telah selesai dan tidak ada aktivitas lanjutan setelah titik akhir tersebut.
+\\ \hline
+
+5 &
+\centering
+\includegraphics[width=0.22\textwidth]{figure/start1.jpeg}
+&
+\centering \textit{Initial Node}
+&
+Menandai titik awal dimulainya alur aktivitas pada diagram. Simbol ini menunjukkan bahwa proses mulai dijalankan sebelum menuju aktivitas berikutnya.
+\\ \hline
+
+6 &
+\centering
+\includegraphics[width=0.22\textwidth]{figure/swimlane1.jpeg}
+&
+\centering \textit{Swimlane}
+&
+Merupakan pembagian area (\textit{partition}) pada \textit{activity diagram} berdasarkan aktor atau unit kerja yang bertanggung jawab. \textit{Swimlane} membantu memperjelas siapa yang melakukan setiap aktivitas dalam proses.
+\\ \hline
+
+7 &
+\centering
+\includegraphics[width=0.22\textwidth]{figure/decisionnode1.png}
+&
+\centering \textit{Decision Node}
+&
+Merupakan titik percabangan pada \textit{activity diagram} atau BPMN di mana alur proses ditentukan oleh kejadian eksternal (\textit{event}), bukan sekadar logika internal. \textit{Hexagon} membantu memodelkan situasi di mana sistem harus menunggu pemicu luar, seperti penerimaan pesan atau sinyal waktu, sebelum melanjutkan ke aktivitas berikutnya.
+\\ \hline
+
+8 &
+\centering
+\includegraphics[width=0.22\textwidth]{figure/fork1.png}
+&
+\centering \textit{Fork}
+&
+Merupakan simbol yang digunakan untuk memecah satu aliran aktivitas menjadi beberapa aliran yang berjalan secara paralel atau bersamaan. \textit{Fork} membantu memperjelas bahwa beberapa tugas dapat dilakukan secara serentak oleh aktor yang berbeda tanpa harus menunggu satu sama lain selesai terlebih dahulu.
+\\ \hline
+
+\end{longtable}
+
+
+
+
+
+\subsection{\textit{Black Box Testing}}
+
+\textit{Black Box Testing} merupakan metode pengujian perangkat lunak yang berfokus pada evaluasi fungsionalitas sistem berdasarkan spesifikasi kebutuhan tanpa menganalisis struktur kode internal, sebagaimana diilustrasikan dalam konsep pada Gambar 2.3. Pendekatan ini menguji sistem dari perspektif pengguna dengan memeriksa kesesuaian antara \textit{input} yang diberikan dan \textit{output} yang dihasilkan. Pengujian dilakukan melalui skenario nyata, termasuk \textit{boundary value analysis} dan \textit{equivalence partitioning}, untuk memastikan setiap fitur berjalan sesuai kebutuhan. Dalam penelitian ini, \textit{Black Box Testing} diterapkan untuk menguji fitur utama sistem kasir, mulai dari autentikasi hingga implementasi \textit{offline} PWA. Efektivitas hasil pengujian fungsionalitas tersebut kemudian dihitung secara matematis menggunakan tingkat keberhasilan yang dinyatakan dalam Rumus 2.1, guna memberikan validasi objektif terhadap kualitas sistem yang dikembangkan \cite{Yusuf2025BlackBox}.
+
+Pemilihan pengujian \textit{Black Box} pada penelitian ini didasarkan pada kebutuhan untuk memvalidasi fungsionalitas sistem dari sudut pandang pengguna akhir. Jika dibandingkan dengan \textit{White Box Testing} yang berfokus pada inspeksi struktur internal dan alur logika \textit{source code} secara mendetail, \textit{Black Box Testing} dinilai jauh lebih relevan untuk mengevaluasi sistem \textit{Point of Sales} (POS). Pada operasional kasir dan manajemen gudang, parameter keberhasilan utama adalah kesesuaian antara \textit{input} yang diberikan pengguna (seperti pemindaian \textit{barcode} atau penambahan data) dengan \textit{output} yang dihasilkan sistem (seperti akurasi kalkulasi transaksi dan pembaruan stok) tanpa terjadinya \textit{error}. Oleh karena itu, pendekatan \textit{Black Box} memberikan hasil validasi teknis yang lebih praktis, efisien, dan berpusat langsung pada pemenuhan spesifikasi kebutuhan fungsional sistem tanpa harus membongkar kompleksitas arsitektur kode di baliknya.
+
+{\refstepcounter{equation}\myequations{Perhitungan \textit{Black Box}}
+\setlength{\fboxsep}{10pt}
+\begin{center}
+\fbox{$\displaystyle P = \frac{\text{Jumlah Skenario Berhasil}}{\text{Jumlah Semua Skenario}} \times 100\%$}
+\end{center}
+\vspace{6pt}
+\begin{center}
+\textbf{\theequation} Perhitungan \textit{Black Box}
+\end{center}
+}
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[width=0.75\textwidth]{figure/blackbox.jpg}}
+    \caption{Ilustrasi Konsep \textit{Black Box Testing}}
+    \label{fig:blackbox}
+    \vspace{2pt}
+    {\small\textit{Sumber: Diadaptasi dari \href{https://www.geeksforgeeks.org/software-testing/software-engineering-black-box-testing/}{GeeksforGeeks (2023)}}}
+\end{figure}
+
+
+
+
+
+\subsection{\textit{User Acceptance Testing} (UAT)}
+
+\textit{User Acceptance Testing} (UAT) merupakan tahap pengujian akhir yang dilakukan oleh pengguna akhir (\textit{end-user}) untuk memastikan bahwa sistem telah memenuhi kebutuhan operasional dan layak diimplementasikan dalam lingkungan nyata. Dalam penelitian ini, evaluasi UAT dikembangkan berdasarkan standar internasional ISO/IEC 25010:2011 guna menjamin kualitas perangkat lunak secara komprehensif. Aspek pengujian mencakup delapan karakteristik utama, yaitu: \textit{functional suitability} untuk mengukur kesesuaian fitur, \textit{performance efficiency} terkait kecepatan respons sistem PWA, \textit{compatibility} untuk pengujian antar perangkat, \textit{usability} guna mengevaluasi kemudahan antarmuka, \textit{reliability} untuk keandalan fitur \textit{offline}, \textit{security} terkait perlindungan data transaksi, \textit{maintainability} untuk kemudahan pemeliharaan kode, serta \textit{portability} untuk fleksibilitas instalasi pada berbagai platform.
+
+Penentuan responden dalam UAT ini menggunakan teknik \textit{purposive sampling}, di mana sampel dipilih secara sengaja berdasarkan kriteria tertentu yang memiliki kaitan langsung dengan operasional sistem. Teknik ini diterapkan untuk memastikan bahwa evaluasi dilakukan oleh individu yang memahami proses bisnis koperasi, sehingga masukan yang diberikan bersifat akurat dan relevan. Subjek yang dipilih mencakup kasir untuk menguji antarmuka transaksi, admin koperasi untuk mengevaluasi fitur laporan, serta pengelola gudang untuk menguji manajemen stok dan barang titipan.
+
+Untuk mengukur tingkat kepuasan dan penerimaan pengguna terhadap kedelapan aspek ISO 25010 tersebut secara kuantitatif, digunakan instrumen Skala Likert dengan lima tingkatan penilaian yang merepresentasikan rentang jawaban dari sangat tidak setuju hingga sangat setuju. Hasil dari instrumen ini akan memberikan data empiris mengenai sejauh mana sistem siap mendukung akuntabilitas finansial dan efisiensi kerja pengguna. Rumus perhitungan persentase hasil UAT ditunjukkan sebagai berikut \cite{Pribadi2024UAT}.
+
+{\refstepcounter{equation}\myequations{Perhitungan \textit{UAT}}
+\setlength{\fboxsep}{10pt}
+\begin{center}
+\fbox{$\displaystyle P = \frac{\text{Total Skor Aktual}}{\text{Total Skor Ideal}} \times 100\%$}
+\end{center}
+\vspace{6pt}
+\begin{center}
+\textbf{\theequation} Perhitungan \textit{UAT}
+\end{center}
+}
+
+Berikut adalah tabel instrumen penilaian skala Likert yang digunakan dalam pengujian UAT:
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+\setlength{\LTleft}{\fill}
+\setlength{\LTright}{\fill}
+
+\begin{longtable}{|c|m{0.40\textwidth}|c|}
+\caption{Tabel Skala Likert} \label{table:skala-likert} \\
+\hline
+\textbf{No} & \textbf{Keterangan Jawaban} & \textbf{Skor} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Keterangan Jawaban} & \textbf{Skor} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% --- ISI TABEL SKALA LIKERT ---
+1 & Sangat Setuju (SS) & 5 \\ \hline
+2 & Setuju (S) & 4 \\ \hline
+3 & Ragu-Ragu (R) / Netral & 3 \\ \hline
+4 & Tidak Setuju (TS) & 2 \\ \hline
+5 & Sangat Tidak Setuju (STS) & 1 \\ \hline
+
+\end{longtable}
+
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+
+Berdasarkan kriteria penilaian yang telah ditetapkan, setiap jawaban responden akan dikonversi ke dalam nilai angka untuk keperluan analisis kuantitatif. Penjelasan mengenai kategori jawaban pada kuesioner dikaitkan dengan aspek pengukuran sebagai berikut:
+
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item Sangat Setuju (SS): Menunjukkan bahwa responden sangat merasakan manfaat atau kesesuaian fitur produk secara maksimal, misalnya merasa produk memiliki daya tarik yang sangat tinggi atau memberikan efisiensi kerja yang sangat signifikan.
+    
+    \item Setuju (S): Menunjukkan bahwa responden merasa produk sudah cukup baik dalam memenuhi aspek-aspek penilaian, seperti kemudahan dalam memahami cara penggunaan produk (Kejelasan).
+    
+    \item Ragu-Ragu (R): Menunjukkan bahwa responden berada pada posisi netral, di mana aspek keandalan atau stimulasi produk dirasakan biasa saja atau belum memberikan dampak yang jelas.
+    
+    \item Tidak Setuju (TS): Menunjukkan bahwa responden merasa produk kurang memenuhi kriteria, seperti kurangnya aspek inovasi (Kebaruan) atau proses kerja yang belum didukung secara efisien oleh produk.
+    
+    \item Sangat Tidak Setuju (STS): Menunjukkan bahwa responden sama sekali tidak merasakan manfaat dari kriteria yang diuji, misalnya sistem dirasakan sangat sulit dipelajari atau tidak memiliki daya tarik sama sekali.
+
+Selain pengujian fungsionalitas teknis, pengukuran kualitas non-fungsional mutlak diperlukan guna memastikan sistem dapat diadopsi dengan baik. Metode \textit{User Acceptance Testing} (UAT) dipilih karena metode ini melibatkan partisipasi langsung dari \textit{end-user} atau pengguna asli di lapangan, yaitu admin, kasir, dan pengelola gudang. Pendekatan ini dinilai lebih krusial dibandingkan sekadar menggunakan \textit{Expert Judgement} (penilaian oleh ahli sistem informasi), mengingat aplikasi ini dirancang secara khusus untuk menggantikan rutinitas kerja manual staf koperasi. Sebuah sistem yang lolos uji teknis secara sempurna belum tentu berhasil diimplementasikan apabila antarmukanya membingungkan atau alur kerjanya tidak selaras dengan kebiasaan pengguna. Dengan memvalidasi tingkat penerimaan secara langsung kepada pengguna akhir menggunakan instrumen pengujian yang terstandardisasi oleh ISO/IEC 25010, hasil dari UAT dapat secara akurat merepresentasikan kelayakan operasional sistem di lingkungan nyata Koperasi SMAN 2 Bandar Lampung.
+
+
+\section{Penelitian Terdahulu (\textit{State of the Art})} \label{SOTA}
+Penelitian ini dikembangkan dengan merujuk pada lima literatur terdahulu yang memiliki relevansi pada bidang pengembangan sistem informasi. Tinjauan ini disusun untuk membandingkan pendekatan yang ada dengan penelitian yang akan dilakukan, khususnya mencakup empat aspek utama: kapabilitas infrastruktur (\textit{Progressive Web App}), metodologi (RAD), serta pengujian sistem (\textit{Black Box} dan UAT). \par
+
+A. Penyelesaian Masalah Infrastruktur Jaringan dengan PWA \\
+Pada domain arsitektur sistem, penelitian oleh I. D. Prayudha, dkk. \cite{Prayudha2024POS} telah membangun aplikasi \textit{Point of Sale} (POS) berbasis PWA untuk UMKM yang terbukti memudahkan transaksi secara responsif. Keberhasilan PWA dalam meningkatkan kecepatan akses dan performa di perangkat seluler juga dibuktikan oleh A. Muawwal \cite{Muawwal2024PWA} pada sistem \textit{e-commerce}. Namun, kedua penelitian tersebut belum menerapkan metode pengujian kelayakan standar internasional secara spesifik untuk lingkungan sekolah. Oleh karena itu, penelitian ini mengadopsi teknologi PWA tersebut untuk menyelesaikan masalah instabilitas jaringan internet di Koperasi SMAN 2 Bandar Lampung. \par
+
+B. Adaptabilitas Pengembangan Sistem melalui RAD \\
+Dalam aspek metodologi pengembangan, penelitian oleh N. R. Feta dan M. P. Camyla \cite{Feta2024Digilib} mengembangkan sistem perpustakaan digital menggunakan metode \textit{Waterfall}. Meskipun berhasil, metode \textit{Waterfall} tergolong kaku terhadap perubahan prosedur pengguna di tengah berjalannya proyek. Sebagai solusinya, penelitian oleh M. A. Sumarto \cite{Sumarto2023Flutter} dan A. Handini, dkk. \cite{Handini2025Kenyenyat} membuktikan bahwa penerapan \textit{Rapid Application Development} (RAD) mampu mempercepat penyelesaian sistem POS dan pemesanan secara fleksibel dan minim kesalahan (\textit{error}). Mengacu pada hal tersebut, penelitian ini menggunakan RAD agar staf koperasi (sebagai pengguna akhir) dapat memvalidasi \textit{prototype} antarmuka sejak tahap awal pengembangan. \par
+
+C. Pemenuhan Celah (\textit{Gap}) melalui Pengujian Terintegrasi (\textit{Black Box} dan UAT) \\
+Berdasarkan kelima literatur terdahulu di atas, terlihat adanya celah (\textit{research gap}) yang nyata pada aspek jaminan mutu perangkat lunak. Mayoritas penelitian tersebut berfokus pada keberhasilan membangun fitur menggunakan PWA atau RAD, namun tidak mendeskripsikan evaluasi akhir yang mengukur tingkat penerimaan operasional secara baku. Penelitian ini mengisi celah tersebut dengan mengintegrasikan dua lapis pengujian. Pertama, pengujian fungsionalitas teknis menggunakan \textit{Black Box Testing} untuk memastikan transaksi bebas galat. Kedua, pengujian kelayakan non-fungsional menggunakan \textit{User Acceptance Testing} (UAT) berdasarkan standar mutu ISO/IEC 25010 yang diujikan langsung kepada admin, kasir, dan pengelola gudang. \par
+
+
+\subsection{Celah Penelitian (\textit{Research Gap})} \label{ResearchGap}
+Berdasarkan analisis terhadap berbagai penelitian terdahulu yang telah dipaparkan pada sub-bab \ref{SOTA}, terdapat celah penelitian yang nyata dalam digitalisasi koperasi sekolah. Sebagian besar penelitian terdahulu berfokus pada keandalan jaringan melalui PWA namun mengabaikan fitur pelaporan yang komprehensif, atau menggunakan metode RAD tetapi tidak menguji aspek non-fungsional sistem secara mendalam. \par
+
+Penelitian ini hadir untuk mengisi celah tersebut dengan mengintegrasikan arsitektur PWA yang mendukung transaksi luring (\textit{offline}), metodologi RAD yang adaptif, serta pengujian kualitas menggunakan standar ISO/IEC 25010 melalui \textit{User Acceptance Testing} (UAT). Sebagai ringkasan dan visualisasi perbandingan antara penelitian terdahulu dengan penelitian yang dilakukan, dapat dilihat pada Tabel 2.5 berikut. \par
+
+
+
+% LETAKKAN KODE TABEL 2.1 ANDA DI SINI
+% Contoh kerangka tabel:
+
+
+
+% Menjaga tabel tetap sejajar dengan margin template dokumen
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\tabcolsep}{4pt}
+
+
+% Menjaga tabel tetap sejajar dengan margin template dokumen
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\tabcolsep}{4pt}
+
+
+% Menjaga tabel tetap sejajar dengan margin template dokumen
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\tabcolsep}{4pt}
+
+
+
+% Menjaga tabel tetap sejajar dengan margin template dokumen
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\tabcolsep}{4pt}
+
+
+% Menjaga tabel tetap sejajar dengan margin template dokumen
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\setlength{\tabcolsep}{4pt}
+
+
+
+% Pastikan di preambule (bagian atas dokumen) sudah ada paket ini:
+% \usepackage{longtable}
+% \usepackage{array} % Untuk pengaturan kolom yang lebih rapi
+
+% --- MULAI KODE TABEL ---
+
+% Mengatur jarak sebelum tabel menjadi 0 atau minimal agar muat di sisa halaman
+\setlength\LTpre{5pt} 
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|p{0.05\textwidth}|p{0.2\textwidth}|p{0.2\textwidth}|p{0.16\textwidth}|p{0.25\textwidth}|}
+    
+    \caption{Literasi Penelitian Terdahulu} \label{table:2.literasi} \\
+    \hline
+    \textbf{No.} & \textbf{Judul} & \textbf{Masalah} & \textbf{Metode} & \textbf{Hasil} \\
+    \hline
+    \endfirsthead % Selesai header halaman pertama
+
+
+    \hline
+    \textbf{No.} & \textbf{Judul} & \textbf{Masalah} & \textbf{Metode} & \textbf{Hasil} \\
+    \hline
+    \endhead % Selesai header halaman selanjutnya
+
+    \hline 
+
+    \hline
+    \endfoot % Footer di setiap halaman (kecuali halaman terakhir)
+
+    \hline
+    \endlastfoot % Footer khusus halaman terakhir
+
+% --- ISI DATA ---
+    1. & I. D. Prayudha, dkk. \cite{Prayudha2024POS} & Pencatatan transaksi manual, rekapitulasi data sulit, dan kebutuhan akses \textit{multi-device} & \textit{Extreme Programming} (XP) & Aplikasi POS berbasis PWA berhasil memudahkan transaksi dan pengelolaan data secara responsif \\ 
+    \hline
+    2. & N. R. Feta \& M. P. Camyla \cite{Feta2024Digilib} & Pengelolaan data peminjaman buku masih manual dan risiko kehilangan arsip data & \textit{Waterfall} (SDLC) & Sistem perpustakaan digital berbasis PHP \textit{Native} yang mempercepat proses sirkulasi dan pelaporan data \\ 
+    \hline
+    3. & M. A. Sumarto \cite{Sumarto2023Flutter} & Kesulitan dalam manajemen stok barang dan kebutuhan sistem kasir yang fleksibel (mobile) & \textit{Rapid Application Development} (RAD) & Aplikasi POS berbasis \textit{mobile} (Flutter) yang efisien dalam mempercepat transaksi dan monitoring stok \\ 
+    \hline
+    4. & A. Muawwal \cite{Muawwal2024PWA} & Website konvensional sering mengalami kendala performa (\textit{loading} lama) dan kurang optimal di perangkat \textit{mobile} & \textit{Experimental Implemen-tation} (PWA) & Penerapan PWA terbukti meningkatkan kecepatan \textit{loading} dan aksesibilitas \textit{website} pada perangkat \textit{mobile} \\ 
+    \hline
+    5. & A. Handini, dkk. \cite{Handini2025Kenyenyat} & Sering terjadi kesalahan pencatatan pesanan (\textit{human error}) dan antrian pelanggan yang tidak teratur & \textit{Rapid Application Development} (RAD) & Sistem informasi pemesanan berbasis \textit{web} yang meminimalisir kesalahan \textit{order} dan mempercepat pelayanan \\ 
+    \hline  
+
+\end{longtable}
+
+
+
+
+
+    
+\end{enumerate}
+
+
+
+
+
+
+

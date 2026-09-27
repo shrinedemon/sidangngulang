@@ -1,0 +1,30 @@
+\clearpage
+\phantomsection% 
+\addcontentsline{toc}{chapter}{RINGKASAN}
+\thispagestyle{fancy}
+
+\begin{center}
+	\large \bfseries \MakeUppercase{Ringkasan}\\
+	\normalsize \normalfont {\thetitle}\\
+	\normalsize \normalfont {\theauthor}\\
+	\bigskip
+	
+	\normalsize \normalfont \justifying
+	\normalsize \normalfont \justifying
+	Penelitian ini membahas rancang bangun sistem \textit{Point of Sales} (POS) untuk mengatasi inefisiensi operasional di Koperasi Siswa SMAN 2 Bandar Lampung. Sebelumnya, koperasi tersebut masih mengandalkan sistem pencatatan transaksi secara manual menggunakan buku fisik dan kalkulator. Metode konvensional ini memicu berbagai permasalahan, seperti tingginya tingkat kesalahan manusia (\textit{human error}) pada jam istirahat yang padat, lamanya waktu rekapitulasi harian yang bisa memakan waktu hingga satu jam, serta ketidaksesuaian antara stok fisik di rak dengan data yang tercatat. Selain itu, infrastruktur jaringan internet di area koperasi sering mengalami fluktuasi, sehingga menyulitkan penerapan sistem digital berbasis web standar yang bergantung penuh pada koneksi internet.\par
+
+	Untuk mengatasi kendala infrastruktur jaringan tersebut, sistem informasi kasir ini dikembangkan dengan mengimplementasikan teknologi \textit{Progressive Web App} (PWA). Pendekatan PWA dipilih karena memiliki kapabilitas \textit{offline-first}, yang memungkinkan aplikasi tetap berjalan stabil untuk memproses transaksi meskipun perangkat tiba-tiba kehilangan koneksi internet. Melalui pemanfaatan \textit{Service Worker} sebagai perantara jaringan dan \textit{IndexedDB} sebagai media penyimpanan lokal, data transaksi kasir tidak akan hilang saat mode luring. Ketika koneksi internet kembali tersedia dan stabil, sistem akan secara otomatis melakukan sinkronisasi data di latar belakang (\textit{background sync}) ke pangkalan data peladen pusat.
+
+	Dari segi arsitektur perangkat lunak, sisi \textit{back-end} sistem dibangun menggunakan bahasa pemrograman PHP \textit{Native} yang dikombinasikan dengan basis data MySQL. Pemilihan PHP \textit{Native} didasarkan pada kebutuhan eksekusi kode yang ringan dan cepat tanpa beban berlebih dari \textit{framework} besar, serta untuk memudahkan staf sekolah dalam melakukan pemeliharaan di masa mendatang. Pada sisi \textit{front-end}, antarmuka dibangun menggunakan Bootstrap 5 dan dilengkapi dengan fitur \textit{HTML5 QR Code Scanner} untuk memindai \textit{barcode} produk secara langsung melalui kamera perangkat guna mempercepat proses kasir. Di dalam sistem ini, hak akses pengguna dibagi ke dalam tiga peran utama, yaitu Admin yang memegang kendali laporan dan master data, Kasir yang bertugas di garda terdepan pelayanan transaksi, dan Pengelola Gudang yang berfokus pada manajemen inventaris.
+
+	Salah satu fitur krusial yang dikembangkan dalam sistem POS ini adalah penyelesaian masalah pencatatan barang konsinyasi (sistem titipan) yang melibatkan pihak guru maupun staf sekolah. Secara fungsional, sistem ini memisahkan secara logis antara aset murni milik koperasi dengan aset barang titipan dari pihak ketiga di dalam pangkalan datanya. Ketika barang konsinyasi berhasil terjual melalui modul kasir, sistem secara otomatis mengakumulasikan nominal harga pokok penjualan tersebut sebagai kewajiban pembayaran atau utang koperasi kepada entitas pemilik barang. Otomatisasi fitur ini sangat menyederhanakan proses rekonsiliasi keuangan, mencegah selisih perhitungan, dan menjamin transparansi pembagian hasil dengan para mitra penitip.
+
+	Proses perancangan dan pembuatan perangkat lunak dalam penelitian ini menggunakan metodologi pengembangan \textit{Rapid Application Development} (RAD). Metode RAD dipilih karena sifatnya yang iteratif dan berpusat pada pengguna (\textit{user-centric}), sehingga memungkinkan pengembang untuk mengakomodasi perubahan dan umpan balik secara cepat. Tahapan pengembangannya diawali dengan identifikasi masalah dan perancangan cepat, dilanjutkan dengan siklus pembuatan purwarupa (\textit{prototype cycles}) yang melibatkan staf tata usaha secara langsung, hingga tahap pengujian dan implementasi akhir. Melalui pendekatan RAD, desain antarmuka mulai dari \textit{low-fidelity} hingga \textit{high-fidelity} terus disempurnakan berdasarkan evaluasi dari pihak koperasi, sehingga meminimalisir risiko penolakan sistem saat dioperasikan secara penuh.
+
+	Pada tahap akhir, kelayakan dan kualitas sistem divalidasi melalui dua metode pengujian utama guna memastikan performa operasional. Pertama, \textit{Black Box Testing} diterapkan untuk menguji fungsionalitas teknis fitur-fitur sistem, di mana hasilnya menunjukkan bahwa seluruh skenario pengujian (seperti kalkulasi transaksi, sinkronisasi \textit{offline}, dan pembaruan stok) berjalan dengan baik tanpa adanya galat. Kedua, \textit{User Acceptance Testing} (UAT) dilakukan langsung kepada admin, kasir, dan penjaga gudang dengan merujuk pada standar mutu perangkat lunak ISO/IEC 25010. Hasil dari penelitian ini menyimpulkan bahwa sistem kasir berbasis PWA sangat layak dan diterima oleh pengguna, terbukti efektif dalam mempercepat transaksi saat jam istirahat, kebal terhadap gangguan internet, dan menjamin akurasi pelaporan keuangan Koperasi SMAN 2 Bandar Lampung.
+	
+
+	\vfill
+	
+\end{center}
+\clearpage
