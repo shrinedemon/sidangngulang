@@ -12,8 +12,8 @@
       "env": {}
     },
     {
-      "name": "biber",
-      "command": "C:\\Users\\hirog\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\biber.exe",
+      "name": "bibtex",
+      "command": "C:\\Users\\hirog\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\bibtex.exe",
       "args": [
         "%DOCFILE%"
       ],
@@ -22,10 +22,10 @@
   ],
   "latex-workshop.latex.recipes": [
     {
-      "name": "pdflatex ➞ biber ➞ pdflatex × 2",
+      "name": "pdflatex ➞ bibtex ➞ pdflatex × 2",
       "tools": [
         "pdflatex",
-        "biber",
+        "bibtex",
         "pdflatex",
         "pdflatex"
       ]
