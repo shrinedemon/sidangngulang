@@ -596,11 +596,6 @@ Implementasi fitur pengamanan dan pencatatan aktivitas masuk pada sistem ini dir
 Halaman \textit{log login} merupakan modul pengawasan (\textit{audit trail}) yang dirancang khusus untuk peran \textit{admin} guna memantau riwayat aktivitas autentikasi pengguna pada sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung. Antarmuka halaman ini menampilkan rekapitulasi data rekam jejak \textit{login} dan \textit{logout} pengguna secara terstruktur, memuat informasi entitas pengguna, peran (\textit{level}), waktu masuk, waktu keluar, durasi sesi aktif, alamat IP (\textit{IP address}), status autentikasi (\textit{success} atau \textit{failed}), serta keterangan tambahan.
 
 Untuk memudahkan pemantauan aktivitas sistem, halaman ini dilengkapi dengan fitur penyaringan (\textit{filtering}) data berdasarkan rentang tanggal, nama pengguna, dan status autentikasi. Selain itu, pada bagian bawah tabel disajikan \textit{widget} statistik yang menampilkan jumlah kumulatif transaksi masuk yang berhasil (\textit{login success}), upaya masuk yang gagal (\textit{login failed}), sesi yang telah diakhiri (\textit{logout}), serta pengguna yang sedang aktif (\textit{still active}). Halaman ini juga mendukung pengunduhan rekapitulasi data ke dalam format CSV (\textit{Export CSV}) serta fitur penyegaran otomatis (\textit{auto-refresh}) setiap 30 detik untuk menjamin validitas pemantauan data secara \textit{real-time}. Implementasi antarmuka halaman \textit{log login} pengguna dapat dilihat pada Kode 4.1 berikut.
-
-\subsection{Pengujian Black Box}        
-
-\subsection{Pengujian UAT}
-
 \begin{lstlisting}[language=PHP, caption={Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login}]
 // Mengambil parameter filter dari permintaan GET
 $filter_tanggal = $_GET['tanggal'] ?? '';
@@ -679,42 +674,86 @@ if (isset($_GET['export']) && $_GET['export'] == 'csv') {
 % \end{figure}
 
 \section{Hasil Pengujian} \label{IV.Hasil_Uji}
-Berikan hasil pengujian berdasarkan rancangan \& skenario yang sudah direncanakan sebelumnya pada Subbab \ref{III.Rancang_Uji}. \par
+Tahap pengujian sistem dilaksanakan guna memastikan bahwa seluruh fungsionalitas dan fitur yang telah diimplementasikan pada sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) di Koperasi SMAN 2 Bandar Lampung dapat beroperasi sesuai dengan spesifikasi kebutuhan yang telah ditetapkan. Proses pengujian ini menerapkan dua metode utama, yakni \textit{Black Box Testing} dan \textit{User Acceptance Testing} (UAT). Pengujian \textit{Black Box} difokuskan untuk memvalidasi kebutuhan fungsional sistem dengan mengevaluasi keselarasan keluaran sistem terhadap masukan yang diberikan, tanpa menginspeksi alur proses internal program. Sementara itu, UAT difokuskan untuk menguji pemenuhan kebutuhan non-fungsional guna mengukur tingkat penerimaan pengguna (admin, kasir, dan pengelola gudang) terhadap sistem yang telah dibangun. Hasil dari kedua metode pengujian ini kemudian digunakan sebagai bahan evaluasi komprehensif untuk menilai kelayakan sistem sebelum diimplementasikan secara penuh dalam kegiatan operasional koperasi. \par
 
-\begin{longtable}{|c|c|c|c|c|c|c|c|c|}
-	\caption{Data \textit{dummy} Pengujian}
-	\label{table:4.dummy}\\
-	\hline
-	\multirow{2}{*}{\textbf{Subjek}} & \multicolumn{7}{|c|}{\textbf{Hasil Prediksi (BPM)}} & \multirow{2}{*}{\textbf{GT}} \\ \cline{2-8}
-	& \textbf{F} & \textbf{NA} & \textbf{NO} & \textbf{RC} & \textbf{LC} & \textbf{M} & \textbf{C} & \\ 
-	\hline
-	\endfirsthead
-	\hline
-	\multirow{2}{*}{\textbf{Subjek}} & \multicolumn{7}{|c|}{\textbf{Hasil Prediksi (BPM)}} & \multirow{2}{*}{\textbf{GT}} \\ \cline{2-8}
-	& \textbf{F} & \textbf{NA} & \textbf{NO} & \textbf{RC} & \textbf{LC} & \textbf{M} & \textbf{C} & \\ 
-	\hline
-	\endhead
-	\hline
-	\endfoot
-	\hline
-	\endlastfoot
-	1 & 68 & 69 & 68 & 70 & 68 & 71 & 69 & 68 \\ 
-	\hline
-	2 & 69 & 69 & 68 & 70 & 68 & 71 & 69 & 69 \\
-	\hline
-	3 & 70 & 70 & 69 & 71 & 68 & 73 & 69 & 70\\
-	\hline
-	4 & 71 & 70 & 70 & 72 & 69 & 73 & 70 & 71 \\
-	\hline
-	5 & 72 & 72 & 70 & 72 & 70 & 74 & 70 & 72 \\
+\subsection{Pengujian Black Box}
+Pengujian \textit{Black Box Testing} dilakukan menggunakan teknik \textit{Use Case Testing} dengan melibatkan pengguna sistem secara langsung, yaitu admin, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung. Pengujian dilaksanakan dengan cara pengguna menjalankan setiap skenario uji yang telah dirancang sesuai dengan alur penggunaan sistem sehari-hari, mulai dari proses \textit{login}, pencatatan transaksi, manajemen barang dan stok, fungsi \textit{offline} PWA, hingga pembuatan laporan. Setiap skenario dijalankan satu per satu dan hasilnya dicatat untuk dibandingkan dengan hasil yang diharapkan. Pengujian ini mencakup 13 skenario uji fungsional utama yang telah didefinisikan sebelumnya pada Tabel 3.5. Hasil pengujian \textit{Black Box Testing} selengkapnya dapat dilihat pada Tabel \ref{table:hasil_blackbox} di bawah ini.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|c|m{0.15\textwidth}|m{0.23\textwidth}|m{0.23\textwidth}|c|}
+\caption{Hasil Pengujian \textit{Black Box Testing}} \label{table:hasil_blackbox} \\
+\hline
+\textbf{Kode} & \textbf{Skenario Pengujian} & \textbf{Hasil yang Diharapkan} & \textbf{Hasil Aktual} & \textbf{Status} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Kode} & \textbf{Skenario Pengujian} & \textbf{Hasil yang Diharapkan} & \textbf{Hasil Aktual} & \textbf{Status} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+F01 & Login Sistem & Sistem memverifikasi kredensial dan mengarahkan pengguna ke \textit{dashboard} sesuai dengan hak akses (admin/kasir/gudang). & Sistem berhasil memverifikasi kredensial dan mengarahkan pengguna ke halaman \textit{dashboard} yang sesuai. & Valid \\ \hline
+
+F02 & Manajemen Pengguna & Data pengguna baru tersimpan di basis data dan akun dapat digunakan untuk \textit{login}. & Data pengguna berhasil tersimpan dan akun dapat digunakan untuk masuk ke sistem. & Valid \\ \hline
+
+F03 & Manajemen Barang & Data barang berhasil tersimpan dan tampil pada tabel daftar master barang. & Data barang baru tersimpan ke dalam basis data dan langsung tampil pada daftar barang. & Valid \\ \hline
+
+F04 & Transaksi Penjualan & Transaksi penjualan berhasil dicatat dan faktur/struk dibuat oleh sistem. & Transaksi berhasil disimpan dan struk penjualan ditampilkan untuk dicetak. & Valid \\ \hline
+
+F05 & Kalkulasi Otomatis & Sistem secara presisi menghitung total belanja dan menampilkan nominal kembalian secara otomatis tanpa galat (\textit{error}). & Sistem menghitung total belanja dan kembalian secara akurat tanpa adanya \textit{error}. & Valid \\ \hline
+
+F06 & \textit{Scan} Barcode/QR & Barang yang dipindai langsung masuk ke dalam daftar keranjang belanja secara otomatis. & Pemindaian berhasil dan barang otomatis ditambahkan ke keranjang belanja. & Valid \\ \hline
+
+F07 & Manajemen Stok & Sistem secara otomatis memotong jumlah stok barang sesuai dengan kuantitas yang terjual. & Stok barang otomatis berkurang sesuai dengan jumlah yang dibeli saat transaksi berhasil. & Valid \\ \hline
+
+F08 & Pencatatan \textit{Restock} & Riwayat barang masuk tercatat di sistem dan kuantitas stok bertambah secara otomatis. & Riwayat stok masuk berhasil dicatat dan total kuantitas stok langsung bertambah. & Valid \\ \hline
+
+F09 & Laporan Penjualan & Sistem menyajikan rekapitulasi data penjualan secara akurat sesuai dengan rentang waktu yang dipilih. & Data laporan penjualan ditampilkan secara akurat sesuai filter rentang waktu. & Valid \\ \hline
+
+F10 & Laporan Keuangan & Sistem menyajikan rekapitulasi total pemasukan (dari penjualan) dan pengeluaran operasional secara akurat. & Laporan keuangan berhasil menampilkan ringkasan pemasukan dan pengeluaran secara akurat. & Valid \\ \hline
+
+F11 & Pencarian Data & Sistem secara cepat menyaring dan menampilkan hanya data barang atau transaksi yang relevan dengan kata kunci tersebut. & Sistem berhasil memfilter data yang relevan sesuai dengan kata kunci yang diketik. & Valid \\ \hline
+
+F12 & Mode \textit{Offline} (PWA) & Transaksi berhasil dilakukan saat \textit{offline} (tersimpan di IndexedDB), lalu otomatis terkirim (\textit{sync}) ke \textit{server} saat \textit{online}. & Transaksi diproses lancar saat luring dan otomatis tersinkronisasi ketika koneksi terhubung kembali. & Valid \\ \hline
+
+F13 & \textit{Dashboard} Informasi & Sistem menampilkan \textit{widget} ringkasan data secara \textit{real-time}, seperti total pendapatan penjualan dan indikator sisa stok barang. & \textit{Widget dashboard} berhasil memuat data ringkasan secara \textit{real-time}. & Valid \\ \hline
+
 \end{longtable}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=0.95\textwidth]{figure/zeta.png}
-	\caption{Contoh Graf Pengujian}
-	\label{fig:4.graf}
-\end{figure}
+Berdasarkan hasil pengujian \textit{Black Box Testing} menggunakan teknik \textit{Use Case Testing} yang dilakukan langsung oleh pengguna sistem terhadap 13 skenario uji, seluruh skenario menghasilkan status Valid dengan keluaran aktual yang sesuai dengan hasil yang diharapkan. Tingkat efektivitas pengujian dapat dihitung menggunakan Rumus \ref{eq:efektivitas_blackbox} berikut.
+
+\vspace{6pt}
+{\refstepcounter{equation}\myequations{Efektivitas \textit{Black Box}}
+\setlength{\fboxsep}{10pt}
+\begin{center}
+\fbox{$\displaystyle \text{Nilai Efektivitas} = \frac{\sum \text{Pengujian Sesuai}}{\sum \text{Jumlah Skenario Pengujian}} \times 100\%$}
+\end{center}
+\vspace{6pt}
+\begin{center}
+\textbf{\theequation} Efektivitas \textit{Black Box} \label{eq:efektivitas_blackbox}
+\end{center}
+}
+\vspace{6pt}
+
+Berdasarkan Rumus \ref{eq:efektivitas_blackbox}, nilai efektivitas pengujian \textit{Black Box Testing} pada sistem ini dapat dihitung sebagai berikut:
+
+\vspace{6pt}
+\begin{center}
+\fbox{$\displaystyle \text{Nilai Efektivitas} = \frac{13}{13} \times 100\% = 100\%$}
+\end{center}
+\vspace{6pt}
+
+Hasil perhitungan menunjukkan nilai efektivitas sebesar 100\%, yang berarti seluruh skenario pengujian menghasilkan keluaran yang sesuai dengan hasil yang diharapkan. Hal ini menunjukkan bahwa sistem informasi \textit{Point of Sales} (POS) berbasis PWA Koperasi SMAN 2 Bandar Lampung telah memenuhi seluruh kebutuhan fungsional yang telah ditetapkan dan dapat dioperasikan dengan baik oleh pengguna.
+
+\subsection{Pengujian UAT}
 
 \section{Analisis Hasil Penelitian} \label{IV.Analisis}
 Berikan analisis hasil penelitian \& pengujian, berupa data yang didapatkan dari penelitian \& pengujian Tugas Akhir yang sudah anda kerjakan. Gunakan gambar dan tabel sebagai alat bantu menjelaskan analisis hasil. Data luaran penelitian yang dapat dianalisis berupa: \par
