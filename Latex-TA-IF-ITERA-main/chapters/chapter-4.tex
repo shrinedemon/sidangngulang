@@ -1,4 +1,4 @@
-﻿\newpage
+\newpage
 \chapter{HASIL DAN PEMBAHASAN} \label{Bab IV}
 
 
@@ -658,62 +658,224 @@ if (isset($_GET['export']) && $_GET['export'] == 'csv') {
 \vspace{1em}
 \noindent \textbf{Halaman Dashboard Admin}
 
-[Tambahkan penjelasan untuk Halaman Dashboard Admin di sini]
+Halaman \textit{Dashboard Admin} merupakan antarmuka utama (\textit{main interface}) yang dirancang khusus untuk memfasilitasi peran administrator dalam melakukan pemantauan menyeluruh terhadap performa operasional Koperasi SMAN 2 Bandar Lampung. Antarmuka ini dirancang secara dinamis menggunakan pendekatan analitik untuk menyajikan metrik-metrik bisnis esensial secara \textit{real-time}. Halaman dasbor ini memuat empat kartu statistik (\textit{stat cards}) utama, yaitu Penjualan Hari Ini, Penjualan Bulan Ini, Nilai Inventory (Investasi), dan Peringatan Stok. 
+
+Selain kartu statistik, halaman ini juga dilengkapi dengan panel visualisasi grafik \textit{Trend Penjualan} selama 7 hari terakhir, panel analisis Metode Pembayaran dan Produk Terlaris hari ini, rekapitulasi riwayat Transaksi Terbaru, hingga tautan cepat (\textit{Quick Actions}) menuju modul-modul krusial operasional. Dari sisi sistem, arsitektur halaman ini didukung oleh barisan kueri kompleks menggunakan modul \textit{PHP Data Objects} (PDO) yang bertugas mengekstraksi dan mengakumulasikan volume data yang besar dari pangkalan data—seperti agregasi nominal penjualan dan penghitungan ketersediaan stok—ke dalam satu tayangan visual yang terpusat.
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/dashboard_admin_implementasi.jpeg}}
     \caption{Halaman Dashboard Admin}
     \label{fig:halaman_dashboard_admin}
 \end{figure}
 
+Implementasi kueri pengambilan data analitik pada \textit{dashboard admin} tersebut dapat dilihat pada Kode 4.2 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Agregasi Data Penjualan dan Stok pada Dashboard Admin}]
+// Menghitung total penjualan dan transaksi hari ini
+$stmt = $db->prepare("
+    SELECT 
+        COUNT(*) as total_transaksi,
+        COALESCE(SUM(total_harga), 0) as total_penjualan,
+        COALESCE(SUM(total_bayar), 0) as total_bayar
+    FROM penjualan 
+    WHERE DATE(tanggal_penjualan) = ?
+");
+$stmt->execute([$today]);
+$today_sales = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Menghitung ketersediaan stok barang (Peringatan Stok)
+$stmt = $db->query("SELECT COUNT(*) as total FROM barang WHERE stok < 10 AND stok > 0");
+$low_stock = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+
+$stmt = $db->query("SELECT COUNT(*) as total FROM barang WHERE stok = 0");
+$out_of_stock = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+
+// Menghitung total nilai inventaris barang (Nilai Inventory)
+$stmt = $db->query("SELECT SUM(stok * harga_pokok) as total FROM barang");
+$inventory_value = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+\end{lstlisting}
+
 \vspace{1em}
 \noindent \textbf{Halaman Penjualan - Mode Kasir}
 
-[Tambahkan penjelasan untuk Halaman Penjualan - Mode Kasir di sini]
+Halaman \textit{Penjualan - Mode Kasir} merupakan antarmuka interaktif yang dirancang secara khusus untuk mengakselerasi proses transaksi pembayaran dan pencatatan barang di Koperasi SMAN 2 Bandar Lampung. Halaman ini didesain agar sangat adaptif (\textit{mobile-optimized}), sehingga kasir dapat mengoperasikannya menggunakan perangkat seluler maupun tablet secara praktis. Fitur utama dari halaman ini meliputi pemindai kode batang (\textit{barcode scanner}) yang terintegrasi secara langsung menggunakan kamera perangkat melalui pustaka \texttt{html5-qrcode}, panel indikator status jaringan (\textit{Offline Mode}) untuk menjamin keandalan transaksi di area dengan sinyal lemah, serta sistem keranjang belanja otomatis.
+
+Dari perspektif implementasi sistem, halaman ini memvalidasi otoritas akses pengguna secara ketat pada baris awal program guna memastikan hanya entitas dengan tingkat akses (\textit{level}) kasir yang diizinkan untuk mengoperasikan modul ini. Sistem kemudian mengambil data inventaris aktif dan metode pembayaran dari pangkalan data sebagai referensi saat transaksi berlangsung.
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/modekasirimplementasi.png}}
     \caption{Halaman Penjualan - Mode Kasir}
     \label{fig:halaman_penjualan_mode_kasir}
 \end{figure}
 
+Logika inisialisasi awal dan validasi akses halaman kasir ini dapat ditinjau pada Kode 4.3 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Validasi Akses dan Inisialisasi Data pada Halaman Kasir}]
+// Validasi tingkat akses (Level) pengguna
+$auth = new Auth();
+if (!$auth->checkPermission(LEVEL_KASIR)) {
+    Functions::redirect(BASE_URL . 'index.php', 'Anda tidak memiliki akses ke halaman kasir!', 'error');
+    exit();
+}
+
+// Inisialisasi koneksi basis data
+$database = new Database();
+$conn = $database->getConnection();
+
+// Mengambil data metode bayar aktif
+$metode_bayar_result = $conn->query("SELECT id_metode, nama_metode, kode_metode FROM metode_bayar WHERE is_aktif = 1 ORDER BY id_metode");
+
+// Mengambil data barang yang tersedia (stok > 0)
+$barang_result = $conn->query("SELECT id_barang, kode_barang, nama_barang, harga_jual, stok, is_titipan FROM barang WHERE stok > 0 ORDER BY nama_barang");
+
+// Memuat modul barcode scanner
+require_once __DIR__ . '/../barcode/hpbarcode.php';
+$barcodeScanner = new HPBarcodeScanner();
+\end{lstlisting}
+
 \vspace{1em}
 \noindent \textbf{Halaman Penjualan - Riwayat Penjualan}
 
-[Tambahkan penjelasan untuk Halaman Penjualan - Riwayat Penjualan di sini]
+Halaman \textit{Penjualan - Riwayat Penjualan} dalam panel administrator difungsikan sebagai pusat pengawasan dan kendali terhadap seluruh transaksi harian. Berbeda dengan hak akses kasir yang berfokus pada pencatatan, peran administrator di halaman ini memiliki kewenangan penuh untuk mengelola anomali transaksi, salah satunya melalui fitur pembatalan atau \textit{void}. Antarmuka ini menampilkan tabel riwayat transaksi secara lengkap, mencakup rincian nomor nota, identitas kasir, waktu transaksi, hingga nominal pembayaran.
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/penjualanriwayatpenjualanimplementasi.png}}
     \caption{Halaman Penjualan - Riwayat Penjualan}
     \label{fig:halaman_penjualan_riwayat_penjualan}
 \end{figure}
 
+Dari segi implementasi program, fitur \textit{void} memerlukan penanganan data yang sangat hati-hati untuk mencegah selisih stok. Saat administrator menekan tombol batal, sistem akan menjalankan fungsi \textit{rollback} menggunakan PDO \textit{Transaction}. Kueri secara spesifik akan mencari detail barang dari nota tersebut dan melakukan penambahan stok kembali (\textit{restore}) sejumlah kuantitas yang sebelumnya terjual, sehingga integritas data inventaris tetap terjamin tanpa perlu campur tangan manual. Blok kode penanganan fitur krusial ini dapat dilihat pada Kode 4.5 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Hak Akses Void dan Pemulihan Stok oleh Administrator}]
+// Pengecekan Otoritas Administrator untuk Aksi Void
+if (isset($_GET['void'])) {
+    if ($_SESSION['level'] != 'admin') {
+        echo '<script>alert("Akses ditolak! Hanya admin yang membatalkan."); window.location.href="history.php";</script>';
+        exit();
+    }
+    
+    $id_penjualan = (int)$_GET['void'];
+    try {
+        $db->beginTransaction();
+        
+        // 1. Ekstraksi detail transaksi untuk proses restore
+        $stmt = $db->prepare("SELECT d.id_barang, d.qty FROM detail_penjualan d WHERE d.id_penjualan = ?");
+        $stmt->execute([$id_penjualan]);
+        $details = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        
+        // 2. Pemulihan kuantitas stok barang ke pangkalan data
+        foreach ($details as $item) {
+            $stmt = $db->prepare("UPDATE barang SET stok = stok + ? WHERE id_barang = ?");
+            $stmt->execute([$item['qty'], $item['id_barang']]);
+        }
+\end{lstlisting}
+
 \vspace{1em}
 \noindent \textbf{Halaman Barang - Daftar Barang}
 
-[Tambahkan penjelasan untuk Halaman Barang - Daftar Barang di sini]
+Halaman Manajemen Daftar Barang dirancang untuk memberikan informasi yang interaktif, informatif, dan memudahkan pengelolaan stok. Di bagian atas halaman, terdapat kartu statistik yang memberikan ringkasan status stok secara \textit{real-time}, seperti total barang, stok aman, stok menipis (kurang dari 10), dan stok habis dengan indikator warna. Terdapat pula fitur pencarian cerdas (\textit{Live Search Autocomplete}) menggunakan \textit{Ajax}, di mana sistem akan menampilkan saran opsi saat pengguna mengetik tanpa memuat ulang halaman.
+
+Data barang disajikan menggunakan format tabel dinamis yang menampilkan detail seperti kode barang, nama, harga pokok, harga jual, sisa stok, dan jenis barang. Tabel ini juga dilengkapi fitur \textit{sorting} dan \textit{pagination}. Pada kolom aksi, administrator atau pengguna dengan hak akses gudang dapat melakukan perubahan (edit), pembaruan stok, maupun penghapusan data.
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/daftarbarangimplementasi.png}}
     \caption{Halaman Barang - Daftar Barang}
     \label{fig:halaman_barang_daftar_barang}
 \end{figure}
 
+Dari segi implementasi program, keamanan halaman ini diutamakan dengan pembuatan sesi dan \textit{Token CSRF (Cross-Site Request Forgery)} pada setiap form, serta pengecekan tingkat otorisasi. Proses pengolahan data menggunakan penggabungan tabel (\textit{LEFT JOIN}) antara tabel \texttt{barang} dan \texttt{pemilik\_barang\_titipan} secara dinamis (\textit{Prepared Statement}). Pengolahan fitur \textit{Live Search} dilakukan pada \textit{endpoint} tertentu yang merespons dalam bentuk data \texttt{JSON}. Selain itu, ketika pengguna menghapus data, sistem secara otomatis akan memanggil fungsi \texttt{logActivityManual()} untuk merekam aktivitas (seperti IP Address dan detail barang yang dihapus) sebagai riwayat audit (\textit{audit log}). Blok kode bagian pencarian dan penampilan data dapat dilihat pada Kode berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Pencarian dan Pengambilan Data Barang}]
+// Pencarian data barang dengan Ajax Endpoint
+if (isset($_GET['ajax']) && $_GET['ajax'] === 'autocomplete') {
+    $term = $_GET['term'] ?? '';
+    if (strlen($term) < 2) {
+        echo json_encode([]);
+        exit();
+    }
+    
+    // Query pencarian dengan LIKE
+    $search_term = "%$term%";
+    $query = "SELECT b.nama_barang, b.kode_barang, p.nama_pemilik 
+              FROM barang b 
+              LEFT JOIN pemilik_barang_titipan p ON b.id_pemilik = p.id_pemilik 
+              WHERE b.nama_barang LIKE ? OR b.kode_barang LIKE ? OR p.nama_pemilik LIKE ?
+              LIMIT 10";
+              
+    $stmt = $db->prepare($query);
+    $stmt->execute([$search_term, $search_term, $search_term]);
+    // Hasil diekstrak dan di-encode menjadi JSON...
+}
+
+// Konfigurasi query utama dengan LEFT JOIN dan pencarian
+$where_sql = "";
+$query_params = [];
+$count_params = [];
+
+if (!empty($search)) {
+    $where_sql = "WHERE b.nama_barang LIKE ? OR b.kode_barang LIKE ? OR p.nama_pemilik LIKE ?";
+    $search_term = "%$search%";
+    $query_params = [$search_term, $search_term, $search_term];
+    $count_params = $query_params;
+}
+\end{lstlisting}
+
 \vspace{1em}
 \noindent \textbf{Halaman Barang - Tambah Barang}
 
-[Tambahkan penjelasan untuk Halaman Barang - Tambah Barang di sini]
+Halaman Tambah Barang merupakan antarmuka bagi administrator untuk mencatat entri barang baru ke dalam sistem inventaris. Pada halaman ini, formulir isian dirancang terstruktur dan dilengkapi dengan berbagai fitur otomatisasi. Salah satu fitur utamanya adalah kolom pengisian "Kode Barang" yang terintegrasi dengan pemindai \textit{barcode} (\textit{scanner}), memungkinkan pengguna untuk memindai kode produk fisik secara langsung atau menghasilkan kode baru (\textit{generate}) secara acak. Menariknya, sistem langsung memvisualisasikan kode tersebut ke dalam bentuk label \textit{barcode} yang bisa dicetak (\textit{print}). Selain itu, halaman ini dilengkapi perhitungan validasi secara asinkron berbasis JavaScript; misalnya, sistem akan menampilkan peringatan dan mengunci tombol simpan jika "Harga Jual" lebih rendah daripada "Harga Pokok", serta memunculkan kalkulasi margin profit secara dinamis. Terdapat pula opsi kotak centang (\textit{checkbox}) "Barang Titipan" yang secara responsif akan memunculkan menu tarik-turun (\textit{dropdown}) untuk memilih identitas "Pemilik Barang" apabila diaktifkan.
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/tambahbarangimplementasi.png}}
     \caption{Halaman Barang - Tambah Barang}
     \label{fig:halaman_barang_tambah_barang}
 \end{figure}
+
+Dari segi alur implementasi kode, proses penambahan data ke pangkalan data (\textit{database}) diawali dengan pemrosesan \textit{form request}. Sistem di sisi \textit{backend} (PHP) melakukan pengecekan berlapis terhadap semua inputan penting, khususnya untuk mencegah duplikasi "Kode Barang". Jika kode valid dan belum ada, operasi penyisipan data (\textit{INSERT}) ke tabel \texttt{barang} akan dieksekusi menggunakan \textit{Prepared Statement} melalui antarmuka PDO. Ketika data berhasil direkam, aplikasi memanggil fungsi bawaan \texttt{Database::logActivity()} untuk mencatat operasi penambahan (\textit{create}) ke dalam riwayat sistem sebagai mekanisme rekam jejak (\textit{audit trail}). Pemanfaatan perpustakaan eksternal seperti \texttt{JsBarcode} juga diimplementasikan untuk menerjemahkan teks kode secara \textit{real-time} ke bentuk vektor matriks \textit{barcode} visual di antarmuka pengguna. Blok kode utama untuk penyimpanan form tersebut dapat dilihat pada Kode berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Penyimpanan dan Validasi Tambah Barang}]
+// Proses validasi dan eksekusi simpan ke basis data
+if (empty($kode_barang) || empty($nama_barang)) {
+    $error = 'Kode dan nama barang harus diisi!';
+} elseif ($harga_jual <= $harga_pokok) {
+    $error = 'Harga jual harus lebih besar dari harga pokok!';
+} else {
+    try {
+        // Cek duplikasi kode barang
+        $stmt = $db->prepare("SELECT id_barang FROM barang WHERE kode_barang = ?");
+        $stmt->execute([$kode_barang]);
+        
+        if ($stmt->rowCount() > 0) {
+            $error = 'Kode barang sudah digunakan!';
+        } else {
+            // Prepared statement untuk keamanan SQL
+            $stmt = $db->prepare("
+                INSERT INTO barang (
+                    kode_barang, nama_barang, harga_pokok, harga_jual, stok, 
+                    is_titipan, id_pemilik
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            ");
+            
+            $result = $stmt->execute([
+                $kode_barang, $nama_barang, $harga_pokok, $harga_jual, $stok, $is_titipan, $id_pemilik
+            ]);
+            
+            if ($result) {
+                // Catat log aktivitas ke sistem
+                Database::logActivity($db, $_SESSION['user_id'], 'create', 'Menambahkan barang baru: ' . $nama_barang);
+                Functions::redirect(BASE_URL . 'modules/barang/index.php', 'Barang berhasil ditambahkan!', 'success');
+            }
+        }
+    } catch(PDOException $e) {
+        $error = 'Gagal menambah barang: ' . $e->getMessage();
+    }
+}
+\end{lstlisting}
 
 \vspace{1em}
 \noindent \textbf{Halaman Barang - Riwayat Stok}
@@ -989,26 +1151,79 @@ if (isset($_GET['export']) && $_GET['export'] == 'csv') {
 \vspace{1em}
 \noindent \textbf{Halaman Penjualan - Mode Kasir}
 
-[Tambahkan penjelasan untuk Halaman Penjualan - Mode Kasir di sini]
+Halaman \textit{Penjualan - Mode Kasir} merupakan antarmuka operasional utama bagi kasir untuk memproses transaksi pembelian pelanggan secara cepat dan efisien. Seperti yang ditunjukkan pada desain, halaman ini dirancang sangat responsif dan optimal untuk perangkat layar sentuh (\textit{mobile-optimized}), sehingga memungkinkan penggunaan pada perangkat tablet di titik penjualan. Fitur unggulan dari halaman ini adalah integrasi pemindai kode batang otomatis (\textit{barcode scanner}) yang memanfaatkan kamera perangkat melalui pustaka \texttt{html5-qrcode}, yang tersemat pada antarmuka, untuk mengidentifikasi produk tanpa input manual. Selain itu, terdapat indikator \textit{Offline Mode} di bagian navigasi atas yang berfungsi mendeteksi hilangnya koneksi internet, memastikan bahwa aplikasi PWA ini tetap dapat menyimpan transaksi ke dalam antrean (\textit{cache}) lokal sebelum disinkronkan kembali saat koneksi pulih.
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/modekasirimplementasi.png}}
     \caption{Halaman Penjualan - Mode Kasir}
     \label{fig:halaman_penjualan_mode_kasir_kasir}
 \end{figure}
 
+Dari sisi arsitektur kode dasar, sistem akan memvalidasi sesi akses khusus peran kasir dan memuat referensi inventaris yang stoknya tersedia, seperti pada Kode 4.3 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Validasi dan Referensi Data pada Halaman Kasir}]
+// Validasi tingkat akses (Level) pengguna khusus kasir
+$auth = new Auth();
+if (!$auth->checkPermission(LEVEL_KASIR)) {
+    Functions::redirect(BASE_URL . 'index.php', 'Akses ditolak!', 'error');
+    exit();
+}
+
+$database = new Database();
+$conn = $database->getConnection();
+
+// Mengambil referensi data metode bayar dan barang dengan stok tersedia
+$metode_bayar_result = $conn->query("SELECT id_metode, nama_metode FROM metode_bayar WHERE is_aktif = 1");
+$barang_result = $conn->query("SELECT id_barang, kode_barang, nama_barang, harga_jual, stok FROM barang WHERE stok > 0");
+
+// Inisialisasi pustaka pemindai barcode kamera
+require_once __DIR__ . '/../barcode/hpbarcode.php';
+$barcodeScanner = new HPBarcodeScanner();
+\end{lstlisting}
+
 \vspace{1em}
 \noindent \textbf{Halaman Penjualan - Riwayat Penjualan}
 
-[Tambahkan penjelasan untuk Halaman Penjualan - Riwayat Penjualan di sini]
+Halaman \textit{Penjualan - Riwayat Penjualan} merupakan modul pencatatan transaksi yang difungsikan untuk mendokumentasikan secara rinci setiap aktivitas penjualan yang telah diselesaikan. Halaman ini digunakan oleh kasir untuk meninjau ulang rekam jejak (\textit{history}) transaksi pelanggan, memfasilitasi pencarian nota berdasarkan rentang tanggal atau nama kasir, serta mencetak kembali struk pembayaran jika dibutuhkan. Selain sebagai sarana rekapitulasi, modul riwayat ini dilengkapi dengan fitur pembatalan transaksi (\textit{void}) yang otoritasnya dibatasi hanya untuk peran administrator. 
 
 \begin{figure}[htbp]
     \centering
-    % \fbox{\includegraphics[width=0.95\textwidth]{figure/nama_gambar.png}}
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/penjualanriwayatpenjualanimplementasi.png}}
     \caption{Halaman Penjualan - Riwayat Penjualan}
     \label{fig:halaman_penjualan_riwayat_penjualan_kasir}
 \end{figure}
+
+Secara teknis, setiap kali terjadi pembatalan transaksi melalui antarmuka ini, sistem akan mengeksekusi operasi pengembalian (\textit{rollback}) terstruktur menggunakan fitur \textit{database transaction} untuk menjamin integritas data inventaris. Kueri tersebut akan menarik detail barang dari nota terkait dan mengembalikan (\textit{restore}) jumlah stok barang ke dalam pangkalan data secara presisi sebelum mengubah status transaksi menjadi batal. Logika penanganan fitur pembatalan transaksi (\textit{void}) tersebut disajikan pada Kode 4.4 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang}]
+// Menangani aksi pembatalan transaksi (VOID) HANYA UNTUK ADMIN
+if (isset($_GET['void'])) {
+    if ($_SESSION['level'] != 'admin') {
+        echo '<script>alert("Akses ditolak!"); window.location.href="history.php";</script>';
+        exit();
+    }
+    
+    $id_penjualan = (int)$_GET['void'];
+    try {
+        $db->beginTransaction();
+        
+        // 1. Menarik detail transaksi untuk pemulihan stok
+        $stmt = $db->prepare("
+            SELECT d.id_barang, d.qty, b.nama_barang 
+            FROM detail_penjualan d 
+            JOIN barang b ON d.id_barang = b.id_barang
+            WHERE d.id_penjualan = ?
+        ");
+        $stmt->execute([$id_penjualan]);
+        $details = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        
+        // 2. Mengeksekusi pengembalian stok barang secara iteratif
+        foreach ($details as $item) {
+            $stmt = $db->prepare("UPDATE barang SET stok = stok + ? WHERE id_barang = ?");
+            $stmt->execute([$item['qty'], $item['id_barang']]);
+        }
+\end{lstlisting}
 
 \vspace{1em}
 \noindent \textbf{Halaman Laporan - Laporan Penjualan}
