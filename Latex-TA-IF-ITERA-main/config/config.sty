@@ -59,7 +59,7 @@
 % Times New Roman itu copyright dari Microsoft. Ini alternatifnya (RDB)
 
 % Judul bahasa Indonesia
-\usepackage[bahasa]{babel}
+\usepackage[indonesian]{babel}
 
 % Format tanggal
 \usepackage[style=ddmmyyyy,datesep=-]{datetime2}
@@ -91,7 +91,7 @@
   \clearfield{url}
 }
 
-\DeclareLanguageMapping{bahasa}{english}
+\DeclareLanguageMapping{indonesian}{english}
 
 % Package untuk link di daftar isi.
 %\usepackage{titlesec}       % Package Format judul
@@ -223,7 +223,7 @@
 \renewcommand{\cfttableader}{\dotfill}
 
 % Nama daftar isi, gambar, tabel, rumus dalam bahasa Indonesia
-\addto\captionsbahasa{%
+\addto\captionsindonesian{%
 	\renewcommand{\contentsname}{DAFTAR ISI}%
 	\renewcommand{\listfigurename}{DAFTAR GAMBAR}%
 	\renewcommand{\listtablename}{DAFTAR TABEL}%
@@ -368,7 +368,7 @@
 
 % Untuk mengganti nama bulan di babel bahasa
 % tapi belum jalan (RDB)
-\StartBabelCommands*{bahasa}{date}
+\StartBabelCommands*{indonesian}{date}
 \SetStringLoop{month#1name}{%
 	Januari,Februari,Maret,April,Mei,Juni,%
 	Juli,Agustus,September,Oktober,November,%

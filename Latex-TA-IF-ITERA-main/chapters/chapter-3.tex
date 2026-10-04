@@ -149,7 +149,6 @@ Daftar pengguna dalam sistem ini mengidentifikasi aktor-aktor yang berinteraksi 
 2 & Kasir & Bertugas melakukan proses transaksi penjualan, menginput barang yang dibeli, serta melayani pembayaran pelanggan secara langsung. \\ \hline
 
 3 & Pengelola Stok & Bertanggung jawab dalam mengelola persediaan barang, melakukan pengecekan stok, serta mencatat proses penambahan dan pengurangan barang. \\ \hline
-
 \end{longtable}
 
 \subsubsection{Kebutuhan Fungsional}
@@ -202,7 +201,6 @@ F11 & Pencarian Data & Sistem menyediakan fitur pencarian untuk memudahkan pengg
 F12 & Mode Offline (PWA) & Sistem tetap dapat digunakan tanpa koneksi internet dan melakukan sinkronisasi saat online. (Pertanyaan 20) \\ \hline
 
 F13 & Dashboard Informasi & Sistem menampilkan ringkasan informasi seperti total penjualan dan stok pada dashboard pengguna. (Pertanyaan 13, 15, 16) \\ \hline
-
 \end{longtable}
 
 \subsubsection{Kebutuhan Non-Fungsional}
@@ -245,7 +243,6 @@ NF06 &  & Data transaksi dan stok harus tersimpan dengan konsisten serta tidak m
 NF05 & \textit{Compatibility} & Sistem harus dapat berjalan pada berbagai perangkat \textit{(desktop dan mobile)} serta kompatibel pada browser umum. \\ \hline
 
 NF08 & \textit{Maintainability} & Struktur kode dan database harus mudah dipelihara serta memungkinkan pengembangan fitur di masa mendatang. \\ \hline
-
 \end{longtable}
 
 \subsection{\textit{System Design}}
@@ -683,7 +680,6 @@ F11 & Pencarian Data & Mengetikkan kata kunci (contoh: nama barang atau kode tra
 F12 & Mode Offline (PWA) & Memutuskan koneksi internet, memproses transaksi baru, lalu menyambungkan kembali jaringan internet. & Transaksi berhasil dilakukan saat offline (tersimpan di IndexedDB), lalu otomatis terkirim (sync) ke server saat online. \\ \hline
 
 F13 & Dashboard Informasi & Membuka halaman utama (dashboard) sesaat setelah proses login berhasil. & Sistem menampilkan widget ringkasan data secara real-time, seperti total pendapatan penjualan dan indikator sisa stok barang \\ \hline
-
 \end{longtable}
 
 \noindent \textbf{b) User Acceptance Testing (UAT)}\par
@@ -763,7 +759,6 @@ Apakah sistem dapat berfungsi dengan normal saat diakses melalui berbagai perang
 &
 Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam melakukan pemeliharaan maupun pengembangan fitur di masa mendatang?
 \\ \hline
-
 \end{longtable}
 
 \setlength\LTpre{5pt}
@@ -796,7 +791,6 @@ Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam
 61\% -- 80\% & Layak & Sistem berjalan dengan baik, fungsionalitas terpenuhi, dan dapat diterima pengguna. \\ \hline
 
 81\% -- 100\% & Sangat Layak & Sistem sangat baik, sangat mempermudah operasional, dan sangat diterima pengguna. \\ \hline
-
 \end{longtable}
 
 \subsection {Perbaikan} 
@@ -827,3 +821,4 @@ Alat yang digunakan untuk melakukan penelitian yaitu:
 
 \subsection{Bahan}
 Bahan baku utama yang dimanfaatkan dalam pelaksanaan penelitian ini bersumber dari pengumpulan data primer dan sekunder. Data tersebut mencakup hasil observasi lapangan, wawancara mendalam dengan pengurus koperasi, serta kajian literatur yang relevan. Selain itu, bahan penelitian ini juga meliputi sekumpulan informasi spesifikasi kebutuhan sistem yang menjadi landasan fundamental dalam tahapan perancangan dan pengembangan aplikasi POS PWA.
+
