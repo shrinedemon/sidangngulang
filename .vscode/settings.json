@@ -2,7 +2,7 @@
   "latex-workshop.latex.tools": [
     {
       "name": "pdflatex",
-      "command": "C:\\Users\\hirog\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\pdflatex.exe",
+      "command": "pdflatex",
       "args": [
         "-synctex=1",
         "-interaction=nonstopmode",
@@ -13,7 +13,7 @@
     },
     {
       "name": "bibtex",
-      "command": "C:\\Users\\hirog\\AppData\\Local\\Programs\\MiKTeX\\miktex\\bin\\x64\\bibtex.exe",
+      "command": "bibtex",
       "args": [
         "%DOCFILE%"
       ],

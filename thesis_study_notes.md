@@ -41,3 +41,15 @@ Secara keseluruhan, pemahaman skema ini digunakan sebagai fondasi untuk merancan
 ### [2026-10-08] Catatan Pengingat: Data UAT & Blackbox Testing
 **Prompt User:** "jadi dalam ta ini uat dan blackboxnya belum berdasarkan reall pengujian ke smandanya tolong jadikan catatan pengingat, dan saya akan mau memasukkan data aslinya nanti."
 **Summary AI:** Dicatat sebagai pengingat penting: Saat ini, data serta hasil untuk pengujian **UAT (User Acceptance Testing)** dan **Blackbox Testing** di dalam dokumen Tugas Akhir (TA) ini masih berupa rancangan/data sementara dan **belum didasarkan pada pengujian riil ke pihak SMANDA**. Pengguna (User) berencana akan memperbarui dan memasukkan data pengujian aslinya nanti setelah pengujian riil dilakukan.
+
+### [2026-10-08 19:45] Sinkronisasi Aspek UAT di Dokumen LaTeX
+**Prompt User:** "uat saya ada berapa aspek sekarang di thesis sekarang... acuan di bab 3 karena itu yang di seminar proposalkan."
+**Summary AI:** AI menemukan adanya inkonsistensi penyebutan 5 aspek UAT antara Bab 3 dan Bab 4 pada dokumen LaTeX. Sesuai arahan User, **Bab 4 telah direvisi agar konsisten dengan Bab 3**, yaitu menggunakan 5 aspek berikut: *Compatibility, Performance Efficiency, Interaction Capability, Maintainability,* dan *Reliability*. Narasi pada *list enumerate* di Bab 4 juga telah disesuaikan maknanya tanpa mengubah data persentase sementara.
+
+### [2026-10-10 15:47] Pembuatan Catatan ISO/IEC 25010 (iso.org)
+**Prompt User:** "simpan 5 image.png ini dalam folder terpisah di TApdf jadikan saja sebagai catatan iso.org."
+**Summary AI:** AI mengekstrak teks dari 5 gambar yang diunggah pengguna berisi definisi standar kualitas perangkat lunak menurut ISO/IEC (Compatibility, Performance efficiency, Interaction capability, Maintainability, Reliability). Hasil ekstraksi disimpan ke dalam folder baru pada file `iso_notes/iso_org_notes.md`.
+
+### [2026-10-10 15:48] Pembaruan Istilah UAT (Usability -> Interaction Capability)
+**Prompt User:** "jadi di usability saya lihat sudah digantikan menjadi interaction capability berdasarkan iso_notes, tolong ubah UAT saya sesuai dengan 5 itu."
+**Summary AI:** AI melakukan pembaruan secara menyeluruh pada dokumen LaTeX (Bab 2, Bab 3, dan Bab 4). Variabel *Usability* telah diganti secara seragam menjadi *Interaction Capability*. Selain itu, penyebutan 5 aspek UAT di Bab 4 juga telah diselaraskan penuh dengan `iso_notes` (*Compatibility, Performance Efficiency, Interaction Capability, Maintainability, Reliability*).
