@@ -1,6 +1,6 @@
 # Draft Kuesioner Google Form: Pengujian Sistem (Smanda Mart)
 
-Dokumen ini berisi draf pertanyaan untuk pembuatan Google Form yang akan disebarkan kepada 3 aktor pengguna (Admin, Kasir, Pengelola Gudang) Koperasi SMAN 2 Bandar Lampung. Pengujian dibagi menjadi dua bagian: **Black Box Testing** (untuk fungsionalitas) dan **User Acceptance Testing (UAT)** (untuk tingkat penerimaan).
+Dokumen ini berisi draf pertanyaan untuk pembuatan Google Form yang akan disebarkan kepada 3 aktor pengguna (Admin, Kasir, Pengelola Gudang) Koperasi SMAN 2 Bandar Lampung. Pengujian dibagi menjadi dua bagian: **Black Box Testing** (untuk pengujian fungsional) dan **User Acceptance Testing (UAT)** (untuk pengujian non-fungsional guna mengukur tingkat penerimaan pengguna).
 
 ---
 
@@ -33,8 +33,8 @@ Bagian ini diisi oleh pengguna (Admin/Kasir/Gudang) dengan mencoba langsung fitu
 
 ---
 
-## Bagian 3: User Acceptance Testing (UAT)
-Bagian ini mengevaluasi pengalaman pengguna berdasarkan 5 aspek ISO/IEC (termasuk penyesuaian Interaction Capability). Skala jawaban menggunakan **Skala Likert (1 - 5)**:
+## Bagian 3: User Acceptance Testing (UAT) — Pengujian Kebutuhan Non-Fungsional (Tingkat Penerimaan)
+Bagian ini menguji pemenuhan kebutuhan non-fungsional sistem dan mengukur tingkat penerimaan pengguna (*acceptance level*) berdasarkan 5 karakteristik mutu ISO/IEC 25010 (dengan penyesuaian *Interaction Capability*). Skala jawaban menggunakan **Skala Likert (1 - 5)**:
 - **1** = Sangat Tidak Setuju (STS)
 - **2** = Tidak Setuju (TS)
 - **3** = Ragu-Ragu (R)
