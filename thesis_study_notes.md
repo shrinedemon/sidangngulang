@@ -53,3 +53,20 @@ Secara keseluruhan, pemahaman skema ini digunakan sebagai fondasi untuk merancan
 ### [2026-10-10 15:48] Pembaruan Istilah UAT (Usability -> Interaction Capability)
 **Prompt User:** "jadi di usability saya lihat sudah digantikan menjadi interaction capability berdasarkan iso_notes, tolong ubah UAT saya sesuai dengan 5 itu."
 **Summary AI:** AI melakukan pembaruan secara menyeluruh pada dokumen LaTeX (Bab 2, Bab 3, dan Bab 4). Variabel *Usability* telah diganti secara seragam menjadi *Interaction Capability*. Selain itu, penyebutan 5 aspek UAT di Bab 4 juga telah diselaraskan penuh dengan `iso_notes` (*Compatibility, Performance Efficiency, Interaction Capability, Maintainability, Reliability*).
+
+### [2026-10-14 20:15] Pembaruan Data Riil UAT & Black Box Testing (4 Respon Lapangan)
+**Prompt User:** "saya sudah memasukkan UAT dalam bentuk excel di TApdf bisakah sesuaikan berdasarkan 4 respon dalam excel tersebut UAT saya?"
+**Summary AI:** AI mengintegrasikan 4 respon pengujian riil dari berkas `UAT (Responses).xlsx` yang melibatkan:
+1. Erma Rodiya (Kasir - 13/10/2026)
+2. Lestari Ciptawati (Pengelola Gudang - 13/10/2026)
+3. Septiana Jumnara, S.E. (Pengelola Gudang - 13/10/2026)
+4. Lestari Ciptawati (Admin Koperasi - 14/10/2026)
+
+Hasil pengujian yang diperbarui:
+- **Black Box Testing:** 13 skenario uji dinilai **Valid** oleh seluruh responden (Efektivitas = 100%).
+- **User Acceptance Testing (UAT):** 8 butir pertanyaan non-fungsional berbasis 5 karakteristik mutu ISO/IEC 25010 (*Interaction Capability*: 100%, *Performance Efficiency*: 100%, *Reliability*: 93.3%, *Compatibility*: 100%, *Maintainability*: 100%).
+- **Rata-rata Skor Keseluruhan:** **98.7%** per variabel (dan **97.5%** per butir), masuk dalam kategori **Sangat Layak**.
+- **Dokumen yang Diperbarui:**
+  - `Latex-TA-IF-ITERA-main/chapters/chapter-4.tex`: Sub-bab 4.3 (Tabel 4.2, Rumus 4.2 & 4.3 dengan N=4, Tabel 4.3, Tabel 4.4, serta narasi interpretasi) dan Sub-bab 4.4.5 (Analisis Pengujian UAT). Dokumen berhasil dikompilasi ulang menjadi `thesis.pdf`.
+  - `pengujian/hasil_pengujian_uat.md`: Dokumen laporan rekapitulasi data mentah, rumus, tabel skor $Q_n$, persentase per pertanyaan, per variabel, dan analisis evaluasi pengujian.
+

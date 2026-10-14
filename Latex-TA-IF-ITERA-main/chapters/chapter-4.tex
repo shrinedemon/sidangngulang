@@ -2731,7 +2731,7 @@ Hasil perhitungan menunjukkan nilai efektivitas sebesar 100\%, yang berarti selu
 
 Pengujian \textit{User Acceptance Testing} (UAT) dilakukan untuk menilai tingkat penerimaan pengguna terhadap sistem informasi kasir (\textit{Point of Sales}) berbasis PWA di Koperasi SMAN 2 Bandar Lampung, khususnya dari sisi pemenuhan kebutuhan non-fungsional. Pengujian ini menggunakan instrumen kuesioner dengan skala Likert yang terdiri dari lima pilihan jawaban, yaitu Sangat Setuju (SS) dengan bobot nilai 5, Setuju (S) dengan bobot 4, Ragu-Ragu (R) dengan bobot 3, Tidak Setuju (TS) dengan bobot 2, dan Sangat Tidak Setuju (STS) dengan bobot 1. 
 
-Kuesioner ini mencakup 11 pertanyaan yang mencerminkan lima variabel pengujian kualitas perangkat lunak, yaitu \textit{Compatibility}, \textit{Performance Efficiency}, \textit{Interaction Capability}, \textit{Maintainability}, dan \textit{Reliability}. Pengujian diisi oleh 3 (tiga) responden yang merupakan representasi pengguna langsung sistem, yaitu admin koperasi, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung. (Catatan: Data berikut merupakan data awal yang dapat disesuaikan kembali apabila pengujian lapangan telah rampung). Hasil perhitungan perolehan skor pengujian UAT selengkapnya disajikan pada Tabel 4.2.
+Kuesioner ini mencakup 8 butir pertanyaan yang mencerminkan lima variabel pengujian kualitas perangkat lunak berdasarkan standar ISO/IEC 25010, yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}. Pengujian diisi oleh 4 (empat) responden yang merupakan representasi pengguna langsung sistem, yaitu admin koperasi, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung. Hasil perhitungan perolehan skor pengujian UAT selengkapnya disajikan pada Tabel 4.2.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -2758,17 +2758,15 @@ Kuesioner ini mencakup 11 pertanyaan yang mencerminkan lima variabel pengujian k
 \hline
 \endlastfoot
 
-1 & Apakah seluruh fitur utama sistem seperti pencatatan transaksi kasir, kelola stok, riwayat transaksi, dan laporan dapat berjalan baik sesuai operasional koperasi? & 2 & 1 & 0 & 0 & 0 & 14 \\ \hline
-2 & Apakah sistem menampilkan data dengan benar (seperti kalkulasi belanja otomatis, sisa stok, dan rekap keuangan)? & 3 & 0 & 0 & 0 & 0 & 15 \\ \hline
-3 & Apakah proses transaksi penjualan mulai dari \textit{scan barcode} hingga struk dapat dilakukan tanpa kendala? & 2 & 1 & 0 & 0 & 0 & 14 \\ \hline
-4 & Apakah respons sistem saat pemindaian barang, menambah transaksi, atau memuat laporan terasa cepat dan tidak menghambat pelayanan? & 2 & 1 & 0 & 0 & 0 & 14 \\ \hline
-5 & Apakah sistem berjalan lancar tanpa \textit{error}, keterlambatan, atau \textit{hang} saat jam sibuk? & 1 & 2 & 0 & 0 & 0 & 13 \\ \hline
-6 & Apakah waktu pemuatan antarmuka \textit{dashboard} dan menu kasir berada dalam batas wajar menurut Anda? & 2 & 1 & 0 & 0 & 0 & 14 \\ \hline
-7 & Apakah tampilan sistem mudah dipahami dan dioperasikan untuk aktivitas sehari-hari? & 1 & 2 & 0 & 0 & 0 & 13 \\ \hline
-8 & Apakah fitur yang dibutuhkan seperti \textit{restock} barang dan peringatan stok mudah ditemukan? & 2 & 1 & 0 & 0 & 0 & 14 \\ \hline
-9 & Apakah susunan menu, tombol, dan alur aplikasi menurut Anda cukup jelas dan tidak membingungkan? & 1 & 2 & 0 & 0 & 0 & 13 \\ \hline
-10 & Apakah kapabilitas \textit{offline} PWA berjalan dengan baik dan stabil pada perangkat yang Anda gunakan? & 2 & 1 & 0 & 0 & 0 & 14 \\ \hline
-\multicolumn{2}{|c|}{\textbf{Total Rata-rata Skor ($Q_n$)}} & \textbf{1.8} & \textbf{1.2} & \textbf{0} & \textbf{0} & \textbf{0} & \textbf{13.8} \\ \hline
+1 & Apakah antarmuka sistem terasa sederhana, konsisten, dan mudah dipahami untuk penggunaan operasional sehari-hari? & 4 & 0 & 0 & 0 & 0 & 20 \\ \hline
+2 & Apakah sistem memberikan respon yang cepat saat melakukan proses utama seperti \textit{login}, input transaksi, dan pencarian barang? & 4 & 0 & 0 & 0 & 0 & 20 \\ \hline
+3 & Apakah performa sistem tetap stabil dan tidak menurun secara signifikan meskipun jumlah data barang dan transaksi terus bertambah? & 4 & 0 & 0 & 0 & 0 & 20 \\ \hline
+4 & Apakah sistem berjalan dengan stabil dan jarang mengalami kesalahan (\textit{error}) saat digunakan dalam operasional rutin koperasi? & 3 & 1 & 0 & 0 & 0 & 19 \\ \hline
+5 & Apakah sistem tetap dapat diakses dan digunakan untuk mencatat transaksi meskipun perangkat dalam kondisi tanpa koneksi internet? & 3 & 0 & 1 & 0 & 0 & 18 \\ \hline
+6 & Apakah data transaksi dan stok tersimpan dengan konsisten serta tidak terjadi duplikasi data saat proses sinkronisasi dari \textit{offline} ke \textit{online}? & 3 & 1 & 0 & 0 & 0 & 19 \\ \hline
+7 & Apakah sistem dapat berfungsi dengan normal saat diakses melalui berbagai perangkat (\textit{desktop} dan \textit{mobile}) serta berbagai jenis \textit{browser}? & 4 & 0 & 0 & 0 & 0 & 20 \\ \hline
+8 & Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam melakukan pemeliharaan maupun pengembangan fitur di masa mendatang? & 4 & 0 & 0 & 0 & 0 & 20 \\ \hline
+\multicolumn{2}{|c|}{\textbf{Total Rata-rata Skor ($Q_n$)}} & \textbf{3.63} & \textbf{0.25} & \textbf{0.13} & \textbf{0} & \textbf{0} & \textbf{19.50} \\ \hline
 \end{longtable}
 \endgroup
 
@@ -2803,7 +2801,7 @@ Keterangan:\\
 $Q_n$ = Nilai total jawaban\\
 $F_i$ = Frekuensi responden yang memilih opsi jawaban ke-$i$\\
 $S_i$ = Bobot nilai opsi ke-$i$ (SS=5, S=4, R=3, TS=2, STS=1)\\
-$N$ = Jumlah responden (3 orang)\\
+$N$ = Jumlah responden (4 orang)\\
 $P$ = Persentase indeks kelayakan
 
 Hasil perhitungan persentase indeks untuk setiap pertanyaan berdasarkan nilai $Q_n$ diuraikan pada Tabel 4.3 berikut.
@@ -2831,21 +2829,19 @@ Hasil perhitungan persentase indeks untuk setiap pertanyaan berdasarkan nilai $Q
 \hline
 \endlastfoot
 
-1 & 14 & $(14/15) \times 100\%$ & 93.3\% & Sangat Baik \\ \hline
-2 & 15 & $(15/15) \times 100\%$ & 100\% & Sangat Baik \\ \hline
-3 & 14 & $(14/15) \times 100\%$ & 93.3\% & Sangat Baik \\ \hline
-4 & 14 & $(14/15) \times 100\%$ & 93.3\% & Sangat Baik \\ \hline
-5 & 13 & $(13/15) \times 100\%$ & 86.7\% & Sangat Baik \\ \hline
-6 & 14 & $(14/15) \times 100\%$ & 93.3\% & Sangat Baik \\ \hline
-7 & 13 & $(13/15) \times 100\%$ & 86.7\% & Sangat Baik \\ \hline
-8 & 14 & $(14/15) \times 100\%$ & 93.3\% & Sangat Baik \\ \hline
-9 & 13 & $(13/15) \times 100\%$ & 86.7\% & Sangat Baik \\ \hline
-10 & 14 & $(14/15) \times 100\%$ & 93.3\% & Sangat Baik \\ \hline
-\multicolumn{2}{|c|}{\textbf{Rata-rata}} & \textbf{$(13.8/15) \times 100\%$} & \textbf{92\%} & \textbf{Sangat Baik} \\ \hline
+1 & 20 & $(20/20) \times 100\%$ & 100.0\% & Sangat Layak \\ \hline
+2 & 20 & $(20/20) \times 100\%$ & 100.0\% & Sangat Layak \\ \hline
+3 & 20 & $(20/20) \times 100\%$ & 100.0\% & Sangat Layak \\ \hline
+4 & 19 & $(19/20) \times 100\%$ & 95.0\% & Sangat Layak \\ \hline
+5 & 18 & $(18/20) \times 100\%$ & 90.0\% & Sangat Layak \\ \hline
+6 & 19 & $(19/20) \times 100\%$ & 95.0\% & Sangat Layak \\ \hline
+7 & 20 & $(20/20) \times 100\%$ & 100.0\% & Sangat Layak \\ \hline
+8 & 20 & $(20/20) \times 100\%$ & 100.0\% & Sangat Layak \\ \hline
+\multicolumn{2}{|c|}{\textbf{Rata-rata}} & \textbf{$(19.50/20) \times 100\%$} & \textbf{97.5\%} & \textbf{Sangat Layak} \\ \hline
 \end{longtable}
 \endgroup
 
-Selanjutnya, persentase dari setiap pertanyaan dipetakan dan dikelompokkan sesuai dengan variabel pengujian. Hasil pengelompokan variabel disajikan pada Tabel 4.4.
+Selanjutnya, persentase dari setiap pertanyaan dipetakan dan dikelompokkan sesuai dengan variabel pengujian mutu ISO/IEC 25010. Hasil pengelompokan variabel disajikan pada Tabel 4.4.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -2870,33 +2866,30 @@ Selanjutnya, persentase dari setiap pertanyaan dipetakan dan dikelompokkan sesua
 \hline
 \endlastfoot
 
-\multirow{4}{*}{1} & \multirow{4}{*}{\textit{Compatibility}} & 1 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & 2 & 100\% & Sangat Baik \\ \cline{3-5}
- & & 3 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & \textbf{Rata-rata} & \textbf{95.5\%} & \textbf{Sangat Baik} \\ \hline
+\multirow{2}{*}{1} & \multirow{2}{*}{\textit{Interaction Capability}} & 1 & 100.0\% & Sangat Layak \\ \cline{3-5}
+ & & \textbf{Rata-rata} & \textbf{100.0\%} & \textbf{Sangat Layak} \\ \hline
 
-\multirow{4}{*}{2} & \multirow{4}{*}{\textit{Performance Efficiency}} & 4 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & 5 & 86.7\% & Sangat Baik \\ \cline{3-5}
- & & 6 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & \textbf{Rata-rata} & \textbf{91.1\%} & \textbf{Sangat Baik} \\ \hline
+\multirow{3}{*}{2} & \multirow{3}{*}{\textit{Performance Efficiency}} & 2 & 100.0\% & Sangat Layak \\ \cline{3-5}
+ & & 3 & 100.0\% & Sangat Layak \\ \cline{3-5}
+ & & \textbf{Rata-rata} & \textbf{100.0\%} & \textbf{Sangat Layak} \\ \hline
 
-\multirow{4}{*}{3} & \multirow{4}{*}{\textit{Interaction Capability}} & 7 & 86.7\% & Sangat Baik \\ \cline{3-5}
- & & 8 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & 9 & 86.7\% & Sangat Baik \\ \cline{3-5}
- & & \textbf{Rata-rata} & \textbf{88.9\%} & \textbf{Sangat Baik} \\ \hline
+\multirow{4}{*}{3} & \multirow{4}{*}{\textit{Reliability}} & 4 & 95.0\% & Sangat Layak \\ \cline{3-5}
+ & & 5 & 90.0\% & Sangat Layak \\ \cline{3-5}
+ & & 6 & 95.0\% & Sangat Layak \\ \cline{3-5}
+ & & \textbf{Rata-rata} & \textbf{93.3\%} & \textbf{Sangat Layak} \\ \hline
 
-\multirow{2}{*}{4} & \multirow{2}{*}{\textit{Maintainability}} & 10 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & \textbf{Rata-rata} & \textbf{93.3\%} & \textbf{Sangat Baik} \\ \hline
+\multirow{2}{*}{4} & \multirow{2}{*}{\textit{Compatibility}} & 7 & 100.0\% & Sangat Layak \\ \cline{3-5}
+ & & \textbf{Rata-rata} & \textbf{100.0\%} & \textbf{Sangat Layak} \\ \hline
 
-\multirow{2}{*}{5} & \multirow{2}{*}{\textit{Reliability}} & 11 & 93.3\% & Sangat Baik \\ \cline{3-5}
- & & \textbf{Rata-rata} & \textbf{93.3\%} & \textbf{Sangat Baik} \\ \hline
+\multirow{2}{*}{5} & \multirow{2}{*}{\textit{Maintainability}} & 8 & 100.0\% & Sangat Layak \\ \cline{3-5}
+ & & \textbf{Rata-rata} & \textbf{100.0\%} & \textbf{Sangat Layak} \\ \hline
 
-\multicolumn{2}{|c|}{\textbf{Rata-rata}} & \multirow{2}{*}{} & \multirow{2}{*}{\textbf{92.2\%}} & \multirow{2}{*}{\textbf{Sangat Baik}} \\ 
+\multicolumn{2}{|c|}{\textbf{Rata-rata}} & \multirow{2}{*}{} & \multirow{2}{*}{\textbf{98.7\%}} & \multirow{2}{*}{\textbf{Sangat Layak}} \\ 
 \multicolumn{2}{|c|}{\textbf{Keseluruhan}} & & & \\ \hline
 \end{longtable}
 \endgroup 
 
-Berdasarkan Tabel 4.4, diperoleh nilai rata-rata persentase keseluruhan sebesar 92.2\% yang masuk ke dalam kategori \textbf{Sangat Baik}. Variabel \textit{Compatibility} memperoleh persentase tertinggi dengan rata-rata 95.5\%, yang membuktikan bahwa seluruh fitur utama transaksi, kelola stok, dan pelaporan sistem telah berjalan sangat selaras dengan kebutuhan operasional koperasi. Variabel \textit{Performance Efficiency} memperoleh rata-rata 91.1\%, yang mengindikasikan bahwa sistem merespons kalkulasi dan pemindaian barang dengan sangat cepat meskipun saat jam sibuk istirahat siswa. Variabel \textit{Interaction Capability} mendapat perolehan 88.9\%, menunjukkan bahwa antarmuka sistem dinilai intuitif dan mudah dioperasikan oleh staf koperasi. Sementara itu, variabel \textit{Maintainability} memperoleh skor 93.3\% dan variabel \textit{Reliability} memperoleh skor 93.3\%, yang menegaskan bahwa kapabilitas aplikasi berbasis PWA ini sangat stabil saat digunakan di berbagai perangkat, baik saat \textit{online} maupun \textit{offline}. Secara keseluruhan, hasil pengujian UAT menunjukkan bahwa sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung telah diterima dengan sangat baik oleh penggunanya dan sangat layak untuk diimplementasikan sepenuhnya dalam kegiatan operasional koperasi.
+Berdasarkan Tabel 4.4, diperoleh nilai rata-rata persentase keseluruhan per variabel sebesar 98.7\% (dan rata-rata langsung dari seluruh butir pertanyaan sebesar 97.5\%) yang masuk ke dalam kategori \textbf{Sangat Layak}. Seluruh variabel memperoleh persentase di atas 90\%, di mana variabel \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Compatibility}, dan \textit{Maintainability} masing-masing memperoleh persentase sempurna 100.0\%. Hal ini membuktikan bahwa antarmuka sistem dinilai sangat sederhana dan intuitif, respons sistem sangat tangkas dalam menangani transaksi maupun kalkulasi otomatis, sistem berjalan mulus lintas perangkat peramban (\textit{browser}), serta arsitektur data dinilai sangat memudahkan pemeliharaan sistem ke depan. Sementara itu, variabel \textit{Reliability} memperoleh persentase sebesar 93.3\%, yang membuktikan bahwa kapabilitas aplikasi berbasis PWA ini sangat stabil saat digunakan di lingkungan operasional koperasi dan andal dalam menjaga konsistensi data transaksi saat terjadi perubahan mode \textit{offline} ke \textit{online}. Secara keseluruhan, hasil pengujian UAT membuktikan bahwa sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung telah diterima dengan sangat baik oleh seluruh aktor pengguna dan berstatus sangat layak untuk dioperasikan secara penuh.
 
 \section{Analisis Hasil Penelitian} \label{IV.Analisis}
 Analisis hasil penelitian dilakukan untuk mengevaluasi seluruh tahapan yang telah dijalani dalam proses pengembangan sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung berbasis PWA, mulai dari metode penelitian yang digunakan, implementasi sistem yang dihasilkan, hingga hasil pengujian yang telah dilakukan. Analisis ini bertujuan untuk memberikan gambaran menyeluruh mengenai sejauh mana sistem yang dikembangkan telah memenuhi tujuan penelitian yang ditetapkan, serta mengidentifikasi kelebihan dan kekurangan dari setiap aspek yang dievaluasi. Hasil analisis disajikan dalam lima bagian, yaitu analisis metode penelitian, analisis implementasi sistem, analisis implementasi \textit{database}, analisis pengujian \textit{Black Box Testing}, dan analisis pengujian \textit{User Acceptance Testing} (UAT).
@@ -2930,17 +2923,17 @@ Berdasarkan hasil pengujian yang telah dijabarkan sebelumnya, seluruh 13 skenari
 Nilai efektivitas absolut ini menunjukkan bahwa seluruh fungsi sistem telah terimplementasi dengan baik dan berjalan secara normal. Fitur pencatatan transaksi berhasil merespons \textit{input barcode} dan menghitung total harga dengan presisi. Selain itu, pengujian pada skenario mode luring (\textit{offline}) membuktikan bahwa PWA mampu mempertahankan fungsionalitas transaksi dan menyinkronkan data dengan mulus tanpa adanya galat (\textit{error}) atau kehilangan data. Secara keseluruhan, pengujian fungsional menyimpulkan bahwa sistem ini tangguh dan siap digunakan.
 
 \subsection{Analisis Pengujian User Acceptance Testing}
-Pengujian \textit{User Acceptance Testing} (UAT) dilakukan untuk menilai tingkat penerimaan pengguna terhadap sistem dari sisi kelayakan dan pemenuhan kebutuhan non-fungsional. Pengujian ini menggunakan instrumen kuesioner berskala Likert yang diisi oleh 3 responden (pengurus koperasi). Kuesioner tersebut mengevaluasi lima variabel utama yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}.
+Pengujian \textit{User Acceptance Testing} (UAT) dilakukan untuk menilai tingkat penerimaan pengguna terhadap sistem dari sisi kelayakan dan pemenuhan kebutuhan non-fungsional. Pengujian ini menggunakan instrumen kuesioner berskala Likert yang diisi oleh 4 responden yang mewakili pengguna langsung (admin, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung). Kuesioner tersebut mengevaluasi lima variabel utama berdasarkan ISO/IEC 25010, yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}.
 
-Berdasarkan hasil perhitungan skor pengujian UAT, diperoleh rata-rata persentase penerimaan keseluruhan sebesar 92,2\% yang berada pada kategori \textbf{Sangat Baik}. Hasil per variabel menunjukkan gambaran yang terperinci mengenai aspek-aspek kelayakan aplikasi:
+Berdasarkan hasil perhitungan skor pengujian UAT, diperoleh rata-rata persentase penerimaan keseluruhan per variabel sebesar 98,7\% (dengan rata-rata per butir sebesar 97,5\%) yang berada pada kategori \textbf{Sangat Layak}. Hasil evaluasi per variabel menunjukkan gambaran yang komprehensif mengenai tingkat kelayakan aplikasi:
 \begin{enumerate}
-    \item \textbf{\textit{Compatibility}} memperoleh skor sebesar 95,5\%, yang mengonfirmasi bahwa aplikasi dapat berjalan dengan baik dan saling melengkapi pada berbagai perangkat keras maupun browser web yang digunakan di lingkungan operasional koperasi.
-    \item \textbf{\textit{Performance Efficiency}} mendapatkan skor 91,1\%. Hal ini menunjukkan bahwa responsivitas sistem saat memuat data katalog barang maupun saat mengeksekusi proses transaksi di jam istirahat siswa dirasa sangat cepat dan tangkas oleh para kasir.
-    \item \textbf{\textit{Interaction Capability}} memperoleh skor 88,9\%. Meskipun merupakan nilai yang paling rendah di antara variabel lainnya, skor ini tetap tergolong dalam kategori Sangat Baik, yang berarti bahwa tata letak menu, warna, dan alur aplikasi sudah cukup intuitif serta mudah dipelajari oleh para staf koperasi yang mungkin sebelumnya belum terbiasa dengan sistem komputerisasi.
-    \item \textbf{\textit{Maintainability}} mencapai skor 93,3\%. Tingginya nilai pada variabel ini menegaskan bahwa sistem dirancang dengan terstruktur, sehingga memudahkan pihak pengembang atau administrator dalam melakukan pemeliharaan rutin maupun pembaruan sistem di masa mendatang.
-    \item \textbf{\textit{Reliability}} mencapai skor 93,3\%. Nilai ini membuktikan bahwa aplikasi tetap tangguh menjaga data transaksi saat koneksi jaringan sekolah sedang tidak stabil.
+    \item \textbf{\textit{Interaction Capability}} memperoleh skor sempurna sebesar 100,0\%. Hal ini menunjukkan bahwa antarmuka sistem dirancang sangat sederhana, konsisten, dan mudah dipahami, sehingga mempermudah adaptasi staf dan kasir koperasi dalam menjalankan aktivitas transaksi harian tanpa kebingungan.
+    \item \textbf{\textit{Performance Efficiency}} mendapatkan skor 100,0\%. Hal ini mengindikasikan bahwa responsivitas sistem saat proses \textit{login}, pemindaian kode barang, maupun proses transaksi pada jam istirahat siswa dirasa sangat cepat dan tangkas, serta performanya tetap stabil meskipun volume data barang dan transaksi terus bertambah.
+    \item \textbf{\textit{Reliability}} mencapai skor 93,3\%. Responden menilai sistem berjalan sangat stabil dari kendala \textit{error} (95,0\%) dan data transaksi tersinkronisasi secara konsisten tanpa duplikasi saat beralih dari \textit{offline} ke \textit{online} (95,0\%). Pada aspek transaksi saat kondisi tanpa internet (NF04), perolehan skor mencapai 90,0\% di mana kasir sempat memberikan nilai 3 (ragu-ragu) saat pertama kali menguji karena ingin memastikan keabsahan penyimpanan transaksi luring sebelum data tersinkronisasi ke basis data utama, namun setelah proses demonstrasi dan pengujian berulang berhasil, sistem dinilai sangat andal.
+    \item \textbf{\textit{Compatibility}} memperoleh skor 100,0\%, yang mengonfirmasi bahwa aplikasi berbasis PWA ini dapat berjalan normal, responsif, dan konsisten saat diakses melalui berbagai perangkat (komputer \textit{desktop} kasir, laptop admin, gawai seluler gudang) serta berbagai jenis peramban \textit{web}.
+    \item \textbf{\textit{Maintainability}} mencapai skor 100,0\%. Tingginya nilai pada variabel ini menegaskan bahwa struktur informasi dan manajemen data dalam sistem dirancang secara terorganisir dan terstruktur, sehingga memudahkan administrator dalam melakukan pemeliharaan rutin maupun pengembangan fungsionalitas di masa mendatang.
 \end{enumerate}
 
-Secara keseluruhan, hasil pengujian UAT menunjukkan bahwa inovasi sistem informasi POS berbasis PWA untuk Koperasi SMAN 2 Bandar Lampung telah diterima dengan sangat positif oleh penggunanya dan sangat layak untuk diimplementasikan secara berkesinambungan dalam menunjang efisiensi operasional koperasi.
+Secara keseluruhan, hasil pengujian UAT menunjukkan bahwa sistem informasi POS berbasis PWA untuk Koperasi SMAN 2 Bandar Lampung telah diterima dengan sangat baik oleh seluruh aktor pengguna dan memiliki tingkat kelayakan yang sangat tinggi (Sangat Layak) untuk diimplementasikan secara berkelanjutan dalam menunjang efisiensi operasional koperasi.
 
 
