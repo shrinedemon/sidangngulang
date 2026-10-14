@@ -54,7 +54,19 @@ Bagian ini menguji pemenuhan kebutuhan non-fungsional sistem dan mengukur tingka
 
 ---
 
+## Bagian 4: Pesan Penutup & Ucapan Terima Kasih (Confirmation Message)
+Pesan ini dapat dipasang pada pengaturan Google Form (**Settings > Presentation > Confirmation message**) setelah responden menekan tombol *Submit / Kirim*:
+
+> **"Terima kasih yang sebesar-besarnya kami haturkan kepada Bapak/Ibu pengurus Koperasi SMAN 2 Bandar Lampung atas waktu, kesediaan, dan bimbingannya dalam menguji sistem Smanda Mart ini.**  
+> 
+> **Setiap penilaian dan masukan yang Bapak/Ibu berikan sangat berharga bagi penyempurnaan sistem serta penyelesaian tugas akhir/skripsi kami. Semoga sistem ini dapat membawa manfaat nyata dan mempermudah kegiatan operasional koperasi ke depannya.**  
+> 
+> **Semoga Bapak dan Ibu senantiasa diberikan kesehatan, keberkahan, dan kelancaran dalam bertugas. Salam hormat kami."**
+
+---
+
 ### Tips Memasukkan ke Google Form:
 1. Buat **Section** terpisah antara Identitas (Bagian 1), Uji Fungsional/Black Box (Bagian 2), dan Uji UAT (Bagian 3).
 2. Untuk **Black Box**, gunakan tipe soal **"Multiple Choice"** (Pilihan Ganda) dengan opsi Valid / Tidak Valid. Tambahkan opsi teks singkat untuk "Catatan" jika mereka memilih Tidak Valid.
 3. Untuk **UAT**, gunakan tipe soal **"Linear Scale" (Skala Linier)** dari 1 hingga 5, beri label: 1 (Sangat Tidak Setuju) dan 5 (Sangat Setuju).
+4. Di bagian **Settings > Presentation > Confirmation message**, salin teks ucapan terima kasih di atas agar otomatis muncul begitu Bapak/Ibu menekan tombol kirim.
