@@ -15,7 +15,7 @@ Penelitian ini dilaksanakan melalui serangkaian tahapan yang sistematis dan ters
 
 
 \section{Penjabaran Langkah Penelitian}
-Penelitian ini dilaksanakan melalui rangkaian tahapan yang sistematis dan terstruktur. Proses diawali dengan tahap identifikasi masalah untuk menetapkan tujuan penelitian, yang kemudian dilanjutkan dengan analisis kebutuhan sistem melalui proses pengumpulan data yang mencakup wawancara, studi pustaka, serta identifikasi kebutuhan pengguna. Hasil dari analisis ini menjadi landasan dalam penerapan metodologi \textit{Rapid Application Development} (RAD) yang terdiri dari tiga tahapan utama. Tahap pertama adalah \textit{Requirements Analysis}, yaitu memetakan spesifikasi fungsional dan non-fungsional sistem berdasarkan data yang telah dikumpulkan. Tahap kedua adalah \textit{System Design}, di mana dilakukan perancangan \textit{prototype} yang kemudian melalui pengujian (\textit{testing}) dan penyempurnaan secara iteratif. Siklus iterasi dalam fase ini memiliki kriteria pemberhentian yang ketat; tahap ini dinyatakan berhenti apabila seluruh kebutuhan fungsional telah terpenuhi, tidak terdapat lagi permintaan perubahan alur kerja yang mendasar, serta fungsi utama sistem telah tervalidasi secara stabil oleh pengguna. Hal ini dilakukan untuk meminimalisir risiko ketidaksesuaian sistem dengan prosedur standar yang berlaku sebelum memasuki tahap pengembangan penuh.
+Penelitian ini dilaksanakan melalui rangkaian tahapan yang sistematis dan terstruktur. Proses diawali dengan tahap identifikasi masalah untuk menetapkan tujuan penelitian, yang kemudian dilanjutkan dengan analisis kebutuhan sistem melalui proses pengumpulan data yang mencakup wawancara, studi pustaka, serta identifikasi kebutuhan pengguna. Hasil dari analisis ini menjadi landasan dalam penerapan metodologi \textit{Rapid Application Development} (RAD) yang terdiri dari tiga tahapan utama. Tahap pertama adalah \textit{Requirements Analysis}, yaitu memetakan spesifikasi fungsional dan non-fungsional sistem berdasarkan data yang telah dikumpulkan. Tahap kedua adalah \textit{Desain Sistem}, di mana dilakukan perancangan \textit{prototype} yang kemudian melalui pengujian (\textit{testing}) dan penyempurnaan secara iteratif. Siklus iterasi dalam fase ini memiliki kriteria pemberhentian yang ketat; tahap ini dinyatakan berhenti apabila seluruh kebutuhan fungsional telah terpenuhi, tidak terdapat lagi permintaan perubahan alur kerja yang mendasar, serta fungsi utama sistem telah tervalidasi secara stabil oleh pengguna. Hal ini dilakukan untuk meminimalisir risiko ketidaksesuaian sistem dengan prosedur standar yang berlaku sebelum memasuki tahap pengembangan penuh.
 
 Tahap ketiga adalah \textit{Implementation}, di mana setelah desain dinyatakan valid, dilakukan pengembangan sistem secara penuh hingga tahap \textit{deployment}. Kualitas sistem pada fase ini dipastikan melalui pengujian \textit{Black Box Testing} untuk validasi fungsi teknis secara menyeluruh dan \textit{User Acceptance Testing} (UAT) berdasarkan standar ISO/IEC 25010 untuk mengukur tingkat penerimaan pengguna. Apabila hasil pengujian menunjukkan masih terdapat kekurangan, dilakukan proses evaluasi dan perbaikan hingga sistem benar-benar memenuhi kriteria kelayakan operasional. Tahap akhir penelitian adalah analisis hasil dan penarikan kesimpulan yang mencakup evaluasi terhadap efektivitas sistem dalam menyelesaikan masalah, yang kemudian didokumentasikan secara komprehensif ke dalam laporan akhir penelitian sebagai dokumentasi dari keseluruhan proses penelitian yang telah dilakukan.
 \subsection{Identifikasi Masalah}
@@ -35,7 +35,9 @@ Operasional harian di Koperasi Siswa SMA Negeri 2 Bandar Lampung saat ini masih 
 
 \subsection{Analisis Kebutuhan Sistem}
 
-Berdasarkan hasil identifikasi masalah yang telah dilakukan, sistem yang akan dikembangkan perlu mampu memenuhi kebutuhan operasional Koperasi Siswa SMA Negeri 2 Bandar Lampung secara efektif dan efisien. Sistem harus menyediakan fitur pencatatan transaksi secara otomatis untuk mengurangi kesalahan pencatatan manual serta mempercepat proses pelayanan pada saat jam sibuk. Selain itu, sistem perlu dilengkapi dengan manajemen stok yang terintegrasi secara \textit{real-time} agar dapat meminimalisir ketidaksesuaian antara stok fisik dan data sistem. Sistem juga harus mampu menghasilkan laporan penjualan dan keuangan secara otomatis dan akurat untuk mendukung pengambilan keputusan oleh pengelola koperasi. Mengingat keterbatasan jaringan internet di lokasi penelitian, sistem perlu dirancang berbasis Progressive Web App (PWA) yang memiliki kemampuan \textit{offline} sehingga tetap dapat digunakan tanpa koneksi internet dan melakukan sinkronisasi data ketika jaringan tersedia. Selain itu, sistem harus memiliki antarmuka yang sederhana dan mudah digunakan oleh pengguna seperti kasir, admin, dan pengelola stok, serta mendukung fitur tambahan seperti pemindaian barcode untuk meningkatkan efisiensi transaksi.
+Berdasarkan hasil identifikasi masalah yang telah dilakukan, sistem yang akan dikembangkan perlu mampu memenuhi kebutuhan operasional Koperasi Siswa SMA Negeri 2 Bandar Lampung secara efektif, adaptif, dan efisien. Sistem harus menyediakan fitur pencatatan transaksi secara otomatis untuk mengeliminasi kesalahan pencatatan manual (\textit{human error}) serta mempercepat proses pelayanan pada saat jam istirahat sekolah yang sangat padat. Selain itu, sistem perlu dilengkapi dengan manajemen stok yang terintegrasi secara \textit{real-time} agar dapat meminimalisir ketidaksesuaian antara stok fisik dan data pembukuan. Sistem juga harus mampu menghasilkan laporan penjualan, arus kas, dan rekonsiliasi bagi hasil barang titipan (konsinyasi) secara otomatis dan akurat guna mendukung transparansi pengambilan keputusan oleh pengelola koperasi.
+
+Mengingat keterbatasan dan ketidakstabilan infrastruktur jaringan internet di lokasi kasir koperasi (sebagaimana terkonfirmasi pada hasil wawancara), sistem mutlak dirancang dengan mengadopsi arsitektur \textit{Progressive Web App} (PWA) berbasis pendekatan \textit{offline-first}. Arsitektur PWA ini memungkinkan sistem kasir tetap beroperasi secara mandiri tanpa koneksi internet melalui pemanfaatan \textit{Service Worker} untuk menyajikan kerangka antarmuka (\textit{App Shell}) dari memori \textit{cache}, serta memanfaatkan basis data lokal peramban IndexedDB untuk menyimpan katalog barang dan menampung antrean data penjualan saat luring. Ketika jaringan internet kembali tersedia, sistem secara otomatis mengeksekusi sinkronisasi data di latar belakang (\textit{background sync}) menuju pangkalan data peladen pusat MySQL tanpa risiko kehilangan maupun duplikasi data transaksi. Selain itu, sistem harus memiliki antarmuka yang intuitif dan responsif bagi seluruh aktor (kasir, admin, dan pengelola stok), mendukung integrasi pemindaian kode batang (\textit{barcode}) melalui \textit{Web API} kamera, serta dapat dipasang (\textit{installable}) langsung ke layar utama perangkat tanpa membebani kapasitas penyimpanan gawai.
 
 \subsubsection{Wawancara}
 
@@ -198,7 +200,7 @@ F10 & Laporan Keuangan & Sistem menyediakan laporan pemasukan dan pengeluaran se
 
 F11 & Pencarian Data & Sistem menyediakan fitur pencarian untuk memudahkan pengguna menemukan data barang atau transaksi. (Pertanyaan 8, 16) \\ \hline
 
-F12 & Mode Offline (PWA) & Sistem tetap dapat digunakan tanpa koneksi internet dan melakukan sinkronisasi saat online. (Pertanyaan 20) \\ \hline
+F12 & Kapabilitas Luring \& Sinkronisasi (PWA) & Sistem tetap dapat melayani transaksi kasir saat tanpa koneksi internet melalui penyimpanan IndexedDB dan otomatis melakukan sinkronisasi (\textit{background sync}) ke pangkalan data MySQL saat terhubung kembali. (Pertanyaan 20) \\ \hline
 
 F13 & Dashboard Informasi & Sistem menampilkan ringkasan informasi seperti total penjualan dan stok pada dashboard pengguna. (Pertanyaan 13, 15, 16) \\ \hline
 \end{longtable}
@@ -236,16 +238,16 @@ NF07 &  & Sistem harus dapat menangani peningkatan jumlah data barang, transaksi
 
 NF03 &  & Sistem harus berjalan stabil dan meminimalkan terjadinya error saat digunakan dalam operasional harian koperasi. \\ \cline{1-1} \cline{3-3}
 
-NF04 & \centering\textit{Reliability} & Sistem harus tetap dapat diakses dan digunakan dalam kondisi tanpa internet melalui mekanisme \textit{offline capability}. \\ \cline{1-1} \cline{3-3}
+NF04 & \centering\textit{Reliability} & Sistem harus tetap dapat diakses dan digunakan untuk memproses transaksi kasir dalam kondisi tanpa internet melalui kapabilitas \textit{offline} PWA (\textit{Service Worker} dan IndexedDB). \\ \cline{1-1} \cline{3-3}
 
-NF06 &  & Data transaksi dan stok harus tersimpan dengan konsisten serta tidak menimbulkan duplikasi saat sinkronisasi online. \\ \hline
+NF06 &  & Data transaksi luring dan pembaruan stok harus tersimpan dengan konsisten serta tidak menimbulkan duplikasi saat proses sinkronisasi otomatis ke peladen MySQL. \\ \hline
 
-NF05 & \textit{Compatibility} & Sistem harus dapat berjalan pada berbagai perangkat \textit{(desktop dan mobile)} serta kompatibel pada browser umum. \\ \hline
+NF05 & \textit{Compatibility} & Sistem harus dapat berjalan responsif dan dapat diinstalasi (\textit{installable}) pada berbagai perangkat (\textit{desktop}, laptop, \textit{tablet}, dan \textit{smartphone}) serta kompatibel pada peramban modern yang mendukung standar PWA. \\ \hline
 
 NF08 & \textit{Maintainability} & Struktur kode dan database harus mudah dipelihara serta memungkinkan pengembangan fitur di masa mendatang. \\ \hline
 \end{longtable}
 
-\subsection{\textit{System Design}}
+\subsection{\textit{Design Sistem}}
 
 Pada tahap ini, perancangan sistem dilakukan berdasarkan hasil analisis kebutuhan yang telah diperoleh sebelumnya. Tahapan ini bertujuan untuk menggambarkan struktur dan alur kerja sistem yang akan dikembangkan agar sesuai dengan kebutuhan pengguna. Proses perancangan meliputi pembuatan \textit{use case diagram} untuk menggambarkan interaksi antara aktor dengan sistem, penyusunan \textit{activity diagram} untuk menjelaskan alur proses sistem secara menyeluruh, serta perancangan \textit{entity relationship diagram} (ERD) untuk memvisualisasikan hubungan antar entitas dalam basis data. Adapun rincian dari perancangan sistem yang dikembangkan dijelaskan pada bagian berikut.
 
@@ -379,9 +381,38 @@ Activity diagram pada modul metode pembayaran melibatkan aktor admin yang telah 
     \label{fig:activity-metode-pembayaran}
 \end{figure}
 
-\noindent \textbf{10. Progressive Web App (offline)}\par
+\noindent \textbf{10. Progressive Web App (offline \& Sinkronisasi)}\par
 
-Activity diagram pada modul sinkronisasi PWA melibatkan mekanisme background processing yang memungkinkan aplikasi tetap beroperasi meskipun dalam kondisi tanpa koneksi internet, offline. Proses dimulai saat kasir melakukan input transaksi; jika sistem mendeteksi kegagalan koneksi, data penjualan tidak akan hilang melainkan disimpan sementara ke dalam basis data lokal browser menggunakan IndexedDB. Komponen Service Worker, sw.js secara cerdas memantau status jaringan secara real-time. Begitu koneksi internet kembali tersedia, sistem secara otomatis menjalankan proses sinkronisasi untuk mengirimkan seluruh antrean data lokal ke database server pusat melalui file sync.php. Integrasi ini menjamin kelangsungan operasional Koperasi SMAN 2 Bandar Lampung tanpa bergantung sepenuhnya pada stabilitas jaringan internet, sekaligus memastikan integritas data antara perangkat kasir dan server tetap terjaga. Gambar 3.12 merepresentasikan arsitektur PWA yang tangguh guna mendukung produktivitas layanan koperasi.
+\textit{Activity diagram} pada modul \textit{Progressive Web App} (PWA) menggambarkan mekanisme orkestrasi pemrosesan luring (\textit{offline processing}) dan sinkronisasi otomatis di latar belakang (\textit{background synchronization}) yang menjadi keunggulan arsitektural utama dalam penelitian ini. Alur kerja ini dirancang secara khusus untuk menjamin kelangsungan operasional kasir di Koperasi SMAN 2 Bandar Lampung tanpa terhenti saat terjadi fluktuasi sinyal Wi-Fi atau putusnya jaringan internet sekolah. Alur interaksi dalam diagram ini melibatkan enam entitas sistem yang saling berkoordinasi, yaitu Aktor Kasir, Antarmuka Kasir (\textit{Frontend UI}), Manajer Basis Data Lokal (\textit{IDBManager}), Manajer Sinkronisasi (\textit{SyncManager}), \textit{Service Worker} (\texttt{sw.js}), dan Skrip Peladen Pusat (\texttt{sync.php} serta MySQL).
+
+Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional utama:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Skenario Pemrosesan Transaksi Penjualan Mode Luring (\textit{Offline Mode}):}
+    \begin{itemize}[leftmargin=*, align=left]
+        \item Alur dimulai saat kasir membuka halaman transaksi. \textit{Service Worker} yang telah aktif mencegat permintaan navigasi dan menyajikan berkas antarmuka (\textit{App Shell}: HTML, CSS, JavaScript) langsung dari memori \textit{Cache Storage} peramban, sehingga halaman kasir tetap terbuka seketika meskipun jaringan terputus total.
+        \item Kasir memindai kode batang (\textit{barcode}) atau mencari nama barang belanjaan siswa. Sistem melalui \texttt{IDBManager} mencari data produk langsung dari basis data lokal IndexedDB pada \textit{object store} \texttt{barang} yang sebelumnya telah direplikasi dari peladen saat kondisi daring.
+        \item Kasir memasukkan nominal uang pembayaran dari siswa dan menekan tombol "Proses Transaksi".
+        \item Sistem memeriksa status konektivitas perangkat menggunakan properti peramban \texttt{navigator.onLine}. Ketika terdeteksi status luring (\texttt{isOnline = false}), sistem secara otomatis mengalihkan alur eksekusi dari permintaan HTTP peladen ke penanganan lokal di sisi klien.
+        \item Sistem menyusun objek data transaksi terstruktur yang memuat nomor faktur luring unik (\textit{timestamp-based offline invoice}), tanggal dan jam transaksi, identitas kasir, daftar rincian barang belanja, total harga, uang bayar, serta kembalian.
+        \item Objek transaksi tersebut kemudian disimpan secara asinkron ke dalam \textit{object store} \texttt{sync\_queue} di IndexedDB \texttt{kasir-offline-db}.
+        \item Secara simultan, sistem memperbarui sisa kuantitas stok barang pada memori lokal IndexedDB guna mencegah kasir menjual barang yang sudah habis, mencetak struk belanja dengan indikator status luring, serta mengosongkan keranjang belanja kasir.
+        \item Antarmuka kasir secara visual menampilkan lencana status koneksi berwarna abu-abu bertuliskan "Offline" dan memperbarui lencana penghitung antrean sinkronisasi (\textit{sync queue counter}) untuk menginformasikan jumlah nota yang menunggu pengiriman ke peladen.
+    \end{itemize}
+
+    \item \textbf{Skenario Sinkronisasi Otomatis di Latar Belakang (\textit{Auto Re-Synchronization}):}
+    \begin{itemize}[leftmargin=*, align=left]
+        \item Ketika jaringan Wi-Fi sekolah atau koneksi internet perangkat kembali stabil, sistem operasi peramban secara otomatis memicu \textit{event} global \texttt{window.addEventListener('online')}.
+        \item Komponen \texttt{SyncManager} menangkap sinyal tersebut, memperbarui status konektivitas menjadi \texttt{isOnline = true}, serta mengubah lencana visual di bilah atas antarmuka kasir menjadi hijau bertuliskan "Online".
+        \item \texttt{SyncManager} secara otomatis memanggil metode sinkronisasi data (\texttt{syncData()}) tanpa memerlukan intervensi tombol manual dari petugas kasir. Selain itu, sistem juga memasang pengatur interval otomatis (\textit{interval timer}) yang melakukan pengecekan antrean setiap 60 detik saat daring.
+        \item Sistem membuka transaksi baca ke \textit{object store} \texttt{sync\_queue} di IndexedDB dan mengekstraksi seluruh rekaman transaksi yang masih tertunda.
+        \item Seluruh data transaksi luring dikemas ke dalam format JSON dan dikirimkan secara asinkron via AJAX POST menuju titik akhir peladen \texttt{sync.php}.
+        \item Di sisi peladen, skrip PHP membuka transaksi atomik basis data MySQL (\texttt{beginTransaction()}). Sistem melakukan validasi keutuhan data, merekam data ke tabel \texttt{penjualan} dan \texttt{detail\_penjualan}, memicu \textit{database trigger} untuk pemotongan stok permanen di MySQL, dan mengeksekusi perintah \texttt{commit()}.
+        \item Peladen mengembalikan respons status keberhasilan (\textit{HTTP 200 OK} dengan payload \texttt{\{"success": true\}}) beserta daftar ID antrean yang telah terverifikasi tersimpan.
+        \item Menerima konfirmasi tersebut, \texttt{IDBManager} menghapus data transaksi yang bersangkutan dari \textit{object store} \texttt{sync\_queue} di IndexedDB lokal guna mencegah terjadinya redudansi atau pengiriman ganda (\textit{double post}), serta menampilkan notifikasi (\textit{toast alert}) yang mengonfirmasi bahwa seluruh transaksi luring telah berhasil disinkronkan ke pangkalan data pusat koperasi.
+    \end{itemize}
+\end{enumerate}
+
+Representasi visual dari koordinasi alur pemrosesan luring dan sinkronisasi otomatis PWA ini disajikan pada Gambar \ref{fig:activity-pwa}.
 
 \begin{figure}[H]
     \centering
@@ -437,9 +468,44 @@ Berdasarkan ERD konseptual pada Gambar 3.13, terdapat relasi \textit{Many-to-Man
     \label{fig:Skema_Relasional}
 \end{figure}
 
-\clearpage 
+\subsection{Perancangan Basis Data Sisi Klien (\textit{Client-Side Database} IndexedDB)}
 
+Selain perancangan skema relasional MySQL pada sisi peladen, arsitektur \textit{Progressive Web App} (PWA) berbasis \textit{offline-first} dalam penelitian ini memerlukan perancangan basis data lokal di sisi peramban klien. Basis data lokal ini diimplementasikan menggunakan \textit{Indexed Database API} (IndexedDB) dengan nama basis data \texttt{kasir-offline-db} (versi 2). Berbeda dengan basis data relasional yang berorientasi tabel, IndexedDB berorientasi pada penyimpanan kumpulan objek (\textit{object stores}) tanpa skema yang kaku (\textit{schema-less}), sehingga sangat adaptif dalam menampung struktur data JavaScript yang kompleks secara asinkron.
 
+Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \textit{object store} utama guna menjamin kelancaran transaksi kasir saat tanpa koneksi internet, sebagaimana dirangkum pada Tabel \ref{table:skema_indexeddb}:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{\textit{Object Store} \texttt{barang}:} Berfungsi sebagai replika lokal dari tabel master \texttt{barang} MySQL di peladen pusat. \textit{Store} ini memiliki kunci utama (\textit{KeyPath}) berupa atribut \texttt{id}. Untuk mempercepat proses pencarian produk saat kasir memindai kode batang atau mengetikkan nama barang secara luring, dibuat dua indeks pencarian khusus, yaitu indeks \texttt{kode} dan indeks \texttt{nama}.
+    \item \textbf{\textit{Object Store} \texttt{sync\_queue}:} Berfungsi sebagai wadah penampung antrean transaksi luring (\textit{offline transaction queue}). \textit{Store} ini dirancang menggunakan \textit{KeyPath} berupa atribut \texttt{id} dengan konfigurasi \textit{autoIncrement} bernilai \texttt{true}, sehingga setiap nota transaksi penjualan yang diselesaikan saat \textit{offline} akan otomatis memperoleh nomor urut lokal. Dilengkapi dengan indeks \texttt{created\_at} guna memastikan antrean transaksi dikirimkan ke peladen pusat secara berurutan sesuai kronologi waktu terjadinya transaksi (\textit{First-In, First-Out} / FIFO).
+    \item \textbf{\textit{Object Store} \texttt{cart}:} Berfungsi untuk mengabadikan status keranjang belanja kasir yang sedang berjalan. \textit{Store} ini menggunakan \textit{KeyPath} \texttt{id\_barang} dan menyimpan rincian kuantitas, harga satuan, dan subtotal dari setiap item yang sedang dibeli siswa, sehingga kasir tidak akan kehilangan data belanjaan yang sedang diinput apabila terjadi gangguan listrik pada komputer kasir atau peramban tidak sengaja tertutup.
+\end{enumerate}
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
+\caption{Spesifikasi \textit{Object Store} Basis Data Lokal IndexedDB} \label{table:skema_indexeddb} \\
+\hline
+\textbf{Nama Object Store} & \textbf{KeyPath} & \textbf{Daftar Indeks} & \textbf{Fungsi Operasional} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Nama Object Store} & \textbf{KeyPath} & \textbf{Daftar Indeks} & \textbf{Fungsi Operasional} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+\texttt{barang} & \texttt{id} & \texttt{kode}, \texttt{nama} & Menyimpan replikasi data katalog barang untuk pencarian dan pemindaian \textit{barcode} saat luring. \\ \hline
+
+\texttt{sync\_queue} & \texttt{id} (\textit{autoIncrement}) & \texttt{created\_at} & Menampung antrean nota transaksi penjualan luring untuk disinkronkan ke peladen MySQL. \\ \hline
+
+\texttt{cart} & \texttt{id\_barang} & - & Menyimpan status keranjang belanja aktif kasir secara persisten di memori peramban. \\ \hline
+\end{longtable}
 
 \noindent \textbf{D. Rancangan Antarmuka {\textit{Low Fidelity}} }\par
 Perancangan antarmuka merupakan representasi konseptual atau draf visual awal yang memiliki tingkat presisi rendah (low-fidelity) untuk mendeskripsikan struktur umum sebuah sistem. Tahapan ini umumnya diimplementasikan dalam bentuk sketsa tangan, wireframe, maupun mockup sederhana. Tujuan utama dari pembuatan rancangan kasar ini adalah untuk memvisualisasikan tata letak dan fungsionalitas sistem secara efisien, sehingga pengembang dapat mengoptimalkan waktu dalam proses transisi menuju desain final yang lebih kompleks. Berikut merupakan visualisasi rancangan \textit{low-fidelity} yang diterapkan pada halaman sistem informasi ini.
@@ -632,20 +698,33 @@ Tahap pengujian dilakukan dengan mendemonstrasikan prototipe yang telah dibangun
 Fase implementasi merupakan tahapan akhir yang berfokus pada integrasi keseluruhan sistem dan peluncurannya ke dalam lingkungan operasional yang sesungguhnya. Pada fase ini, modul-modul program yang telah disempurnakan melalui siklus prototipe digabungkan menjadi satu aplikasi utuh yang siap rilis, diiringi dengan proses pengaturan dan migrasi basis data. Guna menjamin kelayakan perangkat lunak sebelum diserahkan, dilakukan pengujian akhir secara komprehensif menggunakan dua pendekatan utama. Pertama, \textit{Black Box Testing} dilakukan untuk memverifikasi bahwa setiap fungsionalitas sistem berjalan tanpa galat (\textit{error}) secara teknis. Kedua, \textit{User Acceptance Testing} (UAT) dilaksanakan secara langsung oleh pihak koperasi untuk memvalidasi bahwa aplikasi telah sepenuhnya memenuhi kebutuhan bisnis dan standar operasional pengguna akhir. Fase ini ditutup dengan serah terima sistem secara resmi sebagai solusi digital \textit{Point of Sales} terintegrasi yang siap dioperasikan penuh di Koperasi SMAN 2 Bandar Lampung.
 
 \noindent \textbf{a) Black Box Testing}\par
-Evaluasi sistem pada penelitian ini menerapkan metode Black Box Testing untuk memverifikasi fungsionalitas dan performa perangkat lunak secara komprehensif. Pendekatan pengujian ini berfokus pada validasi output yang dihasilkan guna memastikan bahwa seluruh fitur beroperasi secara optimal dan telah memenuhi spesifikasi kebutuhan pengguna. Adapun rincian skenario pengujian fungsionalitas berdasarkan metode Black Box Testing ini didokumentasikan lebih lanjut pada Tabel 3.5.
+Evaluasi sistem pada penelitian ini menerapkan metode \textit{Black Box Testing} melalui strategi pengujian dua lapis (\textit{two-tier testing strategy}) yang secara komprehensif mengintegrasikan tiga teknik pengujian perangkat lunak utama, yaitu \textit{Equivalence Partitioning} (EP), \textit{Boundary Value Analysis} (BVA), dan \textit{Use Case Testing}:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools})}: 
+    Pengujian teknis tingkat lanjut dilaksanakan secara terprogram menggunakan instrumen pengujian fungsional (\textit{Black Box Test Suite Tool}) berbasis skrip CLI PHP (\texttt{blackbox\_test\_suite.php}) yang memanfaatkan protokol cURL dan koneksi basis data langsung. Pengujian berbasis \textit{tools} ini dirancang untuk memverifikasi fungsionalitas sistem secara \textit{end-to-end} tanpa bias intervensi manual, mencakup 8 domain utama sistem (36 kasus uji). Pengujian dengan \textit{tools} ini secara ketat menerapkan dua teknik pengujian spesifikasi:
+    \begin{itemize}[leftmargin=*, label=$\bullet$]
+        \item \textbf{\textit{Equivalence Partitioning} (EP):} Membagi data masukan ke dalam partisi valid dan tidak valid. Contoh penerapannya meliputi pengujian masukan kredensial pengguna (kredensial sah vs kata sandi salah vs formulir kosong), proteksi keabsahan token CSRF, validasi hak akses (\textit{Role-Based Access Control} / RBAC) untuk memastikan peran kasir/gudang ditolak saat mengakses modul terlarang, serta ketahanan terhadap masukan berbahaya (\textit{input fuzzing} berupa injeksi SQL dan skrip XSS).
+        \item \textbf{\textit{Boundary Value Analysis} (BVA):} Menguji respon sistem pada kondisi nilai batas ekstrem (\textit{boundary limits}). Contoh penerapannya meliputi pengujian transaksi ketika stok barang berada pada batas minimum (stok = 1), penolakan transaksi ketika stok habis (stok = 0), penolakan kuantitas pembelian melebihi stok yang tersedia, validasi nominal harga barang dan pengeluaran biaya operasional bernilai nol atau negatif ($\le 0$), penolakan keranjang belanja bernilai nol, serta pengujian ambang batas toleransi kegagalan login (\textit{brute force lockout}) tepat pada percobaan ke-5.
+    \end{itemize}
+    
+    \item \textbf{Pengujian Kasus Penggunaan Pengguna Lapangan (\textit{User Use Case Testing})}:
+    Pengujian operasional dilakukan menggunakan teknik \textit{Use Case Testing} yang dievaluasi langsung oleh para aktor pengguna di Koperasi SMAN 2 Bandar Lampung (admin, kasir, dan pengelola gudang). Pendekatan ini berfokus pada validasi keselarasan skenario kasus penggunaan nyata dengan tampilan antarmuka visual sistem dalam alur operasional harian koperasi. Pengujian ini mencakup 13 skenario alur kerja fungsional utama, yang juga mengonfirmasi penerapan partisi valid/invalid (EP) dan ketepatan kalkulasi nilai batas (BVA) seperti akurasi pemotongan stok dan kalkulasi uang kembalian kasir. Rincian skenario pengujian kasus penggunaan fungsionalitas tersebut didokumentasikan pada Tabel \ref{table:blackbox-skenario}.
+\end{enumerate}
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
+\begingroup
+\setlength{\tabcolsep}{4pt}
 
-\begin{longtable}{|c|m{0.20\textwidth}|m{0.25\textwidth}|m{0.30\textwidth}|}
-\caption{Skenario \textit{Black Box Testing}} \label{table:blackbox-skenario} \\
+\begin{longtable}{|c|m{0.18\textwidth}|m{0.34\textwidth}|m{0.34\textwidth}|}
+\caption{Skenario Rancangan \textit{Black Box Testing}} \label{table:blackbox-skenario} \\
 \hline
-\textbf{Kode} & \textbf{Skenario} & \textbf{Masukan} & \textbf{Hasil yang Diharapkan} \\
+\textbf{Kode} & \textbf{Skenario / Kasus Uji} & \textbf{Masukan / Tindakan} & \textbf{Hasil yang Diharapkan} \\
 \hline
 \endfirsthead
 
 \hline
-\textbf{Kode} & \textbf{Skenario} & \textbf{Masukan} & \textbf{Hasil yang Diharapkan} \\
+\textbf{Kode} & \textbf{Skenario / Kasus Uji} & \textbf{Masukan / Tindakan} & \textbf{Hasil yang Diharapkan} \\
 \hline
 \endhead
 
@@ -655,32 +734,86 @@ Evaluasi sistem pada penelitian ini menerapkan metode Black Box Testing untuk me
 \hline
 \endlastfoot
 
-F01 & Login Sistem & Memasukkan username dan password yang valid pada halaman autentikasi. & Sistem memverifikasi kredensial dan mengarahkan pengguna ke dashboard sesuai dengan hak akses (admin/kasir/gudang). \\ \hline
+% F01: Login Sistem
+F01.1 & \textit{Login} Kredensial Valid & Memasukkan \textit{username} dan \textit{password} yang terdaftar dengan benar pada halaman autentikasi. & Sistem memverifikasi kredensial dan mengarahkan pengguna ke \textit{dashboard} sesuai dengan hak akses (\textit{role}). \\ \hline
 
-F02 & Manajemen Pengguna & UAdmin mengisi formulir tambah pengguna baru dan mengatur hak aksesnya. & Data pengguna baru tersimpan di basis data dan akun dapat digunakan untuk login. \\ \hline
+F01.2 & \textit{Login} Kredensial Salah & Memasukkan \textit{username} atau kata sandi yang salah/tidak terdaftar di sistem. & Sistem menolak autentikasi dan memunculkan notifikasi galat bahwa \textit{username} atau \textit{password} salah. \\ \hline
 
-F03 & Manajemen Barang & Menambahkan dan menyimpan data barang baru (nama, harga, stok, kategori). & Data barang berhasil tersimpan dan tampil pada tabel daftar master barang \\ \hline
+F01.3 & Validasi Input Kosong & Mengosongkan kolom \textit{username} atau kata sandi saat menekan tombol masuk. & Sistem memvalidasi kolom yang kosong dan menahan proses pengiriman formulir. \\ \hline
 
-F04 & Transaksi Penjualan & Memilih barang ke dalam keranjang dan menekan tombol proses transaksi. & Transaksi penjualan berhasil dicatat dan faktur/struk dibuat oleh sistem.\\ \hline
+% F02: Manajemen Pengguna
+F02.1 & Tambah Pengguna Baru & Admin mengisi formulir tambah pengguna baru secara lengkap dan memilih \textit{role} yang sesuai. & Data pengguna baru tersimpan di basis data dan akun langsung aktif dapat digunakan. \\ \hline
 
-F05 & Kalkulasi Otomatis & Menginput nominal uang bayar yang diberikan oleh pelanggan pada saat transaksi. & Sistem secara presisi menghitung total belanja dan menampilkan nominal kembalian secara otomatis tanpa galat (error). \\ \hline
+F02.2 & Validasi \textit{Username} Duplikat & Admin mendaftarkan pengguna dengan \textit{username} yang sudah digunakan sebelumnya. & Sistem menolak penyimpanan dan menampilkan notifikasi peringatan bahwa \textit{username} sudah terdaftar. \\ \hline
 
-F06 & Scan Barcode/QR & Memindai kode barcode atau QR barang pada modul kasir menggunakan alat pemindai atau kamera. & Barang yang dipindai langsung masuk ke dalam daftar keranjang belanja secara otomatis. \\ \hline
+F02.3 & Ubah Profil \& Hak Akses & Admin memperbarui data profil pengguna atau mengubah \textit{role} wewenang akun. & Perubahan data pengguna atau pembaruan \textit{role} langsung terbarui di basis data. \\ \hline
 
-F07 & Manajemen Stok & Menyelesaikan satu transaksi penjualan secara penuh hingga tahap pembayaran. & Sistem secara otomatis memotong jumlah stok barang sesuai dengan kuantitas yang terjual. \\ \hline
+% F03: Manajemen Barang
+F03.1 & Tambah Master Barang & Menambahkan barang baru dengan mengisi kode/barcode, nama, harga pokok, harga jual, dan stok awal. & Data barang baru berhasil tersimpan di basis data dan langsung tampil pada katalog daftar master barang. \\ \hline
 
-F08 & Pencatatan Restock & Pengelola stok menginput jumlah barang masuk beserta tanggalnya pada modul inventaris. & Riwayat barang masuk tercatat di sistem dan kuantitas stok bertambah secara otomatis. \\ \hline
+F03.2 & Validasi \textit{Barcode} Duplikat & Menginput barang baru menggunakan kode \textit{barcode} yang sudah terdaftar sebelumnya. & Sistem menolak penyimpanan jika kode \textit{barcode} yang diinput sudah ada pada data barang lain. \\ \hline
 
-F09 & Laporan Penjualan & Memilih filter waktu harian, mingguan, bulanan dan menekan tombol cetak atau unduh. & Sistem menyajikan rekapitulasi data penjualan secara akurat sesuai dengan rentang waktu yang dipilih. \\ \hline
+F03.3 & Ubah \& Hapus Data Barang & Mengubah harga/nama barang atau menghapus barang yang belum pernah memiliki riwayat transaksi. & Perubahan data harga/nama barang tersimpan, atau barang tanpa riwayat transaksi berhasil dihapus. \\ \hline
 
-F10 & Laporan Keuangan & Mengakses menu laporan keuangan, mengatur filter periode berjalan, lalu menekan tombol tampilkan laporan. & Sistem menyajikan rekapitulasi total pemasukan (dari penjualan) dan pengeluaran operasional secara akurat. \\ \hline
+% F04: Transaksi Penjualan
+F04.1 & Proses \textit{Checkout} Normal & Kasir memilih produk belanjaan, menginput nominal uang bayar, dan menekan proses transaksi. & Transaksi penjualan berhasil dicatat, nomor faktur otomatis terbit, dan struk siap dicetak. \\ \hline
 
-F11 & Pencarian Data & Mengetikkan kata kunci (contoh: nama barang atau kode transaksi) pada kolom pencarian dan menekan Enter. & Sistem secara cepat menyaring dan menampilkan hanya data barang atau transaksi yang relevan dengan kata kunci tersebut. \\ \hline
+F04.2 & Validasi Keranjang Kosong & Menekan tombol bayar/proses transaksi saat daftar keranjang belanja masih kosong. & Sistem memblokir proses transaksi dan menampilkan peringatan bahwa keranjang belanja masih kosong. \\ \hline
 
-F12 & Mode Offline (PWA) & Memutuskan koneksi internet, memproses transaksi baru, lalu menyambungkan kembali jaringan internet. & Transaksi berhasil dilakukan saat offline (tersimpan di IndexedDB), lalu otomatis terkirim (sync) ke server saat online. \\ \hline
+F04.3 & Kelola Item Keranjang & Mengubah kuantitas item atau menghapus item barang tertentu dari keranjang belanja. & Perubahan kuantitas atau penghapusan item dari keranjang otomatis memperbarui subtotal tagihan. \\ \hline
 
-F13 & Dashboard Informasi & Membuka halaman utama (dashboard) sesaat setelah proses login berhasil. & Sistem menampilkan widget ringkasan data secara real-time, seperti total pendapatan penjualan dan indikator sisa stok barang \\ \hline
+% F05: Kalkulasi Otomatis
+F05.1 & Pembayaran Uang Lebih & Menginput nominal uang bayar yang lebih besar dari total tagihan belanja pada kasir. & Sistem secara presisi menghitung dan menampilkan nominal uang kembalian tanpa galat (\textit{error}). \\ \hline
+
+F05.2 & Pembayaran Uang Pas & Menginput nominal uang bayar yang sama persis dengan total tagihan belanja. & Sistem menampilkan nominal kembalian Rp 0 dan tombol proses transaksi tetap aktif. \\ \hline
+
+F05.3 & Validasi Uang Kurang & Menginput nominal uang bayar yang lebih kecil dari total nilai transaksi belanja. & Sistem menolak proses \textit{checkout} dan memunculkan notifikasi bahwa nominal pembayaran kurang. \\ \hline
+
+% F06: Scan Barcode/QR
+F06.1 & \textit{Scan Barcode} Terdaftar & Memindai kode batang (\textit{barcode}) barang yang terdaftar menggunakan \textit{scanner} atau kamera. & Produk langsung teridentifikasi dan kuantitasnya otomatis bertambah ke dalam keranjang kasir. \\ \hline
+
+F06.2 & \textit{Scan Barcode} Berulang & Memindai kode batang barang yang sama secara berulang kali. & Pemindaian ulang pada kode yang sama otomatis mengakumulasikan kuantitas barang (+1). \\ \hline
+
+F06.3 & \textit{Scan Barcode} Tak Dikenal & Memindai kode batang barang yang belum terdaftar di dalam basis data master barang. & Sistem menampilkan notifikasi peringatan bahwa kode barang tidak ditemukan di sistem. \\ \hline
+
+% F07: Manajemen Stok
+F07.1 & Pemotongan Stok Sukses & Menyelesaikan transaksi penjualan secara penuh hingga pembayaran dinyatakan lunas. & Stok barang di basis data otomatis berkurang tepat sebesar jumlah kuantitas yang terjual. \\ \hline
+
+F07.2 & Pencegahan Stok Minus & Kasir mencoba memasukkan kuantitas pembelian yang melebihi jumlah sisa stok fisik barang. & Sistem memblokir penambahan ke keranjang jika kuantitas beli melebihi sisa stok fisik. \\ \hline
+
+F07.3 & Pembatalan Transaksi & Membatalkan proses transaksi sebelum kasir menekan tombol konfirmasi pembayaran. & Pembatalan transaksi sebelum bayar menjaga stok barang di basis data tetap utuh. \\ \hline
+
+% F08: Pencatatan Restock
+F08.1 & Pencatatan Stok Masuk & Pengelola stok menginput jumlah barang masuk beserta tanggal penerimaan pada modul inventaris. & Riwayat barang masuk tercatat pada log dan total kuantitas stok bertambah secara otomatis. \\ \hline
+
+F08.2 & Validasi \textit{Restock} $\le 0$ & Menginput nilai kuantitas barang masuk dengan nominal nol atau bilangan negatif ($\le 0$). & Sistem menolak penyimpanan dan menampilkan peringatan jika kuantitas barang masuk bernilai $\le 0$. \\ \hline
+
+% F09: Laporan Penjualan
+F09.1 & Filter Periode Laporan & Memilih rentang filter tanggal (harian, mingguan, bulanan) lalu menekan tombol tampilkan. & Sistem menyajikan rekapitulasi data penjualan sesuai rentang tanggal yang dipilih secara akurat. \\ \hline
+
+F09.2 & Cetak \& Ekspor Laporan & Menekan tombol cetak laporan penjualan atau tombol ekspor berkas data laporan. & Dokumen rekapitulasi penjualan berhasil dicetak atau diunduh dengan rincian data yang rapi. \\ \hline
+
+% F10: Laporan Keuangan
+F10.1 & Rekapitulasi Arus Kas & Mengakses modul laporan keuangan dan menentukan periode pelaporan kas berjalan. & Sistem menyajikan total pemasukan kotor, biaya pengeluaran, dan laba bersih secara presisi. \\ \hline
+
+F10.2 & Rekapitulasi Bagi Hasil & Mengakses menu laporan bagi hasil konsinyasi barang titipan pihak ketiga. & Sistem menyajikan kalkulasi bagi hasil laba konsinyasi barang titipan secara transparan. \\ \hline
+
+% F11: Pencarian Data
+F11.1 & Pencarian Data Ditemukan & Mengetikkan kata kunci (nama produk atau kode transaksi) pada kolom pencarian data. & Sistem menyaring data secara langsung (\textit{live search}) dan menampilkan baris data yang cocok. \\ \hline
+
+F11.2 & Pencarian Tidak Ditemukan & Mengetikkan kata kunci pencarian yang tidak terdapat di dalam data sistem. & Sistem menampilkan keterangan notifikasi bahwa data yang dicari tidak ditemukan. \\ \hline
+
+% F12: Kapabilitas Luring dan Sinkronisasi PWA
+F12.1 & Transaksi Mode \textit{Offline} PWA & Memutuskan koneksi internet lalu memproses transaksi penjualan kasir baru menggunakan antarmuka cache Service Worker. & Transaksi kasir berhasil diproses secara luring dan nota tersimpan ke antrean IndexedDB lokal. \\ \hline
+
+F12.2 & Sinkronisasi Saat \textit{Online} & Menghubungkan kembali koneksi internet setelah transaksi luring selesai dilakukan. & Sistem mendeteksi status online dan otomatis menyinkronkan seluruh antrean transaksi lokal ke MySQL peladen tanpa duplikasi. \\ \hline
+
+% F13: Dashboard Informasi
+F13.1 & Ringkasan Metrik Kasir & Membuka halaman utama (\textit{dashboard}) sesaat setelah proses autentikasi berhasil. & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara \textit{real-time}. \\ \hline
+
+F13.2 & Peringatan Stok Menipis & Memeriksa panel notifikasi barang pada halaman \textit{dashboard}. & Sistem menampilkan panel daftar peringatan barang yang stoknya berada di bawah batas minimum. \\ \hline
 \end{longtable}
+\endgroup
 
 \noindent \textbf{b) User Acceptance Testing (UAT)}\par
 Dalam penelitian ini, penulis melakukan pengujian terhadap kebutuhan non-fungsional sistem menggunakan metode \textit{User Acceptance Testing} (UAT), di mana penjelasan teoritis terkait metode tersebut telah dipaparkan pada Bab II sub-bab 2.3.24. Proses pengujian UAT ini melibatkan responden yang merupakan representasi dari setiap \textit{role} atau aktor yang berinteraksi langsung dengan sistem yang dikembangkan, yakni admin, kasir, dan petugas gudang di Koperasi SMAN 2 Bandar Lampung.
@@ -817,6 +950,7 @@ Alat yang digunakan untuk melakukan penelitian yaitu:
     \item \textit{Frontend Library}: Bootstrap 5, jQuery, Chart.js
     \item \textit{Backend Runtime}: PHP (PHP 8.4)
     \item \textit{Backend Framework}: Tidak ada (Menggunakan PHP Native)
+    \item \textit{Testing Tool}: \textit{Black Box Test Suite Tool} (Skrip Pengujian Fungsional Berbasis CLI PHP dan cURL)
 \end{enumerate}
 
 \subsection{Bahan}

@@ -40,10 +40,143 @@ Sistem titipan atau \textit{consignment system} merupakan model bisnis di mana p
 
 \subsection{Progressive Web App (PWA)} \label{II.teori2}
 
-\textit{Progressive Web App} (PWA) merupakan teknologi \textit{web} modern yang memungkinkan sebuah \textit{website} berfungsi menyerupai aplikasi \textit{native} pada perangkat \textit{mobile}. PWA dirancang untuk memberikan pengalaman pengguna yang optimal melalui berbagai karakteristik utama, antara lain bersifat \textit{installable} sehingga dapat dipasang pada \textit{homescreen} perangkat tanpa melalui toko aplikasi, memiliki kemampuan \textit{offline capability} melalui pemanfaatan \textit{service worker} yang memungkinkan aplikasi tetap berjalan meskipun tanpa koneksi internet, serta bersifat \textit{responsive} sehingga mampu beradaptasi dengan berbagai ukuran layar dan jenis perangkat. Selain itu, PWA menghadirkan \textit{app-like experience} dengan antarmuka dan interaksi yang menyerupai aplikasi \textit{native}, serta tetap \textit{discoverable} karena dapat ditemukan dan diindeks oleh mesin pencari seperti \textit{website} pada umumnya. Dengan karakteristik tersebut, PWA menjadi solusi yang relevan untuk lingkungan dengan keterbatasan infrastruktur internet, seperti yang sering dijumpai di lingkungan sekolah, karena mampu menjaga ketersediaan layanan sistem meskipun koneksi jaringan tidak selalu stabil\cite{Muawwal2024PWA}.
+\subsubsection{Konsep Dasar dan Karakteristik Progressive Web App}
+\textit{Progressive Web App} (PWA) merupakan paradigma rekayasa perangkat lunak web modern yang menggabungkan keunggulan jangkauan universal teknologi \textit{World Wide Web} dengan kekayaan fitur serta responsivitas pengalaman pengguna (\textit{user experience}) dari aplikasi \textit{mobile native}\cite{Muawwal2024PWA}. PWA dirancang untuk memanfaatkan peningkatan kapabilitas peramban (\textit{browser}) modern melalui serangkaian \textit{Web API} mutakhir, sehingga aplikasi berbasis web dapat diakses langsung melalui peramban tanpa keharusan melalui proses instalasi yang kaku dari toko aplikasi komersial (\textit{Google Play Store} atau \textit{Apple App Store}), namun tetap memiliki performa, akses perangkat keras, dan fungsionalitas luring (\textit{offline-first}) yang setara dengan aplikasi terpasang\cite{Prayudha2024POS}.
+
+Menurut spesifikasi resmi Google Developers dan konsorsium standar W3C, Progressive Web App memiliki sepuluh karakteristik fundamental sebagai berikut\cite{Nugraha2022PWA, Muawwal2024PWA}:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{\textit{Progressive}:} Aplikasi dibangun dengan prinsip \textit{progressive enhancement}, sehingga dapat berjalan pada peramban apa pun dengan fungsi dasar, namun akan menghadirkan fitur-fitur mutakhir secara otomatis apabila peramban pengguna mendukung teknologi PWA.
+    \item \textbf{\textit{Responsive}:} Antarmuka aplikasi dirancang secara adaptif agar dapat menyesuaikan diri secara mulus pada berbagai resolusi layar, baik komputer meja (\textit{desktop}), laptop, tablet, maupun telepon pintar (\textit{smartphone}).
+    \item \textbf{\textit{Connectivity Independent}:} Dilengkapi kapabilitas \textit{offline-first} melalui dukungan \textit{Service Worker}, yang memungkinkan aplikasi tetap beroperasi secara optimal dalam kondisi jaringan internet berkecepatan rendah (\textit{low bandwidth}), fluktuatif, atau bahkan terputus total (\textit{zero connectivity}).
+    \item \textbf{\textit{App-like}:} Menghadirkan pola interaksi, tata letak, dan navigasi yang menyerupai aplikasi \textit{native}, termasuk transisi halaman yang cepat tanpa adanya efek kedipan (\textit{flicker}) akibat pemuatan ulang (\textit{reload}) seluruh halaman web.
+    \item \textbf{\textit{Fresh}:} Konten dan aset aplikasi selalu diperbarui secara otomatis di latar belakang melalui mekanisme siklus pembaruan \textit{Service Worker} dan strategi \textit{caching} yang tepat.
+    \item \textbf{\textit{Safe}:} Wajib disajikan melalui protokol komunikasi terenkripsi \textit{Hypertext Transfer Protocol Secure} (HTTPS) untuk mencegah manipulasi data, serangan penengah (\textit{Man-in-the-Middle}), serta menjamin keamanan akses \textit{Service Worker}.
+    \item \textbf{\textit{Discoverable}:} Teridentifikasi sebagai aplikasi mandiri berkat keberadaan metadata \textit{Web App Manifest}, serta tetap dapat diindeks oleh mesin pencari (\textit{Search Engine Optimization} / SEO) layaknya situs web konvensional.
+    \item \textbf{\textit{Re-engageable}:} Mampu menjaga interaksi berkelanjutan dengan pengguna melalui notifikasi dorong (\textit{web push notifications}) dan sinkronisasi di latar belakang (\textit{background sync}).
+    \item \textbf{\textit{Installable}:} Pengguna dapat memasang (\textit{install}) aplikasi langsung ke layar utama (\textit{homescreen} atau \textit{desktop}) melalui fitur \textit{Add to Home Screen} (A2HS) tanpa memakan kuota penyimpanan perangkat yang besar.
+    \item \textbf{\textit{Linkable}:} Mudah dibagikan ke pengguna lain hanya melalui sebuah tautan URL tanpa memerlukan proses unduhan berkas instalasi (.apk atau .exe) yang kompleks.
+\end{enumerate}
+
+Karakteristik-karakteristik tersebut menjadikan PWA sebagai solusi yang sangat strategis untuk diterapkan pada sistem kasir atau \textit{Point of Sales} (POS) di lingkungan koperasi sekolah seperti Koperasi SMAN 2 Bandar Lampung. Pada lingkungan tersebut, fluktuasi sinyal Wi-Fi atau kendala kehabisan kuota internet sering menjadi momok yang menghentikan aktivitas transaksi kasir. Dengan penerapan PWA, kasir dapat terus mencatat penjualan saat jaringan terputus, dan data penjualan akan disinkronisasikan kembali ke peladen saat koneksi internet pulih.
+
+\subsubsection{Arsitektur App Shell (\textit{Application Shell Architecture})}
+Arsitektur \textit{Application Shell} (App Shell) merupakan pola desain arsitektural inti dalam pengembangan PWA yang memisahkan secara tegas antara infrastruktur antarmuka pengguna (\textit{UI shell}) dengan data dinamis aplikasi\cite{Muawwal2024PWA}. Komponen \textit{App Shell} terdiri dari kerangka dasar visual sistem yang relatif statis, meliputi struktur HTML utama, lembar gaya CSS (seperti Bootstrap), skrip pustaka JavaScript (jQuery, pemindai barcode), berkas audio transaksi, serta elemen grafis antarmuka (ikon dan logo).
+
+Dalam sistem POS berbasis PWA, \textit{App Shell} diunduh dan disimpan ke dalam memori \textit{Cache Storage} peramban pada saat aplikasi pertama kali dimuat. Pada kunjungan berikutnya, \textit{Service Worker} akan langsung merender antarmuka kasir secara lokal dari memori \textit{cache} dalam hitungan milidetik tanpa perlu menunggu respons dari peladen jarak jauh. Sementara itu, data dinamis seperti katalog harga barang terbaru dan mutasi stok dipertukarkan secara asinkron menggunakan teknik AJAX atau dibaca dari basis data lokal IndexedDB saat luring. Pendekatan arsitektur ini menghasilkan waktu pemuatan halaman pertama (\textit{First Meaningful Paint}) yang instan dan menjamin antarmuka sistem kasir selalu tersedia dalam segala kondisi jaringan.
+
+\subsubsection{Service Worker dan Siklus Hidup (\textit{Lifecycle})}
+\textit{Service Worker} merupakan fondasi teknis terpenting yang memungkinkan terwujudnya kapabilitas PWA\cite{Prayudha2024POS}. Secara teknis, \textit{Service Worker} adalah sebuah skrip JavaScript yang dieksekusi oleh peramban pada utas terpisah di latar belakang (\textit{background worker thread}), terisolasi secara penuh dari konteks dokumen halaman web (\textit{UI thread / DOM}). Karena beroperasi secara independen, \textit{Service Worker} tidak memiliki akses langsung terhadap elemen DOM, melainkan berkomunikasi melalui mekanisme \textit{postMessage} atau menangani \textit{event} jaringan.
+
+\textit{Service Worker} bertindak sebagai proksi jaringan yang dapat diprogram (\textit{programmable network proxy}) di sisi klien. Setiap permintaan jaringan (\textit{HTTP request}) yang dikirimkan oleh aplikasi menuju peladen akan dicegat (\textit{intercepted}) terlebih dahulu oleh \textit{Service Worker}. Dengan kemampuan ini, pengembang dapat menentukan secara leluasa apakah permintaan tersebut harus diteruskan ke jaringan internet, diambil dari memori \textit{cache} lokal, atau dialihkan ke mekanisme penyimpanan luring.
+
+Siklus hidup (\textit{lifecycle}) sebuah \textit{Service Worker} terdiri dari empat tahapan utama yang berjalan secara berurutan:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Pendaftaran (\textit{Registration}):} Peramban mengeksekusi metode \texttt{navigator.serviceWorker.register()} pada berkas JavaScript utama aplikasi. Pada tahap ini, peramban memeriksa ketersediaan berkas pekerja (misalnya \texttt{sw.js}) dan mendefinisikan cakupan (\textit{scope}) direktori URL yang akan dikelola oleh \textit{Service Worker}.
+    \item \textbf{Pemasangan (\textit{Installation}):} Setelah pendaftaran berhasil, peramban memicu \textit{event} \texttt{install}. Tahap ini dimanfaatkan untuk menginisialisasi penyimpanan \textit{cache} melalui antarmuka \texttt{caches.open()} dan mengunduh seluruh aset statis \textit{App Shell} menggunakan perintah \texttt{cache.addAll()}. Jika seluruh berkas berhasil diunduh, \textit{Service Worker} beralih ke status terpasang; jika salah satu aset gagal diunduh, tahap instalasi akan digagalkan guna mencegah inkonsistensi sistem.
+    \item \textbf{Aktivasi (\textit{Activation}):} Begitu terpasang, peramban memicu \textit{event} \texttt{activate}. Tahapan ini berfungsi untuk membersihkan (\textit{cleanup}) memori \textit{cache} dari versi aplikasi terdahulu yang sudah usang, serta mengambil alih kendali halaman yang sedang terbuka melalui pemanggilan metode \texttt{clients.claim()}.
+    \item \textbf{Penanganan Permintaan Jaringan (\textit{Fetch / Functional Event}):} Setelah aktif, \textit{Service Worker} berada dalam status \textit{idle} untuk menghemat sumber daya perangkat, dan hanya akan terbangun saat menerima sinyal fungsional, seperti \textit{event} \texttt{fetch} saat aplikasi meminta data, \textit{event} \texttt{sync} untuk sinkronisasi data tertunda, atau \textit{event} \texttt{push} untuk notifikasi.
+\end{enumerate}
+
+\subsubsection{Strategi Caching pada Service Worker}
+Efisiensi dan keandalan sistem PWA sangat bergantung pada pemilihan strategi penanganan memori singgah (\textit{caching strategies}) yang diterapkan pada \textit{event} \texttt{fetch}\cite{Muawwal2024PWA}. Pada pengembangan sistem POS koperasi ini, diterapkan kombinasi strategi cerdas sesuai dengan karakteristik berkas yang ditangani:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{\textit{Network-First (Falling Back to Cache)}:} Strategi ini mengarahkan \textit{Service Worker} untuk selalu memprioritaskan pengambilan data dari jaringan peladen pusat terlebih dahulu. Apabila peladen merespons dengan sukses, salinan respons akan disimpan ke dalam \textit{cache} untuk pembaruan. Namun, jika jaringan gagal terhubung atau peramban mendeteksi status \textit{offline}, sistem akan langsung beralih mengambil salinan halaman yang tersimpan di dalam \textit{cache}. Strategi ini diterapkan secara khusus untuk navigasi dokumen HTML kasir (\texttt{kasir.php}) agar kasir selalu memperoleh pembaruan logika sistem saat daring, namun tetap dapat memuat halaman transaksi saat koneksi internet terputus.
+    \item \textbf{\textit{Stale-While-Revalidate}:} Strategi ini menyajikan respons dari memori \textit{cache} lokal secara instan kepada pengguna (\textit{stale}), sehingga antarmuka terasa sangat cepat tanpa jeda pemuatan. Secara bersamaan di latar belakang, \textit{Service Worker} melakukan permintaan ke jaringan peladen untuk mengunduh versi terbaru dan memperbarui isi \textit{cache} (\textit{revalidate}). Strategi ini diterapkan pada berkas-berkas statis \textit{App Shell}, seperti lembar gaya CSS, skrip JavaScript inti, efek audio pemindai (\texttt{scan.mp3}), pustaka Bootstrap, dan FontAwesome.
+    \item \textbf{\textit{Network-Only with Client-Side Fallback}:} Strategi ini melarang penyimpanan respons ke dalam \textit{Cache Storage} dan mewajibkan permintaan diteruskan langsung ke peladen. Strategi ini digunakan untuk titik akhir API transaksional yang dinamis, seperti \texttt{ajax\_kasir.php} dan skrip sinkronisasi \texttt{sync.php}. Apabila permintaan jaringan ini gagal akibat ketiadaan koneksi, penanganan kegagalan dialihkan ke logika skrip sisi klien untuk menyimpan data transaksi belanja ke basis data lokal IndexedDB.
+\end{enumerate}
+
+\subsubsection{Web App Manifest dan Mekanisme Pemasangan (\textit{Add to Home Screen})}
+\textit{Web App Manifest} adalah berkas konfigurasi terstruktur berbasis format JSON (\textit{JavaScript Object Notation}) yang mendefinisikan metadata dan identitas visual aplikasi saat dipasang pada perangkat pengguna\cite{Prayudha2024POS}. Berkas ini dihubungkan pada elemen \texttt{<head>} dokumen web menggunakan tag \texttt{<link rel="manifest" href="manifest.json">}. 
+
+Keberadaan \textit{Web App Manifest} menginformasikan kepada peramban bagaimana aplikasi harus ditampilkan dan berinteraksi dengan sistem operasi peranti. Properti-properti kunci yang didefinisikan dalam berkas manifest mencakup:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \texttt{name}: Nama lengkap aplikasi yang akan ditampilkan pada layar pembuka (\textit{splash screen}) dan manajer aplikasi sistem operasi, misalnya "PWA Kasir".
+    \item \texttt{short\_name}: Nama singkat aplikasi yang ditampilkan pada layar beranda (\textit{homescreen}) perangkat di bawah ikon aplikasi, misalnya "Kasir".
+    \item \texttt{start\_url}: Alamat URL relatif atau absolut yang pertama kali dimuat saat aplikasi dibuka melalui ikon peluncur, misalnya \texttt{./kasir.php}.
+    \item \texttt{display}: Mode penayangan visual jendela antarmuka. Pemilihan nilai \texttt{"standalone"} memungkinkan aplikasi berjalan dalam jendela tersendiri tanpa bilah alamat URL (\textit{URL address bar}), tombol navigasi bawaan peramban, maupun bilah status, sehingga memberikan tampilan layar penuh (\textit{full-screen}) yang menyerupai aplikasi \textit{native}.
+    \item \texttt{theme\_color} dan \texttt{background\_color}: Menentukan palet warna bilah sistem operasi (\textit{status bar}) serta warna latar belakang layar transisi (\textit{splash screen}) saat aplikasi mulai diinisialisasi.
+    \item \texttt{icons}: Larik (\textit{array}) berkas citra ikon dalam berbagai dimensi resolusi (khususnya $192 \times 192$ piksel untuk ikon beranda ponsel pintar dan $512 \times 512$ piksel untuk resolusi tinggi serta \textit{splash screen}).
+\end{enumerate}
+
+Melalui konfigurasi manifest yang valid dan keberadaan \textit{Service Worker} aktif yang melayani koneksi HTTPS, peramban akan memicu \textit{event} \texttt{beforeinstallprompt}. Mekanisme ini memungkinkan sistem menampilkan dialog ajakan instalasi \textit{Add to Home Screen} (A2HS). Pengguna dapat mengklik tombol "Instal Aplikasi" pada antarmuka kasir, dan peramban akan secara otomatis membuat pintasan aplikasi pada menu utama sistem operasi Windows, Android, maupun peranti seluler lainnya tanpa melalui toko aplikasi formal.
+
+\subsubsection{Penyimpanan Sisi Klien (\textit{Client-Side Storage}) dan IndexedDB}
+Dalam arsitektur sistem POS konvensional berbasis web, ketergantungan penuh terhadap koneksi jaringan peladen menyebabkan transaksi terhenti saat internet mati. Untuk mewujudkan kapabilitas luring sejati pada PWA, diperlukan media penyimpanan data persisten di sisi peramban klien (\textit{client-side storage}). 
+
+Meskipun peramban web menyediakan beberapa opsi penyimpanan lokal, karakteristik dan kapabilitasnya sangat berbeda secara signifikan:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{\textit{Web Storage API (LocalStorage / SessionStorage)}:} Menyimpan data dalam format pasangan kunci-nilai (\textit{key-value}) sederhana. Penyimpanan ini bersifat sinkronis (\textit{blocking execution}), memiliki batas kapasitas yang sangat kecil (hanya sekitar 5 MB), dan hanya mampu menampung tipe data teks string. Sifat sinkronis ini berbahaya untuk sistem kasir karena operasi baca-tulis data transaksi dalam jumlah banyak dapat membekukan (\textit{freeze}) antarmuka pengguna.
+    \item \textbf{\textit{Cache API (Cache Storage)}:} Dirancang khusus untuk menyimpan pasangan objek permintaan dan respons jaringan (\textit{Request/Response pairs}). Media ini sangat ideal untuk menyimpan berkas statis (HTML, CSS, JS, citra), namun tidak dirancang untuk mengelola kueri data terstruktur atau pencarian relasional transaksi.
+    \item \textbf{\textit{Indexed Database API (IndexedDB)}:} Basis data NoSQL transaksional berorientasi objek (\textit{object-oriented transactional database}) yang tertanam secara bawaan di dalam peramban modern. IndexedDB beroperasi secara asinkron (\textit{non-blocking}) sehingga tidak menghambat rendering antarmuka, memiliki kapasitas penyimpanan yang sangat besar (mencapai ratusan megabita atau hingga puluhan persen dari sisa kapasitas penyimpanan cakram keras perangkat), serta mendukung struktur data JavaScript kompleks (objek, larik, \textit{blob}). Selain itu, IndexedDB mendukung indeksasi ganda (\textit{indexes}) dan kursor penjelajahan (\textit{cursors}) untuk memfasilitasi pencarian data secara cepat.
+\end{enumerate}
+
+Berdasarkan analisis karakteristik tersebut, penelitian ini mengimplementasikan IndexedDB sebagai fondasi penyimpanan data luring sistem POS koperasi. Dalam basis data lokal peramban bernama \texttt{kasir-offline-db}, dirancang tiga \textit{object store} utama:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \texttt{barang}: Menyimpan replikasi data katalog barang dari peladen, lengkap dengan indeks kode batang (\textit{barcode}) dan nama barang. Dengan adanya replikasi lokal ini, kasir tetap dapat mencari barang dan memindai kode batang saat koneksi internet terputus.
+    \item \texttt{sync\_queue}: Bertindak sebagai antrean transaksi tertunda (\textit{offline transaction queue}). Setiap kali kasir menyelesaikan transaksi dalam keadaan luring, nota belanja beserta rincian barang, total bayar, kembalian, dan waktu transaksi akan disimpan ke dalam \textit{store} ini dengan kunci \textit{auto-increment}.
+    \item \texttt{cart}: Menyimpan status keranjang belanja yang sedang aktif di sisi kasir, guna memastikan kasir tidak kehilangan daftar belanja siswa apabila halaman peramban tidak sengaja tertutup atau disegarkan.
+\end{enumerate}
+
+\subsubsection{Deteksi Jaringan dan Mekanisme Sinkronisasi Latar Belakang (\textit{Background Sync})}
+Untuk menjamin integritas data antara transaksi yang dicatat secara luring dengan basis data MySQL di peladen pusat, sistem PWA menerapkan mekanisme pendeteksi status jaringan (\textit{network state detection}) dan sinkronisasi otomatis (\textit{automatic re-synchronization}).
+
+Peramban modern menyediakan antarmuka pemrograman \texttt{navigator.onLine} yang mengembalikan nilai boolean (\texttt{true} jika perangkat terhubung ke jaringan internet, dan \texttt{false} jika terputus). Selain itu, sistem memasang pendengar \textit{event} global pada objek jendela peramban, yaitu:
+\begin{itemize}[leftmargin=*, align=left]
+    \item \texttt{window.addEventListener('online', callback)}: Dipicu secara otomatis oleh sistem operasi saat perangkat mendeteksi kembalinya koneksi internet.
+    \item \texttt{window.addEventListener('offline', callback)}: Dipicu seketika saat koneksi internet terputus atau sinyal Wi-Fi hilang.
+\end{itemize}
+
+Ketika status koneksi berubah, manajer sinkronisasi di sisi peramban (\texttt{SyncManager}) akan secara dinamis memperbarui lencana indikator konektivitas pada antarmuka kasir (mengubah lencana hijau "Online" menjadi lencana abu-abu/kuning "Offline"). Saat status \textit{online} kembali terdeteksi, \texttt{SyncManager} secara otomatis mengeksekusi fungsi sinkronisasi: membaca seluruh antrean transaksi yang tersimpan di dalam \textit{object store} \texttt{sync\_queue} IndexedDB, mengirimkannya dalam bentuk permintaan HTTP POST massal ke skrip peladen \texttt{sync.php}, memverifikasi keberhasilan pencatatan transaksi ke basis data MySQL, dan menghapus antrean lokal yang telah terunggah secara aman. Mekanisme \textit{queue-and-replay} ini menjamin bahwa seluruh data penjualan saat jam sibuk istirahat tetap terekam secara utuh tanpa risiko terjadinya kehilangan atau duplikasi data.
+
+\subsubsection{Perbandingan PWA, Web Konvensional, dan Mobile Native}
+Guna memberikan justifikasi ilmiah yang kuat atas pemilihan Progressive Web App dalam penelitian ini, Tabel \ref{table:komparasi_pwa} merangkum perbandingan komprehensif antara aplikasi web konvensional, PWA, dan aplikasi \textit{mobile native}.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|}
+\caption{Komparasi Karakteristik Web Konvensional, PWA, dan Mobile Native} \label{table:komparasi_pwa} \\
+\hline
+\textbf{Parameter Evaluasi} & \textbf{Web Konvensional} & \textbf{Progressive Web App (PWA)} & \textbf{Mobile Native (Android/iOS)} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Parameter Evaluasi} & \textbf{Web Konvensional} & \textbf{Progressive Web App (PWA)} & \textbf{Mobile Native (Android/iOS)} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+Aksesibilitas \& Instalasi & Langsung via URL peramban; tidak dapat dipasang ke \textit{homescreen}. & Langsung via URL peramban; dapat dipasang ke \textit{homescreen} via A2HS tanpa toko aplikasi. & Wajib diunduh dan dipasang melalui toko aplikasi (\textit{Google Play / App Store}). \\ \hline
+
+Ketergantungan Jaringan & Wajib koneksi stabil (\textit{Online Only}); sistem terhenti jika sinyal hilang. & Memiliki kapabilitas \textit{Offline-First} via \textit{Service Worker} dan IndexedDB. & Mendukung mode luring melalui penyimpanan lokal berkas perangkat keras. \\ \hline
+
+Konsumsi Memori \& Penyimpanan & Sangat kecil (hanya singgahan peramban sementara). & Sangat ringan (berkisar antara 1--5 MB memori \textit{cache}). & Relatif besar (puluhan hingga ratusan MB ruang penyimpanan). \\ \hline
+
+Portabilitas Lintas Platform & Lintas platform melalui peramban web. & Lintas platform sejati (\textit{single codebase} untuk Desktop, Android, iOS, Tablet). & Terikat pada platform tertentu (\textit{codebase} terpisah Java/Kotlin/Swift atau dependensi SDK). \\ \hline
+
+Biaya \& Efisiensi Pemeliharaan & Rendah, pembaruan langsung di sisi peladen. & Sangat rendah dan efisien, pembaruan otomatis di latar belakang tanpa persetujuan toko aplikasi. & Tinggi, memerlukan lisensi pengembang toko aplikasi dan pembaruan versi manual oleh pengguna. \\ \hline
+
+Akses Fitur Perangkat Keras & Terbatas pada API web dasar. & Mendukung kamera (pemindai barcode HTML5), audio, orientasi layar, dan notifikasi. & Akses penuh terhadap seluruh sensor dan perangkat keras internal gawai. \\ \hline
+\end{longtable}
+
+Berdasarkan komparasi pada Tabel \ref{table:komparasi_pwa}, Progressive Web App merupakan solusi rekayasa perangkat lunak yang paling ideal bagi Koperasi SMAN 2 Bandar Lampung. PWA mampu menanggulangi kelemahan web konvensional dalam hal ketergantungan koneksi internet, sekaligus menghindari tingginya biaya pengembangan, kerumitan instalasi, dan batasan perangkat keras yang menjadi kendala pada aplikasi \textit{mobile native}.
+
 \subsection{Arsitektur Web Sistem}
 
-Secara arsitektural, sistem ini menggunakan model \textit{client-server architecture}, di mana \textit{browser} pengguna berperan sebagai \textit{client} yang menampilkan antarmuka dan menjalankan JavaScript, sementara \textit{server} menjalankan PHP Native untuk memproses logika bisnis serta mengelola basis data MySQL. Komunikasi antara \textit{client} dan \textit{server} dilakukan menggunakan teknik AJAX untuk memungkinkan pertukaran data secara \textit{asynchronous} tanpa perlu memuat ulang halaman. Arsitektur ini juga mendukung implementasi \textit{Progressive Web App} (PWA) dengan memanfaatkan \textit{Service Worker} untuk pengelolaan \textit{cache} dan kemampuan \textit{offline}. Kombinasi PHP Native sebagai \textit{backend} dan JavaScript/jQuery sebagai \textit{frontend} menghasilkan sistem yang ringan, mudah dipelihara, kompatibel dengan berbagai perangkat, serta sesuai untuk kebutuhan operasional koperasi sekolah dengan infrastruktur jaringan yang terbatas \cite{Singgrit2022Arsitektur}.
+Secara arsitektural, sistem informasi \textit{Point of Sales} (POS) ini mengadopsi model arsitektur klien-peladen berjenjang (\textit{multi-tier client-server architecture}) yang diintegrasikan secara cerdas dengan lapisan teknologi \textit{Progressive Web App} (PWA). Arsitektur ini terdiri dari tiga lapisan fungsional utama:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{Lapisan Klien (\textit{Presentation \& Client-Side Processing Layer}):} Berjalan di dalam peramban perangkat pengguna (PC kasir, laptop pengelola, atau gawai seluler). Lapisan ini bertanggung jawab untuk merender antarmuka pengguna berbasis Bootstrap 5, menjalankan interaktivitas dan manipulasi DOM menggunakan JavaScript/jQuery, serta mengelola operasi pemindaian kode batang menggunakan \textit{HTML5 QR Code Scanner}.
+    \item \textbf{Lapisan PWA (\textit{Offline Resilience \& Proxy Layer}):} Lapisan perantara cerdas yang beroperasi di sisi klien peramban, terdiri dari \textit{Service Worker} (\texttt{sw.js}), \textit{Web App Manifest} (\texttt{manifest.json}), dan basis data lokal IndexedDB (\texttt{idb-manager.js} dan \texttt{sync-manager.js}). Lapisan ini mencegat seluruh lalu lintas jaringan; saat daring, lapisan ini memfasilitasi komunikasi data asinkron via AJAX, sedangkan saat luring, lapisan ini menyajikan antarmuka dari memori \textit{cache} dan menampung transaksi ke dalam IndexedDB.
+    \item \textbf{Lapisan Peladen (\textit{Application Server \& Relational Database Layer}):} Dijalankan di lingkungan peladen pusat (Apache HTTP Server). Lapisan ini memproses logika bisnis, autentikasi sesi peran, perhitungan pembagian hasil titipan konsinyasi, serta eksekusi transaksi basis data relasional MySQL menggunakan PHP Native.
+\end{enumerate}
+
+Kombinasi PHP Native pada sisi \textit{backend} dan arsitektur PWA di sisi \textit{frontend} menghasilkan sistem informasi kasir yang sangat ringan, berkinerja tinggi, kompatibel dengan berbagai spesifikasi perangkat keras sekolah, serta tangguh menghadapi instabilitas jaringan internet\cite{Singgrit2022Arsitektur}.
 
 \subsection{PHP Native}
 
@@ -76,7 +209,9 @@ Database SQL merupakan sistem manajemen basis data yang menggunakan model relasi
 
 \subsection{Database NoSQL (Non-Structured Query Language)}
 
-Database NoSQL merupakan sistem manajemen basis data yang tidak menggunakan model relasional tradisional dan tidak bergantung pada struktur tabel tetap seperti pada database SQL. NoSQL dirancang untuk menangani data dalam jumlah besar dengan struktur yang fleksibel dan dapat berubah sesuai kebutuhan aplikasi. Model penyimpanan data pada NoSQL dapat berupa \textit{document-based}, \textit{key-value store}, \textit{column-based}, maupun \textit{graph-based}. Berbeda dengan SQL yang menekankan konsistensi kuat (\textit{strong consistency}), sebagian besar sistem NoSQL mengutamakan skalabilitas horizontal dan performa tinggi dalam lingkungan terdistribusi dengan pendekatan BASE (\textit{Basically Available, Soft state, Eventually consistent}). NoSQL sering digunakan pada aplikasi berbasis \textit{big data}, media sosial, sistem real-time, atau aplikasi yang membutuhkan fleksibilitas struktur data yang tinggi. Keunggulan utama NoSQL adalah kemampuannya dalam menangani data semi-terstruktur maupun tidak terstruktur serta kemudahan dalam melakukan pengembangan sistem tanpa perlu perubahan skema yang kompleks.\cite{Bhaswara2017SQLNoSQL}.
+Database NoSQL merupakan sistem manajemen basis data yang tidak menggunakan model relasional tradisional dan tidak bergantung pada struktur tabel tetap seperti pada database SQL. NoSQL dirancang untuk menangani data dalam jumlah besar dengan struktur yang fleksibel dan dapat berubah sesuai kebutuhan aplikasi. Model penyimpanan data pada NoSQL dapat berupa \textit{document-based}, \textit{key-value store}, \textit{column-based}, maupun \textit{graph-based}. Berbeda dengan SQL yang menekankan konsistensi kuat (\textit{strong consistency}), sebagian besar sistem NoSQL mengutamakan skalabilitas horizontal dan performa tinggi dalam lingkungan terdistribusi dengan pendekatan BASE (\textit{Basically Available, Soft state, Eventually consistent}). NoSQL sering digunakan pada aplikasi berbasis \textit{big data}, media sosial, sistem real-time, atau aplikasi yang membutuhkan fleksibilitas struktur data yang tinggi\cite{Bhaswara2017SQLNoSQL}.
+
+Dalam konteks penelitian ini, prinsip basis data NoSQL diimplementasikan pada sisi klien (\textit{client-side}) melalui teknologi IndexedDB sebagai bagian dari arsitektur Progressive Web App (PWA). Berbeda dengan basis data pusat yang menggunakan model relasional MySQL, IndexedDB memanfaatkan model penyimpanan objek (\textit{object store}) NoSQL di dalam peramban untuk menyimpan data katalog barang, keranjang belanja aktif, dan antrean transaksi luring secara asinkron tanpa membebani performa antarmuka kasir. Hal ini membuktikan sinergi yang harmonis antara basis data NoSQL di sisi klien untuk ketahanan luring (\textit{offline resilience}) dan basis data relasional SQL di sisi peladen untuk integritas transaksional jangka panjang.
 
 \subsection{Database MySQL}
 
@@ -415,7 +550,23 @@ Merupakan simbol yang digunakan untuk memecah satu aliran aktivitas menjadi bebe
 
 \subsection{\textit{Black Box Testing}}
 
-\textit{Black Box Testing} merupakan metode pengujian perangkat lunak yang berfokus pada evaluasi fungsionalitas sistem berdasarkan spesifikasi kebutuhan tanpa menganalisis struktur kode internal, sebagaimana diilustrasikan dalam konsep pada Gambar 2.3. Pendekatan ini menguji sistem dari perspektif pengguna dengan memeriksa kesesuaian antara \textit{input} yang diberikan dan \textit{output} yang dihasilkan. Pengujian dilakukan melalui skenario nyata, termasuk \textit{boundary value analysis} dan \textit{equivalence partitioning}, untuk memastikan setiap fitur berjalan sesuai kebutuhan. Dalam penelitian ini, \textit{Black Box Testing} diterapkan untuk menguji fitur utama sistem kasir, mulai dari autentikasi hingga implementasi \textit{offline} PWA. Efektivitas hasil pengujian fungsionalitas tersebut kemudian dihitung secara matematis menggunakan tingkat keberhasilan yang dinyatakan dalam Rumus 2.1, guna memberikan validasi objektif terhadap kualitas sistem yang dikembangkan \cite{Yusuf2025BlackBox}.
+\textit{Black Box Testing} merupakan metode pengujian perangkat lunak yang berfokus pada evaluasi fungsionalitas sistem berdasarkan spesifikasi kebutuhan tanpa menganalisis struktur kode internal, sebagaimana diilustrasikan dalam konsep pada Gambar \ref{fig:blackbox}. Pendekatan ini menguji sistem dari perspektif fungsional dengan memeriksa kesesuaian antara \textit{input} yang diberikan dan \textit{output} yang dihasilkan. Dalam penelitian ini, perancangan skenario pengujian menerapkan tiga teknik utama pengujian \textit{Black Box}, yaitu:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{\textit{Equivalence Partitioning} (EP):} Teknik pengujian yang membagi domain masukan menjadi beberapa kelas partisi data, yaitu partisi valid (\textit{valid equivalence class}) untuk data yang diharapkan diterima sistem dan partisi tidak valid (\textit{invalid equivalence class}) untuk data yang harus ditolak oleh sistem. Asumsi utama teknik ini adalah apabila satu sampel data dalam suatu partisi berhasil diproses dengan benar, maka data lain dalam partisi yang sama akan diperlakukan serupa.
+    
+    \item \textbf{\textit{Boundary Value Analysis} (BVA):} Teknik pengujian yang memusatkan evaluasi pada nilai-nilai batas minimum, maksimum, serta nilai tepat di bawah dan di atas batas dari suatu rentang masukan (\textit{input range}). Teknik BVA dipilih sebagai pelengkap EP karena galat pemrograman (\textit{bugs}) paling sering terjadi pada kondisi nilai batas ekstrem, seperti stok barang habis (0), batas toleransi percobaan \textit{login}, maupun nominal uang kembalian.
+    
+    \item \textbf{\textit{Use Case Testing}:} Teknik pengujian fungsional yang dirancang berdasarkan skenario kasus penggunaan (\textit{use case scenario}). Teknik ini mengevaluasi apakah alur interaksi antara aktor (pengguna) dan sistem, mulai dari langkah awal hingga akhir proses operasional, dapat berjalan dengan mulus tanpa kegagalan alur.
+\end{enumerate}
+
+Dalam pelaksanaannya, pengujian \textit{Black Box} dapat dijalankan melalui dua mekanisme yang saling melengkapi:
+\begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
+    \item \textbf{Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools}):} Pengujian fungsional yang dieksekusi secara terprogram menggunakan instrumen perangkat lunak atau skrip pengujian (\textit{testing tool}). Pengujian dengan \textit{tools} ini memungkinkan verifikasi puluhan skenario fungsionalitas, penegakan hak akses, pengujian teknik EP dan BVA, hingga ketahanan masukan secara cepat, objektif, dan dapat diuji ulang kapan saja (\textit{reproducible}) tanpa bias subjektivitas penguji.
+    
+    \item \textbf{Pengujian Manual Bersama Pengguna (\textit{User Walkthrough}):} Pengujian operasional yang melibatkan partisipasi aktif dari staf pengguna akhir secara langsung untuk memastikan antarmuka dan alur kerja aplikasi telah selaras dengan kenyamanan prosedur kerja di lapangan.
+\end{enumerate}
+
+Kombinasi kedua mekanisme tersebut diterapkan dalam penelitian ini untuk memverifikasi keandalan logika sistem secara teknis menggunakan \textit{tools} serta memvalidasi kesesuaian operasional kasir PWA di Koperasi SMAN 2 Bandar Lampung. Efektivitas hasil pengujian fungsionalitas tersebut kemudian dihitung secara matematis menggunakan tingkat keberhasilan yang dinyatakan dalam Rumus \ref{eq:rumus_blackbox}, guna memberikan validasi objektif terhadap kualitas sistem yang dikembangkan \cite{Yusuf2025BlackBox}.
 
 Pemilihan pengujian \textit{Black Box} pada penelitian ini didasarkan pada kebutuhan untuk memvalidasi fungsionalitas sistem dari sudut pandang pengguna akhir. Jika dibandingkan dengan \textit{White Box Testing} yang berfokus pada inspeksi struktur internal dan alur logika \textit{source code} secara mendetail, \textit{Black Box Testing} dinilai jauh lebih relevan untuk mengevaluasi sistem \textit{Point of Sales} (POS). Pada operasional kasir dan manajemen gudang, parameter keberhasilan utama adalah kesesuaian antara \textit{input} yang diberikan pengguna (seperti pemindaian \textit{barcode} atau penambahan data) dengan \textit{output} yang dihasilkan sistem (seperti akurasi kalkulasi transaksi dan pembaruan stok) tanpa terjadinya \textit{error}. Oleh karena itu, pendekatan \textit{Black Box} memberikan hasil validasi teknis yang lebih praktis, efisien, dan berpusat langsung pada pemenuhan spesifikasi kebutuhan fungsional sistem tanpa harus membongkar kompleksitas arsitektur kode di baliknya.
 
@@ -426,7 +577,7 @@ Pemilihan pengujian \textit{Black Box} pada penelitian ini didasarkan pada kebut
 \end{center}
 \vspace{6pt}
 \begin{center}
-\textbf{\theequation} Perhitungan \textit{Black Box}
+\textbf{\theequation} Perhitungan \textit{Black Box} \label{eq:rumus_blackbox}
 \end{center}
 }
 
@@ -511,7 +662,7 @@ Berdasarkan kriteria penilaian yang telah ditetapkan, setiap jawaban responden a
     
     \item Sangat Tidak Setuju (STS): Menunjukkan bahwa responden sama sekali tidak merasakan manfaat dari kriteria yang diuji, misalnya sistem dirasakan sangat sulit dipelajari atau tidak memiliki daya tarik sama sekali.
 
-Selain pengujian fungsionalitas teknis, pengukuran kualitas non-fungsional mutlak diperlukan guna memastikan sistem dapat diadopsi dengan baik. Metode \textit{User Acceptance Testing} (UAT) dipilih karena metode ini melibatkan partisipasi langsung dari \textit{end-user} atau pengguna asli di lapangan, yaitu admin, kasir, dan pengelola gudang. Pendekatan ini dinilai lebih krusial dibandingkan sekadar menggunakan \textit{Expert Judgement} (penilaian oleh ahli sistem informasi), mengingat aplikasi ini dirancang secara khusus untuk menggantikan rutinitas kerja manual staf koperasi. Sebuah sistem yang lolos uji teknis secara sempurna belum tentu berhasil diimplementasikan apabila antarmukanya membingungkan atau alur kerjanya tidak selaras dengan kebiasaan pengguna. Dengan memvalidasi tingkat penerimaan secara langsung kepada pengguna akhir menggunakan instrumen pengujian yang terstandardisasi oleh ISO/IEC 25010, hasil dari UAT dapat secara akurat merepresentasikan kelayakan operasional sistem di lingkungan nyata Koperasi SMAN 2 Bandar Lampung.
+Selain pengujian fungsionalitas teknis, pengukuran kualitas non-fungsional mutlak diperlukan guna memastikan sistem dapat diadopsi dengan baik. Metode \textit{User Acceptance Testing} (UAT) dipilih karena metode ini melibatkan partisipasi langsung dari \textit{end-user} atau pengguna asli di lapangan, yaitu admin, kasir, dan pengelola gudang. Pendekatan ini dinilai lebih krusial dibandingkan sekadar menggunakan \textit{Expert Judgement} (penilaian oleh ahli sistem informasi), mengingat aplikasi ini dirancang secara khusus untuk menggantikan rutinitas kerja manual staf koperasi. Sebuah sistem yang lolos uji teknis secara sempurna belum tentu berhasil diimplementasikan apabila antarmukanya membingungkan atau alur kerjanya tidak selaras dengan kebiasaan pengguna. Dengan memvalidasi tingkat penerimaan secara langsung kepada pengguna akhir menggunakan instrumen pengujian yang terstandardisasi oleh ISO/IEC 25010, hasil dari UAT dapat secara akurat merepresentasikan kelayakan operasional sistem di lingkungan nyata Koperasi SMAN 2 Bandar Lampung. Khususnya dalam mengevaluasi kapabilitas \textit{Progressive Web App} (PWA), instrumen UAT secara spesifik menguji persepsi pengguna terhadap keandalan sistem saat beroperasi tanpa internet (variabel \textit{Reliability}) serta fleksibilitas aplikasi saat dijalankan melintasi berbagai perangkat dan peramban (variabel \textit{Compatibility}).
 
 
 \section{Penelitian Terdahulu (\textit{State of the Art})} \label{SOTA}

@@ -20,14 +20,16 @@ Selain menangani transaksi reguler, sistem ini juga mengakomodasi karakteristik 
 
 Sebagai bentuk dukungan terhadap fungsionalitas pengawasan dan pengambilan keputusan manajerial, sistem dilengkapi dengan dasbor analitik dan modul pelaporan yang komprehensif. Antarmuka dasbor admin memanfaatkan pustaka \textit{Chart.js} untuk merender visualisasi data operasional secara interaktif, seperti grafik tren transaksi mingguan, perbandingan total pendapatan, dan akumulasi nilai inventori yang tersedia. Modul pelaporan juga memungkinkan admin untuk menyaring data berdasarkan parameter periode waktu tertentu guna menghasilkan dokumen rekapitulasi yang valid untuk kemudian dicetak atau diunduh. Dengan ketersediaan fitur pelaporan yang terotomatisasi ini, pengurus Koperasi SMAN 2 Bandar Lampung dapat mengevaluasi performa bisnis harian secara transparan serta menjaga tingkat akuntabilitas finansial dengan sangat efektif.
 
-%\paragraph{Iterasi Pertama: Digitalisasi Proses Operasional Utama}
-%Fokus utama pada iterasi pertama adalah menyelesaikan permasalahan mendasar terkait inefisiensi dan risiko kehilangan data akibat sistem pencatatan yang masih dilakukan secara manual. Pada tahapan ini, pengembangan dikonsentrasikan untuk membangun fondasi sistem informasi basis data dan modul transaksional inti. Purwarupa awal yang dihasilkan mencakup fitur manajemen data barang, pengelolaan akun pengguna, serta antarmuka dasar halaman kasir untuk memproses penjualan. Hasil pengujian pada iterasi ini menunjukkan bahwa digitalisasi pencatatan telah berhasil mempercepat proses rekapitulasi data penjualan harian, namun pengguna akhir memberikan umpan balik bahwa sistem belum dapat mengakomodasi pencatatan arus kas untuk barang-barang yang bukan milik koperasi secara spesifik.
+Proses rekayasa perangkat lunak dalam penelitian ini dilaksanakan melalui tiga tahapan iterasi purwarupa (\textit{prototyping iterations}) yang terstruktur:
 
-%\paragraph{Iterasi Kedua: Pengembangan Modul Barang Titipan (Konsinyasi)}
-%Menindaklanjuti umpan balik dari iterasi pertama, iterasi kedua difokuskan pada pengembangan logika bisnis khusus untuk mengakomodasi alur kerja barang konsinyasi atau titipan. Karena sebagian besar inventaris di koperasi bersumber dari penitipan pihak luar seperti dewan guru dan staf sekolah, sistem basis data dirancang ulang secara dinamis untuk mengikat entitas barang dengan identitas penitip. Pada iterasi ini, pengembang menambahkan modul manajemen pemilik barang titipan, penyesuaian perhitungan harga pokok penjualan, serta fitur akumulasi utang otomatis saat barang titipan berhasil terjual di modul kasir. Evaluasi purwarupa kedua menunjukkan bahwa pencatatan pembagian hasil dan transparansi keuangan telah teratasi dengan sangat baik, akan tetapi kendala baru muncul terkait kecepatan pelayanan saat jam istirahat dan masalah putusnya koneksi peladen ketika jaringan internet sekolah tidak stabil.
+\noindent \textbf{Iterasi Pertama: Digitalisasi Proses Operasional Utama}\par
+Fokus utama pada iterasi pertama adalah menyelesaikan permasalahan mendasar terkait inefisiensi dan risiko kehilangan data akibat sistem pencatatan yang masih dilakukan secara manual. Pada tahapan ini, pengembangan dikonsentrasikan untuk membangun fondasi sistem informasi basis data dan modul transaksional inti. Purwarupa awal yang dihasilkan mencakup fitur manajemen data barang, pengelolaan akun pengguna, serta antarmuka dasar halaman kasir untuk memproses penjualan. Hasil pengujian pada iterasi ini menunjukkan bahwa digitalisasi pencatatan telah berhasil mempercepat proses rekapitulasi data penjualan harian, namun pengguna akhir memberikan umpan balik bahwa sistem belum dapat mengakomodasi pencatatan arus kas untuk barang-barang yang bukan milik koperasi secara spesifik.
 
-%\paragraph{Iterasi Ketiga: Implementasi Progressive Web App dan Pemindai Kode Batang}
-%Iterasi ketiga sekaligus tahap penyempurnaan difokuskan pada optimalisasi kinerja antarmuka dan penyelesaian kendala infrastruktur jaringan. Untuk mempercepat proses identifikasi barang saat antrean siswa membeludak pada jam istirahat, pengembang mengintegrasikan modul pemindai kode batang yang memanfaatkan kamera perangkat keras melalui pustaka HTML5-QRCode. Selanjutnya, guna mengatasi fluktuasi jaringan internet, arsitektur sistem ditingkatkan dengan mengimplementasikan teknologi Progressive Web App. Pekerja latar belakang atau Service Worker didaftarkan untuk menyimpan aset sistem ke dalam memori lokal, sementara skrip manajer sinkronisasi diprogram untuk menahan data transaksi di IndexedDB ketika sistem mendeteksi status luring. Purwarupa final dari iterasi ketiga ini berhasil memenuhi seluruh kebutuhan fungsional dan non-fungsional koperasi, menghadirkan sistem kasir yang tangguh, cepat, dan adaptif terhadap kondisi lapangan.
+\noindent \textbf{Iterasi Kedua: Pengembangan Modul Barang Titipan (Konsinyasi)}\par
+Menindaklanjuti umpan balik dari iterasi pertama, iterasi kedua difokuskan pada pengembangan logika bisnis khusus untuk mengakomodasi alur kerja barang konsinyasi atau titipan. Karena sebagian besar inventaris di koperasi bersumber dari penitipan pihak luar seperti dewan guru dan staf sekolah, sistem basis data dirancang ulang secara dinamis untuk mengikat entitas barang dengan identitas penitip. Pada iterasi ini, pengembang menambahkan modul manajemen pemilik barang titipan, penyesuaian perhitungan harga pokok penjualan, serta fitur akumulasi utang otomatis saat barang titipan berhasil terjual di modul kasir. Evaluasi purwarupa kedua menunjukkan bahwa pencatatan pembagian hasil dan transparansi keuangan telah teratasi dengan sangat baik, akan tetapi kendala baru muncul terkait lambatnya proses pelayanan saat jam istirahat dan masalah terhentinya operasional kasir ketika jaringan internet sekolah tidak stabil.
+
+\noindent \textbf{Iterasi Ketiga: Implementasi Progressive Web App dan Pemindai Kode Batang}\par
+Iterasi ketiga sekaligus tahap penyempurnaan difokuskan pada penyelesaian kendala infrastruktur jaringan dan optimalisasi kecepatan pelayanan kasir. Guna mengatasi fluktuasi jaringan internet di Koperasi SMAN 2 Bandar Lampung, arsitektur sistem ditingkatkan secara fundamental dengan mengimplementasikan teknologi \textit{Progressive Web App} (PWA). Komponen \textit{Service Worker} (\texttt{sw.js}) didaftarkan untuk menyimpan aset \textit{App Shell} ke dalam memori \textit{cache} lokal peramban, sementara skrip manajer sinkronisasi diprogram untuk menahan data transaksi di IndexedDB (\texttt{sync\_queue}) ketika sistem mendeteksi status luring (\textit{offline}). Untuk mempercepat identifikasi barang saat antrean siswa membeludak pada jam istirahat, pengembang mengintegrasikan modul pemindai kode batang yang memanfaatkan kamera gawai melalui pustaka HTML5-QRCode. Purwarupa final dari iterasi ketiga ini berhasil memenuhi seluruh kebutuhan fungsional dan non-fungsional koperasi, menghadirkan sistem kasir yang tangguh, cepat, dan adaptif terhadap kondisi lapangan.
 
 \subsection{Desain Sistem}
 
@@ -528,26 +530,26 @@ Setelah seluruh perbaikan pada modul operasional dasar diimplementasikan dengan 
 
 \subsubsection{Iterasi 3}
 
-Iterasi 3 merupakan tahap akhir dari siklus pengembangan sistem yang dilaksanakan berdasarkan evaluasi dan masukan pengguna pada pengujian iterasi kedua. Pada tahap final ini, fokus utama diarahkan pada stabilisasi keseluruhan fungsionalitas sistem agar sepenuhnya siap dan andal untuk diimplementasikan pada lingkungan operasional Koperasi SMAN 2 Bandar Lampung. Penyempurnaan akhir tersebut mencakup optimalisasi performa aplikasi secara menyeluruh, pemastian kelancaran fitur sinkronisasi data dari mode luring ke daring (PWA), serta finalisasi antarmuka pengguna guna menjamin kecepatan pelayanan kasir dan keamanan data inventaris. Adapun cakupan perbaikan dan pembaruan akhir pada iterasi 3 ini adalah sebagai berikut:
+Iterasi 3 merupakan tahap akhir dari siklus pengembangan sistem yang dilaksanakan berdasarkan evaluasi dan masukan pengguna pada pengujian iterasi kedua. Pada tahap final ini, fokus utama diarahkan pada penyelesaian kendala infrastruktur jaringan melalui implementasi teknologi \textit{Progressive Web App} (PWA), pengintegrasian pemindai kode batang (\textit{barcode scanner}) berbasis kamera pada perangkat seluler, serta pemastian kelancaran fitur sinkronisasi data dari mode luring ke daring. Penyempurnaan akhir tersebut mencakup optimalisasi performa aplikasi secara menyeluruh guna menjamin kecepatan pelayanan kasir pada jam istirahat sekolah yang padat serta keamanan data transaksi koperasi. Adapun cakupan perbaikan dan pembaruan akhir pada iterasi 3 ini adalah sebagai berikut:
 
 \noindent{A. \textit{Prototype}}
 
-\noindent 1. Halaman Barang - Barcode
+\noindent 1. Antarmuka Kasir PWA dan Pemindai Kode Batang Seluler
 
-Halaman Pembayaran ke Pemilik Barang berfungsi sebagai antarmuka formulir transaksional untuk memproses pelunasan kewajiban finansial kepada mitra konsinyasi pada sistem SMANDAMART. Desain \textit{high-fidelity} ini menstrukturkan alur input data ke dalam sebuah panel formulir terpusat yang memuat empat area pengisian utama. Pada bagian atas, sistem menyediakan menu \textit{dropdown} Pilih Pemilik untuk menentukan entitas pemasok secara spesifik yang berdampingan dengan kolom kalender Tanggal Pembayaran. Pada bagian selanjutnya, terdapat kolom Jumlah Pembayaran untuk memasukkan nominal uang yang diserahkan, serta area teks lebar untuk Keterangan guna melampirkan catatan tambahan terkait rincian transaksi. Setiap kolom isian esensial telah dilengkapi dengan indikator bintang wajib isi beserta teks panduan bantuan di bagian bawahnya untuk meminimalisasi kesalahan ketik dari operator. Alur operasional ini diakhiri dengan dua tombol aksi di sudut kanan bawah, yakni tombol Kembali berwarna abu abu untuk membatalkan proses dan tombol Simpan Pembayaran berwarna biru untuk merekam data pelunasan ke dalam pembukuan manajerial.
+Antarmuka Kasir berbasis \textit{Progressive Web App} (PWA) pada iterasi 3 dirancang secara khusus untuk mengatasi kendala antrean panjang dan ketiadaan sinyal internet di Koperasi SMAN 2 Bandar Lampung. Antarmuka ini menghadirkan fitur pemindai kode batang (\textit{barcode}) otomatis yang dapat diakses langsung melalui peramban telepon pintar (\textit{smartphone}) atau tablet kasir tanpa memerlukan perangkat pemindai (\textit{barcode scanner hardware}) fisik eksternal. Integrasi ini memanfaatkan pustaka \texttt{html5-qrcode} yang secara langsung mengakses kamera perangkat keras melalui antarmuka web.
+
+Sebagaimana disajikan pada Gambar \ref{fig:pwa_mobile_scanner}, antarmuka pemindai PWA pada perangkat seluler menampilkan jendela bidik kamera interaktif yang dilengkapi dengan kotak panduan pemindaian (\textit{scan viewport}) berwarna biru terang. Petugas kasir cukup mengarahkan kamera gawai ke kode batang produk makanan atau alat tulis. Begitu kode terdeteksi, sistem secara instan membunyikan nada konfirmasi (\texttt{scan.mp3}) dan menambahkan barang tersebut ke keranjang belanja kasir. Antarmuka ini juga dilengkapi tombol pergantian kamera (\textit{switch camera}) dan opsi masukan manual apabila kode batang produk fisik mengalami kerusakan cetak. Pada bagian atas antarmuka, tersemat lencana indikator status koneksi yang secara visual menginformasikan apakah perangkat sedang beroperasi dalam mode daring (\textit{online}) atau mode luring (\textit{offline}).
 
 \begin{figure}[htbp]
     \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/historypembahyaranfix.png}} \\
-    \caption{Iterasi 1 Titipan - Bayar Pemilik}
-    \label{fig:halaman_titipan_6}
+    \fbox{\includegraphics[width=0.45\textwidth]{figure/Mobilepwa.jpeg}}
+    \caption{Iterasi 3 Antarmuka Pemindai Kode Batang PWA Mobile}
+    \label{fig:pwa_mobile_scanner}
 \end{figure}
-
-
 
 \noindent{B. \textit{Test}}
 
-Setelah seluruh \textit{prototype} pada iterasi 3 selesai dikembangkan, pengujian kembali dilakukan secara langsung oleh pihak Koperasi SMAN 2 Bandar Lampung untuk memastikan seluruh perbaikan yang diterapkan berdasarkan masukan iterasi sebelumnya telah berjalan optimal. Berdasarkan hasil pengujian akhir tersebut, pengguna menyatakan bahwa pembaruan pada iterasi 3 telah sepenuhnya memenuhi kebutuhan operasional koperasi, sehingga tidak ada lagi masukan tambahan yang perlu ditindaklanjuti. Implementasi kapabilitas \textit{Progressive Web App} (PWA) dinilai sangat membantu menjaga kelancaran operasional kasir saat terjadi gangguan sinyal (\textit{offline}) beserta sinkronisasi datanya secara otomatis, sementara penyempurnaan visual antarmuka kini dirasa lebih merepresentasikan identitas institusi. Dengan demikian, seluruh siklus iterasi pengembangan dinyatakan selesai dan sistem siap untuk melangkah ke tahap \textit{Construction} (konstruksi).
+Setelah seluruh \textit{prototype} pada iterasi 3 selesai dikembangkan, pengujian kembali dilakukan secara langsung oleh pihak Koperasi SMAN 2 Bandar Lampung untuk memastikan seluruh perbaikan yang diterapkan berdasarkan masukan iterasi sebelumnya telah berjalan optimal. Berdasarkan hasil pengujian akhir tersebut, pengguna menyatakan bahwa pembaruan pada iterasi 3 telah sepenuhnya memenuhi kebutuhan operasional koperasi, sehingga tidak ada lagi masukan tambahan yang perlu ditindaklanjuti. Implementasi kapabilitas \textit{Progressive Web App} (PWA) dinilai sangat membantu menjaga kelancaran operasional kasir saat terjadi gangguan sinyal (\textit{offline}) beserta sinkronisasi datanya secara otomatis ke peladen saat koneksi internet kembali normal, sementara integrasi pemindai kamera pada PWA seluler terbukti drastis mempercepat pelayanan transaksi siswa saat jam istirahat. Dengan demikian, seluruh siklus iterasi pengembangan dinyatakan selesai dan sistem siap untuk melangkah ke tahap \textit{Construction} (konstruksi).
 
 
 
@@ -2630,42 +2632,333 @@ Functions::redirect(BASE_URL . 'modules/auth/login.php');
 exit();
 \end{lstlisting}
 
-% MASUKKAN GAMBAR HALAMAN KASIR ITERASI 2 DI SINI
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=0.8\textwidth]{gambar/iterasi2_kasir.png}
-% \caption{Antarmuka Halaman Transaksi Kasir (Iterasi 2)}
-% \end{figure}
+\vspace{2em}
+\noindent \textbf{\large Implementasi Arsitektur Progressive Web App (PWA)}
 
+\vspace{1em}
+\noindent \textbf{1. Konfigurasi Web App Manifest (manifest.json)}
 
+Untuk memungkinkan sistem diinstalasi langsung pada perangkat pengguna menyerupai aplikasi \textit{native} (\textit{installable}), sistem mengimplementasikan berkas konfigurasi \texttt{manifest.json}. Berkas ini dihubungkan pada elemen \texttt{<head>} halaman kasir menggunakan sintaks \texttt{<link rel="manifest" href="manifest.json">}. Berkas ini mendefinisikan parameter identitas aplikasi, rute awal (\texttt{start\_url}), skema warna antarmuka (\texttt{theme\_color} \#0d6efd dan \texttt{background\_color} \#ffffff), serta mode tampilan \texttt{"display": "standalone"}. Dengan mode \textit{standalone}, peramban menyembunyikan bilah alamat URL dan kontrol navigasi bawaan, menghadirkan antarmuka kasir layar penuh yang bersih dan fokus pada pelayanan. Berkas manifest juga menyertakan ikon dalam resolusi 192x192 dan 512x512 piksel untuk kebutuhan peluncuran di layar utama (\textit{homescreen}) maupun layar transisi (\textit{splash screen}). Konfigurasi berkas tersebut disajikan pada Kode 4.14 berikut.
 
+\begin{lstlisting}[language=HTML, caption={Konfigurasi Web App Manifest (manifest.json)}]
+{
+    "name": "PWA Kasir",
+    "short_name": "Kasir",
+    "start_url": "./kasir.php",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0d6efd",
+    "icons": [
+        {
+            "src": "../../assets/icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "../../assets/icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
+\end{lstlisting}
 
+\vspace{1em}
+\noindent \textbf{2. Registrasi dan Manajemen Cache Service Worker (sw.js)}
 
-% MASUKKAN GAMBAR LAPORAN / INDIKATOR ONLINE-OFFLINE ITERASI 3 DI SINI
-% \begin{figure}[H]
-% \centering
-% \includegraphics[width=0.8\textwidth]{gambar/iterasi3_laporan.png}
-% \caption{Indikator Status Jaringan dan Modul Laporan (Iterasi 3)}
-% \end{figure}
+\textit{Service Worker} bertindak sebagai pengendali lalu lintas jaringan di sisi klien yang memotong (\textit{intercept}) setiap permintaan jaringan guna menghadirkan kapabilitas \textit{offline-first}. Registrasi \textit{Service Worker} dieksekusi pada berkas \texttt{kasir.php} saat halaman selesai dimuat menggunakan blok kode \texttt{navigator.serviceWorker.register('sw.js')}. 
+
+Di dalam berkas \texttt{sw.js}, sistem mendefinisikan konstanta memori singgah \texttt{CACHE\_NAME = 'kasir-cache-v5'} serta daftar aset statis \texttt{STATIC\_ASSETS} yang mencakup lembar gaya \texttt{kasir.css}, logika JavaScript \texttt{kasir.js}, pustaka \texttt{idb-manager.js}, pustaka \texttt{sync-manager.js}, audio pemindaian \texttt{scan.mp3}, serta pustaka Bootstrap 5, FontAwesome, jQuery, dan pemindai kode batang \texttt{html5-qrcode}.
+
+Pada siklus hidupnya, \textit{Service Worker} menangani tiga \textit{event} utama:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Event \textit{Install}:} Menginisialisasi penyimpanan \textit{cache} dan mengunduh seluruh aset statis \textit{App Shell} ke memori lokal peramban. Pemanggilan \texttt{self.skipWaiting()} memastikan \textit{Service Worker} baru langsung aktif tanpa menunggu penutupan tab peramban.
+    \item \textbf{Event \textit{Activate}:} Membersihkan salinan \textit{cache} versi usang dengan membandingkan nama \textit{key} terhadap \texttt{CACHE\_NAME}, lalu mengambil kendali klien menggunakan \texttt{self.clients.claim()}.
+    \item \textbf{Event \textit{Fetch}:} Mengatur strategi perutean jaringan secara cerdas. Untuk navigasi dokumen HTML kasir, diterapkan strategi \textbf{\textit{Network-First}} dengan \textit{cache fallback} agar kasir selalu menerima kode PHP terbaru dari peladen saat terhubung internet, namun langsung beralih ke \textit{cache} lokal saat luring. Untuk aset statis, diterapkan strategi \textbf{\textit{Stale-While-Revalidate}} guna menjamin pemuatan instan. Sedangkan untuk titik akhir transaksional (\texttt{ajax\_kasir.php} dan \texttt{sync.php}), permintaan diperlakukan secara \textbf{\textit{Network-Only}}, di mana kegagalan jaringan dialihkan ke penyimpanan lokal IndexedDB.
+\end{enumerate}
+
+Implementasi logika orkestrasi perutean jaringan pada \textit{Service Worker} disajikan pada Kode 4.15 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}]
+const CACHE_NAME = 'kasir-cache-v5';
+const STATIC_ASSETS = [
+    'kasir.css', 'kasir.js',
+    'includes/idb-manager.js', 'includes/sync-manager.js',
+    '../../assets/sound/scan.mp3',
+    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
+    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css',
+    'https://code.jquery.com/jquery-3.6.0.min.js',
+    'https://unpkg.com/html5-qrcode'
+];
+
+// 1. Install Event: Menyimpan Aset App Shell ke Cache Storage
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    );
+    self.skipWaiting();
+});
+
+// 2. Activate Event: Pembersihan Cache Versi Terdahulu
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) => Promise.all(
+            keys.map((key) => {
+                if (key !== CACHE_NAME) return caches.delete(key);
+            })
+        ))
+    );
+    return self.clients.claim();
+});
+
+// 3. Fetch Event: Strategi Network-First untuk Navigasi HTML & Stale-While-Revalidate untuk Aset Statis
+self.addEventListener('fetch', (event) => {
+    if (!event.request.url.startsWith('http')) return;
+    if (event.request.method !== 'GET') return;
+    const url = new URL(event.request.url);
+
+    // Endpoint API transaksi diabaikan oleh cache (ditangani JS offline)
+    if (url.pathname.includes('ajax_kasir.php') || url.pathname.includes('sync.php')) return;
+
+    // Navigasi HTML Kasir: Network First dengan Fallback Cache
+    if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
+        event.respondWith(
+            fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                    const responseClone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((c) => c.put(event.request, responseClone));
+                }
+                return networkResponse;
+            }).catch(() => caches.match(event.request))
+        );
+        return;
+    }
+
+    // Aset Statis: Stale-While-Revalidate
+    event.respondWith(
+        caches.match(event.request).then((cached) => {
+            const fetchPromise = fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                    const responseClone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((c) => c.put(event.request, responseClone));
+                }
+                return networkResponse;
+            });
+            return cached || fetchPromise;
+        })
+    );
+});
+\end{lstlisting}
+
+\vspace{1em}
+\noindent \textbf{3. Manajemen Penyimpanan Sisi Klien IndexedDB (idb-manager.js)}
+
+Pengelolaan basis data lokal sisi klien diimplementasikan melalui modul \texttt{IDBManager} pada berkas \texttt{idb-manager.js}. Modul ini menginisialisasi basis data \texttt{kasir-offline-db} versi 2 yang terdiri dari tiga \textit{object store}: \texttt{barang} (katalog produk dengan indeks \texttt{kode} dan \texttt{nama}), \texttt{sync\_queue} (antrean transaksi luring dengan \textit{autoIncrement}), dan \texttt{cart} (keranjang belanja aktif).
+
+Saat perangkat dalam kondisi daring, sistem secara otomatis mengeksekusi metode \texttt{cacheBarangFromServer()} untuk menyalin data master barang dari basis data peladen ke \textit{object store} \texttt{barang}. Hal ini memungkinkan fitur pencarian langsung (\textit{live search}) dan pemindaian kode batang tetap dapat beroperasi secara instan saat koneksi terputus. Ketika transaksi diselesaikan dalam mode luring, kasir memanggil metode \texttt{saveOfflineTransaction()} yang menyimpan nota penjualan ke dalam antrean \texttt{sync\_queue}. Potongan kode inisialisasi dan penyimpanan antrean transaksi luring disajikan pada Kode 4.16 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}]
+const DB_NAME = 'kasir-offline-db';
+const DB_VERSION = 2;
+
+const IDBManager = {
+    db: null,
+    init: async function() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            request.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+            request.onerror = (e) => reject(e.target.error);
+            request.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains('barang')) {
+                    const store = db.createObjectStore('barang', { keyPath: 'id' });
+                    store.createIndex('kode', 'kode', { unique: false });
+                    store.createIndex('nama', 'nama', { unique: false });
+                }
+                if (!db.objectStoreNames.contains('sync_queue')) {
+                    const sync = db.createObjectStore('sync_queue', { keyPath: 'id', autoIncrement: true });
+                    sync.createIndex('created_at', 'created_at', { unique: false });
+                }
+                if (!db.objectStoreNames.contains('cart')) {
+                    db.createObjectStore('cart', { keyPath: 'id_barang' });
+                }
+            };
+        });
+    },
+
+    // Menyimpan transaksi penjualan saat mode luring ke antrean sync_queue
+    saveOfflineTransaction: async function(transactionData) {
+        return new Promise((resolve, reject) => {
+            const tx = this.db.transaction(['sync_queue'], 'readwrite');
+            const store = tx.objectStore('sync_queue');
+            transactionData.created_at = new Date().toISOString();
+            const request = store.add(transactionData);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = (e) => reject(e.target.error);
+        });
+    }
+};
+\end{lstlisting}
+
+\vspace{1em}
+\noindent \textbf{4. Deteksi Konektivitas dan Mesin Sinkronisasi Latar Belakang (sync-manager.js)}
+
+Modul \texttt{SyncManager} pada berkas \texttt{sync-manager.js} bertanggung jawab memantau ketersediaan koneksi internet secara terus-menerus dan mengeksekusi sinkronisasi antrean data transaksi luring menuju peladen pusat. Sistem memasang pendengar \textit{event} global \texttt{window.addEventListener('online')} dan \texttt{'offline'} untuk memperbarui status \texttt{isOnline}. 
+
+Selain pendeteksian otomatis saat transisi koneksi, sistem menjalankan proses pengecekan berkala (\textit{periodic sync check}) setiap 60 detik melalui \texttt{setInterval()} guna memastikan tidak ada transaksi yang tertinggal. Metode \texttt{updateOnlineStatus()} secara dinamis mengubah lencana antarmuka pengguna (\texttt{\#connectionBadge}) menjadi label hijau "Online" atau label sekunder "Offline", serta mengatur visibilitas spanduk peringatan luring (\texttt{\#offline-indicator}).
+
+Ketika koneksi daring terkonfirmasi, metode \texttt{syncData()} membaca seluruh antrean transaksi dari IndexedDB \texttt{sync\_queue}. Setiap rekaman transaksi kemudian dikirimkan secara sekuensial melalui permintaan AJAX POST ke titik akhir peladen \texttt{sync.php}. Apabila peladen mengonfirmasi keberhasilan penyimpanan, transaksi tersebut langsung dihapus dari antrean lokal melalui \texttt{deleteSyncQueueItem()} untuk mencegah duplikasi data. Implementasi modul sinkronisasi disajikan pada Kode 4.17 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}]
+const SyncManager = {
+    isOnline: navigator.onLine,
+    isSyncing: false,
+
+    init: function() {
+        window.addEventListener('online', () => {
+            this.isOnline = true;
+            this.updateOnlineStatus(true);
+            this.syncData(); // Eksekusi sinkronisasi otomatis saat online
+        });
+        window.addEventListener('offline', () => {
+            this.isOnline = false;
+            this.updateOnlineStatus(false);
+        });
+        this.updateOnlineStatus(this.isOnline);
+        
+        // Pengecekan berkala setiap 60 detik
+        setInterval(() => { if (this.isOnline && !this.isSyncing) this.syncData(); }, 60000);
+    },
+
+    updateOnlineStatus: function(isOnline) {
+        const badge = document.getElementById('connectionBadge');
+        const offlineBanner = document.getElementById('offline-indicator');
+        if (isOnline) {
+            document.body.classList.remove('is-offline');
+            if (offlineBanner) offlineBanner.style.display = 'none';
+            if (badge) { badge.className = 'badge bg-success'; badge.innerHTML = '<i class="fas fa-wifi"></i> Online'; }
+        } else {
+            document.body.classList.add('is-offline');
+            if (offlineBanner) offlineBanner.style.display = 'block';
+            if (badge) { badge.className = 'badge bg-secondary'; badge.innerHTML = '<i class="fas fa-wifi-slash"></i> Offline'; }
+        }
+    },
+
+    syncData: async function() {
+        if (!this.isOnline || this.isSyncing) return;
+        this.isSyncing = true;
+        const queue = await IDBManager.getSyncQueue();
+        if (!queue || queue.length === 0) { this.isSyncing = false; return; }
+
+        for (const item of queue) {
+            try {
+                const response = await fetch('sync.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ action: 'sync_transaction', data: JSON.stringify(item) })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    await IDBManager.deleteSyncQueueItem(item.id); // Hapus antrean lokal yang sukses
+                }
+            } catch (err) {
+                console.error('[Sync] Gagal mengirim transaksi ID:', item.id, err);
+                break; // Hentikan batch jika terjadi kegagalan jaringan
+            }
+        }
+        this.isSyncing = false;
+    }
+};
+\end{lstlisting}
+
+\vspace{1em}
+\noindent \textbf{5. Titik Akhir Peladen Sinkronisasi Transaksi Luring (sync.php)}
+
+Di sisi peladen, berkas \texttt{sync.php} berfungsi sebagai \textit{backend endpoint} khusus yang melayani pengunggahan data transaksi luring dari sisi klien PWA. Skrip ini diawali dengan validasi otentikasi sesi kasir (\texttt{\$auth->checkAuth()}) dan pembatasan metode permintaan HTTP POST. Data transaksi didekodekan dari format JSON, kemudian peladen membuka transaksi basis data MySQL secara terisolasi (\texttt{\$conn->beginTransaction()}).
+
+Nomor faktur resmi di-\textit{generate} melalui metode \texttt{Security::generateNoFaktur()}, data transaksi disimpan ke tabel \texttt{penjualan}, dan rincian belanja dimasukkan ke tabel \texttt{detail\_penjualan}. Pemotongan kuantitas stok barang di MySQL berjalan secara atomik melalui \textit{database trigger} \texttt{after\_insert\_detail\_penjualan}. Setelah seluruh operasi berhasil divalidasi, peladen mengeksekusi \texttt{\$conn->commit()} dan mengirimkan respons status sukses berupa JSON kepada peramban klien. Logika pemrosesan transaksi sinkronisasi di peladen disajikan pada Kode 4.18 berikut.
+
+\begin{lstlisting}[language=PHP, caption={Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}]
+session_start();
+header('Content-Type: application/json');
+
+$auth = new Auth();
+if (!$auth->checkAuth()) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'sync_transaction') {
+    $transaction = json_decode($_POST['data'] ?? '', true);
+    if (!$transaction) {
+        echo json_encode(['success' => false, 'message' => 'Invalid JSON']);
+        exit;
+    }
+
+    $database = new Database();
+    $conn = $database->getConnection();
+
+    try {
+        $conn->beginTransaction();
+        $no_faktur = Security::generateNoFaktur();
+
+        // 1. Perekaman Nota Penjualan ke Tabel Master Transaksi
+        $stmt = $conn->prepare("INSERT INTO penjualan (no_faktur, id_user, total_harga, total_bayar, kembalian, id_metode_bayar) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([
+            $no_faktur, $_SESSION['user_id'], $transaction['total_harga'],
+            $transaction['total_bayar'], $transaction['kembalian'], $transaction['id_metode_bayar']
+        ]);
+        $id_penjualan = $conn->lastInsertId();
+
+        // 2. Perekaman Rincian Item (Stok Terpotong Otomatis via Trigger MySQL)
+        $stmt_detail = $conn->prepare("INSERT INTO detail_penjualan (id_penjualan, id_barang, qty, harga_pokok, harga_satuan, subtotal) VALUES (?, ?, ?, ?, ?, ?)");
+        foreach ($transaction['cart_items'] as $item) {
+            $stmt_detail->execute([
+                $id_penjualan, $item['id_barang'], $item['qty'],
+                $item['harga_pokok'], $item['harga_satuan'], $item['subtotal']
+            ]);
+        }
+
+        $conn->commit();
+        echo json_encode(['success' => true, 'no_faktur' => $no_faktur]);
+    } catch (Exception $e) {
+        $conn->rollBack();
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit;
+}
+\end{lstlisting}
 
 \section{Hasil Pengujian} \label{IV.Hasil_Uji}
 Tahap pengujian sistem dilaksanakan guna memastikan bahwa seluruh fungsionalitas dan fitur yang telah diimplementasikan pada sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) di Koperasi SMAN 2 Bandar Lampung dapat beroperasi sesuai dengan spesifikasi kebutuhan yang telah ditetapkan. Proses pengujian ini menerapkan dua metode utama, yakni \textit{Black Box Testing} dan \textit{User Acceptance Testing} (UAT). Pengujian \textit{Black Box} difokuskan untuk memvalidasi kebutuhan fungsional sistem dengan mengevaluasi keselarasan keluaran sistem terhadap masukan yang diberikan, tanpa menginspeksi alur proses internal program. Sementara itu, UAT difokuskan untuk menguji pemenuhan kebutuhan non-fungsional guna mengukur tingkat penerimaan pengguna (admin, kasir, dan pengelola gudang) terhadap sistem yang telah dibangun. Hasil dari kedua metode pengujian ini kemudian digunakan sebagai bahan evaluasi komprehensif untuk menilai kelayakan sistem sebelum diimplementasikan secara penuh dalam kegiatan operasional koperasi. \par
 
 \subsection{Pengujian Black Box}
-Pengujian \textit{Black Box Testing} dilakukan menggunakan teknik \textit{Use Case Testing} dengan melibatkan pengguna sistem secara langsung, yaitu admin, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung. Pengujian dilaksanakan dengan cara pengguna menjalankan setiap skenario uji yang telah dirancang sesuai dengan alur penggunaan sistem sehari-hari, mulai dari proses \textit{login}, pencatatan transaksi, manajemen barang dan stok, fungsi \textit{offline} PWA, hingga pembuatan laporan. Setiap skenario dijalankan satu per satu dan hasilnya dicatat untuk dibandingkan dengan hasil yang diharapkan. Pengujian ini mencakup 13 skenario uji fungsional utama yang telah didefinisikan sebelumnya pada Tabel 3.5. Hasil pengujian \textit{Black Box Testing} selengkapnya dapat dilihat pada Tabel \ref{table:hasil_blackbox} di bawah ini.
+Tahap pengujian \textit{Black Box Testing} dilaksanakan guna memvalidasi fungsionalitas sistem secara komprehensif dari sudut pandang masukan dan keluaran sistem berdasarkan spesifikasi kebutuhan. Pengujian ini diimplementasikan melalui dua tahapan verifikasi yang saling melengkapi:
+
+\subsubsection{Pengujian Black Box Menggunakan \textit{Tools} (\textit{Testing Tools})}
+Tahap pertama merupakan verifikasi teknis yang dilaksanakan menggunakan instrumen pengujian perangkat lunak (\textit{Black Box Test Suite Tool}) berbasis skrip CLI PHP (\texttt{blackbox\_test\_suite.php}). Pengujian berbasis \textit{tools} ini dirancang untuk menguji keandalan logika pemrosesan data, integritas transaksi basis data MySQL, penegakan hak akses berbasis peran (\textit{Role-Based Access Control} / RBAC), serta ketahanan penanganan galat (\textit{exception handling}) pada seluruh titik akhir (\textit{endpoint}) sistem tanpa bias subjektivitas penguji.
+
+Pengujian menggunakan \textit{tools} ini mengevaluasi 36 skenario uji teknis yang dikelompokkan ke dalam 8 domain fungsional sistem dengan menerapkan dua teknik pengujian spesifikasi:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{\textit{Equivalence Partitioning} (EP):} Membagi himpunan masukan ke dalam partisi valid dan partisi tidak valid. Pada domain autentikasi, partisi valid menguji kredensial benar yang berhasil masuk ke sistem, sedangkan partisi tidak valid menguji penolakan formulir kosong dan kata sandi salah. Pada domain RBAC, partisi valid memastikan admin dapat mengelola seluruh menu, sementara partisi tidak valid memastikan kasir dan petugas gudang terblokir secara otomatis saat mencoba mengakses modul yang bukan wewenangnya. Pada domain keamanan, partisi tidak valid menguji penolakan terhadap masukan berbahaya berupa injeksi SQL dan skrip XSS.
+    \item \textbf{\textit{Boundary Value Analysis} (BVA):} Menguji respon sistem pada nilai-nilai batas ekstrem. Pada modul stok, teknik BVA menguji batas pembelian saat stok bernilai 1 (batas minimum valid), stok bernilai 0 (batas kritis penolakan), serta kuantitas melebihi stok yang tersedia. Pada modul kasir, BVA menguji penolakan transaksi saat total keranjang belanja bernilai nol. Pada modul barang dan pengeluaran kas, BVA menguji penolakan input harga maupun nominal biaya yang bernilai $\le 0$. Selain itu, BVA juga menguji batas toleransi keamanan di mana sistem secara otomatis mengaktifkan penguncian akun (\textit{lockout}) tepat pada percobaan \textit{login} gagal ke-5.
+\end{enumerate}
+
+Ringkasan hasil eksekusi pengujian \textit{Black Box} menggunakan \textit{tools} beserta teknik yang diterapkan disajikan pada Tabel \ref{table:hasil_automated_blackbox}.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
 
-\begin{longtable}{|c|m{0.15\textwidth}|m{0.20\textwidth}|m{0.29\textwidth}|c|}
-\caption{Hasil Pengujian \textit{Black Box Testing}} \label{table:hasil_blackbox} \\
+\begin{longtable}{|c|m{0.18\textwidth}|c|m{0.16\textwidth}|m{0.32\textwidth}|c|}
+\caption{Hasil Pengujian \textit{Black Box} Menggunakan \textit{Tools}} \label{table:hasil_automated_blackbox} \\
 \hline
-\textbf{Kode} & \textbf{Skenario Pengujian} & \textbf{Hasil yang Diharapkan} & \textbf{Hasil Aktual} & \textbf{Status} \\
+\textbf{No} & \textbf{Domain Pengujian} & \textbf{Jml} & \textbf{Teknik Uji} & \textbf{Cakupan Verifikasi Teknis} & \textbf{Status} \\
 \hline
 \endfirsthead
 
 \hline
-\textbf{Kode} & \textbf{Skenario Pengujian} & \textbf{Hasil yang Diharapkan} & \textbf{Hasil Aktual} & \textbf{Status} \\
+\textbf{No} & \textbf{Domain Pengujian} & \textbf{Jml} & \textbf{Teknik Uji} & \textbf{Cakupan Verifikasi Teknis} & \textbf{Status} \\
 \hline
 \endhead
 
@@ -2675,34 +2968,146 @@ Pengujian \textit{Black Box Testing} dilakukan menggunakan teknik \textit{Use Ca
 \hline
 \endlastfoot
 
-F01 & Login Sistem & Sistem memverifikasi kredensial dan mengarahkan pengguna ke \textit{dashboard} sesuai dengan hak akses (admin/kasir/gudang). & Sistem berhasil memverifikasi kredensial dan mengarahkan pengguna ke halaman \textit{dashboard} yang sesuai. & Valid \\ \hline
+1 & Autentikasi \& Sesi & 9 & EP \& BVA & Validasi formulir kosong, penolakan kata sandi salah, proteksi token CSRF, siklus \textit{login/redirect} untuk 3 peran (Admin, Kasir, Gudang), dan terminasi sesi saat \textit{logout}. & Berhasil \\ \hline
 
-F02 & Manajemen Pengguna & Data pengguna baru tersimpan di basis data dan akun dapat digunakan untuk \textit{login}. & Data pengguna berhasil tersimpan dan akun dapat digunakan untuk masuk ke sistem. & Valid \\ \hline
+2 & \textit{Role-Based Access Control} (RBAC) & 5 & EP & Penegakan isolasi hak akses: pemblokiran kasir dari manajemen pengguna, biaya operasional, dan master barang; pemblokiran gudang dari transaksi kasir dan \textit{checkout}. & Berhasil \\ \hline
 
-F03 & Manajemen Barang & Data barang berhasil tersimpan dan tampil pada tabel daftar master barang. & Data barang baru tersimpan ke dalam basis data dan langsung tampil pada daftar barang. & Valid \\ \hline
+3 & Master Barang \& Stok & 5 & EP \& BVA & Pengujian pencarian langsung (\textit{live search}) AJAX, penolakan kode batang (\textit{barcode}) duplikat, validasi harga jual $\le 0$, penyesuaian stok masuk positif, dan penolakan nilai stok negatif. & Berhasil \\ \hline
 
-F04 & Transaksi Penjualan & Transaksi penjualan berhasil dicatat dan faktur/struk dibuat oleh sistem. & Transaksi berhasil disimpan dan struk penjualan ditampilkan untuk dicetak. & Valid \\ \hline
+4 & Konsinyasi (Barang Titipan) & 3 & EP & Verifikasi katalog barang titipan pihak ketiga, pengelolaan mitra pemasok, dan kalkulasi otomatis rekapitulasi riwayat bagi hasil laba. & Berhasil \\ \hline
 
-F05 & Kalkulasi Otomatis & Sistem secara presisi menghitung total belanja dan menampilkan nominal kembalian secara otomatis tanpa galat (\textit{error}). & Sistem menghitung total belanja dan kembalian secara akurat tanpa adanya \textit{error}. & Valid \\ \hline
+5 & \textit{Point of Sale} (POS Kasir) & 5 & EP \& BVA & Validasi keranjang belanja kosong, penolakan total bayar nol, penolakan transaksi ketika stok tidak mencukupi, pemotongan stok atomik 1:1, dan penerbitan faktur transaksi. & Berhasil \\ \hline
 
-F06 & \textit{Scan} Barcode/QR & Barang yang dipindai langsung masuk ke dalam daftar keranjang belanja secara otomatis. & Pemindaian berhasil dan barang otomatis ditambahkan ke keranjang belanja. & Valid \\ \hline
+6 & Biaya Pengeluaran & 3 & EP \& BVA & Validasi nominal biaya operasional $\le 0$, pencatatan kas keluar yang valid, dan rekapitulasi katalog pengeluaran kas operasional koperasi. & Berhasil \\ \hline
 
-F07 & Manajemen Stok & Sistem secara otomatis memotong jumlah stok barang sesuai dengan kuantitas yang terjual. & Stok barang otomatis berkurang sesuai dengan jumlah yang dibeli saat transaksi berhasil. & Valid \\ \hline
+7 & \textit{Audit Trail \& Logging} & 3 & EP & Pencatatan log autentikasi berhasil dan gagal pada tabel \texttt{log\_login}, serta audit otomatis perubahan modul data pada tabel \texttt{log\_activity}. & Berhasil \\ \hline
 
-F08 & Pencatatan \textit{Restock} & Riwayat barang masuk tercatat di sistem dan kuantitas stok bertambah secara otomatis. & Riwayat stok masuk berhasil dicatat dan total kuantitas stok langsung bertambah. & Valid \\ \hline
+8 & \textit{Security Input Fuzzing} & 3 & EP \& BVA & Resistensi formulir terhadap upaya serangan \textit{SQL Injection}, sanitasi entitas HTML terhadap celah XSS pada kolom pencarian, dan aktivasi otomatis \textit{brute force lockout} akun tepat pada percobaan ke-5. & Berhasil \\ \hline
 
-F09 & Laporan Penjualan & Sistem menyajikan rekapitulasi data penjualan secara akurat sesuai dengan rentang waktu yang dipilih. & Data laporan penjualan ditampilkan secara akurat sesuai filter rentang waktu. & Valid \\ \hline
-
-F10 & Laporan Keuangan & Sistem menyajikan rekapitulasi total pemasukan (dari penjualan) dan pengeluaran operasional secara akurat. & Laporan keuangan berhasil menampilkan ringkasan pemasukan dan pengeluaran secara akurat. & Valid \\ \hline
-
-F11 & Pencarian Data & Sistem secara cepat menyaring dan menampilkan hanya data barang atau transaksi yang relevan dengan kata kunci tersebut. & Sistem berhasil memfilter data yang relevan sesuai dengan kata kunci yang diketik. & Valid \\ \hline
-
-F12 & Mode \textit{Offline} (PWA) & Transaksi berhasil dilakukan saat \textit{offline} (tersimpan di IndexedDB), lalu otomatis terkirim (\textit{sync}) ke \textit{server} saat \textit{online}. & Transaksi diproses lancar saat luring dan otomatis tersinkronisasi ketika koneksi terhubung kembali. & Valid \\ \hline
-
-F13 & \textit{Dashboard} Informasi & Sistem menampilkan \textit{widget} ringkasan data secara \textit{real-time}, seperti total pendapatan penjualan dan indikator sisa stok barang. & \textit{Widget dashboard} berhasil memuat data ringkasan secara \textit{real-time}. & Valid \\ \hline
+\multicolumn{2}{|c|}{\textbf{Total Skenario Uji}} & \textbf{36} & \multicolumn{3}{c|}{\textbf{36 Skenario Berhasil / Lolos (100\%)}} \\ \hline
 \end{longtable}
 
-Berdasarkan hasil pengujian \textit{Black Box Testing} menggunakan teknik \textit{Use Case Testing} yang dilakukan langsung oleh pengguna sistem terhadap 13 skenario uji, seluruh skenario menghasilkan status Valid dengan keluaran aktual yang sesuai dengan hasil yang diharapkan. Tingkat efektivitas pengujian dapat dihitung menggunakan Rumus \ref{eq:efektivitas_blackbox} berikut.
+Pada eksekusi awal pengujian menggunakan \textit{tools}, teridentifikasi 2 (\textit{dua}) kelemahan logika kritis pada modul transaksi kasir yang berhasil dideteksi dan langsung diperbaiki secara presisi sebelum pengujian lapangan dilakukan:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Penanganan \textit{Rollback Exception}:} Pada kondisi batas keranjang belanja kosong atau total tagihan nol (pengujian BVA), sistem sebelumnya langsung memicu \texttt{\$db->rollBack()} tanpa memeriksa status transaksi aktif, sehingga memicu galat peladen \textit{HTTP 500} (\textit{no active transaction}). Masalah ini diselesaikan dengan menyematkan validasi kondisi \texttt{\$db->inTransaction()} sebelum pemanggilan pembatalan transaksi.
+    \item \textbf{Pencegahan Pemotongan Stok Ganda (\textit{Double Stock Deduction}):} Ditemukan adanya kueri pembaruan stok manual \texttt{UPDATE barang SET stok = stok - ?} pada skrip pemrosesan transaksi PHP yang berjalan beriringan dengan pemicu basis data (\textit{database trigger}) \texttt{after\_insert\_detail\_penjualan}, sehingga kuantitas stok fisik terpotong dua kali lipat saat transaksi berhasil. Masalah ini diselesaikan dengan menghapus kueri manual yang redundan dan mempercayakan pengurangan stok sepenuhnya pada \textit{trigger} atomik basis data MySQL.
+\end{enumerate}
+
+Tingkat efektivitas pengujian \textit{Black Box} menggunakan \textit{tools} dihitung menggunakan Rumus \ref{eq:efektivitas_blackbox} menghasilkan nilai sempurna sebesar:
+\vspace{4pt}
+\begin{center}
+\fbox{$\displaystyle \text{Efektivitas Pengujian Menggunakan Tools} = \frac{36}{36} \times 100\% = 100\%$}
+\end{center}
+\vspace{4pt}
+
+\subsubsection{Pengujian Kasus Penggunaan Pengguna Lapangan (\textit{User Use Case Testing})}
+Setelah sistem terverifikasi secara teknis melalui pengujian menggunakan \textit{tools}, tahap kedua dilanjutkan dengan pengujian kasus penggunaan (\textit{Use Case Testing}) yang melibatkan pengguna sistem secara langsung di lingkungan operasional Koperasi SMAN 2 Bandar Lampung. Pengujian ini melibatkan tiga aktor utama, yaitu admin, kasir, dan pengelola gudang. Para pengguna menjalankan 13 skenario alur kerja operasional utama yang telah dirancang sebelumnya pada Tabel 3.5 guna memvalidasi kenyamanan antarmuka, kesesuaian alur sistem dengan prosedur kerja koperasi, serta memverifikasi kembali teknik \textit{Equivalence Partitioning} (alur data valid vs tidak valid) dan \textit{Boundary Value Analysis} (akurasi kembalian dan pemotongan kuantitas stok) secara visual. Hasil pengujian fungsionalitas bersama pengguna lapangan disajikan pada Tabel \ref{table:hasil_blackbox}.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+\begingroup
+\setlength{\tabcolsep}{3.5pt}
+
+\begin{longtable}{|c|m{0.18\textwidth}|m{0.31\textwidth}|m{0.29\textwidth}|c|}
+\caption{Hasil Pengujian Kasus Penggunaan Pengguna Lapangan} \label{table:hasil_blackbox} \\
+\hline
+\textbf{Kode} & \textbf{Skenario / Kasus Uji} & \textbf{Hasil yang Diharapkan} & \textbf{Hasil Aktual} & \textbf{Status} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{Kode} & \textbf{Skenario / Kasus Uji} & \textbf{Hasil yang Diharapkan} & \textbf{Hasil Aktual} & \textbf{Status} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+% F01: Login Sistem
+F01.1 & \textit{Login} Kredensial Valid & Sistem memverifikasi kredensial dan mengarahkan pengguna ke \textit{dashboard} sesuai hak akses (\textit{role}). & Kredensial terverifikasi dan pengguna diarahkan ke \textit{dashboard} yang sesuai hak aksesnya. & Valid \\ \hline
+
+F01.2 & \textit{Login} Kredensial Salah & Sistem menolak autentikasi dan memunculkan notifikasi galat bahwa \textit{username} atau \textit{password} salah. & Akses ditolak dan pesan peringatan galat muncul di layar \textit{login}. & Valid \\ \hline
+
+F01.3 & Validasi Input Kosong & Sistem memvalidasi kolom \textit{username} atau kata sandi yang kosong dan menahan proses kirim formulir. & Notifikasi validasi wajib isi tampil dan proses pengiriman \textit{login} ditahan. & Valid \\ \hline
+
+% F02: Manajemen Pengguna
+F02.1 & Tambah Pengguna Baru & Data pengguna baru berhasil disimpan ke basis data dan akun langsung aktif dapat digunakan. & Data akun pengguna baru berhasil tersimpan dan tampil pada daftar pengguna. & Valid \\ \hline
+
+F02.2 & Validasi \textit{Username} Duplikat & Sistem menolak penambahan dan menampilkan peringatan bahwa \textit{username} sudah terdaftar. & Sistem menolak penyimpanan dan notifikasi duplikasi \textit{username} muncul. & Valid \\ \hline
+
+F02.3 & Ubah Profil \& Hak Akses & Perubahan data pengguna atau pembaruan \textit{role} langsung terbarui di basis data. & Data profil dan hak akses berhasil diperbarui sesuai perubahan yang disimpan. & Valid \\ \hline
+
+% F03: Manajemen Barang
+F03.1 & Tambah Master Barang & Data barang baru (kode, nama, harga modal, harga jual, stok) berhasil tersimpan di basis data. & Barang baru berhasil ditambahkan dan langsung muncul pada tabel master barang. & Valid \\ \hline
+
+F03.2 & Validasi \textit{Barcode} Duplikat & Sistem menolak penyimpanan jika kode \textit{barcode} yang diinput sudah ada pada data barang lain. & Sistem memunculkan notifikasi penolakan bahwa kode \textit{barcode} sudah terdaftar. & Valid \\ \hline
+
+F03.3 & Ubah \& Hapus Data Barang & Perubahan data harga/nama barang tersimpan, atau barang tanpa riwayat transaksi berhasil dihapus. & Data barang berhasil diperbarui atau dihapus dari katalog master barang. & Valid \\ \hline
+
+% F04: Transaksi Penjualan
+F04.1 & Proses \textit{Checkout} Normal & Transaksi penjualan berhasil dicatat, nomor faktur otomatis terbit, dan struk siap dicetak. & Transaksi berhasil disimpan ke basis data dan lembar struk transaksi tampil. & Valid \\ \hline
+
+F04.2 & Validasi Keranjang Kosong & Sistem memblokir proses transaksi dan menampilkan peringatan bahwa keranjang belanja masih kosong. & Tombol bayar tidak dapat diproses dan muncul notifikasi keranjang kosong. & Valid \\ \hline
+
+F04.3 & Kelola Item Keranjang & Perubahan kuantitas atau penghapusan item dari keranjang otomatis memperbarui subtotal tagihan. & Item berhasil dihapus/diubah dan total tagihan terkalkulasi ulang secara akurat. & Valid \\ \hline
+
+% F05: Kalkulasi Otomatis
+F05.1 & Pembayaran Uang Lebih & Sistem secara presisi menghitung dan menampilkan nominal uang kembalian tanpa galat (\textit{error}). & Nominal uang kembalian dihitung dengan tepat sesuai selisih uang bayar dan tagihan. & Valid \\ \hline
+
+F05.2 & Pembayaran Uang Pas & Sistem menampilkan nominal kembalian Rp 0 dan tombol proses transaksi tetap aktif. & Kembalian tertera Rp 0 dan proses transaksi dapat dilanjutkan dengan normal. & Valid \\ \hline
+
+F05.3 & Validasi Uang Kurang & Sistem menolak proses \textit{checkout} dan memunculkan notifikasi bahwa nominal pembayaran kurang. & Transaksi ditahan dan muncul notifikasi peringatan uang pembayaran belum cukup. & Valid \\ \hline
+
+% F06: Scan Barcode/QR
+F06.1 & \textit{Scan Barcode} Terdaftar & Produk langsung teridentifikasi dan kuantitasnya otomatis bertambah ke dalam keranjang kasir. & Pemindaian berhasil dan produk langsung muncul di tabel keranjang belanja. & Valid \\ \hline
+
+F06.2 & \textit{Scan Barcode} Berulang & Pemindaian ulang pada kode yang sama otomatis mengakumulasikan kuantitas barang (+1). & Kuantitas barang bertambah sesuai jumlah pemindaian tanpa membuat baris baru. & Valid \\ \hline
+
+F06.3 & \textit{Scan Barcode} Tak Dikenal & Sistem menampilkan notifikasi peringatan bahwa kode barang tidak ditemukan di sistem. & Muncul notifikasi bahwa kode barang belum terdaftar di katalog master. & Valid \\ \hline
+
+% F07: Manajemen Stok
+F07.1 & Pemotongan Stok Sukses & Stok barang di basis data otomatis berkurang tepat sebesar jumlah kuantitas yang terjual. & Kuantitas stok pada master barang berkurang secara otomatis dan akurat. & Valid \\ \hline
+
+F07.2 & Pencegahan Stok Minus & Sistem memblokir penambahan ke keranjang jika kuantitas beli melebihi sisa stok fisik. & Sistem menampilkan notifikasi bahwa sisa stok barang tidak mencukupi. & Valid \\ \hline
+
+F07.3 & Pembatalan Transaksi & Pembatalan transaksi sebelum bayar menjaga stok barang di basis data tetap utuh. & Stok barang tidak mengalami perubahan karena transaksi dibatalkan. & Valid \\ \hline
+
+% F08: Pencatatan Restock
+F08.1 & Pencatatan Stok Masuk & Riwayat barang masuk tercatat pada log dan total kuantitas stok bertambah secara otomatis. & Riwayat \textit{restock} tercatat dan jumlah stok di master bertambah sesuai input. & Valid \\ \hline
+
+F08.2 & Validasi \textit{Restock} $\le 0$ & Sistem menolak penyimpanan dan menampilkan peringatan jika kuantitas barang masuk bernilai $\le 0$. & Sistem menolak input dan memunculkan notifikasi jumlah harus lebih dari nol. & Valid \\ \hline
+
+% F09: Laporan Penjualan
+F09.1 & Filter Periode Laporan & Sistem menyajikan rekapitulasi data penjualan sesuai rentang tanggal yang dipilih secara akurat. & Data rekapitulasi transaksi penjualan tampil sesuai dengan filter periode. & Valid \\ \hline
+
+F09.2 & Cetak \& Ekspor Laporan & Dokumen rekapitulasi penjualan berhasil dicetak atau diunduh dengan rincian data yang rapi. & Dokumen cetak atau berkas ekspor laporan berhasil diunduh tanpa kerusakan format. & Valid \\ \hline
+
+% F10: Laporan Keuangan
+F10.1 & Rekapitulasi Arus Kas & Sistem menyajikan total pemasukan kotor, biaya pengeluaran, dan laba bersih secara presisi. & Rincian arus kas masuk, pengeluaran operasional, dan margin laba tersaji akurat. & Valid \\ \hline
+
+F10.2 & Rekapitulasi Bagi Hasil & Sistem menyajikan kalkulasi bagi hasil laba konsinyasi barang titipan secara transparan. & Rincian kewajiban bayar ke pemilik barang dan komisi koperasi tampil presisi. & Valid \\ \hline
+
+% F11: Pencarian Data
+F11.1 & Pencarian Data Ditemukan & Sistem menyaring data secara langsung (\textit{live search}) dan menampilkan baris data yang cocok. & Tabel secara instan menyaring dan memuat data yang sesuai kata kunci pencarian. & Valid \\ \hline
+
+F11.2 & Pencarian Tidak Ditemukan & Sistem menampilkan keterangan notifikasi bahwa data yang dicari tidak ditemukan. & Tampil pesan informasi \textit{Data tidak ditemukan} pada tabel daftar. & Valid \\ \hline
+
+% F12: Mode Offline PWA
+F12.1 & Transaksi Mode \textit{Offline} & Transaksi berhasil diproses saat jaringan terputus dan data tersimpan di IndexedDB lokal. & Kasir tetap dapat memproses penjualan secara luring dan struk offline berhasil dicatat. & Valid \\ \hline
+
+F12.2 & Sinkronisasi Saat \textit{Online} & Saat internet terhubung, sistem otomatis menyinkronkan data transaksi lokal ke MySQL peladen. & Data transaksi luring terunggah ke basis data utama peladen tanpa data duplikat. & Valid \\ \hline
+
+% F13: Dashboard Informasi
+F13.1 & Ringkasan Metrik Kasir & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara \textit{real-time}. & Data statistik pendapatan dan jumlah transaksi berhasil dimuat secara dinamis. & Valid \\ \hline
+
+F13.2 & Peringatan Stok Menipis & Sistem menampilkan panel daftar peringatan barang yang stoknya berada di bawah batas minimum. & Daftar barang yang perlu segera di-\textit{restock} tampil pada panel peringatan stok. & Valid \\ \hline
+\end{longtable}
+\endgroup
+
+Berdasarkan hasil pengujian \textit{Black Box Testing} menggunakan teknik \textit{Use Case Testing} yang dilakukan langsung oleh aktor pengguna sistem (admin, kasir, dan pengelola gudang) terhadap 13 fitur fungsional utama yang di-\textit{breakdown} menjadi 33 butir kasus uji spesifik (mencakup kasus pengujian positif untuk alur valid serta kasus pengujian negatif untuk kondisi batas dan validasi galat), seluruh skenario menghasilkan status Valid dengan keluaran aktual yang sejalan dengan hasil yang diharapkan. Tingkat efektivitas pengujian dihitung menggunakan Rumus \ref{eq:efektivitas_blackbox} berikut.
 
 \vspace{6pt}
 {\refstepcounter{equation}\myequations{Efektivitas \textit{Black Box}}
@@ -2717,21 +3122,21 @@ Berdasarkan hasil pengujian \textit{Black Box Testing} menggunakan teknik \texti
 }
 \vspace{6pt}
 
-Berdasarkan Rumus \ref{eq:efektivitas_blackbox}, nilai efektivitas pengujian \textit{Black Box Testing} pada sistem ini dapat dihitung sebagai berikut:
+Berdasarkan Rumus \ref{eq:efektivitas_blackbox}, nilai efektivitas pengujian kasus penggunaan lapangan (\textit{Use Case Testing}) pada sistem ini dapat dihitung sebagai berikut:
 
 \vspace{6pt}
 \begin{center}
-\fbox{$\displaystyle \text{Nilai Efektivitas} = \frac{13}{13} \times 100\% = 100\%$}
+\fbox{$\displaystyle \text{Nilai Efektivitas Lapangan} = \frac{33}{33} \times 100\% = 100\%$}
 \end{center}
 \vspace{6pt}
 
-Hasil perhitungan menunjukkan nilai efektivitas sebesar 100\%, yang berarti seluruh skenario pengujian menghasilkan keluaran yang sesuai dengan hasil yang diharapkan. Hal ini menunjukkan bahwa sistem informasi \textit{Point of Sales} (POS) berbasis PWA Koperasi SMAN 2 Bandar Lampung telah memenuhi seluruh kebutuhan fungsional yang telah ditetapkan dan dapat dioperasikan dengan baik oleh pengguna.
+Hasil perhitungan menunjukkan nilai efektivitas absolut sebesar 100\%, yang membuktikan bahwa seluruh fungsi pada antarmuka sistem telah memenuhi kebutuhan fungsional operasional Koperasi SMAN 2 Bandar Lampung secara sempurna. Integrasi antara hasil pengujian menggunakan \textit{tools} (36 skenario teknis) dan pengujian lapangan (33 kasus uji operasional) menegaskan bahwa sistem memiliki stabilitas logika teknis di tingkat kode basis data serta kelayakan fungsional yang prima di mata pengguna akhir.
 
 \subsection{Pengujian UAT}
 
 Pengujian \textit{User Acceptance Testing} (UAT) dilakukan untuk menilai tingkat penerimaan pengguna terhadap sistem informasi kasir (\textit{Point of Sales}) berbasis PWA di Koperasi SMAN 2 Bandar Lampung, khususnya dari sisi pemenuhan kebutuhan non-fungsional. Pengujian ini menggunakan instrumen kuesioner dengan skala Likert yang terdiri dari lima pilihan jawaban, yaitu Sangat Setuju (SS) dengan bobot nilai 5, Setuju (S) dengan bobot 4, Ragu-Ragu (R) dengan bobot 3, Tidak Setuju (TS) dengan bobot 2, dan Sangat Tidak Setuju (STS) dengan bobot 1. 
 
-Kuesioner ini mencakup 8 butir pertanyaan yang mencerminkan lima variabel pengujian kualitas perangkat lunak berdasarkan standar ISO/IEC 25010, yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}. Pengujian diisi oleh 4 (empat) responden yang merupakan representasi pengguna langsung sistem, yaitu admin koperasi, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung. Hasil perhitungan perolehan skor pengujian UAT selengkapnya disajikan pada Tabel 4.2.
+Kuesioner ini mencakup 8 butir pertanyaan yang mencerminkan lima variabel pengujian kualitas perangkat lunak berdasarkan standar ISO/IEC 25010, yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}. Pengujian diisi oleh 4 (empat) responden yang merupakan representasi pengguna langsung sistem, yaitu admin koperasi, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung. Hasil perhitungan perolehan skor pengujian UAT selengkapnya disajikan pada Tabel \ref{table:hasil_uat}.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -2770,7 +3175,7 @@ Kuesioner ini mencakup 8 butir pertanyaan yang mencerminkan lima variabel penguj
 \end{longtable}
 \endgroup
 
-Berdasarkan Tabel 4.2, diperoleh nilai total jawaban ($Q_n$) untuk setiap pertanyaan dari akumulasi skor pada masing-masing kategori jawaban. Nilai $Q_n$ tersebut kemudian digunakan untuk menghitung persentase indeks ($P$) menggunakan rumus sebagai berikut:
+Berdasarkan Tabel \ref{table:hasil_uat}, diperoleh nilai total jawaban ($Q_n$) untuk setiap pertanyaan dari akumulasi skor pada masing-masing kategori jawaban. Nilai $Q_n$ tersebut kemudian digunakan untuk menghitung persentase indeks ($P$) menggunakan rumus sebagai berikut:
 
 \vspace{6pt}
 {\refstepcounter{equation}\myequations{Perhitungan Nilai $Q_n$}
@@ -2804,7 +3209,7 @@ $S_i$ = Bobot nilai opsi ke-$i$ (SS=5, S=4, R=3, TS=2, STS=1)\\
 $N$ = Jumlah responden (4 orang)\\
 $P$ = Persentase indeks kelayakan
 
-Hasil perhitungan persentase indeks untuk setiap pertanyaan berdasarkan nilai $Q_n$ diuraikan pada Tabel 4.3 berikut.
+Hasil perhitungan persentase indeks untuk setiap pertanyaan berdasarkan nilai $Q_n$ diuraikan pada Tabel \ref{table:interpretasi_per_pertanyaan} berikut.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -2841,7 +3246,7 @@ Hasil perhitungan persentase indeks untuk setiap pertanyaan berdasarkan nilai $Q
 \end{longtable}
 \endgroup
 
-Selanjutnya, persentase dari setiap pertanyaan dipetakan dan dikelompokkan sesuai dengan variabel pengujian mutu ISO/IEC 25010. Hasil pengelompokan variabel disajikan pada Tabel 4.4.
+Selanjutnya, persentase dari setiap pertanyaan dipetakan dan dikelompokkan sesuai dengan variabel pengujian mutu ISO/IEC 25010. Hasil pengelompokan variabel disajikan pada Tabel \ref{table:hasil_uat_per_variabel}.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -2889,7 +3294,13 @@ Selanjutnya, persentase dari setiap pertanyaan dipetakan dan dikelompokkan sesua
 \end{longtable}
 \endgroup 
 
-Berdasarkan Tabel 4.4, diperoleh nilai rata-rata persentase keseluruhan per variabel sebesar 98.7\% (dan rata-rata langsung dari seluruh butir pertanyaan sebesar 97.5\%) yang masuk ke dalam kategori \textbf{Sangat Layak}. Seluruh variabel memperoleh persentase di atas 90\%, di mana variabel \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Compatibility}, dan \textit{Maintainability} masing-masing memperoleh persentase sempurna 100.0\%. Hal ini membuktikan bahwa antarmuka sistem dinilai sangat sederhana dan intuitif, respons sistem sangat tangkas dalam menangani transaksi maupun kalkulasi otomatis, sistem berjalan mulus lintas perangkat peramban (\textit{browser}), serta arsitektur data dinilai sangat memudahkan pemeliharaan sistem ke depan. Sementara itu, variabel \textit{Reliability} memperoleh persentase sebesar 93.3\%, yang membuktikan bahwa kapabilitas aplikasi berbasis PWA ini sangat stabil saat digunakan di lingkungan operasional koperasi dan andal dalam menjaga konsistensi data transaksi saat terjadi perubahan mode \textit{offline} ke \textit{online}. Secara keseluruhan, hasil pengujian UAT membuktikan bahwa sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung telah diterima dengan sangat baik oleh seluruh aktor pengguna dan berstatus sangat layak untuk dioperasikan secara penuh.
+Berdasarkan Tabel \ref{table:hasil_uat_per_variabel}, diperoleh nilai rata-rata persentase keseluruhan per variabel sebesar 98.7\% (dan rata-rata langsung dari seluruh butir pertanyaan pada Tabel \ref{table:interpretasi_per_pertanyaan} sebesar 97.5\%) yang keduanya masuk ke dalam kategori \textbf{Sangat Layak}. Perbedaan kecil antara rata-rata butir pertanyaan (97.5\%) dan rata-rata per variabel (98.7\%) terjadi secara wajar akibat perbedaan tingkat agregasi data matematis:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Agregasi Tingkat Butir Pertanyaan (Tabel \ref{table:interpretasi_per_pertanyaan}):} Dihitung dari rata-rata langsung 8 butir pertanyaan di mana setiap pertanyaan berbobot sama ($1/8 = 12.5\%$). Pada tingkatan ini, tiga pertanyaan pada variabel \textit{Reliability} (dengan capaian 95.0\%, 90.0\%, dan 95.0\%) menyumbang porsi akumulatif sebesar $3/8 = 37.5\%$ dari seluruh instrumen, sehingga menarik nilai rata-rata butir menjadi 97.5\%.
+    \item \textbf{Agregasi Tingkat Variabel Mutu ISO/IEC 25010 (Tabel \ref{table:hasil_uat_per_variabel}):} Dihitung dari rata-rata 5 pilar variabel mutu di mana setiap variabel berbobot berimbang ($1/5 = 20\%$). Pada tingkatan ini, variabel \textit{Reliability} (93.3\%) hanya menyumbang bobot 20\% dari total evaluasi, sedangkan empat variabel lainnya (\textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Compatibility}, dan \textit{Maintainability}) masing-masing memperoleh nilai sempurna 100.0\% (total bobot 80\%). Akibatnya, nilai rata-rata terangkat naik menjadi 98.7\%.
+\end{enumerate}
+
+Kedua metode perhitungan tersebut saling melengkapi dalam mengonfirmasi bahwa seluruh aspek perangkat lunak telah memenuhi standar kualitas yang prima. Seluruh variabel memperoleh persentase di atas 90\%, di mana variabel \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Compatibility}, dan \textit{Maintainability} masing-masing memperoleh persentase sempurna 100.0\%. Hal ini membuktikan bahwa antarmuka sistem dinilai sangat sederhana dan intuitif, respons sistem sangat tangkas dalam menangani transaksi maupun kalkulasi otomatis, sistem berjalan mulus lintas perangkat peramban (\textit{browser}), serta arsitektur data dinilai sangat memudahkan pemeliharaan sistem ke depan. Sementara itu, variabel \textit{Reliability} memperoleh persentase sebesar 93.3\%, yang membuktikan bahwa kapabilitas aplikasi berbasis PWA ini sangat stabil saat digunakan di lingkungan operasional koperasi dan andal dalam menjaga konsistensi data transaksi saat terjadi perubahan mode \textit{offline} ke \textit{online}. Secara keseluruhan, hasil pengujian UAT membuktikan bahwa sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung telah diterima dengan sangat baik oleh seluruh aktor pengguna dan berstatus sangat layak untuk dioperasikan secara penuh.
 
 \section{Analisis Hasil Penelitian} \label{IV.Analisis}
 Analisis hasil penelitian dilakukan untuk mengevaluasi seluruh tahapan yang telah dijalani dalam proses pengembangan sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung berbasis PWA, mulai dari metode penelitian yang digunakan, implementasi sistem yang dihasilkan, hingga hasil pengujian yang telah dilakukan. Analisis ini bertujuan untuk memberikan gambaran menyeluruh mengenai sejauh mana sistem yang dikembangkan telah memenuhi tujuan penelitian yang ditetapkan, serta mengidentifikasi kelebihan dan kekurangan dari setiap aspek yang dievaluasi. Hasil analisis disajikan dalam lima bagian, yaitu analisis metode penelitian, analisis implementasi sistem, analisis implementasi \textit{database}, analisis pengujian \textit{Black Box Testing}, dan analisis pengujian \textit{User Acceptance Testing} (UAT).
@@ -2902,25 +3313,35 @@ Pada tahap \textit{Requirements Planning}, analisis kebutuhan dilakukan melalui 
 Secara keseluruhan, penerapan metode RAD dalam penelitian ini memiliki beberapa keunggulan yang dirasakan secara nyata. Siklus iteratif pada fase \textit{User Design} memungkinkan perbaikan sistem dilakukan secara bertahap berdasarkan umpan balik (\textit{feedback}) pengguna, sehingga hasil akhir sistem benar-benar mencerminkan kebutuhan operasional koperasi sekolah. Selain itu, pemanfaatan teknologi PWA dan \textit{framework} web modern mendukung pendekatan RAD dalam mempercepat proses pengembangan. Di sisi lain, metode RAD juga menuntut keterlibatan pengguna yang intensif dalam setiap iterasi, yang menjadi tantangan tersendiri karena penjadwalan sesi pengujian harus menyesuaikan dengan jadwal operasional koperasi sekolah yang cukup padat.
 
 \subsection{Analisis Implementasi Sistem}
-Sistem informasi POS Koperasi SMAN 2 Bandar Lampung berbasis PWA berhasil diimplementasikan dan dioperasikan untuk menggantikan proses pencatatan manual. Sistem dibangun menggunakan teknologi berbasis \textit{web} yang didukung dengan kapabilitas \textit{Progressive Web App} (PWA), sehingga sistem dapat diakses secara fleksibel melalui berbagai perangkat (komputer, tablet, atau \textit{smartphone}) layaknya aplikasi \textit{native}.
+Sistem informasi POS Koperasi SMAN 2 Bandar Lampung berbasis \textit{Progressive Web App} (PWA) berhasil diimplementasikan dan dioperasikan untuk menggantikan sistem pencatatan konvensional yang sebelumnya dilakukan secara manual. Sistem dibangun menggunakan arsitektur web modern yang diperkaya dengan kapabilitas PWA, sehingga sistem dapat diakses secara fleksibel melalui berbagai perangkat (komputer meja kasir, laptop admin, tablet, maupun telepon pintar staf) layaknya aplikasi \textit{native} tanpa memerlukan proses instalasi yang membebani memori penyimpanan perangkat.
 
-Implementasi sistem mencakup beberapa modul utama yang dirancang untuk mendukung operasional koperasi secara terpadu. Modul transaksi kasir memfasilitasi proses penjualan dengan fitur pemindaian (\textit{scan}) \textit{barcode} yang secara langsung mempercepat pencarian barang. Modul manajemen inventaris memungkinkan pengelolaan data barang dan stok secara efisien, lengkap dengan peringatan apabila stok menipis. Modul laporan menyajikan rekapitulasi penjualan dan keuangan harian maupun bulanan yang dapat dicetak, membantu pengurus koperasi dalam memantau kinerja usaha secara \textit{real-time}. 
+Implementasi sistem mencakup modul-modul operasional terpadu yang menjawab permasalahan di lapangan. Modul transaksi kasir memfasilitasi proses penjualan dengan integrasi pemindaian (\textit{scan}) \textit{barcode} berbasis pustaka \texttt{html5-qrcode} yang secara langsung mengakses kamera perangkat keras peramban, secara signifikan mengeliminasi kesalahan input manual serta mempercepat waktu pelayanan transaksi saat antrean siswa padat. Modul manajemen inventaris memungkinkan pemisahan secara logis antara aset barang milik koperasi dengan barang konsinyasi (titipan guru/staf), lengkap dengan peringatan dini apabila persediaan stok menipis. Modul pelaporan dan dasbor analitik berbasis \textit{Chart.js} menyajikan visualisasi data penjualan serta rekapitulasi laba rugi secara waktu nyata (\textit{real-time}), memberikan transparansi yang tinggi bagi pengurus koperasi.
 
-Selama proses implementasi, keunggulan utama dari teknologi PWA berhasil dibuktikan melalui fitur \textit{offline mode}. Ketika koneksi internet di area koperasi sedang tidak stabil atau terputus, kasir tetap dapat memproses transaksi dengan lancar menggunakan teknologi IndexedDB pada \textit{browser} sebagai penyimpanan lokal sementara. Begitu koneksi internet kembali terhubung, sistem secara otomatis melakukan sinkronisasi (\textit{sync}) data transaksi ke peladen (\textit{server}). Secara keseluruhan, implementasi sistem ini dinilai mampu meningkatkan efisiensi pelayanan siswa, mengurangi potensi kesalahan kalkulasi manual, serta mempermudah pengurus dalam memantau data penjualan.
+Keberhasilan teknis paling fundamental dari sistem ini terletak pada pembuktian kapabilitas \textit{offline-first} Progressive Web App. Melalui penerapan arsitektur \textit{App Shell}, seluruh antarmuka inti sistem telah tersimpan di dalam memori \textit{Cache Storage} peramban oleh \textit{Service Worker} (\texttt{sw.js}). Akibatnya, ketika koneksi jaringan internet atau Wi-Fi di area koperasi mengalami gangguan atau terputus total, kasir tetap dapat membuka halaman kasir dan memproses transaksi belanja tanpa hambatan (\textit{zero interruption}). Data transaksi luring ditampung sementara secara persisten dan asinkron di dalam basis data lokal IndexedDB (\texttt{sync\_queue}). Sesaat setelah perangkat kembali mendeteksi ketersediaan sinyal internet, modul \texttt{SyncManager} secara otomatis mengeksekusi sinkronisasi di latar belakang (\textit{background sync}) ke berkas peladen \texttt{sync.php}, memastikan seluruh nota belanja tercatat secara utuh ke basis data MySQL pusat dan kuantitas stok terpotong secara akurat tanpa duplikasi. Pendekatan PWA ini membuktikan bahwa digitalisasi koperasi sekolah dapat diwujudkan secara andal dan berbiaya hemat tanpa ketergantungan mutlak pada infrastruktur jaringan internet berbiaya tinggi.
 
 \subsection{Analisis Implementasi Database}
-Implementasi basis data pada sistem informasi POS Koperasi SMAN 2 Bandar Lampung dilakukan secara terstruktur menggunakan basis data relasional. Proses perancangan struktur basis data yang dilakukan pada tahap desain telah diterjemahkan dengan baik ke dalam lingkungan produksi menggunakan sistem manajemen basis data yang andal. 
+Implementasi basis data pada sistem informasi POS Koperasi SMAN 2 Bandar Lampung mengadopsi pendekatan basis data hibrida (\textit{hybrid dual-layer database architecture}), yang memadukan basis data relasional di sisi peladen dengan basis data berorientasi objek NoSQL di sisi peramban klien:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Basis Data Relasional Sisi Peladen (MySQL):} Diterjemahkan dari rancangan konseptual ERD dan PDM ke dalam 11 tabel relasional terstruktur (antara lain \texttt{user}, \texttt{barang}, \texttt{penjualan}, \texttt{detail\_penjualan}, \texttt{metode\_bayar}, \texttt{pemilik\_barang\_titipan}, \texttt{pembayaran\_titipan}, \texttt{pengeluaran}, \texttt{stok\_history}, \texttt{log\_login}, dan \texttt{log\_activity}). Penegakan integritas referensial melalui relasi \textit{Foreign Key} dan \textit{database triggers} atomik terbukti andal dalam menjaga konsistensi kalkulasi stok dan akurasi utang konsinyasi. Seluruh kueri relasional berjalan stabil menangani beban transaksi operasional.
+    \item \textbf{Basis Data NoSQL Sisi Klien (IndexedDB):} Diimplementasikan melalui basis data \texttt{kasir-offline-db} pada peramban peranti kasir dengan tiga \textit{object store} (\texttt{barang}, \texttt{sync\_queue}, dan \texttt{cart}). Penggunaan IndexedDB terbukti sangat tepat untuk mendukung PWA karena sifatnya yang asinkron (\textit{non-blocking}) dan mampu menampung replikasi katalog barang dalam ukuran besar, sehingga kasir dapat melakukan pencarian produk dan pemindaian kode batang tanpa jeda waktu (\textit{latency}) saat koneksi internet mati.
+\end{enumerate}
 
-Basis data yang diimplementasikan pada sistem mencakup tabel-tabel esensial seperti tabel pengguna (\textit{users}) untuk data autentikasi dan hak akses admin/kasir, tabel barang untuk menyimpan identitas \textit{item}, harga modal, harga jual, dan kuantitas stok, serta tabel transaksi dan detail transaksi untuk merekam setiap riwayat penjualan beserta \textit{item} yang terjual di dalamnya. 
-
-Berdasarkan hasil perbandingan antara rancangan basis data yang telah disusun dengan implementasi nyata, seluruh relasi antar-tabel (\textit{Foreign Key}) dan atribut yang diimplementasikan telah sesuai dengan rancangan awal tanpa adanya perubahan struktur yang masif. Hal ini menunjukkan bahwa proses analisis kebutuhan data yang dilakukan pada tahap awal penelitian sudah cukup komprehensif, sehingga basis data mampu menangani beban proses pencatatan penjualan harian di koperasi dengan baik dan konsisten.
+Sinergi antara basis data relasional MySQL sebagai sumber kebenaran tunggal (\textit{single source of truth}) jangka panjang dan IndexedDB sebagai penyangga ketahanan luring (\textit{offline buffer}) di sisi klien menghasilkan arsitektur data yang tangguh, konsisten, serta bebas dari anomali data selama masa operasional dan pengujian sistem.
 
 \subsection{Analisis Pengujian Black Box Testing}
-Pengujian \textit{Black Box Testing} dilakukan menggunakan teknik \textit{Use Case Testing} dengan melibatkan pengguna sistem secara langsung, yaitu admin dan kasir Koperasi SMAN 2 Bandar Lampung. Pengujian mencakup 13 skenario uji yang merepresentasikan fitur-fitur kritikal sistem, mulai dari proses \textit{login}, kelola data barang, transaksi kasir otomatis, sinkronisasi PWA, hingga pencetakan laporan.
+Pengujian \textit{Black Box Testing} pada penelitian ini dianalisis berdasarkan integrasi tiga teknik pengujian perangkat lunak utama—\textit{Equivalence Partitioning} (EP), \textit{Boundary Value Analysis} (BVA), dan \textit{Use Case Testing}—yang dieksekusi secara terprogram melalui instrumen pengujian (\textit{testing tools}) serta divalidasi langsung oleh pengguna lapangan.
 
-Berdasarkan hasil pengujian yang telah dijabarkan sebelumnya, seluruh 13 skenario uji menghasilkan status Valid dengan keluaran aktual yang sejalan dengan hasil yang diharapkan. Tingkat efektivitas pengujian dihitung menggunakan rumus efektivitas \textit{Black Box} dan menghasilkan nilai efektivitas sebesar 100\%. 
+Pada evaluasi berbasis \textit{tools} terhadap 36 skenario teknis, penerapan teknik \textit{Equivalence Partitioning} (EP) berhasil membuktikan bahwa sistem memiliki pemisahan logika yang presisi antara partisi masukan valid dan tidak valid. Sistem secara konsisten menolak formulir kosong, kata sandi keliru, manipulasi token CSRF, serta secara tegas menegakkan isolasi hak akses (\textit{Role-Based Access Control} / RBAC) di mana peran kasir dan gudang terblokir secara otomatis saat berupaya memanggil modul di luar batas wewenangnya. Di samping itu, pengujian ketahanan masukan (\textit{security input fuzzing}) membuktikan formulir sistem kebal dari eksploitasi injeksi SQL dan celah XSS.
 
-Nilai efektivitas absolut ini menunjukkan bahwa seluruh fungsi sistem telah terimplementasi dengan baik dan berjalan secara normal. Fitur pencatatan transaksi berhasil merespons \textit{input barcode} dan menghitung total harga dengan presisi. Selain itu, pengujian pada skenario mode luring (\textit{offline}) membuktikan bahwa PWA mampu mempertahankan fungsionalitas transaksi dan menyinkronkan data dengan mulus tanpa adanya galat (\textit{error}) atau kehilangan data. Secara keseluruhan, pengujian fungsional menyimpulkan bahwa sistem ini tangguh dan siap digunakan.
+Sementara itu, penerapan teknik \textit{Boundary Value Analysis} (BVA) terbukti sangat efektif dalam mendeteksi dan menyelesaikan dua cacat logika kritis pada kondisi batas sistem selama siklus pengembangan:
+\begin{enumerate}[label=\alph*., leftmargin=*, align=left]
+    \item \textbf{Penanganan Kondisi Batas Nol (\textit{Zero Value}):} Pengujian BVA berhasil mengidentifikasi bahwa pada kondisi batas keranjang belanja kosong atau total pembayaran bernilai nol, sistem memicu \textit{rollback exception} yang mengakibatkan galat peladen (\textit{HTTP 500}). Permasalahan ini terselesaikan melalui penerapan validasi transaksi aktif \texttt{\$db->inTransaction()}.
+    \item \textbf{Konsistensi Nilai Batas Stok:} Pengujian BVA pada transaksi kuantitas barang memastikan stok tidak dapat bernilai negatif, sekaligus mengeliminasi adanya kueri pembaruan manual yang sempat menyebabkan pemotongan kuantitas stok secara ganda (\textit{double stock deduction}).
+\end{enumerate}
+
+Pada evaluasi operasional lapangan berbasis \textit{Use Case Testing}, pengujian yang melibatkan admin, kasir, dan pengelola gudang terhadap 13 skenario kasus penggunaan nyata menghasilkan nilai efektivitas absolut sebesar 100\%. Seluruh alur fungsional operasional—mulai dari proses autentikasi, pemindaian kode batang secara cepat, kalkulasi uang kembalian otomatis, manajemen konsinyasi titipan, pencatatan biaya, pembuatan laporan keuangan, hingga keandalan transaksi luring (\textit{offline}) PWA—dapat berjalan dengan mulus tanpa kegagalan proses.
+
+Sinergi penerapan teknik EP, BVA, dan \textit{Use Case Testing} yang dieksekusi menggunakan bantuan \textit{tools} serta konfirmasi pengujian lapangan ini membuktikan bahwa sistem informasi POS PWA Koperasi SMAN 2 Bandar Lampung telah memenuhi seluruh spesifikasi kebutuhan fungsional secara tangguh, aman, dan siap dioperasikan dalam lingkungan kerja nyata.
 
 \subsection{Analisis Pengujian User Acceptance Testing}
 Pengujian \textit{User Acceptance Testing} (UAT) dilakukan untuk menilai tingkat penerimaan pengguna terhadap sistem dari sisi kelayakan dan pemenuhan kebutuhan non-fungsional. Pengujian ini menggunakan instrumen kuesioner berskala Likert yang diisi oleh 4 responden yang mewakili pengguna langsung (admin, kasir, dan pengelola gudang Koperasi SMAN 2 Bandar Lampung). Kuesioner tersebut mengevaluasi lima variabel utama berdasarkan ISO/IEC 25010, yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}.
