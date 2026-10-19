@@ -206,5 +206,15 @@ dan ini link referensi untuk yg terbarunya."
 4. **Verifikasi Kompilasi Dokumen:**
    - Dokumen `thesis.tex` telah berhasil dikompilasi ulang secara sempurna dengan `pdflatex` ke berkas `thesis.pdf` (314 halaman, 13.142.180 bytes) dengan status *Clean Exit Code 0*.
 
-
-
+### [2026-10-19 20:41] Penataan Sub-bab 3.2.3.2 Use Case Diagram, 3.2.3.3 Activity Diagram, dan 3.2.3.4 ERD di Bawah Desain Sistem (Bab III)
+**Prompt User:** "design sistem 3.2.3, dibawahnya sub bab 3.2.3.1 prortotype, lanjutkan sub bab itu, yang masih A use case diagram jadikan sub bab lanjutan B. activity diagram juga lanjutkan."
+**Summary AI:** AI menstrukturkan kembali hierarki sub-bab pada bagian *Design Sistem* (`\subsection{\textit{Design Sistem}}` - 3.2.3) di `Latex-TA-IF-ITERA-main/chapters/chapter-3.tex`:
+1. **Peningkatan Format Poin Menjadi Sub-bab Formal (`\subsubsection`):**
+   - Mengubah format manual `\noindent \textbf{A. \textit{Use Case Diagram}}\par` menjadi sub-bab resmi `\subsubsection{\textit{Use Case Diagram}}` (Sub-bab 3.2.3.2).
+   - Mengubah format manual `\noindent \textbf{B. \textit{Activity Diagram}}\par` menjadi sub-bab resmi `\subsubsection{\textit{Activity Diagram}}` (Sub-bab 3.2.3.3).
+   - Menyelaraskan format `\noindent \textbf{C. ERD (Entity Relationship Diagram)}\par` menjadi sub-bab resmi `\subsubsection{\textit{Entity Relationship Diagram} (ERD)}` (Sub-bab 3.2.3.4) agar runtut dan tidak meninggalkan huruf "C" tanpa A dan B.
+2. **Sinkronisasi Daftar Isi (TOC) & Referensi Gambar Dinamis:**
+   - Seluruh sub-bab perancangan tersebut kini secara otomatis tercatat dan bernomor resmi di Daftar Isi (`thesis.toc`).
+   - Memperbaiki pemanggilan nomor gambar yang sebelumnya *hardcoded* (seperti `Gambar 3.2`, `Gambar 3.3` s.d. `Gambar 3.11`, `Gambar 3.13`) menjadi referensi dinamis LaTeX (`Gambar \ref{fig:usecase}`, `Gambar \ref{fig:activity-login}` s.d. `\ref{fig:activity-metode-pembayaran}`, `Gambar \ref{fig:erd}`).
+3. **Verifikasi Kompilasi LaTeX:**
+   - Dokumen `thesis.tex` telah berhasil dikompilasi ulang dengan `pdflatex` ke berkas `thesis.pdf` (314 halaman, 13.147.310 bytes) dengan *Clean Exit Code 0*.
