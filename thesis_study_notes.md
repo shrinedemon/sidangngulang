@@ -143,4 +143,68 @@ Hasil pengujian yang diperbarui:
    - Menambahkan penjelasan narasi komparatif pada Sub-bab 4.3 agar dosen penguji memahami logika perbedaan agregasi butir vs variabel ISO/IEC 25010 secara transparan.
 4. **Status Kompilasi Dokumen:** Berhasil dikompilasi ulang secara bersih menjadi `thesis.pdf` (total **282 halaman**, 12.959.730 bytes).
 
+### [2026-10-18 15:32] Pembaruan Gambar Tahapan RAD (`radterbaru.png`), Tautan Sumber Referensi, dan Penyelarasan Narasi Bab II
+**Prompt User:** "radterbaru, ini nama file di tapdf figure yang terbaru untuk gambar rad yg baru, gambar yang sekarang ganti saja, 
+
+https://agus-hermanto.com/blog/detail/metode-pengembangan-rad-rapid-application-development
+
+dan ini link referensi untuk yg terbarunya."
+**Summary AI:** AI memperbarui diagram metodologi RAD pada naskah skripsi Bab II agar selaras dengan diagram terbaru dan artikel referensi:
+1. **Penggantian Gambar Diagram RAD (`chapter-2.tex`):**
+   - Mengganti pemanggilan berkas gambar lama `figure/RAD.jpg` menjadi `figure/radterbaru.png` dengan lebar `0.75\textwidth`.
+   - Mengubah rujukan tautan sumber gambar menjadi `https://agus-hermanto.com/blog/detail/metode-pengembangan-rad-rapid-application-development`.
+   - Memperbaiki tata letak tautan sumber agar rapi di tengah (*centered*) dan tidak mengalami celah spasi renggang akibat *justified text*.
+2. **Sinkronisasi Narasi Penjelasan Tahapan RAD (Bab II):**
+   - Mengganti teks penjelasan alur RAD yang sebelumnya merujuk pada diagram lama menjadi 4 tahapan sesuai diagram `radterbaru.png` dan referensi Agus Hermanto:
+     - **Perencanaan Kebutuhan (*Requirements Planning*):** Identifikasi masalah, tujuan, dan pemetaan kebutuhan sistem kasir bersama pemangku kepentingan.
+     - **Desain Sistem (*User Design*):** Keterlibatan aktif pengguna dan pengembang dalam siklus purwarupa berulang (*prototyping cycle*) yang mencakup pembuatan purwarupa (*prototype*), pengujian (*test*), dan perbaikan (*refine*).
+     - **Pengembangan (*Construction*):** Realisasi desain ke dalam pengkodean program fungsional secara bertahap dengan pengumpulan umpan balik berkelanjutan.
+     - **Implementasi (*Cutover / Implementation*):** Pengujian menyeluruh dan penyerahan sistem agar siap beroperasi penuh di koperasi.
+   - Mengubah nomor gambar yang sebelumnya *hardcoded* (`Gambar 2.2`) menjadi referensi dinamis `Gambar \ref{fig:2.rad}` (menghasilkan penomoran otomatis `Gambar 2.1`).
+3. **Penambahan Sitasi Pustaka (`references.bib`):**
+   - Menambahkan entri `@misc{Hermanto2021RAD}` untuk mendokumentasikan artikel karya Agus Hermanto & Aditya Nanda Utama.
+4. **Verifikasi Kompilasi LaTeX:**
+   - Dokumen `thesis.tex` telah berhasil dikompilasi ulang dengan `pdflatex` menghasilkan `thesis.pdf`, serta diverifikasi tata letak halamannya rapi dan proporsional.
+
+### [2026-10-18 17:31] Penyesuaian Struktur Sub-bab Black Box Testing dan UAT di bawah Implementation (Bab III, Halaman 101–102)
+**Prompt User:** "untuk implementation, black box dijadikan sub bab implementationnya saja, begitu juga uatnya, yang ada di halaman 102."
+**Summary AI:** AI menstrukturkan kembali bagian pengujian pada tahap *Implementation* di Bab III (`chapter-3.tex`):
+1. **Peningkatan Menjadi Sub-bab Formal (`\subsubsection`):**
+   - Mengubah format poin lama `\noindent \textbf{a) Black Box Testing}\par` menjadi sub-bab formal `\subsubsection{\textit{Black Box Testing}}` (Sub-bab 3.2.6.1 pada halaman 102).
+   - Mengubah format poin lama `\noindent \textbf{b) User Acceptance Testing (UAT)}\par` menjadi sub-bab formal `\subsubsection{\textit{User Acceptance Testing} (UAT)}` (Sub-bab 3.2.6.2 pada halaman 110).
+2. **Kesesuaian Hierarki Dokumen:**
+   - Bagian *Implementation* (`\subsection{\textit{Implementation}}` - 3.2.6) kini memiliki sub-bab hierarkis resmi yang otomatis tercatat ke dalam Daftar Isi (TOC) dokumen.
+3. **Verifikasi Kompilasi LaTeX:**
+   - Dokumen telah berhasil dikompilasi ulang dengan `pdflatex` ke berkas `thesis.pdf` (311 halaman) tanpa kesalahan.
+
+### [2026-10-18 18:15] Breakdown Komprehensif 13 Kebutuhan Fungsional pada Tabel 3.3 (Bab III, Halaman 61–65)
+**Prompt User:** "kebutuhan fungsional tabel 3.3 kebutuhan fungsional sistem kan ada 13, tolong breakdown masih masing dari ketiga belas tersebut yang ada di halaman 3.3." dan "yauda langsung ubah tabel 3.3nya."
+**Summary AI:** AI melakukan dekomposisi mendalam dan memperbarui langsung Tabel 3.3 (*Kebutuhan Fungsional Sistem*) pada `Latex-TA-IF-ITERA-main/chapters/chapter-3.tex`:
+1. **Struktur Kolom & Desain Tabel Baru:**
+   - Mengubah kolom tabel menjadi 3 bagian terstruktur:
+     - **Kode:** F01 s.d. F13.
+     - **Kebutuhan:** Nama modul fungsional serta pemetaan aktor pengguna terkait (*Admin, Kasir, Gudang, Bendahara, Sistem*).
+     - **Deskripsi & Rincian Fungsi:** Penjelasan naratif tujuan fitur, rincian sub-fungsi operasional/skenario uji berbutir (`$\bullet$ \textbf{Fxx.x}`), dan rujukan silang pertanyaan wawancara (*Pertanyaan 1 s.d. 21*).
+2. **Rincian Breakdown 13 Kebutuhan Fungsional (F01–F13):**
+   - **F01 Login Sistem (Aktor: Admin, Kasir, Gudang):** Autentikasi kredensial RBAC, inisiasi sesi dashboard (F01.1), penolakan kredensial salah (F01.2), validasi form kosong & mitigasi brute force (F01.3). [Wawancara: 21]
+   - **F02 Manajemen Pengguna (Aktor: Admin):** CRUD akun operator (F02.1), validasi duplikasi username (F02.2), pembaruan wewenang & penonaktifan akun staf (F02.3). [Wawancara: 2, 21]
+   - **F03 Manajemen Data Barang (Aktor: Admin, Gudang):** Katalog master barang mandiri vs konsinyasi (F03.1), validasi keunikan barcode (F03.2), update spesifikasi/harga & proteksi integritas hapus (F03.3). [Wawancara: 1, 10]
+   - **F04 Transaksi Penjualan (Aktor: Kasir, Admin):** Kasir POS, penerbitan faktur unik & cetak struk (F04.1), validasi keranjang belanja kosong (F04.2), manajemen kuantitas item (+/-) & pembatalan item (F04.3). [Wawancara: 5, 9]
+   - **F05 Perhitungan Otomatis (Aktor: Kasir):** Kalkulasi subtotal & kembalian otomatis (F05.1), validasi uang pas (F05.2), penolakan transaksi jika nominal bayar kurang (F05.3). [Wawancara: 6, 7]
+   - **F06 Scan Barcode / QR (Aktor: Kasir, Gudang):** Otomatisasi pembacaan produk ke keranjang (F06.1), pemindaian berulang untuk akumulasi kuantitas (F06.2), peringatan barcode tak terdaftar (F06.3). [Wawancara: 4, 6, 8]
+   - **F07 Manajemen Stok (Aktor: Sistem, Gudang, Kasir):** Pemotongan stok otomatis atomik 1:1 saat lunas (F07.1), pencegahan stok minus/kuantitas melebihi stok fisik (F07.2), pemeliharaan keutuhan stok jika batal (F07.3). [Wawancara: 10, 11, 19]
+   - **F08 Pencatatan Restock (Aktor: Gudang, Admin):** Perekaman stok masuk dari pemasok (F08.1), validasi penolakan kuantitas restock $\le 0$ (F08.2). [Wawancara: 12, 19]
+   - **F09 Laporan Penjualan (Aktor: Admin, Pengelola):** Filter harian, mingguan, bulanan, atau rentang kustom (F09.1), ekspor ke Excel & cetak fisik (F09.2). [Wawancara: 13, 15]
+   - **F10 Laporan Keuangan (Aktor: Admin, Bendahara):** Arus kas masuk/keluar & laba bersih (F10.1), rekonsiliasi hutang bagi hasil barang konsinyasi mitra (F10.2). [Wawancara: 14, 16, 19]
+   - **F11 Pencarian Data (Aktor: Admin, Kasir, Gudang):** AJAX Live Search pencarian instan (F11.1), umpan balik komunikatif jika data nihil (F11.2). [Wawancara: 8, 16]
+   - **F12 Kapabilitas Luring & Sinkronisasi (PWA) (Aktor: Kasir, Sistem):** Operasional offline kasir via Cache Service Worker & antrean IndexedDB `sync_queue` (F12.1), sinkronisasi otomatis background sync ke server MySQL saat online (F12.2). [Wawancara: 20]
+   - **F13 Dashboard Informasi (Aktor: Admin, Kasir):** Kartu ringkasan omzet hari ini & nilai inventaris (F13.1), peringatan visual stok menipis ($<10$) untuk memicu reorder point (F13.2). [Wawancara: 13, 15, 16]
+3. **Optimasi Kompilasi & Tipografi LaTeX:**
+   - Menghindari bug peregangan vertikal (*vertical stretching under `\flushbottom`*) yang biasa terjadi pada `itemize` di dalam tabel dengan menggunakan format inline `$\bullet$ \textbf{...} \par`.
+   - Menggunakan spesifikasi kolom rata atas `p{0.25\textwidth}` dan `p{0.57\textwidth}` sehingga isi sel tertata rapi dari atas ke bawah.
+   - Tabel 3.3 terbagi secara proporsional dan rapi di halaman 61 hingga 65 buku skripsi, diikuti langsung oleh Sub-bab 3.2.2.5 (*Kebutuhan Non-Fungsional*) di halaman 66.
+4. **Verifikasi Kompilasi Dokumen:**
+   - Dokumen `thesis.tex` telah berhasil dikompilasi ulang secara sempurna dengan `pdflatex` ke berkas `thesis.pdf` (314 halaman, 13.142.180 bytes) dengan status *Clean Exit Code 0*.
+
+
 

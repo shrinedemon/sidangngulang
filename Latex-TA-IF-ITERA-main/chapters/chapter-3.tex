@@ -160,15 +160,15 @@ Tahapan ini dilakukan untuk mengidentifikasi serta menganalisis kebutuhan sistem
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
 
-\begin{longtable}{|c|m{0.30\textwidth}|m{0.50\textwidth}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}p{0.57\textwidth}|}
 \caption{Kebutuhan Fungsional Sistem} \label{table:fungsional} \\
 \hline
-\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
+\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Deskripsi \& Rincian Fungsi} \\
 \hline
 \endfirsthead
 
 \hline
-\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
+\textbf{Kode} & \textbf{Kebutuhan} & \textbf{Deskripsi \& Rincian Fungsi} \\
 \hline
 \endhead
 
@@ -178,31 +178,77 @@ Tahapan ini dilakukan untuk mengidentifikasi serta menganalisis kebutuhan sistem
 \hline
 \endlastfoot
 
-F01 & Login Sistem & Sistem menyediakan fitur autentikasi bagi pengguna a admin, kasir, dan pengelola stok untuk mengakses sistem sesuai hak akses. (Pertanyaan 21) \\ \hline
+F01 & \textbf{Login Sistem} \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang}} & Autentikasi terpusat berbasis kredensial (\textit{username} \& \textit{password}) terenkripsi untuk memvalidasi identitas pengguna dan membatasi hak akses (\textit{Role-Based Access Control}): \par
+$\bullet$ \textbf{F01.1:} Validasi kredensial sah dan inisiasi sesi masuk ke \textit{dashboard}. \par
+$\bullet$ \textbf{F01.2:} Penolakan autentikasi salah dengan notifikasi galat yang aman. \par
+$\bullet$ \textbf{F01.3:} Validasi form kosong dan proteksi terhadap upaya \textit{brute force}. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 21)}} \\ \hline
 
-F02 & Manajemen Data Pengguna & Admin dapat menambah, mengubah, dan menghapus data pengguna serta mengatur hak akses. (Pertanyaan 2, 21) \\ \hline
+F02 & \textbf{Manajemen Pengguna} \newline {\footnotesize \textit{Aktor: Admin}} & Fasilitas bagi admin koperasi untuk mengelola akun operator secara terstruktur (\textit{CRUD User}): \par
+$\bullet$ \textbf{F02.1:} Pendaftaran akun baru (nama, \textit{username}, kata sandi, dan level akses). \par
+$\bullet$ \textbf{F02.2:} Validasi otomatis untuk mencegah duplikasi \textit{username}. \par
+$\bullet$ \textbf{F02.3:} Pembaruan profil/wewenang serta penonaktifan akun staf non-aktif. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 2, 21)}} \\ \hline
 
-F03 & Manajemen Data Barang & Sistem memungkinkan pengelolaan data barang seperti nama, harga, stok, dan kategori. (Pertanyaan 1, 10) \\ \hline
+F03 & \textbf{Manajemen Data Barang} \newline {\footnotesize \textit{Aktor: Admin, Gudang}} & Pengelolaan master data inventaris produk koperasi secara komprehensif: \par
+$\bullet$ \textbf{F03.1:} Pendaftaran produk baru (kode, nama, harga pokok, harga jual, stok awal, serta penandaan barang mandiri vs konsinyasi mitra). \par
+$\bullet$ \textbf{F03.2:} Validasi kode batang (\textit{barcode}) unik guna mencegah duplikasi produk. \par
+$\bullet$ \textbf{F03.3:} Pembaruan data spesifikasi/harga serta proteksi integritas data saat penghapusan barang. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 1, 10)}} \\ \hline
 
-F04 & Transaksi Penjualan & Kasir dapat melakukan proses transaksi penjualan secara otomatis termasuk perhitungan total. (Pertanyaan 5, 9) \\ \hline
+F04 & \textbf{Transaksi Penjualan} \newline {\footnotesize \textit{Aktor: Kasir, Admin}} & Modul transaksi kasir (\textit{POS checkout}) untuk memproses penjualan secara cepat: \par
+$\bullet$ \textbf{F04.1:} Pencatatan keranjang belanja, penentuan metode bayar, penerbitan nomor faktur unik, dan cetak bukti transaksi (struk). \par
+$\bullet$ \textbf{F04.2:} Validasi pencegahan transaksi saat keranjang belanja masih kosong. \par
+$\bullet$ \textbf{F04.3:} Pengelolaan kuantitas item (+/-) dan pembatalan item keranjang. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 5, 9)}} \\ \hline
 
-F05 & Perhitungan Otomatis & Sistem secara otomatis menghitung total belanja dan kembalian untuk mengurangi kesalahan manual. (Pertanyaan 6, 7) \\ \hline
+F05 & \textbf{Perhitungan Otomatis} \newline {\footnotesize \textit{Aktor: Kasir}} & Kalkulasi matematis otomatis kasir guna mengeliminasi \textit{human error} hitung manual: \par
+$\bullet$ \textbf{F05.1:} Perhitungan otomatis subtotal belanja dan uang kembalian secara presisi. \par
+$\bullet$ \textbf{F05.2:} Validasi pembayaran uang pas (kembalian Rp 0). \par
+$\bullet$ \textbf{F05.3:} Penolakan transaksi dan notifikasi peringatan bila nominal bayar kurang. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 6, 7)}} \\ \hline
 
-F06 & Scan Barcode/QR & Sistem mendukung pemindaian barcode atau QR code untuk mempercepat input barang. (Pertanyaan 4, 6, 8) \\ \hline
+F06 & \textbf{Scan Barcode / QR} \newline {\footnotesize \textit{Aktor: Kasir, Gudang}} & Otomatisasi pembacaan produk via \textit{scanner} fisik atau kamera gawai (\textit{Web API}): \par
+$\bullet$ \textbf{F06.1:} Identifikasi produk instan dan otomatis menambahkan item ke keranjang. \par
+$\bullet$ \textbf{F06.2:} Pemindaian kode berulang otomatis mengakumulasi kuantitas (+1). \par
+$\bullet$ \textbf{F06.3:} Notifikasi peringatan jika barcode tidak terdaftar di basis data master. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 4, 6, 8)}} \\ \hline
 
-F07 & Manajemen Stok & Sistem secara otomatis memperbarui jumlah stok setiap terjadi transaksi atau penambahan barang. (Pertanyaan 10, 11, 19) \\ \hline
+F07 & \textbf{Manajemen Stok} \newline {\footnotesize \textit{Aktor: Sistem, Gudang, Kasir}} & Pembaruan kuantitas inventaris secara otomatis berbasis transaksi atomik: \par
+$\bullet$ \textbf{F07.1:} Pemotongan stok otomatis dan presisi (1:1) saat transaksi berstatus lunas. \par
+$\bullet$ \textbf{F07.2:} Pencegahan stok minus dengan memblokir kuantitas melebihi sisa fisik. \par
+$\bullet$ \textbf{F07.3:} Pemeliharaan keutuhan stok bila kasir membatalkan transaksi. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 10, 11, 19)}} \\ \hline
 
-F08 & Pencatatan Restock & Pengelola stok dapat mencatat penambahan barang ke dalam sistem. (Pertanyaan 12, 19)\\ \hline
+F08 & \textbf{Pencatatan Restock} \newline {\footnotesize \textit{Aktor: Gudang, Admin}} & Pencatatan penambahan stok masuk (\textit{goods receipt}) dan penyesuaian (\textit{stock opname}): \par
+$\bullet$ \textbf{F08.1:} Perekaman stok masuk dari pemasok yang otomatis menambah stok master. \par
+$\bullet$ \textbf{F08.2:} Validasi penolakan kuantitas restock bernilai nol atau negatif ($\le 0$). \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 12, 19)}} \\ \hline
 
-F09 & Laporan Penjualan & Sistem dapat menghasilkan laporan penjualan harian, mingguan, dan bulanan. (Pertanyaan 13, 15) \\ \hline
+F09 & \textbf{Laporan Penjualan} \newline {\footnotesize \textit{Aktor: Admin, Pengelola}} & Rekapitulasi transaksi penjualan digital untuk memangkas waktu rekap manual: \par
+$\bullet$ \textbf{F09.1:} Penyajian rekapitulasi penjualan dengan filter harian, mingguan, bulanan, atau rentang tanggal kustom. \par
+$\bullet$ \textbf{F09.2:} Fasilitas ekspor data rekapitulasi ke berkas Excel dan format cetak. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 13, 15)}} \\ \hline
 
-F10 & Laporan Keuangan & Sistem menyediakan laporan pemasukan dan pengeluaran secara otomatis. (Pertanyaan 14, 16, 19) \\ \hline
+F10 & \textbf{Laporan Keuangan} \newline {\footnotesize \textit{Aktor: Admin, Bendahara}} & Pengawasan arus kas dan transparansi bagi hasil konsinyasi barang titipan: \par
+$\bullet$ \textbf{F10.1:} Rekapitulasi arus kas masuk (omzet), beban kas keluar, dan laba bersih. \par
+$\bullet$ \textbf{F10.2:} Rekonsiliasi perhitungan hutang penjualan barang titipan pihak ketiga. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 14, 16, 19)}} \\ \hline
 
-F11 & Pencarian Data & Sistem menyediakan fitur pencarian untuk memudahkan pengguna menemukan data barang atau transaksi. (Pertanyaan 8, 16) \\ \hline
+F11 & \textbf{Pencarian Data} \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang}} & Penelusuran data instan berbasis teknologi AJAX (\textit{Live Search}) pada modul sistem: \par
+$\bullet$ \textbf{F11.1:} Penyaringan data dinamis saat mengetikkan nama barang atau kode data. \par
+$\bullet$ \textbf{F11.2:} Tampilan informasi komunikatif (\textit{empty state}) jika data tidak ditemukan. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 8, 16)}} \\ \hline
 
-F12 & Kapabilitas Luring \& Sinkronisasi (PWA) & Sistem tetap dapat melayani transaksi kasir saat tanpa koneksi internet melalui penyimpanan IndexedDB dan otomatis melakukan sinkronisasi (\textit{background sync}) ke pangkalan data MySQL saat terhubung kembali. (Pertanyaan 20) \\ \hline
+F12 & \textbf{Kapabilitas Luring \& Sinkronisasi (PWA)} \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA berbasis \textit{offline-first} guna mengatasi kendala jaringan internet: \par
+$\bullet$ \textbf{F12.1:} Transaksi kasir tetap aktif saat luring melalui \textit{cache Service Worker} dan penyimpanan antrean nota di IndexedDB (\textit{sync\_queue}). \par
+$\bullet$ \textbf{F12.2:} Sinkronisasi otomatis di latar belakang (\textit{background sync}) ke MySQL peladen saat internet pulih tanpa risiko kehilangan atau duplikasi data. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 20)}} \\ \hline
 
-F13 & Dashboard Informasi & Sistem menampilkan ringkasan informasi seperti total penjualan dan stok pada dashboard pengguna. (Pertanyaan 13, 15, 16) \\ \hline
+F13 & \textbf{Dashboard Informasi} \newline {\footnotesize \textit{Aktor: Admin, Kasir}} & Dasbor visual interaktif untuk ringkasan metrik bisnis dan sistem peringatan dini: \par
+$\bullet$ \textbf{F13.1:} Penayangan kartu statistik omzet hari ini, transaksi, dan nilai inventaris. \par
+$\bullet$ \textbf{F13.2:} Panel notifikasi peringatan stok menipis ($< 10$) untuk memicu \textit{reorder point}. \par
+{\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 13, 15, 16)}} \\ \hline
 \end{longtable}
 
 \subsubsection{Kebutuhan Non-Fungsional}
@@ -697,7 +743,8 @@ Tahap pengujian dilakukan dengan mendemonstrasikan prototipe yang telah dibangun
 
 Fase implementasi merupakan tahapan akhir yang berfokus pada integrasi keseluruhan sistem dan peluncurannya ke dalam lingkungan operasional yang sesungguhnya. Pada fase ini, modul-modul program yang telah disempurnakan melalui siklus prototipe digabungkan menjadi satu aplikasi utuh yang siap rilis, diiringi dengan proses pengaturan dan migrasi basis data. Guna menjamin kelayakan perangkat lunak sebelum diserahkan, dilakukan pengujian akhir secara komprehensif menggunakan dua pendekatan utama. Pertama, \textit{Black Box Testing} dilakukan untuk memverifikasi bahwa setiap fungsionalitas sistem berjalan tanpa galat (\textit{error}) secara teknis. Kedua, \textit{User Acceptance Testing} (UAT) dilaksanakan secara langsung oleh pihak koperasi untuk memvalidasi bahwa aplikasi telah sepenuhnya memenuhi kebutuhan bisnis dan standar operasional pengguna akhir. Fase ini ditutup dengan serah terima sistem secara resmi sebagai solusi digital \textit{Point of Sales} terintegrasi yang siap dioperasikan penuh di Koperasi SMAN 2 Bandar Lampung.
 
-\noindent \textbf{a) Black Box Testing}\par
+\subsubsection{\textit{Black Box Testing}}
+
 Evaluasi sistem pada penelitian ini menerapkan metode \textit{Black Box Testing} melalui strategi pengujian dua lapis (\textit{two-tier testing strategy}) yang secara komprehensif mengintegrasikan tiga teknik pengujian perangkat lunak utama, yaitu \textit{Equivalence Partitioning} (EP), \textit{Boundary Value Analysis} (BVA), dan \textit{Use Case Testing}:
 \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
     \item \textbf{Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools})}: 
@@ -815,8 +862,9 @@ F13.2 & Peringatan Stok Menipis & Memeriksa panel notifikasi barang pada halaman
 \end{longtable}
 \endgroup
 
-\noindent \textbf{b) User Acceptance Testing (UAT)}\par
-Dalam penelitian ini, penulis melakukan pengujian terhadap kebutuhan non-fungsional sistem menggunakan metode \textit{User Acceptance Testing} (UAT), di mana penjelasan teoritis terkait metode tersebut telah dipaparkan pada Bab II sub-bab 2.3.24. Proses pengujian UAT ini melibatkan responden yang merupakan representasi dari setiap \textit{role} atau aktor yang berinteraksi langsung dengan sistem yang dikembangkan, yakni admin, kasir, dan petugas gudang di Koperasi SMAN 2 Bandar Lampung.
+\subsubsection{\textit{User Acceptance Testing} (UAT)}
+
+Dalam penelitian ini, penulis melakukan pengujian terhadap kebutuhan non-fungsional sistem menggunakan metode \textit{User Acceptance Testing} (UAT), di mana penjelasan teoritis terkait metode tersebut telah dipaparkan pada Bab II sub-bab \textit{User Acceptance Testing} (UAT). Proses pengujian UAT ini melibatkan responden yang merupakan representasi dari setiap \textit{role} atau aktor yang berinteraksi langsung dengan sistem yang dikembangkan, yakni admin, kasir, dan petugas gudang di Koperasi SMAN 2 Bandar Lampung.
 
 Evaluasi \textit{User Acceptance Testing} (UAT) dalam penelitian ini dikembangkan berdasarkan standar kualitas perangkat lunak ISO/IEC 25010. Standar ini pada dasarnya memiliki delapan karakteristik utama. Namun, dalam pelaksanaannya, instrumen kuesioner UAT yang dibagikan kepada responden disesuaikan (\textit{tailoring}) dan hanya difokuskan pada lima karakteristik, yaitu \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}. Pemilihan kelima aspek tersebut didasarkan pada relevansinya dengan persepsi dan pengalaman interaksi pengguna akhir (kasir, pengelola gudang, dan admin) terhadap operasional sistem \textit{Point of Sales} (POS) \textit{Progressive Web App} (PWA).
 
