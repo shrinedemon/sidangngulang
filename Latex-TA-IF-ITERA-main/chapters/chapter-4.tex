@@ -53,15 +53,15 @@ Tampilan antarmuka halaman \textit{login} dapat dilihat pada Gambar 4.1 berikut.
     \label{fig:halaman_login}
 \end{figure}
 
-Berdasarkan Gambar 4.1, halaman \textit{login} merupakan antarmuka pertama yang akan dijumpai oleh pengguna saat mengakses sistem \textit{Point of Sale} (POS) SMANDAMART. Desain \textit{high-fidelity} pada halaman ini mengusung tata letak berupa kartu terpusat (\textit{centered card}) yang dibalut dengan latar belakang gradien biru keunguan bernuansa modern. Di dalam kartu tersebut, termuat identitas visual sistem berupa ikon toko dan teks SMANDAMART, yang terintegrasi dengan formulir autentikasi berisi kolom \textit{Username}, \textit{Password}, serta tombol \textit{Login}. Meskipun secara struktur dasar masih mempertahankan konsep \textit{low-fidelity} yang menempatkan formulir di tengah layar, implementasi akhir ini telah mengalami peningkatan desain yang signifikan. Penyempurnaan tersebut diwujudkan melalui penambahan elemen visual pendukung, panduan aksesibilitas (seperti instruksi penggunaan tombol \textit{Enter} dan informasi kredensial \textit{login}), fitur visibilitas kata sandi, hingga penempatan \textit{footer} pengembang, guna menciptakan antarmuka pengguna yang jauh lebih interaktif dan profesional.
+Berdasarkan Gambar 4.1, halaman \textit{login} mengusung desain \textit{high-fidelity} bertata letak kartu terpusat dengan latar gradien biru keunguan. Kartu memuat identitas toko SMANDAMART, formulir \textit{Username} dan \textit{Password}, tombol masuk, serta tombol pengalih visibilitas sandi. Peningkatan dari rancangan \textit{low-fidelity} diwujudkan melalui penambahan panduan aksesibilitas tombol \textit{Enter} dan catatan kredensial guna menghadirkan antarmuka autentikasi yang ergonomis dan profesional.
 
 \noindent 2. Halaman \textit{Dashboard Admin}
 
-Halaman \textit{Dashboard Admin} merupakan antarmuka pusat kendali yang dikembangkan pada iterasi 1 untuk menyajikan ringkasan metrik operasional koperasi secara terpadu. Implementasi visual dari antarmuka ini, yang telah ditransformasikan menjadi desain fungsional, dapat dilihat secara detail pada Gambar 4.2 berikut.
+Tampilan antarmuka halaman dashboard admin dapat dilihat pada Gambar 4.2 berikut.
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/Dashboard Admin.pdf}} \\
+    \fbox{\includegraphics[width=0.95\textwidth]{figure/Dashboard Admin.pdf}}
     \caption{Iterasi 1 Dashboard Admin}
     \label{fig:dashboard_admin}
 \end{figure}
@@ -567,11 +567,9 @@ Melalui implementasi tersebut, halaman Laporan Keuangan mampu menyajikan informa
 
 Pada bagian ini akan dijelaskan implementasi dari sistem \textit{Point of Sales} (POS) yang telah dibangun, meliputi rancangan antarmuka pengguna (UI) untuk setiap tingkatan akses pengguna, serta potongan kode program yang mendemonstrasikan logika utama dalam proses transaksi kasir dan pengelolaan inventaris koperasi.
 
+\subsubsection{Antarmuka Hak Akses Admin}
 
-
-
-
-
+\noindent \textbf{Halaman Login}
 
 Halaman \textit{login} berfungsi sebagai gerbang autentikasi utama bagi pengguna untuk dapat mengakses sistem \textit{Point of Sales} (POS) sesuai dengan kewenangan hak akses yang dimilikinya. Pada lingkungan operasional Koperasi SMAN 2 Bandar Lampung, halaman ini diakses secara khusus oleh \textit{admin}, \textit{kasir}, dan pengelola \textit{gudang} untuk masuk ke dalam sistem menggunakan akun kredensial yang telah didaftarkan sebelumnya oleh administrator.
 
@@ -1881,10 +1879,8 @@ public function logout() {
 
 
 
-\vspace{2em}
-\noindent \textbf{\large Antarmuka Hak Akses Kasir}
+\subsubsection{Antarmuka Hak Akses Kasir}
 
-\vspace{1em}
 \noindent \textbf{Halaman Login Kasir}
 
 Halaman \textit{Login Kasir} merupakan antarmuka awal yang diakses oleh kasir untuk melakukan autentikasi sebelum masuk ke sistem \textit{Point of Sales} (POS). Berdasarkan kode sumber yang terdapat pada sistem \texttt{htdocs TA} (khususnya pada berkas \texttt{login.php}), implementasi halaman ini mengadopsi antarmuka modern yang dibangun dengan kerangka kerja Bootstrap 5. Secara arsitektur \textit{front-end}, antarmuka menggunakan latar belakang gradien (\textit{linear-gradient}) bernuansa biru-ungu dengan elemen formulir otentikasi yang diletakkan terpusat di dalam sebuah komponen \textit{card}. Dari sisi interaktivitas, kode JavaScript disematkan untuk memfasilitasi fungsionalitas \textit{toggle} kata sandi (mengubah visibilitas karakter sandi melalui ikon mata) serta mengaktifkan pintasan tombol \textit{Enter} guna mempercepat proses masuk tanpa harus menekan tombol \textit{submit} secara manual. Sistem juga memfokuskan kursor secara otomatis ke kolom \textit{username} saat halaman dimuat. Jika autentikasi berhasil dan hak akses diverifikasi sebagai tingkat \texttt{KASIR}, sistem akan mengarahkan peramban (\textit{redirect}) menuju antarmuka utama di \texttt{kasir\_dashboard.php}.
@@ -2132,10 +2128,8 @@ Functions::redirect(BASE_URL . 'modules/auth/login.php');
 exit();
 \end{lstlisting}
 
-\vspace{2em}
-\noindent \textbf{\large Antarmuka Hak Akses Gudang}
+\subsubsection{Antarmuka Hak Akses Gudang}
 
-\vspace{1em}
 \noindent \textbf{Halaman Login Gudang}
 
 Halaman \textit{Login Gudang} merupakan pintu gerbang keamanan utama yang harus dilewati oleh petugas inventaris (pengelola gudang) sebelum mulai mengoperasikan sistem SMANDAMART. Secara visual antarmuka (\textit{user interface}), halaman otentikasi ini menyajikan tampilan yang identik dengan halaman masuk bagi administrator maupun kasir—yakni menggunakan desain kartu terpusat (\textit{centered card}) bergaya modern dengan palet warna gradien. Akan tetapi, perbedaan utamanya terletak pada logika perutean di balik layar (\textit{back-end routing logic}). Ketika petugas gudang memasukkan kombinasi \textit{username} dan \textit{password} yang valid, kerangka kerja otentikasi tidak sekadar memverifikasi sandi, melainkan turut menginspeksi jenis hak akses (\textit{role}) dari pengguna tersebut. Begitu pangkalan data mengonfirmasi bahwa pengguna bersangkutan memiliki level \texttt{GUDANG}, mekanisme perutean akan menyeleksi dan melempar arah peramban secara spesifik menuju berkas \texttt{gudang\_dashboard.php}. Hal ini dirancang untuk mencegah terjadinya \textit{cross-access}, sehingga staf gudang tidak akan menyimpang masuk ke halaman transaksi kasir maupun dasbor analisis finansial.

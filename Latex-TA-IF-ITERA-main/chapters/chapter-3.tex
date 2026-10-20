@@ -3,16 +3,16 @@
 
 
 \section{Alur Penelitian}
-Alur tahapan penelitian disajikan secara sistematis pada Gambar~\ref{fig:3.alur} ini.
+Tahapan alur penelitian secara sistematis disajikan pada Gambar \ref{fig:3.alur} berikut.
 
 \begin{figure}[H] 
     \centering
-    \fbox{\includegraphics[width=\textwidth, height=0.30\textheight, keepaspectratio]{figure/Alurpenelitian.jpg}}
+    \fbox{\includegraphics[height=10.2cm, keepaspectratio]{figure/Alurpenelitian.jpg}}
     \caption{Alur Penelitian}
     \label{fig:3.alur}
 \end{figure}
 
-Berdasarkan Gambar~\ref{fig:3.alur}, alur penelitian dirancang secara sistematis melalui lima tahapan utama yang saling berkesinambungan. Tahapan diawali dari identifikasi masalah operasional pada Koperasi Siswa SMA Negeri 2 Bandar Lampung, kemudian dilanjutkan dengan analisis kebutuhan sistem melalui pengumpulan data wawancara, studi pustaka, dan penentuan daftar pengguna. Tahap perancangan sistem menerapkan metodologi \textit{Rapid Application Development} dengan siklus purwarupa, pengujian, serta penyempurnaan desain. Tahap berikutnya adalah implementasi perangkat lunak dan pengujian menggunakan \textit{Black Box Testing} serta \textit{User Acceptance Testing}. Rangkaian penelitian diakhiri dengan evaluasi perbaikan, analisis hasil, dan penarikan kesimpulan.
+Berdasarkan Gambar \ref{fig:3.alur}, alur penelitian disusun secara terstruktur ke dalam beberapa tahapan utama yang saling berkesinambungan. Tahapan diawali dengan identifikasi masalah untuk merumuskan urgensi penelitian pada Koperasi Siswa SMA Negeri 2 Bandar Lampung. Selanjutnya, dilakukan analisis kebutuhan sistem yang meliputi pengumpulan data melalui wawancara mendalam, studi pustaka, serta penentuan daftar pengguna dan spesifikasi kebutuhan. Tahap perancangan dan pengembangan sistem mengadopsi metodologi \textit{Rapid Application Development} yang menerapkan siklus iteratif antara pembuatan purwarupa, pengujian fungsional, dan penyempurnaan desain. Setelah model sistem tervalidasi, tahapan berlanjut ke implementasi perangkat lunak serta pengujian menyeluruh menggunakan \textit{Black Box Testing} dan \textit{User Acceptance Testing}. Tahapan penelitian diakhiri dengan evaluasi perbaikan, analisis hasil pengujian, serta penarikan kesimpulan akhir.
 
 
 
@@ -185,76 +185,76 @@ Tahapan ini dilakukan untuk mengidentifikasi serta menganalisis kebutuhan sistem
 \hline
 \endlastfoot
 
-F01 & \textbf{Login Sistem} \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang}} & Autentikasi terpusat berbasis kredensial (\textit{username} \& \textit{password}) terenkripsi untuk memvalidasi identitas pengguna dan membatasi hak akses (\textit{Role-Based Access Control}): \par
-$\bullet$ \textbf{F01.1:} Validasi kredensial sah dan inisiasi sesi masuk ke \textit{dashboard}. \par
-$\bullet$ \textbf{F01.2:} Penolakan autentikasi salah dengan notifikasi galat yang aman. \par
-$\bullet$ \textbf{F01.3:} Validasi form kosong dan proteksi terhadap upaya \textit{brute force}. \par
+F01 & Login Sistem \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang}} & Autentikasi terpusat berbasis kredensial (\textit{username} \& \textit{password}) terenkripsi untuk memvalidasi identitas pengguna dan membatasi hak akses (\textit{Role-Based Access Control}): \par
+- F01.1: Validasi kredensial sah dan inisiasi sesi masuk ke \textit{dashboard}. \par
+- F01.2: Penolakan autentikasi salah dengan notifikasi galat yang aman. \par
+- F01.3: Validasi form kosong dan proteksi terhadap upaya \textit{brute force}. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 21)}} \\ \hline
 
-F02 & \textbf{Manajemen Pengguna} \newline {\footnotesize \textit{Aktor: Admin}} & Fasilitas bagi admin koperasi untuk mengelola akun operator secara terstruktur (\textit{CRUD User}): \par
-$\bullet$ \textbf{F02.1:} Pendaftaran akun baru (nama, \textit{username}, kata sandi, dan level akses). \par
-$\bullet$ \textbf{F02.2:} Validasi otomatis untuk mencegah duplikasi \textit{username}. \par
-$\bullet$ \textbf{F02.3:} Pembaruan profil/wewenang serta penonaktifan akun staf non-aktif. \par
+F02 & Manajemen Pengguna \newline {\footnotesize \textit{Aktor: Admin}} & Fasilitas bagi admin koperasi untuk mengelola akun operator secara terstruktur (\textit{CRUD User}): \par
+- F02.1: Pendaftaran akun baru (nama, \textit{username}, kata sandi, dan level akses). \par
+- F02.2: Validasi otomatis untuk mencegah duplikasi \textit{username}. \par
+- F02.3: Pembaruan profil/wewenang serta penonaktifan akun staf non-aktif. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 2, 21)}} \\ \hline
 
-F03 & \textbf{Manajemen Data Barang} \newline {\footnotesize \textit{Aktor: Admin, Gudang}} & Pengelolaan master data inventaris produk koperasi secara komprehensif: \par
-$\bullet$ \textbf{F03.1:} Pendaftaran produk baru (kode, nama, harga pokok, harga jual, stok awal, serta penandaan barang mandiri vs konsinyasi mitra). \par
-$\bullet$ \textbf{F03.2:} Validasi kode batang (\textit{barcode}) unik guna mencegah duplikasi produk. \par
-$\bullet$ \textbf{F03.3:} Pembaruan data spesifikasi/harga serta proteksi integritas data saat penghapusan barang. \par
+F03 & Manajemen Data Barang \newline {\footnotesize \textit{Aktor: Admin, Gudang}} & Pengelolaan master data inventaris produk koperasi secara komprehensif: \par
+- F03.1: Pendaftaran produk baru (kode, nama, harga pokok, harga jual, stok awal, serta penandaan barang mandiri vs konsinyasi mitra). \par
+- F03.2: Validasi kode batang (\textit{barcode}) unik guna mencegah duplikasi produk. \par
+- F03.3: Pembaruan data spesifikasi/harga serta proteksi integritas data saat penghapusan barang. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 1, 10)}} \\ \hline
 
-F04 & \textbf{Transaksi Penjualan} \newline {\footnotesize \textit{Aktor: Kasir, Admin}} & Modul transaksi kasir (\textit{POS checkout}) untuk memproses penjualan secara cepat: \par
-$\bullet$ \textbf{F04.1:} Pencatatan keranjang belanja, penentuan metode bayar, penerbitan nomor faktur unik, dan cetak bukti transaksi (struk). \par
-$\bullet$ \textbf{F04.2:} Validasi pencegahan transaksi saat keranjang belanja masih kosong. \par
-$\bullet$ \textbf{F04.3:} Pengelolaan kuantitas item (+/-) dan pembatalan item keranjang. \par
+F04 & Transaksi Penjualan \newline {\footnotesize \textit{Aktor: Kasir, Admin}} & Modul transaksi kasir (\textit{POS checkout}) untuk memproses penjualan secara cepat: \par
+- F04.1: Pencatatan keranjang belanja, penentuan metode bayar, penerbitan nomor faktur unik, dan cetak bukti transaksi (struk). \par
+- F04.2: Validasi pencegahan transaksi saat keranjang belanja masih kosong. \par
+- F04.3: Pengelolaan kuantitas item (+/-) dan pembatalan item keranjang. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 5, 9)}} \\ \hline
 
-F05 & \textbf{Perhitungan Otomatis} \newline {\footnotesize \textit{Aktor: Kasir}} & Kalkulasi matematis otomatis kasir guna mengeliminasi \textit{human error} hitung manual: \par
-$\bullet$ \textbf{F05.1:} Perhitungan otomatis subtotal belanja dan uang kembalian secara presisi. \par
-$\bullet$ \textbf{F05.2:} Validasi pembayaran uang pas (kembalian Rp 0). \par
-$\bullet$ \textbf{F05.3:} Penolakan transaksi dan notifikasi peringatan bila nominal bayar kurang. \par
+F05 & Perhitungan Otomatis \newline {\footnotesize \textit{Aktor: Kasir}} & Kalkulasi matematis otomatis kasir guna mengeliminasi \textit{human error} hitung manual: \par
+- F05.1: Perhitungan otomatis subtotal belanja dan uang kembalian secara presisi. \par
+- F05.2: Validasi pembayaran uang pas (kembalian Rp 0). \par
+- F05.3: Penolakan transaksi dan notifikasi peringatan bila nominal bayar kurang. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 6, 7)}} \\ \hline
 
-F06 & \textbf{Scan Barcode / QR} \newline {\footnotesize \textit{Aktor: Kasir, Gudang}} & Otomatisasi pembacaan produk via \textit{scanner} fisik atau kamera gawai (\textit{Web API}): \par
-$\bullet$ \textbf{F06.1:} Identifikasi produk instan dan otomatis menambahkan item ke keranjang. \par
-$\bullet$ \textbf{F06.2:} Pemindaian kode berulang otomatis mengakumulasi kuantitas (+1). \par
-$\bullet$ \textbf{F06.3:} Notifikasi peringatan jika barcode tidak terdaftar di basis data master. \par
+F06 & Scan Barcode / QR \newline {\footnotesize \textit{Aktor: Kasir, Gudang}} & Otomatisasi pembacaan produk via \textit{scanner} fisik atau kamera gawai (\textit{Web API}): \par
+- F06.1: Identifikasi produk instan dan otomatis menambahkan item ke keranjang. \par
+- F06.2: Pemindaian kode berulang otomatis mengakumulasi kuantitas (+1). \par
+- F06.3: Notifikasi peringatan jika barcode tidak terdaftar di basis data master. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 4, 6, 8)}} \\ \hline
 
-F07 & \textbf{Manajemen Stok} \newline {\footnotesize \textit{Aktor: Sistem, Gudang, Kasir}} & Pembaruan kuantitas inventaris secara otomatis berbasis transaksi atomik: \par
-$\bullet$ \textbf{F07.1:} Pemotongan stok otomatis dan presisi (1:1) saat transaksi berstatus lunas. \par
-$\bullet$ \textbf{F07.2:} Pencegahan stok minus dengan memblokir kuantitas melebihi sisa fisik. \par
-$\bullet$ \textbf{F07.3:} Pemeliharaan keutuhan stok bila kasir membatalkan transaksi. \par
+F07 & Manajemen Stok \newline {\footnotesize \textit{Aktor: Sistem, Gudang, Kasir}} & Pembaruan kuantitas inventaris secara otomatis berbasis transaksi atomik: \par
+- F07.1: Pemotongan stok otomatis dan presisi (1:1) saat transaksi berstatus lunas. \par
+- F07.2: Pencegahan stok minus dengan memblokir kuantitas melebihi sisa fisik. \par
+- F07.3: Pemeliharaan keutuhan stok bila kasir membatalkan transaksi. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 10, 11, 19)}} \\ \hline
 
-F08 & \textbf{Pencatatan Restock} \newline {\footnotesize \textit{Aktor: Gudang, Admin}} & Pencatatan penambahan stok masuk (\textit{goods receipt}) dan penyesuaian (\textit{stock opname}): \par
-$\bullet$ \textbf{F08.1:} Perekaman stok masuk dari pemasok yang otomatis menambah stok master. \par
-$\bullet$ \textbf{F08.2:} Validasi penolakan kuantitas restock bernilai nol atau negatif ($\le 0$). \par
+F08 & Pencatatan Restock \newline {\footnotesize \textit{Aktor: Gudang, Admin}} & Pencatatan penambahan stok masuk (\textit{goods receipt}) dan penyesuaian (\textit{stock opname}): \par
+- F08.1: Perekaman stok masuk dari pemasok yang otomatis menambah stok master. \par
+- F08.2: Validasi penolakan kuantitas restock bernilai nol atau negatif ($\le 0$). \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 12, 19)}} \\ \hline
 
-F09 & \textbf{Laporan Penjualan} \newline {\footnotesize \textit{Aktor: Admin, Pengelola}} & Rekapitulasi transaksi penjualan digital untuk memangkas waktu rekap manual: \par
-$\bullet$ \textbf{F09.1:} Penyajian rekapitulasi penjualan dengan filter harian, mingguan, bulanan, atau rentang tanggal kustom. \par
-$\bullet$ \textbf{F09.2:} Fasilitas ekspor data rekapitulasi ke berkas Excel dan format cetak. \par
+F09 & Laporan Penjualan \newline {\footnotesize \textit{Aktor: Admin, Pengelola}} & Rekapitulasi transaksi penjualan digital untuk memangkas waktu rekap manual: \par
+- F09.1: Penyajian rekapitulasi penjualan dengan filter harian, mingguan, bulanan, atau rentang tanggal kustom. \par
+- F09.2: Fasilitas ekspor data rekapitulasi ke berkas Excel dan format cetak. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 13, 15)}} \\ \hline
 
-F10 & \textbf{Laporan Keuangan} \newline {\footnotesize \textit{Aktor: Admin, Bendahara}} & Pengawasan arus kas dan transparansi bagi hasil konsinyasi barang titipan: \par
-$\bullet$ \textbf{F10.1:} Rekapitulasi arus kas masuk (omzet), beban kas keluar, dan laba bersih. \par
-$\bullet$ \textbf{F10.2:} Rekonsiliasi perhitungan hutang penjualan barang titipan pihak ketiga. \par
+F10 & Laporan Keuangan \newline {\footnotesize \textit{Aktor: Admin, Bendahara}} & Pengawasan arus kas dan transparansi bagi hasil konsinyasi barang titipan: \par
+- F10.1: Rekapitulasi arus kas masuk (omzet), beban kas keluar, dan laba bersih. \par
+- F10.2: Rekonsiliasi perhitungan hutang penjualan barang titipan pihak ketiga. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 14, 16, 19)}} \\ \hline
 
-F11 & \textbf{Pencarian Data} \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang}} & Penelusuran data instan berbasis teknologi AJAX (\textit{Live Search}) pada modul sistem: \par
-$\bullet$ \textbf{F11.1:} Penyaringan data dinamis saat mengetikkan nama barang atau kode data. \par
-$\bullet$ \textbf{F11.2:} Tampilan informasi komunikatif (\textit{empty state}) jika data tidak ditemukan. \par
+F11 & Pencarian Data \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang}} & Penelusuran data instan berbasis teknologi AJAX (\textit{Live Search}) pada modul sistem: \par
+- F11.1: Penyaringan data dinamis saat mengetikkan nama barang atau kode data. \par
+- F11.2: Tampilan informasi komunikatif (\textit{empty state}) jika data tidak ditemukan. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 8, 16)}} \\ \hline
 
-F12 & \textbf{Kapabilitas Luring \& Sinkronisasi (PWA)} \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA berbasis \textit{offline-first} guna mengatasi kendala jaringan internet: \par
-$\bullet$ \textbf{F12.1:} Transaksi kasir tetap aktif saat luring melalui \textit{cache Service Worker} dan penyimpanan antrean nota di IndexedDB (\textit{sync\_queue}). \par
-$\bullet$ \textbf{F12.2:} Sinkronisasi otomatis di latar belakang (\textit{background sync}) ke MySQL peladen saat internet pulih tanpa risiko kehilangan atau duplikasi data. \par
+F12 & Kapabilitas Luring \& Sinkronisasi (PWA) \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA berbasis \textit{offline-first} guna mengatasi kendala jaringan internet: \par
+- F12.1: Transaksi kasir tetap aktif saat luring melalui \textit{cache Service Worker} dan penyimpanan antrean nota di IndexedDB (\textit{sync\_queue}). \par
+- F12.2: Sinkronisasi otomatis di latar belakang (\textit{background sync}) ke MySQL peladen saat internet pulih tanpa risiko kehilangan atau duplikasi data. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 20)}} \\ \hline
 
-F13 & \textbf{Dashboard Informasi} \newline {\footnotesize \textit{Aktor: Admin, Kasir}} & Dasbor visual interaktif untuk ringkasan metrik bisnis dan sistem peringatan dini: \par
-$\bullet$ \textbf{F13.1:} Penayangan kartu statistik omzet hari ini, transaksi, dan nilai inventaris. \par
-$\bullet$ \textbf{F13.2:} Panel notifikasi peringatan stok menipis ($< 10$) untuk memicu \textit{reorder point}. \par
+F13 & Dashboard Informasi \newline {\footnotesize \textit{Aktor: Admin, Kasir}} & Dasbor visual interaktif untuk ringkasan metrik bisnis dan sistem peringatan dini: \par
+- F13.1: Penayangan kartu statistik omzet hari ini, transaksi, dan nilai inventaris. \par
+- F13.2: Panel notifikasi peringatan stok menipis ($< 10$) untuk memicu \textit{reorder point}. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 13, 15, 16)}} \\ \hline
 \end{longtable}
 \endgroup
@@ -341,18 +341,17 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 
 \noindent \textbf{2. Logout}\par
 
-\textit{Activity diagram} pada proses logout melibatkan pengguna yang telah berhasil masuk ke dalam sistem, baik sebagai user maupun admin. Proses dimulai ketika pengguna memilih atau menekan tombol logout pada sistem. Selanjutnya, sistem akan memproses permintaan tersebut dengan menghapus sesi pengguna yang sedang aktif serta melakukan pencatatan aktivitas logout. Setelah proses logout berhasil dilakukan, pengguna akan diarahkan kembali ke halaman login sehingga tidak dapat mengakses sistem tanpa melakukan autentikasi ulang. Gambar \ref{fig:activity-logout} menunjukkan \textit{activity diagram} yang merepresentasikan alur proses logout pada sistem.
+\textit{Activity diagram} pada proses logout melibatkan pengguna yang telah masuk ke dalam sistem, baik sebagai admin, kasir, maupun petugas gudang. Proses diawali ketika pengguna menekan tombol logout pada antarmuka sistem. Selanjutnya, sistem memproses permintaan tersebut dengan menghapus seluruh data sesi aktif (\textit{session destroy}), membersihkan token autentikasi lokal, serta mencatat waktu keluar ke dalam log sistem. Pembersihan sesi ini penting guna mencegah ancaman pembajakan sesi (\textit{session hijacking}) pada perangkat kasir bersama (\textit{shared device}). Setelah proses pembersihan sesi selesai, pengguna dialihkan kembali ke halaman login utama sehingga tidak dapat mengakses sistem tanpa autentikasi ulang. Alur lengkap tahapan keluar sistem disajikan pada Gambar \ref{fig:activity-logout} berikut.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{figure/Logout.jpg}
+    \includegraphics[width=0.74\textwidth]{figure/Logout.jpg}
     \caption{Activity Diagram Logout}
     \label{fig:activity-logout}
 \end{figure}
 
-\noindent \textbf{3. Penjualan Kasir}\par
-
-\textit{Activity diagram} pada modul penjualan kasir melibatkan aktor kasir yang telah berhasil melakukan autentikasi untuk mengelola transaksi harian koperasi secara digital. Proses dimulai ketika kasir mengakses antarmuka transaksi dan melakukan input atau pemindaian kode barang yang selanjutnya divalidasi oleh sistem terhadap ketersediaan stok fisik. Selama proses berlangsung, sistem secara otomatis menghitung subtotal belanja dan memperbarui jumlah stok barang secara real-time. Alur ini diakhiri dengan finalisasi pembayaran serta pembuatan bukti transaksi sebagai output fisik bagi pelanggan. Gambar \ref{fig:activity-penjualan-kasir} merepresentasikan alur operasional penjualan kasir ini secara komprehensif agar selaras dengan kebutuhan efisiensi koperasi.
+\noindent \textbf{3. Penjualan Kasir}\par\nopagebreak
+Alur proses penjualan kasir dapat dilihat pada Gambar \ref{fig:activity-penjualan-kasir} berikut.\nopagebreak
 
 \begin{figure}[H]
     \centering
@@ -360,6 +359,8 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
     \caption{Activity Diagram Penjualan Kasir}
     \label{fig:activity-penjualan-kasir}
 \end{figure}
+
+Berdasarkan Gambar \ref{fig:activity-penjualan-kasir}, \textit{activity diagram} pada modul transaksi penjualan kasir melibatkan aktor kasir yang telah terautentikasi ke dalam sistem. Proses diawali saat kasir membuka antarmuka transaksi kasir dan memindai kode batang (\textit{barcode}) atau memasukkan kode barang secara manual. Sistem secara otomatis memvalidasi keberadaan data barang dan ketersediaan stok fisik di basis data. Apabila stok mencukupi, item ditambahkan ke dalam keranjang belanja dan subtotal dihitung secara otomatis. Selanjutnya, kasir memasukkan nominal pembayaran pelanggan, sistem menghitung uang kembalian, memperbarui stok barang secara atomik, menyimpan transaksi ke basis data, serta mencetak struk transaksi sebagai bukti pembayaran fisik bagi pelanggan.
 
 
 \noindent \textbf{4. Manajemen Barang}\par
@@ -389,30 +390,33 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 \end{figure}
 
 
-\noindent \textbf{6. Laporan}\par
-\textit{Activity diagram} pada modul laporan melibatkan aktor admin atau manajer koperasi yang telah terautentikasi untuk melakukan pemantauan kinerja operasional secara digital. Proses dimulai ketika pengguna mengakses antarmuka laporan dan memilih kategori informasi yang dibutuhkan, seperti laporan penjualan, posisi stok, kas, hingga analisis laba rugi. Untuk mendapatkan data yang spesifik, pengguna melakukan input filter periode berdasarkan rentang tanggal tertentu yang kemudian diproses oleh sistem melalui mekanisme rekapitulasi data dari basis data secara real-time. Hasil pengolahan data tersebut ditampilkan secara transparan pada layar untuk ditinjau lebih lanjut. Alur ini juga menyediakan fitur opsional bagi pengguna untuk melakukan finalisasi dokumen berupa cetak atau unduh dalam format fisik sebagai bahan laporan manajerial. Gambar \ref{fig:activity-laporan} merepresentasikan mekanisme pelaporan ini guna mendukung pengambilan keputusan yang akurat bagi pengurus Koperasi SMAN 2 Bandar Lampung.
+\noindent \textbf{6. Laporan}\par\nopagebreak
+Alur proses modul laporan dapat dilihat pada Gambar \ref{fig:activity-laporan} berikut.\nopagebreak
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.68\textwidth]{figure/diagramlaporan4.pdf}
+    \includegraphics[width=0.65\textwidth]{figure/diagramlaporan4.pdf}
     \caption{Activity Diagram Laporan}
     \label{fig:activity-laporan}
 \end{figure}
 
+Berdasarkan Gambar \ref{fig:activity-laporan}, \textit{activity diagram} pada modul laporan melibatkan aktor admin atau pengelola koperasi yang telah terautentikasi ke dalam sistem. Proses diawali saat pengguna membuka antarmuka laporan dan memilih kategori laporan yang dibutuhkan, seperti penjualan, stok, kas, maupun titipan barang. Pengguna kemudian menentukan filter periode rentang tanggal tertentu yang diproses oleh sistem melalui kueri rekapitulasi data dari basis data secara \textit{real-time}. Hasil rekapitulasi disajikan secara visual pada antarmuka sistem dan dilengkapi dengan fasilitas ekspor berkas serta cetak fisik untuk kebutuhan evaluasi operasional koperasi.
 
 
 
 
-\noindent \textbf{7. Pengeluaran}\par
 
-\textit{Activity diagram} pada modul pengeluaran melibatkan aktor admin atau bendahara koperasi yang telah terautentikasi untuk melakukan pencatatan biaya operasional secara digital. Proses dimulai saat pengguna mengakses antarmuka pengeluaran dan melakukan input data transaksi, mencakup kategori pengeluaran, keterangan, serta nominal biaya yang dikeluarkan. Setiap entri data divalidasi oleh sistem untuk memastikan akurasi sebelum disimpan ke dalam basis data. Secara simultan, sistem melakukan sinkronisasi data untuk memperbarui laporan arus kas dan laporan laba rugi secara otomatis. Integrasi ini memungkinkan pengurus koperasi memantau pengeluaran bulanan secara transparan dan akurat. Alur ini diakhiri dengan pemberian notifikasi keberhasilan dan pembaruan daftar pengeluaran pada layar. Gambar \ref{fig:activity-pengeluaran} merepresentasikan mekanisme pengendalian biaya ini guna mendukung akuntabilitas finansial di Koperasi SMAN 2 Bandar Lampung.
+\noindent \textbf{7. Pengeluaran}\par\nopagebreak
+Alur proses modul pengeluaran dapat dilihat pada Gambar \ref{fig:activity-pengeluaran} berikut.\nopagebreak
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{figure/pengeluaran4.pdf}
+    \includegraphics[width=0.72\textwidth]{figure/pengeluaran4.pdf}
     \caption{Activity Diagram Pengeluaran}
     \label{fig:activity-pengeluaran}
 \end{figure}
+
+Berdasarkan Gambar \ref{fig:activity-pengeluaran}, \textit{activity diagram} pada modul pengeluaran melibatkan aktor admin atau bendahara koperasi yang telah terautentikasi ke dalam sistem. Proses diawali ketika pengguna mengakses antarmuka transaksi pengeluaran dan memasukkan rincian beban operasional, meliputi kategori pengeluaran, keterangan keperluan, serta nominal biaya yang dikeluarkan. Sistem melakukan validasi isian formulir guna memastikan kelengkapan data sebelum disimpan ke basis data secara permanen. Secara terintegrasi, sistem otomatis memperbarui buku kas harian serta merefleksikan perubahan saldo ke laporan keuangan dan arus kas koperasi secara \textit{real-time}. Alur ini diakhiri dengan pembaruan daftar riwayat pengeluaran serta penayangan notifikasi keberhasilan kepada pengguna.
 
 \noindent \textbf{8. Titipan}\par
 
@@ -443,7 +447,7 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 
 Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional utama:
 \begin{enumerate}[label=\alph*., leftmargin=*, align=left]
-    \item \textbf{Skenario Pemrosesan Transaksi Penjualan Mode Luring (\textit{Offline Mode}):}
+    \item Skenario Pemrosesan Transaksi Penjualan Mode Luring (\textit{Offline Mode}):
     \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
         \item Alur dimulai saat kasir membuka halaman transaksi. \textit{Service Worker} yang telah aktif mencegat permintaan navigasi dan menyajikan berkas antarmuka (\textit{App Shell}: HTML, CSS, JavaScript) langsung dari memori \textit{Cache Storage} peramban, sehingga halaman kasir tetap terbuka seketika meskipun jaringan terputus total.
         \item Kasir memindai kode batang (\textit{barcode}) atau mencari nama barang belanjaan siswa. Sistem melalui \texttt{IDBManager} mencari data produk langsung dari basis data lokal IndexedDB pada \textit{object store} \texttt{barang} yang sebelumnya telah direplikasi dari peladen saat kondisi daring.
@@ -455,7 +459,7 @@ Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional 
         \item Antarmuka kasir secara visual menampilkan lencana status koneksi berwarna abu-abu bertuliskan "Offline" dan memperbarui lencana penghitung antrean sinkronisasi (\textit{sync queue counter}) untuk menginformasikan jumlah nota yang menunggu pengiriman ke peladen.
     \end{enumerate}
 
-    \item \textbf{Skenario Sinkronisasi Otomatis di Latar Belakang (\textit{Auto Re-Synchronization}):}
+    \item Skenario Sinkronisasi Otomatis di Latar Belakang (\textit{Auto Re-Synchronization}):
     \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
         \item Ketika jaringan Wi-Fi sekolah atau koneksi internet perangkat kembali stabil, sistem operasi peramban secara otomatis memicu \textit{event} global \texttt{window.addEventListener('online')}.
         \item Komponen \texttt{SyncManager} menangkap sinyal tersebut, memperbarui status konektivitas menjadi \texttt{isOnline = true}, serta mengubah lencana visual di bilah atas antarmuka kasir menjadi hijau bertuliskan "Online".
@@ -479,16 +483,11 @@ Representasi visual dari koordinasi alur pemrosesan luring dan sinkronisasi otom
 
 \subsection{\textit{Entity Relationship Diagram} (ERD)}
 
-Rancangan basis data pada sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung direpresentasikan melalui \textit{Entity Relationship Diagram} (ERD) yang mengintegrasikan berbagai entitas operasional secara terstruktur. Entitas utama dalam sistem ini terdiri dari User, Barang, dan Penjualan sebagai fondasi utama dalam siklus transaksi. Pemanfaatan entitas Kategori berfungsi untuk mengelompokkan barang berdasarkan jenisnya sehingga memudahkan admin dalam manajemen inventaris serta mempercepat proses pencarian produk pada antarmuka kasir saat transaksi berlangsung.
+Rancangan basis data pada sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung dimodelkan secara konseptual melalui \textit{Entity Relationship Diagram} (ERD) guna memetakan entitas operasional, atribut spesifik, serta relasi kardinalitasnya. Entitas utama sistem dibangun atas User, Barang, dan Penjualan sebagai pilar fundamental dalam siklus transaksi kasir. Entitas User memuat atribut wewenang berbasis peran (\textit{Role-Based Access Control}) bagi admin, kasir, dan pengelola gudang. Pengelompokan barang difasilitasi melalui entitas Kategori guna mempercepat penyaringan katalog serta pencarian produk saat kasir melayani antrean belanja siswa. Selain itu, aspek krusial dalam perancangan ini adalah integrasi entitas Stok\_History yang terhubung langsung dengan entitas Barang dan User sebagai buku besar digital mutasi inventaris. Keberadaan entitas ini menjamin pencatatan pergerakan stok masuk dan keluar secara atomik dan kronologis, sehingga meminimalisasi risiko manipulasi fisik dan menjamin integritas stok barang di koperasi sekolah.
 
-Aspek krusial dalam perancangan ini adalah adanya entitas Stok\_History yang terhubung langsung dengan entitas Barang dan User. Entitas ini berfungsi sebagai buku besar digital yang mencatat setiap mutasi stok, baik barang masuk maupun keluar, lengkap dengan keterangan waktu dan aktor yang bertanggung jawab. Dengan adanya pemisahan log riwayat ini, sistem dapat menjamin integritas data dan meminimalisasi risiko manipulasi stok fisik, yang merupakan salah satu kebutuhan utama dalam transparansi pengelolaan gudang koperasi sekolah.
-
-Pada sisi transaksi, entitas Penjualan dirancang memiliki relasi \textit{one-to-many} terhadap entitas Penjualan Detail. Struktur ini memungkinkan setiap satu nomor faktur (\textit{invoice}) menampung banyak item barang dalam satu kali transaksi pembayaran. Selain itu, entitas Metode Bayar diintegrasikan untuk memberikan fleksibilitas opsi pembayaran kepada pelanggan, baik secara tunai maupun digital. Pengaturan status aktif atau nonaktif pada metode pembayaran ini dikendalikan sepenuhnya oleh admin guna menjaga sinkronisasi dengan akun keuangan resmi koperasi.
-
-Terakhir, sistem ini mengakomodasi model bisnis konsinyasi melalui entitas Titipan\_Pemilik yang memiliki relasi khusus dengan entitas Barang. Melalui skema ini, koperasi dapat mengelola saldo kewajiban kepada pemilik barang secara otomatis berdasarkan volume penjualan barang titipan tersebut. Hubungan antarentitas ini memastikan bahwa setiap transaksi yang melibatkan barang titipan akan langsung berdampak pada pembaruan saldo pemilik sehingga proses rekonsiliasi keuangan antara koperasi dan mitra pemasok menjadi lebih akurat, transparan, dan efisien.
-
-Perancangan basis data pada sistem informasi ini diawali dengan pemodelan konseptual menggunakan \textit{Entity Relationship Diagram} (ERD). Pemodelan ini bertujuan untuk memetakan entitas utama yang terlibat dalam proses bisnis koperasi, beserta atribut dasar dan relasi kardinalitasnya. ERD konseptual dari sistem ini dapat dilihat pada Gambar \ref{fig:erd}.
-
+Pada aspek transaksi penjualan, entitas Penjualan dirancang memiliki relasi kardinalitas \textit{one-to-many} terhadap entitas Penjualan Detail, memungkinkan setiap satu nomor faktur menampung rincian banyak item barang belanjaan lengkap dengan kuantitas, harga satuan, dan subtotal transaksi. Entitas Penjualan juga terintegrasi dengan entitas Metode Bayar guna mendukung fleksibilitas transaksi, baik secara tunai maupun nontunai, yang pengaturannya dikendalikan oleh admin. Di samping itu, sistem mengakomodasi model bisnis konsinyasi melalui relasi entitas Titipan\_Pemilik dengan entitas Barang. Skema ini memastikan koperasi dapat mencatat saldo kewajiban kepada mitra penitip secara otomatis berdasarkan volume penjualan produk titipan, sehingga rekonsiliasi keuangan berjalan akurat, transparan, dan akuntabel. Pemodelan konseptual relasi antarentitas sistem informasi koperasi ini disajikan pada Gambar \ref{fig:erd}.
+\clearpage
+\global\pdfpageattr{/Rotate 90}
 \begin{figure}[H]
     \centering
     \fbox{\includegraphics[width=0.88\textheight, height=0.88\textwidth, keepaspectratio, angle=90]{figure/erd_chen_lengkap.pdf}}
@@ -496,6 +495,7 @@ Perancangan basis data pada sistem informasi ini diawali dengan pemodelan konsep
     \label{fig:erd}
 \end{figure}
 \clearpage
+\global\pdfpageattr{/Rotate 0}
 
 \subsubsection{\textit{Physical Data Model} (PDM)}
 
@@ -511,9 +511,8 @@ Mengingat karakteristik Koperasi SMAN 2 Bandar Lampung yang menerima sistem kons
 
 Sebagai pelengkap pencatatan akuntansi dan audit keamanan, PDM juga mendefinisikan tabel \texttt{pengeluaran} untuk mencatat arus kas keluar operasional, serta tabel \texttt{log}. Tabel \texttt{log} dirancang secara independen untuk merekam jejak rekam (\textit{audit trail}) setiap aktivitas krusial, memuat \textit{timestamp}, ID pengguna yang melakukan aksi, dan deskripsi kejadian (\textit{Text}), sehingga admin dapat melakukan pemantauan terhadap seluruh pergerakan data di dalam sistem POS.
 Berdasarkan ERD konseptual pada Gambar \ref{fig:erd}, terdapat relasi \textit{Many-to-Many} (M:N) antara entitas Penjualan dan Barang (ditandai dengan relasi 'terdiri\_dari'). Dalam implementasi basis data relasional seperti MySQL, relasi M:N tidak dapat direpresentasikan secara langsung. Oleh karena itu, dilakukan transformasi model konseptual menjadi \textit{Physical Data Model} (PDM) atau skema relasional. Pada tahap transformasi ini, relasi M:N dipecah menjadi entitas fisik baru, yaitu tabel \texttt{detail\_penjualan}, yang berfungsi sebagai \textit{bridging table} untuk menyimpan \textit{Foreign Key} dari kedua entitas tersebut. Selain itu, PDM juga telah dilengkapi dengan pendefinisian tipe data spesifik (seperti \texttt{VARCHAR}, \texttt{INT}, \texttt{TIMESTAMP}) dan penentuan \textit{Primary Key} yang siap diimplementasikan ke dalam kode program. Rancangan PDM hasil transformasi tersebut disajikan pada Gambar \ref{fig:Skema_Relasional}.
-
-
-
+\clearpage
+\global\pdfpageattr{/Rotate 90}
 \begin{figure}[H]
     \centering
     % Ubah 0.55 menjadi 0.8 agar gambar lebih memanjang ke bawah.
@@ -523,6 +522,8 @@ Berdasarkan ERD konseptual pada Gambar \ref{fig:erd}, terdapat relasi \textit{Ma
     \caption{Skema Relasional}
     \label{fig:Skema_Relasional}
 \end{figure}
+\clearpage
+\global\pdfpageattr{/Rotate 0}
 
 \subsubsection{Perancangan Basis Data Sisi Klien (\textit{Client-Side Database} IndexedDB)}
 
@@ -530,9 +531,9 @@ Selain perancangan skema relasional MySQL pada sisi peladen, arsitektur \textit{
 
 Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \textit{object store} utama guna menjamin kelancaran transaksi kasir saat tanpa koneksi internet, sebagaimana dirangkum pada Tabel \ref{table:skema_indexeddb}:
 \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
-    \item \textbf{\textit{Object Store} \texttt{barang}:} Berfungsi sebagai replika lokal dari tabel master \texttt{barang} MySQL di peladen pusat. \textit{Store} ini memiliki kunci utama (\textit{KeyPath}) berupa atribut \texttt{id}. Untuk mempercepat proses pencarian produk saat kasir memindai kode batang atau mengetikkan nama barang secara luring, dibuat dua indeks pencarian khusus, yaitu indeks \texttt{kode} dan indeks \texttt{nama}.
-    \item \textbf{\textit{Object Store} \texttt{sync\_queue}:} Berfungsi sebagai wadah penampung antrean transaksi luring (\textit{offline transaction queue}). \textit{Store} ini dirancang menggunakan \textit{KeyPath} berupa atribut \texttt{id} dengan konfigurasi \textit{autoIncrement} bernilai \texttt{true}, sehingga setiap nota transaksi penjualan yang diselesaikan saat \textit{offline} akan otomatis memperoleh nomor urut lokal. Dilengkapi dengan indeks \texttt{created\_at} guna memastikan antrean transaksi dikirimkan ke peladen pusat secara berurutan sesuai kronologi waktu terjadinya transaksi (\textit{First-In, First-Out} / FIFO).
-    \item \textbf{\textit{Object Store} \texttt{cart}:} Berfungsi untuk mengabadikan status keranjang belanja kasir yang sedang berjalan. \textit{Store} ini menggunakan \textit{KeyPath} \texttt{id\_barang} dan menyimpan rincian kuantitas, harga satuan, dan subtotal dari setiap item yang sedang dibeli siswa, sehingga kasir tidak akan kehilangan data belanjaan yang sedang diinput apabila terjadi gangguan listrik pada komputer kasir atau peramban tidak sengaja tertutup.
+    \item \textit{Object Store} \texttt{barang}: Berfungsi sebagai replika lokal dari tabel master \texttt{barang} MySQL di peladen pusat. \textit{Store} ini memiliki kunci utama (\textit{KeyPath}) berupa atribut \texttt{id}. Untuk mempercepat proses pencarian produk saat kasir memindai kode batang atau mengetikkan nama barang secara luring, dibuat dua indeks pencarian khusus, yaitu indeks \texttt{kode} dan indeks \texttt{nama}.
+    \item \textit{Object Store} \texttt{sync\_queue}: Berfungsi sebagai wadah penampung antrean transaksi luring (\textit{offline transaction queue}). \textit{Store} ini dirancang menggunakan \textit{KeyPath} berupa atribut \texttt{id} dengan konfigurasi \textit{autoIncrement} bernilai \texttt{true}, sehingga setiap nota transaksi penjualan yang diselesaikan saat \textit{offline} akan otomatis memperoleh nomor urut lokal. Dilengkapi dengan indeks \texttt{created\_at} guna memastikan antrean transaksi dikirimkan ke peladen pusat secara berurutan sesuai kronologi waktu terjadinya transaksi (\textit{First-In, First-Out} / FIFO).
+    \item \textit{Object Store} \texttt{cart}: Berfungsi untuk mengabadikan status keranjang belanja kasir yang sedang berjalan. \textit{Store} ini menggunakan \textit{KeyPath} \texttt{id\_barang} dan menyimpan rincian kuantitas, harga satuan, dan subtotal dari setiap item yang sedang dibeli siswa, sehingga kasir tidak akan kehilangan data belanjaan yang sedang diinput apabila terjadi gangguan listrik pada komputer kasir atau peramban tidak sengaja tertutup.
 \end{enumerate}
 
 \setlength\LTpre{5pt}
@@ -571,7 +572,7 @@ Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \text
 \subsection{Rancangan Antarmuka (\textit{Low-Fidelity})}
 Perancangan antarmuka merupakan representasi konseptual atau draf visual awal yang memiliki tingkat presisi rendah (low-fidelity) untuk mendeskripsikan struktur umum sebuah sistem. Tahapan ini umumnya diimplementasikan dalam bentuk sketsa tangan, wireframe, maupun mockup sederhana. Tujuan utama dari pembuatan rancangan kasar ini adalah untuk memvisualisasikan tata letak dan fungsionalitas sistem secara efisien, sehingga pengembang dapat mengoptimalkan waktu dalam proses transisi menuju desain final yang lebih kompleks. Berikut merupakan visualisasi rancangan \textit{low-fidelity} yang diterapkan pada halaman sistem informasi ini.
 
-\noindent \textbf{1. Tampilan Dashboard Login}\par
+\noindent 1. Tampilan Dashboard Login\par
 
 Gambar 3.14 merupakan tampilan \textit{low-fidelity} dashboard login yang difokuskan pada gerbang autentikasi pengguna. Halaman ini memprioritaskan fitur keamanan melalui formulir input kredensial dan tombol aksi utama untuk memberikan hak akses ke dalam sistem sesuai dengan level pengguna yang terdaftar.
 
@@ -582,7 +583,7 @@ Gambar 3.14 merupakan tampilan \textit{low-fidelity} dashboard login yang difoku
     \label{fig:dashboard-login}
 \end{figure}
 
-\noindent \textbf{2. Tampilan Dashboard Admin}\par
+\noindent 2. Tampilan Dashboard Admin\par
 
 Gambar 3.15 merupakan tampilan low-fidelity dashboard admin yang berfungsi sebagai halaman utama untuk memantau ringkasan data transaksi dan navigasi sistem secara keseluruhan.
 
@@ -595,7 +596,7 @@ Gambar 3.15 merupakan tampilan low-fidelity dashboard admin yang berfungsi sebag
 
 
 
-\noindent \textbf{3. Tampilan Dashboard Kasir}\par
+\noindent 3. Tampilan Dashboard Kasir\par
 
 Gambar 3.16 merupakan tampilan low-fidelity dashboard kasir yang dirancang untuk memprioritaskan kecepatan alur kerja operasional. Halaman ini menyederhanakan navigasi dengan menonjolkan fitur utama seperti pembuatan transaksi baru, pengecekan riwayat transaksi harian kasir, dan informasi status shift yang sedang berjalan.
 
@@ -607,7 +608,7 @@ Gambar 3.16 merupakan tampilan low-fidelity dashboard kasir yang dirancang untuk
 \end{figure}
 
 
-\noindent \textbf{4. Tampilan Dashboard Penjaga Gudang}\par
+\noindent 4. Tampilan Dashboard Penjaga Gudang\par
 
 Gambar 3.16 merupakan tampilan low-fidelity dashboard gudang yang difokuskan pada manajemen inventaris. Halaman ini memprioritaskan fitur pengelolaan stok barang secara cepat melalui tombol aksi utama dan menu pintasan untuk memantau arus barang serta laporan stok.
 
@@ -618,7 +619,7 @@ Gambar 3.16 merupakan tampilan low-fidelity dashboard gudang yang difokuskan pad
     \label{fig:dashboard-gudang}
 \end{figure}
 
-\noindent \textbf{5. Tampilan Dashboard Manajemen Barang}\par
+\noindent 5. Tampilan Dashboard Manajemen Barang\par
 
 Gambar 3.17 merupakan tampilan \textit{low-fidelity} halaman manajemen barang yang difokuskan pada pengelolaan data \textit{master} produk. Halaman ini memprioritaskan fitur pendataan informasi barang secara cepat melalui tombol aksi utama untuk menambah, mengubah, dan menghapus rincian data secara komprehensif, seperti nama barang, harga, serta kategori.
 
@@ -629,7 +630,7 @@ Gambar 3.17 merupakan tampilan \textit{low-fidelity} halaman manajemen barang ya
     \label{fig:dashboard-manajemen-barang}
 \end{figure}
 
-\noindent \textbf{6. Tampilan Dashboard Laporan Penjualan}\par
+\noindent 6. Tampilan Dashboard Laporan Penjualan\par
 
 Gambar 3.18 merupakan tampilan \textit{low-fidelity} halaman laporan penjualan yang difokuskan pada pemantauan dan rekapitulasi riwayat transaksi. Halaman ini memprioritaskan fitur penyajian informasi keuangan secara terstruktur melalui opsi penyaringan (\textit{filtering}) berdasarkan periode waktu tertentu, guna memudahkan admin dalam melihat rincian data secara komprehensif, seperti daftar barang yang terjual, tanggal transaksi, serta akumulasi total pendapatan.
 
@@ -640,7 +641,7 @@ Gambar 3.18 merupakan tampilan \textit{low-fidelity} halaman laporan penjualan y
     \label{fig:dashboard-laporan-penjualan}
 \end{figure}
 
-\noindent \textbf{7. Tampilan Dashboard Kelola User}\par
+\noindent 7. Tampilan Dashboard Kelola User\par
 
 Gambar 3.19 merupakan tampilan \textit{low-fidelity} halaman manajemen pengguna yang difokuskan pada pengelolaan data akun dan hak akses sistem. Halaman ini memprioritaskan fitur penyajian daftar pengguna secara terstruktur melalui ketersediaan tombol aksi utama untuk menambah, mengubah, dan menghapus data akun, guna memudahkan admin dalam mengatur rincian akses secara komprehensif, seperti nama pengguna, penetapan peran (\textit{role}) sebagai kasir atau pengelola stok, serta status keaktifan akun.
 
@@ -651,7 +652,7 @@ Gambar 3.19 merupakan tampilan \textit{low-fidelity} halaman manajemen pengguna 
     \label{fig:dashboard-Kelola-User}
 \end{figure}
 
-\noindent \textbf{8. Tampilan Dashboard Barang Titipan}\par
+\noindent 8. Tampilan Dashboard Barang Titipan\par
 
 Gambar 3.20 merupakan tampilan \textit{low-fidelity} halaman manajemen barang titipan yang difokuskan pada pengelolaan data konsinyasi dan pelacakan barang dari pihak penitip (vendor). Halaman ini memprioritaskan fitur penyajian daftar barang titipan secara terstruktur melalui ketersediaan tombol aksi utama untuk menambah, mengubah, dan menghapus rincian data konsinyasi, guna memudahkan admin dalam mencatat informasi secara komprehensif, seperti identitas penitip, nama barang, penentuan sistem bagi hasil (\textit{profit sharing}) atau \textit{charge}, serta status ketersediaan barang tersebut di koperasi.
 
@@ -664,7 +665,7 @@ Gambar 3.20 merupakan tampilan \textit{low-fidelity} halaman manajemen barang ti
 
 
 
-\noindent \textbf{9. Tampilan Dashboard Admin Mobile}\par
+\noindent 9. Tampilan Dashboard Admin Mobile\par
 
 Gambar 3.21 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama admin versi \textit{mobile} yang difokuskan pada penyajian ringkasan aktivitas operasional koperasi secara menyeluruh. Halaman ini memprioritaskan fitur visualisasi data operasional yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan admin dalam memantau kinerja koperasi secara komprehensif, seperti total pendapatan harian, ringkasan transaksi, metrik ketersediaan stok barang, serta pintasan menuju modul manajemen sistem lainnya.
 
@@ -677,7 +678,7 @@ Gambar 3.21 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} 
 
 
 
-\noindent \textbf{10. Tampilan Dashboard Gudang Mobile}\par
+\noindent 10. Tampilan Dashboard Gudang Mobile\par
 
 Gambar 3.22 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama pengelola gudang versi \textit{mobile} yang difokuskan pada penyajian ringkasan status persediaan barang koperasi. Halaman ini memprioritaskan fitur visualisasi data inventaris yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan petugas gudang dalam memantau pergerakan barang secara komprehensif, seperti metrik ketersediaan stok terkini, peringatan barang menipis (\textit{low stock alert}), riwayat mutasi stok, serta pintasan menuju modul pembaruan jumlah barang.
 
@@ -688,7 +689,7 @@ Gambar 3.22 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} 
     \label{fig:dashboard-gudang-mobile}
 \end{figure}
 
-\noindent \textbf{11. Tampilan Dashboard Kasir Mobile}\par
+\noindent 11. Tampilan Dashboard Kasir Mobile\par
 
 Gambar 3.23 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama kasir versi \textit{mobile} yang difokuskan pada kelancaran operasional transaksi penjualan harian koperasi. Halaman ini memprioritaskan fitur antarmuka pelayanan yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan kasir dalam memantau aktivitas penjualan secara komprehensif, seperti ringkasan pendapatan pada sif (\textit{shift}) berjalan, riwayat transaksi terakhir, pengecekan ketersediaan stok barang, serta pintasan utama menuju modul mesin kasir (\textit{Point of Sale}).
 
@@ -699,7 +700,7 @@ Gambar 3.23 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} 
     \label{fig:dashboard-kasir-mobile}
 \end{figure}
 
-\noindent \textbf{12. Tampilan Dashboard Kasir Cari Barang}\par
+\noindent 12. Tampilan Dashboard Kasir Cari Barang\par
 
 Gambar 3.24 merupakan tampilan \textit{low-fidelity} halaman pencarian barang versi \textit{mobile} yang difokuskan pada percepatan proses identifikasi dan pemilihan produk saat transaksi penjualan berlangsung. Halaman ini memprioritaskan fitur navigasi katalog yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kolom pencarian (\textit{search bar}) serta penyaringan kategori (\textit{filtering}), guna memudahkan kasir dalam menemukan dan memilih barang secara komprehensif, seperti menampilkan nama produk, harga jual, ketersediaan stok secara \textit{real-time}, serta tombol aksi untuk memasukkan item tersebut ke dalam keranjang belanja (\textit{cart}).
 
@@ -710,7 +711,7 @@ Gambar 3.24 merupakan tampilan \textit{low-fidelity} halaman pencarian barang ve
     \label{fig:dashboard-kasir-cari-barang}
 \end{figure}
 
-\noindent \textbf{13. Tampilan Dashboard Kasir Scan Produk}\par
+\noindent 13. Tampilan Dashboard Kasir Scan Produk\par
 
 Gambar 3.25 merupakan tampilan \textit{low-fidelity} halaman pemindaian produk versi \textit{mobile} yang difokuskan pada otomatisasi dan percepatan proses identifikasi barang saat transaksi penjualan berlangsung. Halaman ini memprioritaskan antarmuka pemindai (\textit{scanner}) yang terintegrasi langsung dengan kamera perangkat genggam, melalui ketersediaan area pembacaan kode batang (\textit{barcode}), guna memudahkan kasir dalam mendata barang secara instan, seperti mengenali rincian produk secara otomatis, menampilkan harga secara \textit{real-time}, serta langsung memasukkan item tersebut ke dalam keranjang belanja (\textit{cart}) tanpa harus melakukan pencarian manual.
 
@@ -721,7 +722,7 @@ Gambar 3.25 merupakan tampilan \textit{low-fidelity} halaman pemindaian produk v
     \label{fig:dashboard-kasir-scan-produk}
 \end{figure}
 
-\noindent \textbf{14. Tampilan Dashboard Kasir History Transaksi}\par
+\noindent 14. Tampilan Dashboard Kasir History Transaksi\par
 
 Gambar 3.26 merupakan tampilan \textit{low-fidelity} halaman riwayat transaksi versi \textit{mobile} yang difokuskan pada pelacakan dan peninjauan ulang data penjualan yang telah diselesaikan. Halaman ini memprioritaskan fitur penyajian log transaksi yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan daftar riwayat penjualan serta opsi pencarian nomor referensi (\textit{invoice}), guna memudahkan kasir dalam memvalidasi rincian transaksi secara komprehensif, seperti menampilkan tanggal dan waktu transaksi, rincian item barang yang terjual, metode pembayaran, serta total nominal transaksi dari setiap pesanan.
 

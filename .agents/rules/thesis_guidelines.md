@@ -1,6 +1,6 @@
 ---
 name: thesis_guidelines
-description: Panduan penulisan akademik, tipografi Times New Roman 11pt, font kode Courier New 10pt, format sitasi IEEE kotak-kotak [1], penghapusan tanda kurung dan bold tidak perlu, perapian tabel bebas overflow, eliminasi AI slop, dan catatan akhir respons.
+description: Panduan penulisan akademik, tipografi Times New Roman 11pt, font kode Courier New 10pt, format sitasi IEEE kotak-kotak [1], penghapusan tanda kurung dan bold tidak perlu, perapian tabel bebas overflow, eliminasi AI slop, penataan gambar bebas spasi kosong (dead space), narasi selaras runtut, eksekusi langsung tanpa probing berlebih, catatan akhir respons, dan minimalisasi konfirmasi terminal (maksimal 1 kali allow this time).
 ---
 
 # Panduan Penulisan & Format Dokumen Tugas Akhir ITERA
@@ -54,3 +54,29 @@ Aturan ini berlaku mutlak saat menyusun, merevisi, dan merapikan dokumen LaTeX T
 - Seluruh pemrosesan dokumen dikerjakan murni melalui kompilator LaTeX (`pdflatex` dan `bibtex`) tanpa dependensi skrip eksternal yang tidak diperlukan.
 - Perapian dilakukan konsisten dari halaman depan hingga lampiran.
 - Apabila terdapat kebutuhan modifikasi yang berpotensi mengubah struktur konten secara signifikan atau terdapat ambiguitas, **tanyakan dan konfirmasikan terlebih dahulu kepada pengguna** sebelum mengeksekusi perubahan.
+
+## 10. Penataan Gambar Bebas Ruang Kosong (Zero Dead Space) & Narasi Selaras Runtut
+- **Eliminasi Spasi Kosong pada Halaman Bergambar**: Setiap halaman yang memuat gambar wajib dimanfaatkan secara optimal tanpa menyisakan ruang kosong (*dead space* / *blank space*) yang mengganggu estetika tata letak buku skripsi.
+- **Strategi Penempatan Fleksibel**: Apabila penempatan gambar berpotensi menyisakan ruang kosong besar di bagian bawah halaman:
+  - Tempatkan teks pengantar atau penjelasan singkat terlebih dahulu di atas gambar untuk mengisi ruang halaman sebelum gambar ditampilkan, ATAU
+  - Letakkan gambar di bagian atas halaman (*top float* `[t]`) dan lanjutkan dengan narasi penjelasan mengalir secara padat di bawahnya.
+  - Yang terpenting, tidak boleh ada ruang kosong terbuang dan halaman harus terisi padat serta proporsional.
+- **Narasi Selaras & Berdampingan (Tidak Loncat-Loncat)**:
+  - Penjelasan, pembahasan, dan analisis mengenai suatu gambar wajib diletakkan selaras, runtut, dan berdampingan langsung dengan letak gambar tersebut (dalam satu halaman yang sama atau halaman berikutnya yang menyambung langsung).
+  - Dilarang keras menaruh gambar di satu tempat lalu membiarkan penjelasannya terpisah jauh melompati gambar atau topik lain.
+  - Alur kalimat harus mengalir secara utuh (*fluid paragraph flow*) tanpa patahan konteks.
+
+## 11. Eksekusi Langsung & Tanpa Pemeriksaan Berlebihan (Fast Direct Execution)
+- **Fokus Tunggal pada Target Perintah**: Setiap kali pengguna memberikan instruksi untuk mengubah suatu bagian atau berkas, asisten **wajib langsung mengeksekusi modifikasi pada target tersebut secara cepat dan tepat sasaran**.
+- **Dilarang Pengecekan Memutar-mutar (Zero Unnecessary Probing)**: Dilarang keras menjalankan rangkaian perintah inspeksi tambahan (seperti mengecek dimensi gambar dengan skrip kustom, mencari-cari nomor halaman dengan skrip eksternal, atau memeriksa berkas lain yang tidak diminta) yang membuang waktu.
+- **Pemeriksaan Hanya Jika Diminta**: Investigasi atau pengecekan mendalam hanya boleh dilakukan **apabila pengguna secara eksplisit meminta untuk dicek/diperiksa/dianalisis terlebih dahulu**.
+- **Kompilasi Cepat**: Setelah perubahan berkas target selesai, cukup jalankan kompilasi langsung (`pdflatex`) tanpa inspeksi perantara yang tidak dibutuhkan.
+
+## 12. Minimalisasi Konfirmasi Terminal (Maksimal 1 Kali "Allow This Time" per Giliran)
+- **Gunakan Tool Internal Non-Terminal**: Dilarang keras menjalankan `run_command` (seperti `python -c ...`, `dir`, `cat`, atau perintah shell lainnya) hanya untuk mencari, membaca, atau memeriksa berkas. Selalu gunakan tool internal yang tidak memunculkan prompt konfirmasi terminal (`view_file`, `grep_search`, `list_dir`).
+- **Penyatuan Perintah Terminal (Single Chained Command Line)**: Jika eksekusi terminal diperlukan (misalnya kompilasi dokumen yang memerlukan 2 putaran agar referensi silang dan daftar isi tersinkronisasi, atau kompilasi diikuti `bibtex`), **wajib menggabungkan seluruh instruksi ke dalam satu baris perintah berantai tunggal menggunakan operator `&&`**:
+  ```bash
+  pdflatex -interaction=nonstopmode thesis.tex && pdflatex -interaction=nonstopmode thesis.tex
+  ```
+  Dilarang memecah proses kompilasi menjadi beberapa pemanggilan `run_command` terpisah yang memaksa pengguna menyetujui konfirmasi berulang kali.
+- **Maksimal Satu Perintah Terminal per Giliran (One-Shot Execution)**: Seluruh pengeditan berkas dan verifikasi teks wajib diselesaikan terlebih dahulu sebelum mengeksekusi satu-satunya perintah terminal gabungan di akhir pekerjaan.
