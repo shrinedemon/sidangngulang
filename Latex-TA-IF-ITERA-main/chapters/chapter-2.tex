@@ -120,11 +120,7 @@ Berdasarkan analisis karakteristik tersebut, penelitian ini mengimplementasikan 
 \subsubsection{Deteksi Jaringan dan Mekanisme Sinkronisasi Latar Belakang (\textit{Background Sync})}
 Untuk menjamin integritas data antara transaksi yang dicatat secara luring dengan basis data MySQL di peladen pusat, sistem PWA menerapkan mekanisme pendeteksi status jaringan (\textit{network state detection}) dan sinkronisasi otomatis (\textit{automatic re-synchronization}).
 
-Peramban modern menyediakan antarmuka pemrograman \texttt{navigator.onLine} yang mengembalikan nilai boolean (\texttt{true} jika perangkat terhubung ke jaringan internet, dan \texttt{false} jika terputus). Selain itu, sistem memasang pendengar \textit{event} global pada objek jendela peramban, yaitu:
-\begin{itemize}[leftmargin=*, align=left]
-    \item \texttt{window.addEventListener('online', callback)}: Dipicu secara otomatis oleh sistem operasi saat perangkat mendeteksi kembalinya koneksi internet.
-    \item \texttt{window.addEventListener('offline', callback)}: Dipicu seketika saat koneksi internet terputus atau sinyal Wi-Fi hilang.
-\end{itemize}
+Peramban modern menyediakan antarmuka pemrograman \texttt{navigator.onLine} yang mengembalikan nilai boolean (\texttt{true} jika perangkat terhubung ke jaringan internet, dan \texttt{false} jika terputus). Selain itu, sistem memasang dua pendengar \textit{event} global pada objek jendela peramban, yaitu \texttt{window.addEventListener('online', callback)} yang dipicu secara otomatis oleh sistem operasi saat perangkat mendeteksi kembalinya koneksi internet, serta \texttt{window.addEventListener('offline', callback)} yang dipicu seketika saat koneksi internet terputus atau sinyal Wi-Fi hilang.
 
 Ketika status koneksi berubah, manajer sinkronisasi di sisi peramban (\texttt{SyncManager}) akan secara dinamis memperbarui lencana indikator konektivitas pada antarmuka kasir (mengubah lencana hijau "Online" menjadi lencana abu-abu/kuning "Offline"). Saat status \textit{online} kembali terdeteksi, \texttt{SyncManager} secara otomatis mengeksekusi fungsi sinkronisasi: membaca seluruh antrean transaksi yang tersimpan di dalam \textit{object store} \texttt{sync\_queue} IndexedDB, mengirimkannya dalam bentuk permintaan HTTP POST massal ke skrip peladen \texttt{sync.php}, memverifikasi keberhasilan pencatatan transaksi ke basis data MySQL, dan menghapus antrean lokal yang telah terunggah secara aman. Mekanisme \textit{queue-and-replay} ini menjamin bahwa seluruh data penjualan saat jam sibuk istirahat tetap terekam secara utuh tanpa risiko terjadinya kehilangan atau duplikasi data.
 
@@ -134,7 +130,11 @@ Guna memberikan justifikasi ilmiah yang kuat atas pemilihan Progressive Web App 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{2.8cm}|>{\raggedright\arraybackslash}p{2.7cm}|}
 \caption{Komparasi Karakteristik Web Konvensional, PWA, dan Mobile Native} \label{table:komparasi_pwa} \\
 \hline
 \textbf{Parameter Evaluasi} & \textbf{Web Konvensional} & \textbf{Progressive Web App (PWA)} & \textbf{Mobile Native (Android/iOS)} \\
@@ -164,6 +164,7 @@ Biaya \& Efisiensi Pemeliharaan & Rendah, pembaruan langsung di sisi peladen. & 
 
 Akses Fitur Perangkat Keras & Terbatas pada API web dasar. & Mendukung kamera (pemindai barcode HTML5), audio, orientasi layar, dan notifikasi. & Akses penuh terhadap seluruh sensor dan perangkat keras internal gawai. \\ \hline
 \end{longtable}
+\endgroup
 
 Berdasarkan komparasi pada Tabel \ref{table:komparasi_pwa}, Progressive Web App merupakan solusi rekayasa perangkat lunak yang paling ideal bagi Koperasi SMAN 2 Bandar Lampung. PWA mampu menanggulangi kelemahan web konvensional dalam hal ketergantungan koneksi internet, sekaligus menghindari tingginya biaya pengembangan, kerumitan instalasi, dan batasan perangkat keras yang menjadi kendala pada aplikasi \textit{mobile native}.
 
@@ -221,10 +222,11 @@ MySQL merupakan salah satu sistem manajemen basis data relasional (\textit{Relat
 
 \textit{Entity Relationship Diagram} (ERD) merupakan alat pemodelan yang digunakan untuk menggambarkan struktur data serta hubungan antar entitas dalam suatu basis data secara konseptual. ERD membantu dalam mengidentifikasi entitas utama beserta atributnya, menentukan jenis hubungan antar entitas seperti \textit{one-to-one}, \textit{one-to-many}, dan \textit{many-to-many}, serta merancang skema basis data yang terstruktur dan memenuhi prinsip normalisasi. Selain itu, ERD berperan dalam memastikan integritas referensial melalui penggunaan kunci utama (\textit{primary key}) dan kunci tamu (\textit{foreign key}) sehingga konsistensi data dapat terjaga. Dalam sistem informasi kasir yang dikembangkan pada penelitian ini, entitas utama yang dimodelkan meliputi \textit{user}, barang, penjualan, \textit{detail\_penjualan}, \textit{pemilik\_barang\_titipan}, \textit{pembayaran\_titipan}, pengeluaran, serta beberapa tabel \textit{log} yang mendukung pencatatan aktivitas sistem\cite{Akbar2021ERD}.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}m{0.20\textwidth}|>{\raggedright\arraybackslash}m{0.15\textwidth}|>{\raggedright\arraybackslash}m{0.40\textwidth}|}
+\begin{longtable}{|c|>{\centering\arraybackslash}m{2.3cm}|>{\centering\arraybackslash}m{2.2cm}|>{\raggedright\arraybackslash}m{4.8cm}|}
 \caption{Simbol \textit{Entity Relationship Diagram} (ERD)} \label{table:erd-simbol} \\
 \hline
 \textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
@@ -246,50 +248,52 @@ MySQL merupakan salah satu sistem manajemen basis data relasional (\textit{Relat
 
 1 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/onetomandatory.png}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/onetomandatory.png}
 &
-\centering \textit{One to Mandatory}
+\textit{One to Mandatory}
 &
 One-to-Mandatory adalah aturan hubungan yang mewajibkan satu data di entitas asal terhubung tepat dengan satu data di entitas tujuan. Simbol ini menjamin integritas data agar tidak ada rekaman yang berdiri tanpa pasangan sah.
 \\ \hline
 
 2 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/bulet.png}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/bulet.png}
 &
-\centering \textit{Atribute}
+\textit{Attribute}
 &
 Merepresentasikan karakteristik, properti, atau rincian data yang mendeskripsikan sebuah entitas. Jika teks di dalam oval memiliki garis bawah (underline), itu menandakan bahwa atribut tersebut adalah kunci utama (Primary Key).
 \\ \hline
 
 3 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/kotakril.png}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/kotakril.png}
 &
-\centering \textit{Entity}
+\textit{Entity}
 &
 Merepresentasikan objek fisik, kejadian, atau konsep di dunia nyata yang informasinya akan dicatat dan disimpan di dalam basis data. Entitas biasanya berupa kata benda.
 \\ \hline
 
 4 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/segilima.png}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/segilima.png}
 &
-\centering \textit{Relationship}
+\textit{Relationship}
 &
 Merepresentasikan hubungan atau interaksi yang terjadi antara dua entitas atau lebih. Relasi biasanya berupa kata kerja. Dalam standar asli Notasi Chen, simbol ini berbentuk belah ketupat (diamond), namun pada beberapa perangkat lunak pemodelan (seperti PlantUML), simbol ini sering digambarkan sebagai heksagon.
 \\ \hline
 \end{longtable}
+\endgroup
 
 
 \subsection{\textit{Physical Data Model} (PDM)}
 
 \textit{Physical Data Model} (PDM) merupakan tahap perancangan basis data tingkat lanjut yang merepresentasikan struktur fisik aktual dari data sebagaimana akan diimplementasikan secara langsung pada sebuah \textit{Relational Database Management System} (RDBMS), seperti MySQL. Berbeda dengan ERD yang berfokus pada rancangan konseptual, PDM mendefinisikan secara teknis dan spesifik mengenai nama tabel, nama kolom (atribut), tipe data, panjang karakter, batasan keamanan (\textit{constraint}), serta penetapan relasi fisik antar tabel melalui penggunaan kunci utama (\textit{primary key}) dan kunci tamu (\textit{foreign key}). Tujuan utama dari perancangan PDM adalah untuk memberikan panduan teknis yang komprehensif bagi eksekusi \textit{Data Definition Language} (DDL), sehingga integritas referensial dan efisiensi kueri dapat tercapai. Pada pengembangan sistem POS ini, PDM menstrukturkan entitas konseptual menjadi tabel fisik operasional yang meliputi tabel \textit{user}, barang, penjualan, \textit{detail\_penjualan}, \textit{pemilik\_barang\_titipan}, \textit{pembayaran\_titipan}, pengeluaran, serta tabel \textit{log} untuk perekaman aktivitas sistem.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}m{0.20\textwidth}|>{\raggedright\arraybackslash}m{0.15\textwidth}|>{\raggedright\arraybackslash}m{0.40\textwidth}|}
+\begin{longtable}{|c|>{\centering\arraybackslash}m{2.3cm}|>{\centering\arraybackslash}m{2.2cm}|>{\raggedright\arraybackslash}m{4.8cm}|}
 \caption{Simbol \textit{Physical Data Model} (PDM)} \label{table:erd-simbol_2} \\
 \hline
 \textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
@@ -309,25 +313,25 @@ Merepresentasikan hubungan atau interaksi yang terjadi antara dua entitas atau l
 
 % --- ISI ---
 
-
 1 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/list.png}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/list.png}
 &
-\centering \textit{List}
+\textit{List}
 &
 Entitas adalah objek utama dalam basis data yang merepresentasikan benda atau konsep dunia nyata. Dalam ERD, elemen ini berfungsi sebagai kerangka tabel untuk menyimpan atribut data yang sejenis secara terstruktur.
 \\ \hline
 
 2 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/onetomandatory.png}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/onetomandatory.png}
 &
-\centering \textit{One to Mandatory}
+\textit{One to Mandatory}
 &
 One-to-Mandatory adalah aturan hubungan yang mewajibkan satu data di entitas asal terhubung tepat dengan satu data di entitas tujuan. Simbol ini menjamin integritas data agar tidak ada rekaman yang berdiri tanpa pasangan sah.
 \\ \hline
 \end{longtable}
+\endgroup
 
 
 \subsection{\textit{Software Development Life Cycle} (SDLC)}
@@ -368,10 +372,11 @@ Pemilihan metodologi RAD pada penelitian ini didasarkan pada tinjauan komparatif
 % \usepackage{graphicx}
 % \usepackage{float}
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}m{0.25\textwidth}|>{\raggedright\arraybackslash}m{0.10\textwidth}|>{\raggedright\arraybackslash}m{0.40\textwidth}|}
+\begin{longtable}{|c|>{\centering\arraybackslash}m{2.3cm}|>{\centering\arraybackslash}m{2.2cm}|>{\raggedright\arraybackslash}m{4.8cm}|}
 \caption{Simbol \textit{Use Case Diagram}} \label{table:usecase-simbol} \\
 \hline
 \textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
@@ -392,69 +397,72 @@ Pemilihan metodologi RAD pada penelitian ini didasarkan pada tinjauan komparatif
 % --- ISI ---
 1 &
 \centering
-\includegraphics[width=0.18\textwidth]{figure/usecase1.jpeg} % <-- ganti file
+\includegraphics[width=2.1cm,keepaspectratio]{figure/usecase1.jpeg}
 &
-\centering \textit{Use Case}
+\textit{Use Case}
 &
 Merepresentasikan fungsi atau layanan yang disediakan oleh sistem yang dapat diakses oleh aktor. \textit{Use case} menggambarkan interaksi antara pengguna dengan sistem dalam mencapai tujuan tertentu.
 \\ \hline
 
 2 &
 \centering
-\includegraphics[width=0.16\textwidth]{figure/actor1.jpeg} % <-- ganti file
+\includegraphics[width=1.9cm,keepaspectratio]{figure/actor1.jpeg}
 &
-\centering \textit{Actor}
+\textit{Actor}
 &
 Mewakili entitas yang berinteraksi dengan sistem, baik berupa manusia (pengguna) maupun sistem lain, yang berperan dalam menjalankan atau menerima layanan dari sistem.
 \\ \hline
 
 3 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/extend1.jpeg} % <-- ganti file
+\includegraphics[width=2.1cm,keepaspectratio]{figure/extend1.jpeg}
 &
-\centering \textit{Extend}
+\textit{Extend}
 &
 Menunjukkan hubungan ekstensi, yaitu \textit{use case} tambahan yang bersifat opsional dan hanya dijalankan pada kondisi tertentu sebagai perluasan dari \textit{use case} utama.
 \\ \hline
 
 4 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/include1.jpeg} % <-- ganti file
+\includegraphics[width=2.1cm,keepaspectratio]{figure/include1.jpeg}
 &
-\centering \textit{Include}
+\textit{Include}
 &
 Menunjukkan hubungan inklusi, yaitu \textit{use case} yang selalu dijalankan sebagai bagian dari \textit{use case} lain untuk mendukung fungsionalitas utama secara terstruktur.
 \\ \hline
 
 5 &
 \centering
-\includegraphics[width=0.22\textwidth]{figure/association1.jpeg} % <-- ganti file
+\includegraphics[width=2.1cm,keepaspectratio]{figure/association1.jpeg}
 &
-\centering \textit{Associ-ation}
+\textit{Association}
 &
 Menunjukkan hubungan komunikasi antara aktor dengan \textit{use case}, yang menggambarkan bahwa aktor tersebut berinteraksi langsung dengan fungsi yang tersedia dalam sistem.
 \\ \hline
 
-
 6 &
 \centering
-\includegraphics[width=0.22\textwidth]{figure/frame.png} % <-- ganti file
+\includegraphics[width=2.1cm,keepaspectratio]{figure/frame.png}
 &
-\centering \textit{Frame}
+\textit{Frame}
 &
 Menetapkan batasan \textit{system boundary} atau \textit{frame} untuk memisahkan interaksi aktor (\textit{external}) dengan proses aplikasi (\textit{internal}) guna memperjelas ruang lingkup (\textit{scope}) fungsionalitas sistem yang dirancang.
 \\ \hline
 \end{longtable}
+\endgroup
 
 
 \subsection{\textit{Activity Diagram}}
 
-\textit{Activity Diagram} merupakan diagram UML yang digunakan untuk memodelkan alur proses atau workflow suatu sistem dari awal hingga akhir. Diagram ini menggambarkan urutan aktivitas, percabangan keputusan, serta kondisi yang mungkin terjadi dalam suatu proses bisnis. Pada penelitian ini, Activity Diagram digunakan untuk memodelkan proses transaksi penjualan, mulai dari input barang oleh kasir, perhitungan total pembayaran, hingga pembaruan stok dan pencatatan laporan. Dengan Activity Diagram, alur kerja sistem dapat dipahami secara lebih jelas sehingga meminimalkan kesalahan dalam implementasi\cite{Wayahdi2023UML}.
+\textit{Activity Diagram} merupakan diagram UML (\textit{Unified Modeling Language}) yang digunakan untuk memodelkan aspek dinamis dari sistem berupa alur kerja (\textit{workflow}) atau proses bisnis dari awal hingga akhir. Diagram ini memvisualisasikan urutan langkah aktivitas, percabangan logika kondisi, konkurensi alur, serta pembagian tanggung jawab operasional antar aktor dan sistem. Pada penelitian ini, \textit{activity diagram} digunakan untuk memodelkan seluruh modul operasional koperasi digital, seperti proses autentikasi (login dan logout), transaksi penjualan kasir, manajemen data barang, kontrol inventori stok, pencatatan biaya pengeluaran, pengelolaan barang titipan konsinyasi, hingga rekapitulasi pelaporan manajerial.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+Struktur utama \textit{activity diagram} didasarkan pada standar resmi UML yang terdiri atas beberapa komponen esensial. Alur eksekusi dimulai dari \textit{initial node} dan berakhir pada satu atau lebih \textit{final node}. Pemisahan tanggung jawab pelaksanaan aksi dipartisi secara vertikal menggunakan \textit{swimlane} untuk membedakan antara interaksi pengguna (\textit{admin, kasir, atau petugas}) dengan pemrosesan internal oleh sistem. Dalam mengendalikan alur logika, diagram ini memanfaatkan \textit{decision node} yang disimbolkan dengan bentuk belah ketupat 4 sisi (\textit{diamond}). \textit{Decision node} berfungsi sebagai titik evaluasi kondisi (\textit{guard condition}) yang menghasilkan cabang-cabang alur alternatif yang saling eksklusif, seperti penentuan validasi data ([Ya]/[Tidak]) atau penentuan aksi operasional ([Tambah], [Edit], [Hapus]). Untuk menyatukan kembali cabang-cabang alur alternatif tersebut menjadi satu aliran tunggal menuju aktivitas berikutnya, digunakan \textit{merge node} yang juga disimbolkan dengan bentuk belah ketupat 4 sisi (\textit{diamond}) polos tanpa teks evaluasi kondisi. Selain itu, untuk pemrosesan aktivitas yang dapat dieksekusi secara simultan atau paralel, diagram menggunakan mekanisme \textit{fork} dan \textit{join} berupa batang horizontal hitam tebal\cite{Wayahdi2023UML}. Adapun simbol-simbol standar \textit{activity diagram} yang diterapkan pada perancangan sistem disajikan pada Tabel \ref{table:activity-simbol}.
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}m{0.20\textwidth}|>{\raggedright\arraybackslash}m{0.15\textwidth}|>{\raggedright\arraybackslash}m{0.40\textwidth}|}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+
+\begin{longtable}{|c|>{\centering\arraybackslash}m{2.3cm}|>{\centering\arraybackslash}m{2.2cm}|>{\raggedright\arraybackslash}m{4.8cm}|}
 \caption{Simbol \textit{Activity Diagram}} \label{table:activity-simbol} \\
 \hline
 \textbf{No} & \textbf{Simbol} & \textbf{Nama} & \textbf{Keterangan} \\
@@ -475,76 +483,68 @@ Menetapkan batasan \textit{system boundary} atau \textit{frame} untuk memisahkan
 % --- ISI ---
 1 &
 \centering
-\includegraphics[width=0.18\textwidth]{figure/activity1.jpeg}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/activity1.jpeg}
 &
-\centering \textit{Activity}
+\textit{Activity}
 &
 Merepresentasikan suatu aktivitas/tindakan yang dilakukan dalam proses sistem. Simbol ini digunakan untuk menggambarkan langkah kerja atau proses yang dijalankan oleh aktor/komponen tertentu pada alur aktivitas.
 \\ \hline
 
 2 &
 \centering
-\includegraphics[width=0.16\textwidth]{figure/controlflow1.jpeg}
+\includegraphics[width=1.9cm,keepaspectratio]{figure/controlflow1.jpeg}
 &
-\centering \textit{Control Flow}
+\textit{Control Flow}
 &
 Menunjukkan aliran kontrol atau urutan proses dari satu aktivitas ke aktivitas lainnya. Panah pada \textit{control flow} memperlihatkan arah perpindahan langkah sehingga urutan proses dapat dipahami dengan jelas.
 \\ \hline
 
 3 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/decision1.jpeg}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/decision1.jpeg}
 &
-\centering \textit{Decision Node}
+\textit{Decision Node}
 &
-Menunjukkan titik pengambilan keputusan yang menyebabkan alur proses bercabang berdasarkan kondisi tertentu. Setiap cabang biasanya diberi label kondisi, misalnya Ya atau Tidak.
+Menunjukkan titik pengambilan keputusan berbentuk belah ketupat 4 sisi yang menyebabkan alur proses bercabang berdasarkan evaluasi kondisi tertentu (\textit{guard condition}), misalnya kondisi Ya atau Tidak.
 \\ \hline
 
 4 &
 \centering
-\includegraphics[width=0.20\textwidth]{figure/finalnode1.jpeg}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/finalnode1.jpeg}
 &
-\centering \textit{Final Node}
+\textit{Final Node}
 &
 Menandai akhir dari keseluruhan alur aktivitas. Simbol ini menunjukkan bahwa proses telah selesai dan tidak ada aktivitas lanjutan setelah titik akhir tersebut.
 \\ \hline
 
 5 &
 \centering
-\includegraphics[width=0.22\textwidth]{figure/start1.jpeg}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/start1.jpeg}
 &
-\centering \textit{Initial Node}
+\textit{Initial Node}
 &
 Menandai titik awal dimulainya alur aktivitas pada diagram. Simbol ini menunjukkan bahwa proses mulai dijalankan sebelum menuju aktivitas berikutnya.
 \\ \hline
 
 6 &
 \centering
-\includegraphics[width=0.22\textwidth]{figure/swimlane1.jpeg}
+\includegraphics[width=2.1cm,keepaspectratio]{figure/swimlane1.jpeg}
 &
-\centering \textit{Swimlane}
+\textit{Swimlane}
 &
 Merupakan pembagian area (\textit{partition}) pada \textit{activity diagram} berdasarkan aktor atau unit kerja yang bertanggung jawab. \textit{Swimlane} membantu memperjelas siapa yang melakukan setiap aktivitas dalam proses.
 \\ \hline
 
 7 &
 \centering
-\includegraphics[width=0.22\textwidth]{figure/decisionnode1.png}
+\includegraphics[height=1.8cm,keepaspectratio]{figure/fork1.png}
 &
-\centering \textit{Decision Node}
-&
-Merupakan titik percabangan pada \textit{activity diagram} atau BPMN di mana alur proses ditentukan oleh kejadian eksternal (\textit{event}), bukan sekadar logika internal. \textit{Hexagon} membantu memodelkan situasi di mana sistem harus menunggu pemicu luar, seperti penerimaan pesan atau sinyal waktu, sebelum melanjutkan ke aktivitas berikutnya.
-\\ \hline
-
-8 &
-\centering
-\includegraphics[width=0.22\textwidth]{figure/fork1.png}
-&
-\centering \textit{Fork}
+\textit{Fork}
 &
 Merupakan simbol yang digunakan untuk memecah satu aliran aktivitas menjadi beberapa aliran yang berjalan secara paralel atau bersamaan. \textit{Fork} membantu memperjelas bahwa beberapa tugas dapat dilakukan secara serentak oleh aktor yang berbeda tanpa harus menunggu satu sama lain selesai terlebih dahulu.
 \\ \hline
 \end{longtable}
+\endgroup
 
 
 
@@ -617,12 +617,11 @@ Untuk mengukur tingkat kepuasan dan penerimaan pengguna terhadap kedelapan aspek
 
 Berikut adalah tabel instrumen penilaian skala Likert yang digunakan dalam pengujian UAT:
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
-\setlength{\LTleft}{\fill}
-\setlength{\LTright}{\fill}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}m{0.40\textwidth}|c|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{4.5cm}|c|}
 \caption{Tabel Skala Likert} \label{table:skala-likert} \\
 \hline
 \textbf{No} & \textbf{Keterangan Jawaban} & \textbf{Skor} \\
@@ -647,9 +646,7 @@ Berikut adalah tabel instrumen penilaian skala Likert yang digunakan dalam pengu
 4 & Tidak Setuju (TS) & 2 \\ \hline
 5 & Sangat Tidak Setuju (STS) & 1 \\ \hline
 \end{longtable}
-
-\setlength{\LTleft}{0pt}
-\setlength{\LTright}{0pt}
+\endgroup
 
 Berdasarkan kriteria penilaian yang telah ditetapkan, setiap jawaban responden akan dikonversi ke dalam nilai angka untuk keperluan analisis kuantitatif. Penjelasan mengenai kategori jawaban pada kuesioner dikaitkan dengan aspek pengukuran sebagai berikut:
 
@@ -734,40 +731,42 @@ Penelitian ini hadir untuk mengisi celah tersebut dengan mengintegrasikan arsite
 \setlength\LTpre{5pt} 
 \setlength\LTpost{5pt}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.05\textwidth}|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.25\textwidth}|}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{2.8cm}|}
     
     \caption{Literasi Penelitian Terdahulu} \label{table:2.literasi} \\
     \hline
     \textbf{No.} & \textbf{Judul} & \textbf{Masalah} & \textbf{Metode} & \textbf{Hasil} \\
     \hline
-    \endfirsthead % Selesai header halaman pertama
-
+    \endfirsthead
 
     \hline
     \textbf{No.} & \textbf{Judul} & \textbf{Masalah} & \textbf{Metode} & \textbf{Hasil} \\
     \hline
-    \endhead % Selesai header halaman selanjutnya
+    \endhead
 
     \hline 
+    \endfoot
 
     \hline
-    \endfoot % Footer di setiap halaman (kecuali halaman terakhir)
-
-    \hline
-    \endlastfoot % Footer khusus halaman terakhir
+    \endlastfoot
 
 % --- ISI DATA ---
-    1. & I. D. Prayudha, dkk. \cite{Prayudha2024POS} & Pencatatan transaksi manual, rekapitulasi data sulit, dan kebutuhan akses \textit{multi-device} & \textit{Extreme Programming} (XP) & Aplikasi POS berbasis PWA berhasil memudahkan transaksi dan pengelolaan data secara responsif \\ 
+    1 & I.~D. Prayudha, \allowbreak dkk. \cite{Prayudha2024POS} & Pencatatan transaksi manual, rekapitulasi data sulit, dan kebutuhan akses \textit{multi-device} & \textit{Extreme Programming} (XP) & Aplikasi POS berbasis PWA berhasil memudahkan transaksi dan pengelolaan data secara responsif \\ 
     \hline
-    2. & N. R. Feta \& M. P. Camyla \cite{Feta2024Digilib} & Pengelolaan data peminjaman buku masih manual dan risiko kehilangan arsip data & \textit{Waterfall} (SDLC) & Sistem perpustakaan digital berbasis PHP \textit{Native} yang mempercepat proses sirkulasi dan pelaporan data \\ 
+    2 & N.~R. Feta \& \allowbreak M.~P. Camyla \cite{Feta2024Digilib} & Pengelolaan data peminjaman buku masih manual dan risiko kehilangan arsip data & \textit{Waterfall} (SDLC) & Sistem perpustakaan digital berbasis PHP \textit{Native} yang mempercepat proses sirkulasi dan pelaporan data \\ 
     \hline
-    3. & M. A. Sumarto \cite{Sumarto2023Flutter} & Kesulitan dalam manajemen stok barang dan kebutuhan sistem kasir yang fleksibel (mobile) & \textit{Rapid Application Development} (RAD) & Aplikasi POS berbasis \textit{mobile} (Flutter) yang efisien dalam mempercepat transaksi dan monitoring stok \\ 
+    3 & M.~A. Sumarto \cite{Sumarto2023Flutter} & Kesulitan dalam manajemen stok barang dan kebutuhan sistem kasir yang fleksibel (mobile) & \textit{Rapid Application Development} (RAD) & Aplikasi POS berbasis \textit{mobile} (Flutter) yang efisien dalam mempercepat transaksi dan monitoring stok \\ 
     \hline
-    4. & A. Muawwal \cite{Muawwal2024PWA} & Website konvensional sering mengalami kendala performa (\textit{loading} lama) dan kurang optimal di perangkat \textit{mobile} & \textit{Experimental Implemen-tation} (PWA) & Penerapan PWA terbukti meningkatkan kecepatan \textit{loading} dan aksesibilitas \textit{website} pada perangkat \textit{mobile} \\ 
+    4 & A. Muawwal \cite{Muawwal2024PWA} & Website konvensional sering mengalami kendala performa (\textit{loading} lama) dan kurang optimal di perangkat \textit{mobile} & \textit{Experimental} \allowbreak \textit{Implementation} (PWA) & Penerapan PWA terbukti meningkatkan kecepatan \textit{loading} dan aksesibilitas \textit{website} pada perangkat \textit{mobile} \\ 
     \hline
-    5. & A. Handini, dkk. \cite{Handini2025Kenyenyat} & Sering terjadi kesalahan pencatatan pesanan (\textit{human error}) dan antrian pelanggan yang tidak teratur & \textit{Rapid Application Development} (RAD) & Sistem informasi pemesanan berbasis \textit{web} yang meminimalisir kesalahan \textit{order} dan mempercepat pelayanan \\ 
+    5 & A. Handini, \allowbreak dkk. \cite{Handini2025Kenyenyat} & Sering terjadi kesalahan pencatatan pesanan (\textit{human error}) dan antrian pelanggan yang tidak teratur & \textit{Rapid Application Development} (RAD) & Sistem informasi pemesanan berbasis \textit{web} yang meminimalisir kesalahan \textit{order} dan mempercepat pelayanan \\ 
     \hline  
 \end{longtable}
+\endgroup
 
 
 

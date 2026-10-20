@@ -55,7 +55,8 @@
 
 % Font
 %\usepackage{mathptmx} 
-\usepackage{newtx} 
+\usepackage{newtx} % Times New Roman untuk teks dan math
+\usepackage{courier} % Courier New untuk typewriter / blok kode
 % Times New Roman itu copyright dari Microsoft. Ini alternatifnya (RDB)
 
 % Judul bahasa Indonesia
@@ -65,8 +66,7 @@
 \usepackage[style=ddmmyyyy,datesep=-]{datetime2}
 
 % Format citation
-\usepackage{csquotes}
-\usepackage[backend=bibtex,citestyle=ieee]{biblatex} % Untuk bisa jalan di Texstudio, harus backend=bibtex
+\usepackage[backend=bibtex,style=ieee]{biblatex} % Format sitasi dan daftar pustaka IEEE [1] (backend=bibtex)
 % Seriusan, JANGAN GANTI BACKENDNYA (RDB)
 
 % Remove "In:" before journal titles
@@ -101,6 +101,7 @@
 \usepackage{tikz}			% Untuk menggambar kotak pas foto
 \usepackage{setspace}		% Spacing paragraph
 \usepackage{fancyhdr}		% Agar nomor halaman di pojok kanan atas
+\setlength{\headheight}{14pt}
 \usepackage{caption} 		% Caption gambar & tabel
 \usepackage{comment}
 
@@ -287,14 +288,14 @@
 % Pengaturan untuk penulisan blok kode (listings) (Ardoni)
 \lstset{
     language=Python,                  	% Bahasa pemrograman
-    basicstyle=\ttfamily\scriptsize,	% Gaya font kode (diperkecil)
+    basicstyle=\fontsize{10pt}{12pt}\selectfont\ttfamily,	% Font Courier New ukuran 10pt
     numbers=left,                      	% Menampilkan nomor baris di sisi kiri
     numberstyle=\tiny\color{black},		% Warna nomor baris
     showstringspaces=false,            	% Tidak menampilkan icon spasi dalam string
     frame=single,                      	% Membuat frame di sekitar kode
     rulecolor=\color{black},           	% Warna garis bingkai
     breaklines=true,                   	% Membungkus kode jika lebih panjang dari satu baris
-    breakatwhitespace=true,           	% Membungkus di spasi
+    breakatwhitespace=false,          	% Mengizinkan pembungkusan kode meski tanpa spasi
     backgroundcolor=\color{white},    	% Warna latar belakang
     commentstyle=\color{green}, 		% Warna untuk teks comment
     keywordstyle=\color{blue}, 			% Warna untuk teks fungsi

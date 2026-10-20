@@ -3,14 +3,16 @@
 
 
 \section{Alur Penelitian}
-Penelitian ini dilaksanakan melalui serangkaian tahapan yang sistematis dan terstruktur, mulai dari tahap identifikasi masalah hingga penarikan kesimpulan. Secara garis besar, kerangka kerja dan tahapan penyelesaian penelitian ini direpresentasikan secara visual pada Gambar \ref{fig:3.alur} berikut. Penjabaran lebih rinci mengenai masing-masing langkah dalam alur tersebut akan diuraikan setelah gambar ini.
+Alur tahapan penelitian disajikan secara sistematis pada Gambar~\ref{fig:3.alur} ini.
 
 \begin{figure}[H] 
     \centering
-    \fbox{\includegraphics[width=\textwidth, height=0.55\textheight, keepaspectratio]{figure/Alurpenelitian.jpg}}
+    \fbox{\includegraphics[width=\textwidth, height=0.30\textheight, keepaspectratio]{figure/Alurpenelitian.jpg}}
     \caption{Alur Penelitian}
     \label{fig:3.alur}
 \end{figure}
+
+Berdasarkan Gambar~\ref{fig:3.alur}, alur penelitian dirancang secara sistematis melalui lima tahapan utama yang saling berkesinambungan. Tahapan diawali dari identifikasi masalah operasional pada Koperasi Siswa SMA Negeri 2 Bandar Lampung, kemudian dilanjutkan dengan analisis kebutuhan sistem melalui pengumpulan data wawancara, studi pustaka, dan penentuan daftar pengguna. Tahap perancangan sistem menerapkan metodologi \textit{Rapid Application Development} dengan siklus purwarupa, pengujian, serta penyempurnaan desain. Tahap berikutnya adalah implementasi perangkat lunak dan pengujian menggunakan \textit{Black Box Testing} serta \textit{User Acceptance Testing}. Rangkaian penelitian diakhiri dengan evaluasi perbaikan, analisis hasil, dan penarikan kesimpulan.
 
 
 
@@ -43,10 +45,11 @@ Mengingat keterbatasan dan ketidakstabilan infrastruktur jaringan internet di lo
 
 Wawancara dalam penelitian ini dilakukan secara langsung dengan pihak pengelola Koperasi Siswa SMA Negeri 2 Bandar Lampung sebagai narasumber utama. Pelaksanaan wawancara dilaksanakan pada tanggal 10 November 2025. Wawancara ini bertujuan untuk memperoleh informasi yang mendalam mengenai kondisi operasional koperasi, permasalahan yang dihadapi dalam sistem yang sedang berjalan, serta kebutuhan pengguna terhadap sistem informasi kasir yang akan dikembangkan. Proses wawancara dilakukan secara semi-terstruktur dengan menggunakan daftar pertanyaan yang telah disusun sebelumnya, sehingga memungkinkan peneliti untuk menggali informasi secara lebih fleksibel dan komprehensif sesuai dengan kondisi di lapangan.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|m{0.50\textwidth}|m{0.30\textwidth}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{5.4cm}|>{\raggedright\arraybackslash}p{4.2cm}|}
 \caption{Daftar Pertanyaan Wawancara} \label{table:wawancara} \\
 \hline
 \textbf{No} & \textbf{Pertanyaan} & \textbf{Jawaban} \\
@@ -109,6 +112,7 @@ Wawancara dalam penelitian ini dilakukan secara langsung dengan pihak pengelola 
 22 & Apakah bersedia mencoba \textit{prototype} sistem untuk memberikan masukan nanti? & "Iya, bisa, bersedia." \\
 \hline
 \end{longtable}
+\endgroup
 
 
 
@@ -125,10 +129,11 @@ Studi pustaka dalam penelitian ini dilakukan dengan mengkaji berbagai referensi 
 
 Daftar pengguna dalam sistem ini mengidentifikasi aktor-aktor yang berinteraksi secara langsung dengan sistem informasi kasir yang dikembangkan. Setiap pengguna memiliki peran dan hak akses yang berbeda sesuai dengan tugas dan tanggung jawabnya dalam operasional koperasi. Secara umum, pengguna dalam sistem ini terdiri dari admin, kasir, dan pengelola stok, yang masing-masing memiliki fungsi dalam pengelolaan data, transaksi penjualan, serta pengawasan persediaan barang. Rincian peran dan hak akses masing-masing pengguna akan dijelaskan lebih lanjut pada tabel berikut.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|m{0.30\textwidth}|m{0.50\textwidth}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{3.0cm}|>{\raggedright\arraybackslash}p{6.4cm}|}
 \caption{Daftar Pengguna Sistem} \label{table:pengguna} \\
 \hline
 \textbf{No} & \textbf{Nama Pengguna} & \textbf{Keterangan} \\
@@ -152,15 +157,17 @@ Daftar pengguna dalam sistem ini mengidentifikasi aktor-aktor yang berinteraksi 
 
 3 & Pengelola Stok & Bertanggung jawab dalam mengelola persediaan barang, melakukan pengecekan stok, serta mencatat proses penambahan dan pengurangan barang. \\ \hline
 \end{longtable}
+\endgroup
 
 \subsubsection{Kebutuhan Fungsional}
 
 Tahapan ini dilakukan untuk mengidentifikasi serta menganalisis kebutuhan sistem informasi yang akan diterapkan dalam pengembangan proyek teknologi informasi. Proses ini mencakup beberapa langkah yang bertujuan untuk memastikan sistem yang dibangun sesuai dengan kebutuhan pengguna. Kebutuhan fungsional dalam penelitian ini disajikan pada Tabel 3.3 yang memuat berbagai fitur atau fungsi utama yang dapat digunakan secara langsung oleh pengguna dalam sistem informasi.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}p{0.57\textwidth}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{6.6cm}|}
 \caption{Kebutuhan Fungsional Sistem} \label{table:fungsional} \\
 \hline
 \textbf{Kode} & \textbf{Kebutuhan} & \textbf{Deskripsi \& Rincian Fungsi} \\
@@ -250,15 +257,17 @@ $\bullet$ \textbf{F13.1:} Penayangan kartu statistik omzet hari ini, transaksi, 
 $\bullet$ \textbf{F13.2:} Panel notifikasi peringatan stok menipis ($< 10$) untuk memicu \textit{reorder point}. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 13, 15, 16)}} \\ \hline
 \end{longtable}
+\endgroup
 
 \subsubsection{Kebutuhan Non-Fungsional}
 
 Kebutuhan non-fungsional dalam penelitian ini digunakan untuk mendefinisikan aspek kualitas sistem yang harus dipenuhi agar sistem dapat berjalan secara optimal dan sesuai dengan kebutuhan pengguna. Kebutuhan ini mencakup faktor seperti keamanan, kinerja, keandalan, serta kemudahan penggunaan sistem. Selain itu, kebutuhan non-fungsional juga mempertimbangkan kondisi operasional koperasi yang memiliki keterbatasan infrastruktur, sehingga sistem dirancang agar tetap stabil dan dapat digunakan dalam berbagai kondisi. Rincian kebutuhan non-fungsional disajikan pada Tabel 3.4.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|>{\centering\arraybackslash}m{0.20\textwidth}|m{0.50\textwidth}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{6.4cm}|}
 \caption{Kebutuhan Non-Fungsional Sistem} \label{table:nonfungsional} \\
 \hline
 \textbf{Kode} & \textbf{Kebutuhan} & \textbf{Keterangan} \\
@@ -278,20 +287,21 @@ Kebutuhan non-fungsional dalam penelitian ini digunakan untuk mendefinisikan asp
 
 NF01 & \textit{Interaction Capability} & Antarmuka sistem harus sederhana, konsisten, dan mudah dipahami agar dapat digunakan oleh pengguna dengan cepat. \\ \hline
 
-NF02 & \multirow[c]{2}*[-2.5em]{\centering\shortstack{\textit{Performance}\\\textit{Efficiency}}} & Sistem harus memberikan respon cepat pada proses utama (login, transaksi, pencarian) sehingga tidak menghambat pelayanan saat jam sibuk. \\ \cline{1-1} \cline{3-3}
+NF02 & \multirow{2}{=}{\textit{Performance Efficiency}} & Sistem harus memberikan respon cepat pada proses utama (login, transaksi, pencarian) sehingga tidak menghambat pelayanan saat jam sibuk. \\ \cline{1-1} \cline{3-3}
 
-NF07 &  & Sistem harus dapat menangani peningkatan jumlah data barang, transaksi, dan pengguna tanpa menurunkan performa secara signifikan. \\ \hline
+NF07 & & Sistem harus dapat menangani peningkatan jumlah data barang, transaksi, dan pengguna tanpa menurunkan performa secara signifikan. \\ \hline
 
-NF03 &  & Sistem harus berjalan stabil dan meminimalkan terjadinya error saat digunakan dalam operasional harian koperasi. \\ \cline{1-1} \cline{3-3}
+NF03 & \multirow{3}{=}{\textit{Reliability}} & Sistem harus berjalan stabil dan meminimalkan terjadinya error saat digunakan dalam operasional harian koperasi. \\ \cline{1-1} \cline{3-3}
 
-NF04 & \centering\textit{Reliability} & Sistem harus tetap dapat diakses dan digunakan untuk memproses transaksi kasir dalam kondisi tanpa internet melalui kapabilitas \textit{offline} PWA (\textit{Service Worker} dan IndexedDB). \\ \cline{1-1} \cline{3-3}
+NF04 & & Sistem harus tetap dapat diakses dan digunakan untuk memproses transaksi kasir dalam kondisi tanpa internet melalui kapabilitas \textit{offline} PWA (\textit{Service Worker} dan IndexedDB). \\ \cline{1-1} \cline{3-3}
 
-NF06 &  & Data transaksi luring dan pembaruan stok harus tersimpan dengan konsisten serta tidak menimbulkan duplikasi saat proses sinkronisasi otomatis ke peladen MySQL. \\ \hline
+NF06 & & Data transaksi luring dan pembaruan stok harus tersimpan dengan konsisten serta tidak menimbulkan duplikasi saat proses sinkronisasi otomatis ke peladen MySQL. \\ \hline
 
 NF05 & \textit{Compatibility} & Sistem harus dapat berjalan responsif dan dapat diinstalasi (\textit{installable}) pada berbagai perangkat (\textit{desktop}, laptop, \textit{tablet}, dan \textit{smartphone}) serta kompatibel pada peramban modern yang mendukung standar PWA. \\ \hline
 
 NF08 & \textit{Maintainability} & Struktur kode dan database harus mudah dipelihara serta memungkinkan pengembangan fitur di masa mendatang. \\ \hline
 \end{longtable}
+\endgroup
 
 \subsection{\textit{Design Sistem}}
 
@@ -346,7 +356,7 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.61\textwidth]{figure/penjualankasirsvg.pdf}
+    \includegraphics[width=0.61\textwidth]{figure/penjualankasir4.pdf}
     \caption{Activity Diagram Penjualan Kasir}
     \label{fig:activity-penjualan-kasir}
 \end{figure}
@@ -360,7 +370,7 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.45\textwidth]{figure/manajemenbarangsvg.pdf}
+    \includegraphics[width=0.72\textwidth]{figure/manajemenbarangyangpas.pdf}
     \caption{Activity Diagram Manajemen Barang}
     \label{fig:activity-manajemen-barang}
 \end{figure}
@@ -384,7 +394,7 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.48\textwidth]{figure/laporansvg.pdf}
+    \includegraphics[width=0.68\textwidth]{figure/diagramlaporan4.pdf}
     \caption{Activity Diagram Laporan}
     \label{fig:activity-laporan}
 \end{figure}
@@ -399,7 +409,7 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{figure/pengeluaran.jpg}
+    \includegraphics[width=0.8\textwidth]{figure/pengeluaran4.pdf}
     \caption{Activity Diagram Pengeluaran}
     \label{fig:activity-pengeluaran}
 \end{figure}
@@ -434,7 +444,7 @@ Pada tahap \textit{prototype} dalam metode SDLC RAD, proses perancangan sistem d
 Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional utama:
 \begin{enumerate}[label=\alph*., leftmargin=*, align=left]
     \item \textbf{Skenario Pemrosesan Transaksi Penjualan Mode Luring (\textit{Offline Mode}):}
-    \begin{itemize}[leftmargin=*, align=left]
+    \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
         \item Alur dimulai saat kasir membuka halaman transaksi. \textit{Service Worker} yang telah aktif mencegat permintaan navigasi dan menyajikan berkas antarmuka (\textit{App Shell}: HTML, CSS, JavaScript) langsung dari memori \textit{Cache Storage} peramban, sehingga halaman kasir tetap terbuka seketika meskipun jaringan terputus total.
         \item Kasir memindai kode batang (\textit{barcode}) atau mencari nama barang belanjaan siswa. Sistem melalui \texttt{IDBManager} mencari data produk langsung dari basis data lokal IndexedDB pada \textit{object store} \texttt{barang} yang sebelumnya telah direplikasi dari peladen saat kondisi daring.
         \item Kasir memasukkan nominal uang pembayaran dari siswa dan menekan tombol "Proses Transaksi".
@@ -443,10 +453,10 @@ Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional 
         \item Objek transaksi tersebut kemudian disimpan secara asinkron ke dalam \textit{object store} \texttt{sync\_queue} di IndexedDB \texttt{kasir-offline-db}.
         \item Secara simultan, sistem memperbarui sisa kuantitas stok barang pada memori lokal IndexedDB guna mencegah kasir menjual barang yang sudah habis, mencetak struk belanja dengan indikator status luring, serta mengosongkan keranjang belanja kasir.
         \item Antarmuka kasir secara visual menampilkan lencana status koneksi berwarna abu-abu bertuliskan "Offline" dan memperbarui lencana penghitung antrean sinkronisasi (\textit{sync queue counter}) untuk menginformasikan jumlah nota yang menunggu pengiriman ke peladen.
-    \end{itemize}
+    \end{enumerate}
 
     \item \textbf{Skenario Sinkronisasi Otomatis di Latar Belakang (\textit{Auto Re-Synchronization}):}
-    \begin{itemize}[leftmargin=*, align=left]
+    \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
         \item Ketika jaringan Wi-Fi sekolah atau koneksi internet perangkat kembali stabil, sistem operasi peramban secara otomatis memicu \textit{event} global \texttt{window.addEventListener('online')}.
         \item Komponen \texttt{SyncManager} menangkap sinyal tersebut, memperbarui status konektivitas menjadi \texttt{isOnline = true}, serta mengubah lencana visual di bilah atas antarmuka kasir menjadi hijau bertuliskan "Online".
         \item \texttt{SyncManager} secara otomatis memanggil metode sinkronisasi data (\texttt{syncData()}) tanpa memerlukan intervensi tombol manual dari petugas kasir. Selain itu, sistem juga memasang pengatur interval otomatis (\textit{interval timer}) yang melakukan pengecekan antrean setiap 60 detik saat daring.
@@ -455,19 +465,19 @@ Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional 
         \item Di sisi peladen, skrip PHP membuka transaksi atomik basis data MySQL (\texttt{beginTransaction()}). Sistem melakukan validasi keutuhan data, merekam data ke tabel \texttt{penjualan} dan \texttt{detail\_penjualan}, memicu \textit{database trigger} untuk pemotongan stok permanen di MySQL, dan mengeksekusi perintah \texttt{commit()}.
         \item Peladen mengembalikan respons status keberhasilan (\textit{HTTP 200 OK} dengan payload \texttt{\{"success": true\}}) beserta daftar ID antrean yang telah terverifikasi tersimpan.
         \item Menerima konfirmasi tersebut, \texttt{IDBManager} menghapus data transaksi yang bersangkutan dari \textit{object store} \texttt{sync\_queue} di IndexedDB lokal guna mencegah terjadinya redudansi atau pengiriman ganda (\textit{double post}), serta menampilkan notifikasi (\textit{toast alert}) yang mengonfirmasi bahwa seluruh transaksi luring telah berhasil disinkronkan ke pangkalan data pusat koperasi.
-    \end{itemize}
+    \end{enumerate}
 \end{enumerate}
 
 Representasi visual dari koordinasi alur pemrosesan luring dan sinkronisasi otomatis PWA ini disajikan pada Gambar \ref{fig:activity-pwa}.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{figure/activitypwa.jpg}
+    \includegraphics[width=0.85\textwidth]{figure/pwa4.pdf}
     \caption{Activity Diagram PWA}
     \label{fig:activity-pwa}
 \end{figure}
 
-\subsubsection{\textit{Entity Relationship Diagram} (ERD)}
+\subsection{\textit{Entity Relationship Diagram} (ERD)}
 
 Rancangan basis data pada sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung direpresentasikan melalui \textit{Entity Relationship Diagram} (ERD) yang mengintegrasikan berbagai entitas operasional secara terstruktur. Entitas utama dalam sistem ini terdiri dari User, Barang, dan Penjualan sebagai fondasi utama dalam siklus transaksi. Pemanfaatan entitas Kategori berfungsi untuk mengelompokkan barang berdasarkan jenisnya sehingga memudahkan admin dalam manajemen inventaris serta mempercepat proses pencarian produk pada antarmuka kasir saat transaksi berlangsung.
 
@@ -481,13 +491,13 @@ Perancangan basis data pada sistem informasi ini diawali dengan pemodelan konsep
 
 \begin{figure}[H]
     \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/ERD CHENNN.drawio.pdf}}
-    \caption{ERD}
+    \fbox{\includegraphics[width=0.88\textheight, height=0.88\textwidth, keepaspectratio, angle=90]{figure/erd_chen_lengkap.pdf}}
+    \caption{\textit{Entity Relationship Diagram} (ERD)}
     \label{fig:erd}
 \end{figure}
+\clearpage
 
-
-\subsection{\textit{Physical Data Model} (PDM)}
+\subsubsection{\textit{Physical Data Model} (PDM)}
 
 Berdasarkan rancangan konseptual ERD yang telah didefinisikan sebelumnya, \textit{Physical Data Model} (PDM) untuk sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung diimplementasikan menggunakan arsitektur basis data relasional MySQL. Transformasi fisik ini memetakan seluruh entitas beserta atributnya ke dalam bentuk tabel yang saling berelasi dengan spesifikasi tipe data dan batasan (\textit{constraint}) yang disesuaikan untuk mengoptimalkan proses baca-tulis (\textit{read/write}) data, khususnya saat sistem melakukan sinkronisasi setelah mode \textit{offline}.
 
@@ -500,7 +510,7 @@ Untuk menangani proses transaksi harian, PDM merancang dua tabel yang saling ter
 Mengingat karakteristik Koperasi SMAN 2 Bandar Lampung yang menerima sistem konsinyasi (barang titipan guru/staf), dirancang pula tabel \texttt{pemilik\_barang\_titipan} dan tabel \texttt{pembayaran\_titipan}. Tabel \texttt{pemilik\_barang\_titipan} menyimpan data entitas penitip barang dengan \texttt{id\_pemilik} (PK). Sementara itu, tabel \texttt{pembayaran\_titipan} mencatat arus kas kewajiban koperasi kepada penitip, yang berelasi langsung melalui \textit{Foreign Key} \texttt{id\_pemilik}. Struktur relasional ini memastikan perhitungan bagi hasil dapat diakumulasi secara presisi tanpa tercampur dengan pendapatan utama koperasi.
 
 Sebagai pelengkap pencatatan akuntansi dan audit keamanan, PDM juga mendefinisikan tabel \texttt{pengeluaran} untuk mencatat arus kas keluar operasional, serta tabel \texttt{log}. Tabel \texttt{log} dirancang secara independen untuk merekam jejak rekam (\textit{audit trail}) setiap aktivitas krusial, memuat \textit{timestamp}, ID pengguna yang melakukan aksi, dan deskripsi kejadian (\textit{Text}), sehingga admin dapat melakukan pemantauan terhadap seluruh pergerakan data di dalam sistem POS.
-Berdasarkan ERD konseptual pada Gambar 3.13, terdapat relasi \textit{Many-to-Many} (M:N) antara entitas Penjualan dan Barang (ditandai dengan relasi 'terdiri\_dari'). Dalam implementasi basis data relasional seperti MySQL, relasi M:N tidak dapat direpresentasikan secara langsung. Oleh karena itu, dilakukan transformasi model konseptual menjadi \textit{Physical Data Model} (PDM) atau skema relasional. Pada tahap transformasi ini, relasi M:N dipecah menjadi entitas fisik baru, yaitu tabel \texttt{detail\_penjualan}, yang berfungsi sebagai \textit{bridging table} untuk menyimpan \textit{Foreign Key} dari kedua entitas tersebut. Selain itu, PDM juga telah dilengkapi dengan pendefinisian tipe data spesifik (seperti \texttt{VARCHAR}, \texttt{INT}, \texttt{TIMESTAMP}) dan penentuan \textit{Primary Key} yang siap diimplementasikan ke dalam kode program. Rancangan PDM hasil transformasi tersebut disajikan pada Gambar 3.14.
+Berdasarkan ERD konseptual pada Gambar \ref{fig:erd}, terdapat relasi \textit{Many-to-Many} (M:N) antara entitas Penjualan dan Barang (ditandai dengan relasi 'terdiri\_dari'). Dalam implementasi basis data relasional seperti MySQL, relasi M:N tidak dapat direpresentasikan secara langsung. Oleh karena itu, dilakukan transformasi model konseptual menjadi \textit{Physical Data Model} (PDM) atau skema relasional. Pada tahap transformasi ini, relasi M:N dipecah menjadi entitas fisik baru, yaitu tabel \texttt{detail\_penjualan}, yang berfungsi sebagai \textit{bridging table} untuk menyimpan \textit{Foreign Key} dari kedua entitas tersebut. Selain itu, PDM juga telah dilengkapi dengan pendefinisian tipe data spesifik (seperti \texttt{VARCHAR}, \texttt{INT}, \texttt{TIMESTAMP}) dan penentuan \textit{Primary Key} yang siap diimplementasikan ke dalam kode program. Rancangan PDM hasil transformasi tersebut disajikan pada Gambar \ref{fig:Skema_Relasional}.
 
 
 
@@ -509,12 +519,12 @@ Berdasarkan ERD konseptual pada Gambar 3.13, terdapat relasi \textit{Many-to-Man
     % Ubah 0.55 menjadi 0.8 agar gambar lebih memanjang ke bawah.
     % Karena keepaspectratio aktif, saat gambarnya ditarik ke bawah, 
     % lebarnya akan otomatis ikut melebar ke margin kanan-kiri secara proporsional.
-    \fbox{\includegraphics[width=0.95\textheight, height=0.96\textwidth,  angle=90]{figure/erdfinal.jpg}}
+    \fbox{\includegraphics[width=0.90\textheight, height=0.90\textwidth, keepaspectratio, angle=90]{figure/erdfinal.jpg}}
     \caption{Skema Relasional}
     \label{fig:Skema_Relasional}
 \end{figure}
 
-\subsection{Perancangan Basis Data Sisi Klien (\textit{Client-Side Database} IndexedDB)}
+\subsubsection{Perancangan Basis Data Sisi Klien (\textit{Client-Side Database} IndexedDB)}
 
 Selain perancangan skema relasional MySQL pada sisi peladen, arsitektur \textit{Progressive Web App} (PWA) berbasis \textit{offline-first} dalam penelitian ini memerlukan perancangan basis data lokal di sisi peramban klien. Basis data lokal ini diimplementasikan menggunakan \textit{Indexed Database API} (IndexedDB) dengan nama basis data \texttt{kasir-offline-db} (versi 2). Berbeda dengan basis data relasional yang berorientasi tabel, IndexedDB berorientasi pada penyimpanan kumpulan objek (\textit{object stores}) tanpa skema yang kaku (\textit{schema-less}), sehingga sangat adaptif dalam menampung struktur data JavaScript yang kompleks secara asinkron.
 
@@ -528,7 +538,11 @@ Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \text
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
 
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{3.4cm}|}
 \caption{Spesifikasi \textit{Object Store} Basis Data Lokal IndexedDB} \label{table:skema_indexeddb} \\
 \hline
 \textbf{Nama Object Store} & \textbf{KeyPath} & \textbf{Daftar Indeks} & \textbf{Fungsi Operasional} \\
@@ -552,8 +566,9 @@ Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \text
 
 \texttt{cart} & \texttt{id\_barang} & - & Menyimpan status keranjang belanja aktif kasir secara persisten di memori peramban. \\ \hline
 \end{longtable}
+\endgroup
 
-\noindent \textbf{D. Rancangan Antarmuka {\textit{Low Fidelity}} }\par
+\subsection{Rancangan Antarmuka (\textit{Low-Fidelity})}
 Perancangan antarmuka merupakan representasi konseptual atau draf visual awal yang memiliki tingkat presisi rendah (low-fidelity) untuk mendeskripsikan struktur umum sebuah sistem. Tahapan ini umumnya diimplementasikan dalam bentuk sketsa tangan, wireframe, maupun mockup sederhana. Tujuan utama dari pembuatan rancangan kasar ini adalah untuk memvisualisasikan tata letak dan fungsionalitas sistem secara efisien, sehingga pengembang dapat mengoptimalkan waktu dalam proses transisi menuju desain final yang lebih kompleks. Berikut merupakan visualisasi rancangan \textit{low-fidelity} yang diterapkan pada halaman sistem informasi ini.
 
 \noindent \textbf{1. Tampilan Dashboard Login}\par
@@ -747,12 +762,8 @@ Fase implementasi merupakan tahapan akhir yang berfokus pada integrasi keseluruh
 
 Evaluasi sistem pada penelitian ini menerapkan metode \textit{Black Box Testing} melalui strategi pengujian dua lapis (\textit{two-tier testing strategy}) yang secara komprehensif mengintegrasikan tiga teknik pengujian perangkat lunak utama, yaitu \textit{Equivalence Partitioning} (EP), \textit{Boundary Value Analysis} (BVA), dan \textit{Use Case Testing}:
 \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
-    \item \textbf{Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools})}: 
-    Pengujian teknis tingkat lanjut dilaksanakan secara terprogram menggunakan instrumen pengujian fungsional (\textit{Black Box Test Suite Tool}) berbasis skrip CLI PHP (\texttt{blackbox\_test\_suite.php}) yang memanfaatkan protokol cURL dan koneksi basis data langsung. Pengujian berbasis \textit{tools} ini dirancang untuk memverifikasi fungsionalitas sistem secara \textit{end-to-end} tanpa bias intervensi manual, mencakup 8 domain utama sistem (36 kasus uji). Pengujian dengan \textit{tools} ini secara ketat menerapkan dua teknik pengujian spesifikasi:
-    \begin{itemize}[leftmargin=*, label=$\bullet$]
-        \item \textbf{\textit{Equivalence Partitioning} (EP):} Membagi data masukan ke dalam partisi valid dan tidak valid. Contoh penerapannya meliputi pengujian masukan kredensial pengguna (kredensial sah vs kata sandi salah vs formulir kosong), proteksi keabsahan token CSRF, validasi hak akses (\textit{Role-Based Access Control} / RBAC) untuk memastikan peran kasir/gudang ditolak saat mengakses modul terlarang, serta ketahanan terhadap masukan berbahaya (\textit{input fuzzing} berupa injeksi SQL dan skrip XSS).
-        \item \textbf{\textit{Boundary Value Analysis} (BVA):} Menguji respon sistem pada kondisi nilai batas ekstrem (\textit{boundary limits}). Contoh penerapannya meliputi pengujian transaksi ketika stok barang berada pada batas minimum (stok = 1), penolakan transaksi ketika stok habis (stok = 0), penolakan kuantitas pembelian melebihi stok yang tersedia, validasi nominal harga barang dan pengeluaran biaya operasional bernilai nol atau negatif ($\le 0$), penolakan keranjang belanja bernilai nol, serta pengujian ambang batas toleransi kegagalan login (\textit{brute force lockout}) tepat pada percobaan ke-5.
-    \end{itemize}
+    \item \textbf{Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools})}:
+    Pengujian teknis tingkat lanjut dilaksanakan secara terprogram menggunakan instrumen pengujian fungsional (\textit{Black Box Test Suite Tool}) berbasis skrip CLI PHP (\texttt{blackbox\_test\_suite.php}) yang memanfaatkan protokol cURL dan koneksi basis data langsung untuk memverifikasi fungsionalitas sistem secara \textit{end-to-end} pada 8 domain sistem (36 kasus uji). Pengujian berbasis \textit{tools} ini menerapkan dua teknik spesifikasi pengujian perangkat lunak. Teknik pertama adalah \textit{Equivalence Partitioning} (EP), yaitu membagi data masukan ke dalam partisi valid dan tidak valid. Contoh penerapannya meliputi pengujian masukan kredensial pengguna (kredensial sah vs kata sandi salah vs formulir kosong), proteksi keabsahan token CSRF, validasi hak akses (\textit{Role-Based Access Control} / RBAC) untuk memastikan peran kasir/gudang ditolak saat mengakses modul terlarang, serta ketahanan terhadap masukan berbahaya (\textit{input fuzzing} berupa injeksi SQL dan skrip XSS). Teknik kedua adalah \textit{Boundary Value Analysis} (BVA), yaitu menguji respon sistem pada kondisi nilai batas ekstrem (\textit{boundary limits}). Contoh penerapannya meliputi pengujian transaksi ketika stok barang berada pada batas minimum (stok = 1), penolakan transaksi ketika stok habis (stok = 0), penolakan kuantitas pembelian melebihi stok yang tersedia, validasi nominal harga barang dan pengeluaran biaya operasional bernilai nol atau negatif ($\le 0$), penolakan keranjang belanja bernilai nol, serta pengujian ambang batas toleransi kegagalan login (\textit{brute force lockout}) tepat pada percobaan ke-5.
     
     \item \textbf{Pengujian Kasus Penggunaan Pengguna Lapangan (\textit{User Use Case Testing})}:
     Pengujian operasional dilakukan menggunakan teknik \textit{Use Case Testing} yang dievaluasi langsung oleh para aktor pengguna di Koperasi SMAN 2 Bandar Lampung (admin, kasir, dan pengelola gudang). Pendekatan ini berfokus pada validasi keselarasan skenario kasus penggunaan nyata dengan tampilan antarmuka visual sistem dalam alur operasional harian koperasi. Pengujian ini mencakup 13 skenario alur kerja fungsional utama, yang juga mengonfirmasi penerapan partisi valid/invalid (EP) dan ketepatan kalkulasi nilai batas (BVA) seperti akurasi pemotongan stok dan kalkulasi uang kembalian kasir. Rincian skenario pengujian kasus penggunaan fungsionalitas tersebut didokumentasikan pada Tabel \ref{table:blackbox-skenario}.
@@ -761,9 +772,10 @@ Evaluasi sistem pada penelitian ini menerapkan metode \textit{Black Box Testing}
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
 \begingroup
-\setlength{\tabcolsep}{4pt}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|m{0.18\textwidth}|m{0.34\textwidth}|m{0.34\textwidth}|}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{3.6cm}|}
 \caption{Skenario Rancangan \textit{Black Box Testing}} \label{table:blackbox-skenario} \\
 \hline
 \textbf{Kode} & \textbf{Skenario / Kasus Uji} & \textbf{Masukan / Tindakan} & \textbf{Hasil yang Diharapkan} \\
@@ -876,11 +888,12 @@ Karakteristik terakhir yang tidak dimasukkan ke dalam kuesioner adalah Portabili
 
 Instrumen pengujian terdiri dari serangkaian butir pertanyaan yang dirancang untuk mewakili variabel kualitas perangkat lunak berdasarkan standar internasional, mencakup aspek \textit{Interaction Capability} untuk mengukur kemudahan antarmuka, \textit{Performance Efficiency} terkait kecepatan akses data, \textit{Reliability} guna menguji keandalan fitur \textit{offline} PWA, \textit{Compatibility} untuk pengujian lintas perangkat, serta \textit{Maintainability} terkait kemudahan pengelolaan sistem. Daftar pertanyaan yang diberikan kepada para responden guna mengevaluasi tingkat penerimaan pengguna melalui metode UAT dalam penelitian ini secara terperinci dapat dilihat pada Tabel 3.6. Dan Interpretasi Skor dapat dilihat pada Tabel 3.7.
 
-\setlength\LTpre{5pt}
-\setlength\LTpost{5pt}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
 
-\begin{longtable}{|c|m{0.15\textwidth}|m{0.15\textwidth}|m{0.45\textwidth}|}
-\caption{Simbol \textit{Pertanyaan Pengujian UAT} (Berdasarkan Kebutuhan Non-Fungsional)} \label{table:erd-simbol_3} \\
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.6cm}|c|>{\raggedright\arraybackslash}p{5.5cm}|}
+\caption{Pertanyaan Pengujian UAT (Berdasarkan Kebutuhan Non-Fungsional)} \label{table:erd-simbol_3} \\
 \hline
 \textbf{No} & \textbf{Variabel} & \textbf{Kode NF} & \textbf{Pertanyaan Pengujian} \\
 \hline
@@ -898,54 +911,32 @@ Instrumen pengujian terdiri dari serangkaian butir pertanyaan yang dirancang unt
 \endlastfoot
 
 % --- ISI ---
-1 &
-\centering
-\textit{Interaction Capability}
-&
-\centering NF01
-&
-Apakah antarmuka sistem terasa sederhana, konsisten, dan mudah dipahami untuk penggunaan operasional sehari-hari?
-\\ \hline
+1 & \textit{Interaction Capability} & NF01 & Apakah antarmuka sistem terasa sederhana, konsisten, dan mudah dipahami untuk penggunaan operasional sehari-hari? \\ \hline
 
-2 & \centering \multirow{2}*[-3em]{\begin{tabular}[c]{@{}c@{}}\textit{Performance}\\\textit{Efficiency}\end{tabular}} & \centering NF02 & Apakah sistem memberikan respon yang cepat saat melakukan proses utama seperti \textit{login}, input transaksi, dan pencarian barang? \\ \cline{1-1} \cline{3-4}
+2 & \multirow{2}{=}{\textit{Performance Efficiency}} & NF02 & Apakah sistem memberikan respon yang cepat saat melakukan proses utama seperti \textit{login}, input transaksi, dan pencarian barang? \\ \cline{1-1} \cline{3-4}
 
-3 &
-& \centering NF07
-& Apakah performa sistem tetap stabil dan tidak menurun secara signifikan meskipun jumlah data barang dan transaksi terus bertambah?
-\\ \hline
+3 & & NF07 & Apakah performa sistem tetap stabil dan tidak menurun secara signifikan meskipun jumlah data barang dan transaksi terus bertambah? \\ \hline
 
-4 & & \centering NF03 & Apakah sistem berjalan dengan stabil dan jarang mengalami kesalahan (\textit{error}) saat digunakan dalam operasional rutin koperasi? \\ \cline{1-1} \cline{3-4}
+4 & \multirow{3}{=}{\textit{Reliability}} & NF03 & Apakah sistem berjalan dengan stabil dan jarang mengalami kesalahan (\textit{error}) saat digunakan dalam operasional rutin koperasi? \\ \cline{1-1} \cline{3-4}
 
-5 & \centering \textit{Reliability} & \centering NF04 & Apakah sistem tetap dapat diakses dan digunakan untuk mencatat transaksi meskipun perangkat dalam kondisi tanpa koneksi internet? \\ \cline{1-1} \cline{3-4}
+5 & & NF04 & Apakah sistem tetap dapat diakses dan digunakan untuk mencatat transaksi meskipun perangkat dalam kondisi tanpa koneksi internet? \\ \cline{1-1} \cline{3-4}
 
-6 &
-& \centering NF06
-& Apakah data transaksi dan stok tersimpan dengan konsisten serta tidak terjadi duplikasi data saat proses sinkronisasi dari \textit{offline} ke \textit{online}?
-\\ \hline
+6 & & NF06 & Apakah data transaksi dan stok tersimpan dengan konsisten serta tidak terjadi duplikasi data saat proses sinkronisasi dari \textit{offline} ke \textit{online}? \\ \hline
 
-7 &
-\centering
-\textit{Compatibility}
-&
-\centering NF05
-&
-Apakah sistem dapat berfungsi dengan normal saat diakses melalui berbagai perangkat (\textit{desktop} dan \textit{mobile}) serta berbagai jenis \textit{browser}?
-\\ \hline
+7 & \textit{Compatibility} & NF05 & Apakah sistem dapat berfungsi dengan normal saat diakses melalui berbagai perangkat (\textit{desktop} dan \textit{mobile}) serta berbagai jenis \textit{browser}? \\ \hline
 
-8 &
-\centering
-\textit{Maintainability}
-&
-\centering NF08
-&
-Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam melakukan pemeliharaan maupun pengembangan fitur di masa mendatang?
-\\ \hline
+8 & \textit{Maintainability} & NF08 & Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam melakukan pemeliharaan maupun pengembangan fitur di masa mendatang? \\ \hline
 \end{longtable}
+\endgroup
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
 
-\begin{longtable}{|c|m{0.20\textwidth}|m{0.50\textwidth}|}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{5.6cm}|}
 \caption{Kriteria Interpretasi Skor UAT} \label{table:interpretasi_uat} \\
 \hline
 \textbf{Rentang (\%)} & \textbf{Kriteria Kelayakan} & \textbf{Interpretasi Penerimaan Sistem} \\
@@ -973,6 +964,7 @@ Apakah struktur informasi dan manajemen data dalam sistem memudahkan admin dalam
 
 81\% -- 100\% & Sangat Layak & Sistem sangat baik, sangat mempermudah operasional, dan sangat diterima pengguna. \\ \hline
 \end{longtable}
+\endgroup
 
 \subsection {Perbaikan} 
 

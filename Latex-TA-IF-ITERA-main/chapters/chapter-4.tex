@@ -2632,6 +2632,189 @@ Functions::redirect(BASE_URL . 'modules/auth/login.php');
 exit();
 \end{lstlisting}
 
+\subsubsection{Antarmuka Kasir Mode Mobile (Responsif Smartphone)}
+
+Selain dioperasikan melalui perangkat desktop pada meja kasir utama, sistem informasi \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung dirancang responsif untuk diakses melalui perangkat bergerak (\textit{smartphone}) berbasis arsitektur \textit{Progressive Web App} (PWA). Optimalisasi tampilan ponsel difokuskan pada peran kasir guna memberikan mobilitas tinggi bagi staf koperasi dalam melayani transaksi siswa saat jam istirahat sekolah yang padat, memfasilitasi pelayanan kasir keliling di area kantin dan koperasi, serta memanfaatkan kamera ponsel langsung sebagai pemindai kode batang (\textit{barcode scanner}) tanpa memerlukan perangkat keras pemindai USB eksternal.
+
+Antarmuka kasir versi ponsel dibangun dengan mengadopsi prinsip desain ramah sentuhan (\textit{touch-friendly interface}), seperti penetapan ukuran target sentuh (\textit{touch target size}) minimal 48 piksel pada kolom input dan tombol aksi untuk mencegah salah ketuk (\textit{misclick}), penataan tata letak proporsional pada orientasi potret melalui kueri media CSS (\textit{media queries}), serta penyematan bilah navigasi bawah tetap (\textit{Fixed Mobile Bottom Navigation}) yang mempermudah kasir mengoperasikan sistem dengan satu tangan (\textit{one-handed operation}).
+
+Implementasi antarmuka kasir mode ponsel dijabarkan melalui enam modul utama berikut, di mana setiap modul menyajikan penjelasan antarmuka pengguna (\textit{User Interface}) beserta tangkapan layarnya, diikuti dengan penjelasan logika program dan implementasi potongan kode sumbernya secara terstruktur.
+
+\clearpage
+\noindent \textbf{1. Halaman Login Kasir (Tampilan Mobile)}
+
+Halaman \textit{Login Kasir} versi ponsel (Gambar \ref{fig:kasir_hp_login}) menyajikan kartu adaptif (\textit{fluid card}) ramah sentuhan. Antarmuka memuat identitas toko SMANDAMART v2.0, kolom masukan \textit{Username}, kolom \textit{Password} dengan tombol pengalih visibilitas kata sandi (ikon mata), petunjuk aksesibilitas cepat, serta tombol masuk (\textit{Login}) \textit{full-width} yang mudah dijangkau ibu jari.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=3.4cm, keepaspectratio]{figure/sshp1.jpeg}}
+    \caption{Halaman Login Kasir (Tampilan Mobile)}
+    \label{fig:kasir_hp_login}
+\end{figure}
+
+Secara teknis, berkas \texttt{modules/auth/login.php} menetapkan ukuran font masukan minimal 16px pada CSS untuk mencegah \textit{auto-zoom} peramban ponsel, serta menyematkan validasi token CSRF dan pengalih visibilitas sandi seperti disajikan pada Kode berikut.
+
+\begin{lstlisting}[language=HTML, caption={Formulir Autentikasi dan CSS Responsif Login Mobile}]
+<!-- File: modules/auth/login.php - Responsif CSS & Form Login Mobile -->
+<style>.form-control-lg { padding-right: 45px; font-size: 16px !important; }</style>
+<form method="POST" action="" id="loginForm">
+    <input type="hidden" name="csrf_token" value="<?= Security::generateCSRFToken() ?>">
+    <div class="mb-3">
+        <input type="text" class="form-control form-control-lg" name="username" placeholder="Username" required autofocus>
+    </div>
+    <div class="mb-3 position-relative">
+        <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Password" required>
+        <button type="button" class="password-toggle" id="togglePassword"><i class="bi bi-eye"></i></button>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg w-100 py-2">Login</button>
+</form>
+\end{lstlisting}
+
+\clearpage
+\noindent \textbf{2. Halaman Dashboard Kasir (Tampilan Mobile)}
+
+Halaman \textit{Dashboard Kasir} versi ponsel (Gambar \ref{fig:kasir_hp_dashboard}) mengadopsi tata letak vertikal tunggal (\textit{single-column}) bebas geser horizontal. Antarmuka menampilkan kartu selamat datang personal dengan sapaan kasir dan kutipan motivasi harian acak, panel aksi cepat (\textit{Quick Actions}) tiga tombol, serta bilah navigasi bawah tetap (\textit{Fixed Bottom Navigation}).
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=3.4cm, keepaspectratio]{figure/sshp2.jpeg}}
+    \caption{Halaman Dashboard Kasir (Tampilan Mobile)}
+    \label{fig:kasir_hp_dashboard}
+\end{figure}
+
+Secara teknis, berkas \texttt{modules/dashboard/kasir\_dashboard.php} mengacak kutipan motivasi harian menggunakan fungsi PHP \texttt{array\_rand()} dari larik kutipan, serta menata tombol aksi cepat agar responsif dan proporsional untuk kemudahan sentuhan satu tangan kasir seperti pada Kode berikut.
+
+\begin{lstlisting}[language=PHP, caption={Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile}]
+// File: modules/dashboard/kasir_dashboard.php - Quote & Grid Aksi Mobile
+$quotes = ["Ketelitian Anda bertransaksi adalah fondasi kepercayaan warga sekolah."];
+$randomQuote = $quotes[array_rand($quotes)];
+?>
+<div class="container-fluid py-3 mb-5 mb-lg-0 text-center">
+    <h3 class="sparkle-text">Hai, <?= $_SESSION['nama_user'] ?>!</h3>
+    <p class="welcome-message"><?= $randomQuote ?></p>
+    <div class="row g-3 justify-content-center">
+        <div class="col-8"><a href="../../index.php" class="quick-action-btn"><i class="bi bi-cart-plus"></i> Beranda</a></div>
+        <div class="col-6"><a href="../penjualan/history.php" class="quick-action-btn"><i class="bi bi-clock-history"></i> Riwayat</a></div>
+        <div class="col-6"><a href="../penjualan/kasir.php" class="quick-action-btn"><i class="bi bi-house"></i> Transaksi Baru</a></div>
+    </div>
+</div>
+\end{lstlisting}
+
+\clearpage
+\noindent \textbf{3. Halaman Transaksi Penjualan - Mode Kasir (Tampilan Mobile)}
+
+Halaman \textit{Transaksi Penjualan - Mode Kasir} ponsel (Gambar \ref{fig:kasir_hp_transaksi}) menyediakan bilah status lekat (\textit{sticky navbar}) yang menyajikan ringkasan omzet hari berjalan secara \textit{real-time}, lencana keranjang belanja, masukan pencarian produk terintegrasi pemindai barcode kamera, serta kartu keranjang belanja dengan visual status kosong.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=3.4cm, keepaspectratio]{figure/sshp3.jpeg}}
+    \caption{Halaman Transaksi Penjualan - Mode Kasir (Tampilan Mobile)}
+    \label{fig:kasir_hp_transaksi}
+\end{figure}
+
+Secara teknis, berkas \texttt{modules/penjualan/kasir.php} mengagregasi omzet transaksi kasir hari ini di bilah navigasi lekat, serta memanfaatkan komponen \texttt{HPBarcodeScanner} untuk menyematkan pemicu kamera langsung pada grup masukan pencarian produk seperti pada Kode berikut.
+
+\begin{lstlisting}[language=HTML, caption={Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}]
+<!-- File: modules/penjualan/kasir.php - Bilah Status & Input Scanner Kamera -->
+<div class="d-flex justify-content-between align-items-center bg-primary text-white p-2 sticky-top">
+    <span class="fw-bold">Kasir <?= SITE_NAME ?></span>
+    <div><span class="badge bg-success"><span id="totalTransaksiHariIni">0</span> Transaksi</span> <span class="fw-bold ms-1">Rp <span id="totalPenjualanHariIni">0</span></span></div>
+    <div class="position-relative"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge">0</span></div>
+</div>
+<div class="input-group my-2">
+    <?php $barcodeScanner->renderScanButton('searchBarang', 'scanCompleteTrigger', 'btn-outline-primary'); ?>
+    <input type="text" class="form-control" id="searchBarang" placeholder="Scan barcode atau ketik barang...">
+</div>
+\end{lstlisting}
+
+\clearpage
+\noindent \textbf{4. Modal Pemindai Barcode Kamera Ponsel (Tampilan Mobile)}
+
+Fitur \textit{Modal Pemindai Barcode Kamera Ponsel} (Gambar \ref{fig:kasir_hp_scanner}) mengonversi kamera bawaan ponsel kasir menjadi pemindai kode batang optik secara waktu nyata tanpa alat eksternal. Jendela modal menyajikan bidang bidik video kamera (\textit{viewfinder}) dengan kotak panduan fokus, tombol ganti kamera dan mulai ulang, serta masukan alternatif kode batang manual.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=3.2cm, keepaspectratio]{figure/sshp4.jpeg}}
+    \caption{Modal Pemindai Barcode Kamera Ponsel (Tampilan Mobile)}
+    \label{fig:kasir_hp_scanner}
+    \end{figure}
+
+Secara teknis, kelas \texttt{HPBarcodeScanner} pada berkas \texttt{modules/barcode/hpbarcode.php} merender elemen dialog modal sembulan yang menginisialisasi pustaka JavaScript \texttt{Html5Qrcode} dengan konfigurasi lensa kamera belakang (\texttt{environment}) dan penanganan input barcode manual seperti disajikan pada Kode berikut.
+
+\begin{lstlisting}[language=HTML, caption={Implementasi Modal Pemindai Barcode Kamera Ponsel}]
+<!-- File: modules/barcode/hpbarcode.php - Modal Scanner Barcode Kamera -->
+<div class="modal fade" id="scanModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3 text-center">
+        <h5 class="modal-title mb-2"><i class="bi bi-upc-scan"></i> Scan Barcode Produk</h5>
+        <div id="reader-container"><div id="reader"></div><div id="scan-frame"></div></div>
+        <div class="btn-group w-100 my-2">
+            <button class="btn btn-outline-primary btn-sm" onclick="switchCamera()">Ganti Kamera</button>
+            <button class="btn btn-outline-warning btn-sm" onclick="resetScanner()">Mulai Ulang</button>
+        </div>
+        <div class="input-group"><input type="text" id="manualBarcode" class="form-control" placeholder="Barcode manual"><button class="btn btn-primary" onclick="processManualBarcode()">Input</button></div>
+    </div></div></div>
+\end{lstlisting}
+
+\clearpage
+\noindent \textbf{5. Halaman Riwayat Penjualan Kasir - History Hari Ini (Tampilan Mobile)}
+
+Halaman \textit{History Transaksi Kasir} versi ponsel (Gambar \ref{fig:kasir_hp_history}) menampilkan daftar rekam jejak nota penjualan kasir. Berdasarkan aturan kontrol akses berbasis peran (RBAC), halaman ini secara dinamis membatasi kasir hanya dapat memantau transaksi hari berjalan miliknya sendiri, dilengkapi tombol sakelar penyaring responsif dan kartu daftar transaksi dengan penanganan \textit{empty state}.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=3.3cm, keepaspectratio]{figure/sshp5.jpeg}}
+    \caption{Halaman History Transaksi - Hari Ini (Tampilan Mobile)}
+    \label{fig:kasir_hp_history}
+\end{figure}
+
+Secara teknis, berkas \texttt{modules/penjualan/history.php} memeriksa level sesi kasir untuk mengunci tanggal pada hari berjalan (\texttt{\$today}), serta menyematkan klausa \texttt{WHERE p.id\_user = ?} pada kueri PDO berparameter agar kasir hanya mengakses riwayat miliknya seperti disajikan pada Kode berikut.
+
+\begin{lstlisting}[language=PHP, caption={Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}]
+// File: modules/penjualan/history.php - Isolasi Hak Akses Kasir & Kueri SQL
+$today = date('Y-m-d');
+if ($_SESSION['level'] == 'kasir') { $start_date = $today; $end_date = $today; }
+
+$query = "SELECT p.*, u.nama_user, m.nama_metode FROM penjualan p 
+          LEFT JOIN user u ON p.id_user = u.id_user 
+          LEFT JOIN metode_bayar m ON p.id_metode_bayar = m.id_metode 
+          WHERE DATE(p.tanggal_penjualan) BETWEEN ? AND ?";
+$params = [$start_date, $end_date];
+if ($_SESSION['level'] == 'kasir') {
+    $query .= " AND p.id_user = ?"; $params[] = $_SESSION['user_id'];
+}
+$query .= " ORDER BY p.tanggal_penjualan DESC";
+\end{lstlisting}
+
+\clearpage
+\noindent \textbf{6. Dialog Konfirmasi Logout Kasir (Tampilan Mobile)}
+
+Antarmuka \textit{Dialog Konfirmasi Logout Kasir} (Gambar \ref{fig:kasir_hp_logout}) dipicu ketika kasir menyentuh ikon \textit{Logout} pada bilah navigasi bawah ponsel. Sistem memunculkan dialog sembulan bawaan peramban (\textit{native browser confirm dialog}) bertuliskan ``Apakah Anda yakin ingin keluar dari sistem?'' sebagai mekanisme pengaman ganda guna mencegah keluarnya sesi kerja secara tidak sengaja saat kasir melayani transaksi.
+
+\begin{figure}[H]
+    \centering
+    \fbox{\includegraphics[height=3.2cm, keepaspectratio]{figure/sshp6.jpeg}}
+    \caption{Dialog Konfirmasi Logout Kasir (Tampilan Mobile)}
+    \label{fig:kasir_hp_logout}
+\end{figure}
+
+Secara teknis, pemanggilan konfirmasi disematkan pada elemen navigasi berkas \texttt{templates/header.php} menggunakan atribut \texttt{onclick="return confirm(...)"}. Setelah disetujui, kendali dialihkan ke \texttt{modules/auth/logout.php} untuk mencatat audit log dan menghancurkan data sesi seperti disajikan pada Kode berikut.
+
+\begin{lstlisting}[language=HTML, caption={Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}]
+<!-- File: templates/header.php & modules/auth/logout.php - Konfirmasi & Logout -->
+<nav class="navbar navbar-dark bg-primary fixed-bottom d-lg-none mobile-nav">
+    <div class="container-fluid d-flex justify-content-around">
+        <a class="nav-link" href="kasir.php"><i class="bi bi-cart"></i> Kasir</a>
+        <a class="nav-link" href="history.php"><i class="bi bi-clock"></i> Riwayat</a>
+        <a class="nav-link" href="logout.php" onclick="return confirm('Yakin ingin keluar?');"><i class="bi bi-power"></i> Logout</a>
+    </div>
+</nav>
+<?php
+Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+(new Auth())->logout(); Functions::redirect(BASE_URL . 'modules/auth/login.php'); exit(); ?>
+\end{lstlisting}
+
+\clearpage
+
 \vspace{2em}
 \noindent \textbf{\large Implementasi Arsitektur Progressive Web App (PWA)}
 

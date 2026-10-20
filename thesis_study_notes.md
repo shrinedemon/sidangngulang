@@ -218,3 +218,12 @@ dan ini link referensi untuk yg terbarunya."
    - Memperbaiki pemanggilan nomor gambar yang sebelumnya *hardcoded* (seperti `Gambar 3.2`, `Gambar 3.3` s.d. `Gambar 3.11`, `Gambar 3.13`) menjadi referensi dinamis LaTeX (`Gambar \ref{fig:usecase}`, `Gambar \ref{fig:activity-login}` s.d. `\ref{fig:activity-metode-pembayaran}`, `Gambar \ref{fig:erd}`).
 3. **Verifikasi Kompilasi LaTeX:**
    - Dokumen `thesis.tex` telah berhasil dikompilasi ulang dengan `pdflatex` ke berkas `thesis.pdf` (314 halaman, 13.147.310 bytes) dengan *Clean Exit Code 0*.
+
+### [2026-10-19 21:52] Pembaruan Gambar 3.7 Activity Diagram Manajemen Barang Menggunakan `manajemenbarangio.pdf`
+**Prompt User:** "manajemenbarangio ini nama file yang saya masukkan baru di figure tolong tarik file ini di figure untuk gambar 3.7 activity diagram manajemen barang"
+**Summary AI:** AI mengganti sumber berkas pada Gambar 3.7 (*Activity Diagram Manajemen Barang*) di [chapter-3.tex](file:///c:/xampp/htdocs/TApdf/Latex-TA-IF-ITERA-main/chapters/chapter-3.tex):
+1. **Penggantian Berkas Gambar:**
+   - Mengganti `figure/manajemenbarangsvg.pdf` menjadi `figure/manajemenbarangio.pdf` dengan skala lebar `0.6\textwidth`.
+   - Berkas baru telah terverifikasi utuh 1 halaman (tidak terpotong), memuat pembaruan *Decision Node* berupa Belah Ketupat Segi 4 (`Pilih Aksi?` dengan cabang `[Tambah/Edit]` dan `[Hapus]`) serta *Merge Node* segi 4 polos sesuai kaidah baku UML.
+2. **Kompilasi Dokumen:**
+   - Dokumen telah berhasil dikompilasi ulang dengan `pdflatex` ke berkas `thesis.pdf` (315 halaman, 13.207.105 bytes) dengan status *Clean Exit Code 0*. Gambar tampil proporsional dan teks diagram terbaca sangat jelas pada halaman 74 buku skripsi.

@@ -10,36 +10,10 @@
 	\bigskip
 	
 	\normalsize \normalfont \justifying \singlespacing
-Unit Usaha/Koperasi Siswa SMA Negeri 2 Bandar Lampung (Smanda) menghadapi
-tantangan efisiensi operasional akibat proses transaksi penjualan yang belum
-terdigitalisasi, yang menyebabkan antrean panjang, rentan terhadap kesalahan
-pencatatan, dan kesulitan dalam pemantauan stok. Penelitian ini bertujuan untuk
-merancang dan membangun sebuah sistem Point of Sale (POS) berbasis web yang
-terintegrasi dan responsif, yang juga berfungsi sebagai Progressive Web App (PWA)
-untuk penggunaan mobile, untuk meningkatkan kecepatan dan akurasi transaksi.
-Metode pengembangan yang digunakan adalah Metodologi RAD (Rapid Application
-Development), yang berfokus pada pengembangan purwarupa (prototype) cepat dan
-pengumpulan umpan balik pengguna secara iteratif untuk memastikan produk
-fungsional dapat dikirimkan dalam waktu yang singkat. Sistem ini dibangun 
-menggunakan bahasa pemrograman PHP Native dengan basis data MySQL. Antarmuka 
-sistem dikembangkan menggunakan Bootstrap 5 dan Vanilla JavaScript, serta 
-diimplementasikan sebagai Progressive Web App (PWA) agar dapat menahan 
-data transaksi secara lokal saat luring. Pendekatan PWA ini memungkinkan 
-sistem untuk diinstal di perangkat mobile dan mengakses fitur barcode 
-scanning langsung menggunakan kamera ponsel melalui Web API peramban (browser). 
-Hasil dari penelitian ini adalah sebuah sistem POS fungsional yang dapat 
-mengelola data produk, mencatat transaksi secara akurat melalui barcode 
-scanning, dan menghasilkan laporan penjualan otomatis. Kelayakan dan fungsionalitas 
-sistem dievaluasi melalui dua tahap pengujian. Hasil pengujian Black Box 
-menunjukkan bahwa seluruh fungsi dan logika sistem berjalan dengan valid 
-tanpa galat. Selain itu, hasil User Acceptance Testing (UAT) berdasarkan 
-standar ISO/IEC 25010 membuktikan bahwa sistem sangat layak dan dapat 
-diterima dengan baik oleh pengguna. Penerapan sistem ini berhasil menjadi 
-solusi digital yang efektif bagi unit usaha Smanda, membuktikan bahwa 
-metodologi RAD cocok untuk proyek skala sekolah yang menuntut hasil cepat.\par
+Koperasi Siswa SMA Negeri 2 Bandar Lampung menghadapi tantangan inefisiensi operasional akibat pencatatan transaksi manual yang memicu antrean panjang pada jam istirahat, kerentanan kesalahan hitung, serta ketidaksesuaian stok, yang diperparah oleh fluktuasi jaringan internet di area kasir. Penelitian ini bertujuan untuk merancang dan membangun sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) dengan kapabilitas \textit{offline-first} guna menjamin kelancaran transaksi tanpa ketergantungan koneksi internet. Pengembangan sistem menerapkan metodologi \textit{Rapid Application Development} (RAD) melalui empat tahapan terstruktur (\textit{Requirements Planning}, \textit{User Design}, \textit{Construction}, dan \textit{Cutover}) dengan tiga siklus iterasi purwarupa yang melibatkan secara aktif admin, kasir, dan pengelola gudang. Sistem dibangun menggunakan arsitektur peladen PHP \textit{Native} dan basis data relasional MySQL (11 tabel terintegrasi \textit{trigger} atomik), sedangkan sisi klien menggunakan Bootstrap 5, pemindai kode batang kamera (\texttt{html5-qrcode}), \textit{Service Worker} (\texttt{sw.js}) dengan strategi \textit{App Shell caching}, serta basis data lokal NoSQL \textit{IndexedDB} (\texttt{kasir-offline-db}) yang mendukung sinkronisasi otomatis latar belakang (\textit{background sync}) saat jaringan internet pulih. Sistem juga dilengkapi modul tata kelola barang konsinyasi (titipan mitra) dengan kalkulasi otomatis utang bagi hasil. Evaluasi fungsionalitas menggunakan metode \textit{Black Box Testing} mencapai efektivitas 100\%, yang divalidasi melalui 36 skenario uji teknis terotomasi berbasis \textit{Equivalence Partitioning} dan \textit{Boundary Value Analysis} yang berhasil mengeliminasi dua galat kritis (\textit{rollback exception} dan \textit{double stock deduction}), serta 13 skenario kasus penggunaan lapangan (\textit{Use Case Testing}). Pengujian penerimaan pengguna (\textit{User Acceptance Testing}) berbasis standar ISO/IEC 25010 terhadap 4 responden operasional menghasilkan nilai rata-rata per variabel sebesar 98,7\% (rata-rata per butir 97,5\%) berkategori Sangat Layak, dengan capaian 100,0\% pada variabel \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Compatibility}, dan \textit{Maintainability}, serta 93,3\% pada \textit{Reliability}. Hasil ini membuktikan bahwa sistem POS PWA ini sangat layak, andal, dan efektif dalam mengatasi inefisiensi operasional dan fluktuasi jaringan di koperasi sekolah.\par
 
     \vspace{20pt}
-	\raggedright \textbf{Kata kunci: \textit{Point of Sale}, \textit{Progressive Web App},\textit{Rapid Application Development}, \textit{Black Box Testing}, \textit{User Acceptance Testing}}
+	\raggedright \textbf{Kata Kunci:} \textit{Point of Sales}, \textit{Progressive Web App}, \textit{Rapid Application Development}, \textit{Offline-First}, \textit{Black Box Testing}, \textit{User Acceptance Testing}
 	
 	\vfill
 	
