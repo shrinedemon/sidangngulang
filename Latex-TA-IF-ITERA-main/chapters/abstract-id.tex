@@ -3,20 +3,24 @@
 \addcontentsline{toc}{chapter}{ABSTRAK}
 \thispagestyle{fancy}
 
+\begin{singlespace}
 \begin{center}
 	\large \bfseries \MakeUppercase{Abstrak}\\
+	\vspace{4pt}
 	\normalsize \normalfont {\thetitle}\\
+	\vspace{4pt}
 	\normalsize \normalfont {\theauthor}\\
 	\bigskip
 	
-	\normalsize \normalfont \justifying \singlespacing
-Koperasi Siswa SMA Negeri 2 Bandar Lampung menghadapi tantangan inefisiensi operasional akibat pencatatan transaksi manual yang memicu antrean panjang pada jam istirahat, kerentanan kesalahan hitung, serta ketidaksesuaian stok, yang diperparah oleh fluktuasi jaringan internet di area kasir. Penelitian ini bertujuan untuk merancang dan membangun sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) dengan kapabilitas \textit{offline-first} guna menjamin kelancaran transaksi tanpa ketergantungan koneksi internet. Pengembangan sistem menerapkan metodologi \textit{Rapid Application Development} (RAD) melalui empat tahapan terstruktur (\textit{Requirements Planning}, \textit{User Design}, \textit{Construction}, dan \textit{Cutover}) dengan tiga siklus iterasi purwarupa yang melibatkan secara aktif admin, kasir, dan pengelola gudang. Sistem dibangun menggunakan arsitektur peladen PHP \textit{Native} dan basis data relasional MySQL (11 tabel terintegrasi \textit{trigger} atomik), sedangkan sisi klien menggunakan Bootstrap 5, pemindai kode batang kamera (\texttt{html5-qrcode}), \textit{Service Worker} (\texttt{sw.js}) dengan strategi \textit{App Shell caching}, serta basis data lokal NoSQL \textit{IndexedDB} (\texttt{kasir-offline-db}) yang mendukung sinkronisasi otomatis latar belakang (\textit{background sync}) saat jaringan internet pulih. Sistem juga dilengkapi modul tata kelola barang konsinyasi (titipan mitra) dengan kalkulasi otomatis utang bagi hasil. Evaluasi fungsionalitas menggunakan metode \textit{Black Box Testing} mencapai efektivitas 100\%, yang divalidasi melalui 36 skenario uji teknis terotomasi berbasis \textit{Equivalence Partitioning} dan \textit{Boundary Value Analysis} yang berhasil mengeliminasi dua galat kritis (\textit{rollback exception} dan \textit{double stock deduction}), serta 13 skenario kasus penggunaan lapangan (\textit{Use Case Testing}). Pengujian penerimaan pengguna (\textit{User Acceptance Testing}) berbasis standar ISO/IEC 25010 terhadap 4 responden operasional menghasilkan nilai rata-rata per variabel sebesar 98,7\% (rata-rata per butir 97,5\%) berkategori Sangat Layak, dengan capaian 100,0\% pada variabel \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Compatibility}, dan \textit{Maintainability}, serta 93,3\% pada \textit{Reliability}. Hasil ini membuktikan bahwa sistem POS PWA ini sangat layak, andal, dan efektif dalam mengatasi inefisiensi operasional dan fluktuasi jaringan di koperasi sekolah.\par
+	\normalsize \normalfont \justifying
+Koperasi Siswa SMA Negeri 2 Bandar Lampung menghadapi tantangan inefisiensi operasional akibat pencatatan transaksi manual dan ketidaksesuaian stok, yang diperparah oleh fluktuasi jaringan internet di kasir. Penelitian ini bertujuan merancang dan membangun sistem informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) dengan kapabilitas \textit{offline-first} guna menjamin transaksi tetap berjalan tanpa ketergantungan internet. Pengembangan sistem menerapkan metodologi \textit{Rapid Application Development} (RAD) melalui empat tahapan terstruktur dengan tiga siklus iterasi purwarupa yang melibatkan admin, kasir, dan pengelola gudang. Arsitektur sistem mengintegrasikan peladen PHP \textit{Native} dan basis data MySQL (11 tabel ber-\textit{trigger} atomik) pada sisi \textit{backend}, serta Bootstrap 5, pemindai kode batang kamera (\texttt{html5-qrcode}), \textit{Service Worker App Shell caching}, dan basis data lokal \textit{IndexedDB} berfitur \textit{background sync} pada sisi klien, dilengkapi modul tata kelola barang konsinyasi mitra. Pengujian fungsionalitas dengan \textit{Black Box Testing} mencapai efektivitas 100\% melalui 36 skenario teknis (\textit{Equivalence Partitioning} dan \textit{Boundary Value Analysis}) yang menuntaskan dua galat kritis serta 13 skenario \textit{Use Case Testing}. Pengujian penerimaan pengguna (\textit{User Acceptance Testing}) berbasis ISO/IEC 25010 menghasilkan nilai rata-rata 98,7\% berkategori Sangat Layak, dengan skor 100,0\% pada empat karakteristik pengujian. Hasil ini membuktikan bahwa sistem POS PWA ini sangat layak, andal, dan efektif dalam mengatasi inefisiensi operasional koperasi sekolah.\par
 
-    \vspace{20pt}
+    \vspace{16pt}
 	\raggedright \textbf{Kata Kunci:} \textit{Point of Sales}, \textit{Progressive Web App}, \textit{Rapid Application Development}, \textit{Offline-First}, \textit{Black Box Testing}, \textit{User Acceptance Testing}
 	
 	\vfill
 	
 \end{center}
+\end{singlespace}
 \clearpage
 

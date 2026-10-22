@@ -3,19 +3,23 @@
 \addcontentsline{toc}{chapter}{ABSTRACT}
 \thispagestyle{fancy}
 
+\begin{singlespace}
 \begin{center}
 	\large \bfseries \MakeUppercase{Abstract}\\
+	\vspace{4pt}
 	\normalsize \normalfont {\thetitleEN}\\
+	\vspace{4pt}
 	\normalsize \normalfont {\theauthor}\\
 	\bigskip
 	
-	\normalsize \normalfont \justifying \singlespacing
-	The Student Cooperative of SMA Negeri 2 Bandar Lampung faces operational efficiency challenges due to manual transaction recording, leading to long queues during peak recess hours, human recording errors, and inventory discrepancies, compounded by unstable internet connectivity in the cashier area. This study aims to design and develop a Point of Sales (POS) information system based on Progressive Web App (PWA) technology with offline-first capabilities to ensure uninterrupted transaction processing during network disruptions. The system was developed using the Rapid Application Development (RAD) methodology across four structured phases (Requirements Planning, User Design, Construction, and Cutover) encompassing three iterative prototyping cycles with active involvement from the administrator, cashier, and inventory manager. The back-end architecture was built using Native PHP and a MySQL relational database (11 tables with atomic triggers), while the client-side leverages Bootstrap 5, camera-based barcode scanning (\texttt{html5-qrcode}), a Service Worker (\texttt{sw.js}) utilizing App Shell caching, and client-side NoSQL IndexedDB (\texttt{kasir-offline-db}) supporting automatic background synchronization upon network reconnection. The system also features a dedicated consignment management module with automated debt and profit-sharing calculations. Functional evaluation via Black Box Testing achieved 100\% effectiveness, validated through 36 automated technical scenarios employing Equivalence Partitioning and Boundary Value Analysis which successfully resolved two critical defects (a rollback exception and a double stock deduction), alongside 13 field Use Case Testing scenarios. Furthermore, User Acceptance Testing (UAT) based on the ISO/IEC 25010 standard across four operational respondents yielded an overall average score of 98.7\% per variable (97.5\% per item), categorized as Highly Feasible (\textit{Sangat Layak}), with perfect scores (100.0\%) in Interaction Capability, Performance Efficiency, Compatibility, and Maintainability, and 93.3\% in Reliability. These empirical findings demonstrate that the PWA POS system is robust, dependable, and highly effective in overcoming operational bottlenecks and network instability in school cooperatives.\par
-    \vspace{20pt}
+	\normalsize \normalfont \justifying
+	The Student Cooperative of SMA Negeri 2 Bandar Lampung faces operational efficiency challenges due to manual transaction recording and inventory discrepancies, compounded by unstable internet connectivity in the cashier area. This study aims to design and develop a Point of Sales (POS) information system based on Progressive Web App (PWA) technology with offline-first capabilities to ensure uninterrupted transaction processing during network disruptions. The system was developed using the Rapid Application Development (RAD) methodology across four structured phases with three iterative prototyping cycles involving the administrator, cashier, and inventory manager. The architecture integrates a Native PHP and MySQL relational database (11 tables with atomic triggers) on the back-end, alongside Bootstrap 5, camera-based barcode scanning (\texttt{html5-qrcode}), Service Worker App Shell caching, and local IndexedDB with background synchronization on the client-side, complemented by a partner consignment governance module. Functional evaluation via Black Box Testing achieved 100\% effectiveness through 36 technical test scenarios (Equivalence Partitioning and Boundary Value Analysis) resolving two critical defects, alongside 13 Use Case Testing scenarios. Furthermore, User Acceptance Testing (UAT) based on the ISO/IEC 25010 standard yielded an overall score of 98.7\% (Highly Feasible), with perfect scores (100.0\%) across four test characteristics. These findings demonstrate that the PWA POS system is robust, dependable, and effective in resolving operational bottlenecks in school cooperatives.\par
+    \vspace{16pt}
 	\raggedright \textbf{Keywords:} \textit{Point of Sales}, \textit{Progressive Web App}, \textit{Rapid Application Development}, \textit{Offline-First}, \textit{Black Box Testing}, \textit{User Acceptance Testing}
 	
 	\vfill
 	
 \end{center}
+\end{singlespace}
 \clearpage
 

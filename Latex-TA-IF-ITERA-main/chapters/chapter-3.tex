@@ -574,18 +574,20 @@ Perancangan antarmuka merupakan representasi konseptual atau draf visual awal ya
 
 \noindent 1. Tampilan Dashboard Login\par
 
-Gambar 3.14 merupakan tampilan \textit{low-fidelity} dashboard login yang difokuskan pada gerbang autentikasi pengguna. Halaman ini memprioritaskan fitur keamanan melalui formulir input kredensial dan tombol aksi utama untuk memberikan hak akses ke dalam sistem sesuai dengan level pengguna yang terdaftar.
+Gambar \ref{fig:dashboard-login} merupakan rancangan antarmuka \textit{low-fidelity} pada halaman \textit{dashboard login} yang dirancang sebagai pintu gerbang pengamanan utama untuk memverifikasi identitas pengguna sebelum mengakses modul sistem informasi SMANDAMART. Antarmuka ini mengusung tata letak kartu terpusat (\textit{centered card}) yang minimalis dan terfokus guna memudahkan pengguna dalam mengisi kredensial akun, yang terdiri atas formulir input nama pengguna (\textit{username}) dan kata sandi (\textit{password}). Di samping elemen masukan utama, halaman ini dilengkapi dengan tombol aksi masuk (\textit{login}) serta mekanisme proteksi keamanan berupa token proteksi CSRF tersembunyi guna menangkal manipulasi permintaan lintas situs.
+
+Selain itu, halaman ini juga dirancang untuk menampilkan pesan umpan balik visual secara responsif apabila terjadi kesalahan input kredensial, formulir yang belum lengkap diisi, maupun peringatan pemblokiran sementara saat sistem mendeteksi percobaan masuk yang salah secara berulang (\textit{brute force lockout}). Setelah proses autentikasi berhasil diverifikasi oleh peladen, sistem perutean internal akan secara otomatis mengarahkan pengguna menuju antarmuka kerja spesifik sesuai dengan hak akses yang terdaftar, baik sebagai administrator, kasir, maupun pengelola gudang.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{figure/Dashboard Login.jpg}
+    \fbox{\includegraphics[width=0.8\textwidth]{figure/Dashboard Login.jpg}}
     \caption{Dashboard Login}
     \label{fig:dashboard-login}
 \end{figure}
 
 \noindent 2. Tampilan Dashboard Admin\par
 
-Gambar 3.15 merupakan tampilan low-fidelity dashboard admin yang berfungsi sebagai halaman utama untuk memantau ringkasan data transaksi dan navigasi sistem secara keseluruhan.
+Gambar \ref{fig:dashboard-admin} merupakan rancangan antarmuka \textit{low-fidelity} untuk halaman \textit{dashboard admin} yang dirancang sebagai pusat kendali operasional dan pemantauan analitik terpadu bagi administrator koperasi. Pada bagian atas antarmuka, disajikan deretan kartu informasi statistik (\textit{stat cards}) yang merangkum indikator kinerja utama secara terpadu, meliputi ringkasan total penjualan harian, akumulasi pendapatan bulanan, estimasi nilai total inventaris barang dagangan, serta notifikasi peringatan komoditas yang telah menyentuh batas minimum stok. Panel metrik ringkas ini memungkinkan pengelola koperasi untuk membaca status kesehatan finansial dan logistik secara seketika saat pertama kali membuka aplikasi.
 
 \begin{figure}[H]
     \centering
@@ -594,11 +596,13 @@ Gambar 3.15 merupakan tampilan low-fidelity dashboard admin yang berfungsi sebag
     \label{fig:dashboard-admin}
 \end{figure}
 
-
+Pada bagian tengah dan bawah antarmuka di Gambar \ref{fig:dashboard-admin}, tata letak dilengkapi dengan grafik tren penjualan mingguan guna menganalisis fluktuasi omzet, panel pemetaan metode pembayaran terpopuler, serta daftar rekapitulasi transaksi penjualan paling mutakhir. Selain visualisasi data, halaman ini menyediakan menu navigasi pintasan (\textit{Quick Actions}) yang memberikan akses cepat menuju modul pencatatan transaksi kasir, manajemen katalog barang, laporan akuntansi laba rugi, serta tata kelola barang konsinyasi mitra, sehingga alur supervisi manajemen koperasi dapat berjalan secara terintegrasi dan efisien.
 
 \noindent 3. Tampilan Dashboard Kasir\par
 
-Gambar 3.16 merupakan tampilan low-fidelity dashboard kasir yang dirancang untuk memprioritaskan kecepatan alur kerja operasional. Halaman ini menyederhanakan navigasi dengan menonjolkan fitur utama seperti pembuatan transaksi baru, pengecekan riwayat transaksi harian kasir, dan informasi status shift yang sedang berjalan.
+Gambar \ref{fig:dashboard-kasir} merupakan rancangan antarmuka \textit{low-fidelity} untuk halaman \textit{dashboard kasir} yang dirancang dengan memprioritaskan kesederhanaan navigasi dan kecepatan operasional pelayanan transaksi siswa. Antarmuka menyajikan kartu sambutan interaktif yang memuat informasi nama petugas kasir yang sedang bertugas beserta indikator status sif (\textit{shift}) kerja yang sedang aktif. Tata letak elemen disusun secara ergonomis untuk meminimalkan beban kognitif kasir saat melayani antrean berbelanja pada jam istirahat sekolah yang padat.
+
+Fokus fungsionalitas utama pada halaman ini diwujudkan melalui tombol aksi utama untuk membuka modul mesin kasir (\textit{Point of Sale}) baru, menu pemantauan riwayat transaksi yang diselesaikan pada hari berjalan, serta pintasan pemeriksaan ketersediaan stok barang. Antarmuka ini juga dirancang terhubung langsung dengan penyimpan lokal \textit{IndexedDB}, sehingga kasir tetap dapat memulai sesi penjualan dan mengakses draf keranjang belanja secara persisten meskipun perangkat kasir sedang berada dalam kondisi jaringan internet terputus.
 
 \begin{figure}[H]
     \centering
@@ -607,10 +611,11 @@ Gambar 3.16 merupakan tampilan low-fidelity dashboard kasir yang dirancang untuk
     \label{fig:dashboard-kasir}
 \end{figure}
 
-
 \noindent 4. Tampilan Dashboard Penjaga Gudang\par
 
-Gambar 3.16 merupakan tampilan low-fidelity dashboard gudang yang difokuskan pada manajemen inventaris. Halaman ini memprioritaskan fitur pengelolaan stok barang secara cepat melalui tombol aksi utama dan menu pintasan untuk memantau arus barang serta laporan stok.
+Gambar \ref{fig:dashboard-gudang} merupakan rancangan antarmuka \textit{low-fidelity} untuk halaman \textit{dashboard gudang} yang difokuskan secara khusus pada manajemen logistik, pengawasan arus pergudangan, dan pengendalian ketersediaan barang koperasi. Pada panel utama, disajikan ringkasan kuantitatif mengenai jumlah seluruh produk aktif, total unit barang yang tersedia di rak penyimpanan, serta peringatan otomatis untuk item-item yang telah menyentuh batas minimum stok (\textit{low stock alert}). Kehadiran metrik peringatan ini membantu petugas gudang dalam menentukan jadwal pengadaan ulang barang secara tepat waktu sebelum terjadi kekosongan persediaan.
+
+Di bawah panel indikator, antarmuka menyediakan tombol menu operasional cepat untuk melakukan pencatatan barang masuk dari pemasok, penyesuaian fisik stok (\textit{stock opname}), serta pelacakan riwayat mutasi stok secara berkala. Struktur antarmuka yang terfokus pada aktivitas inventaris ini mempermudah petugas gudang dalam mengidentifikasi pergerakan barang rusak atau kedaluwarsa serta memastikan konsistensi antara catatan data pada sistem dan jumlah fisik komoditas di gudang koperasi.
 
 \begin{figure}[H]
     \centering
@@ -621,7 +626,9 @@ Gambar 3.16 merupakan tampilan low-fidelity dashboard gudang yang difokuskan pad
 
 \noindent 5. Tampilan Dashboard Manajemen Barang\par
 
-Gambar 3.17 merupakan tampilan \textit{low-fidelity} halaman manajemen barang yang difokuskan pada pengelolaan data \textit{master} produk. Halaman ini memprioritaskan fitur pendataan informasi barang secara cepat melalui tombol aksi utama untuk menambah, mengubah, dan menghapus rincian data secara komprehensif, seperti nama barang, harga, serta kategori.
+Gambar \ref{fig:dashboard-manajemen-barang} merupakan rancangan antarmuka \textit{low-fidelity} halaman manajemen barang yang dirancang untuk memfasilitasi administrasi data induk produk secara komprehensif. Antarmuka ini menyajikan tabel katalog barang terstruktur yang memuat informasi kode barang atau kode batang (\textit{barcode}), nama komoditas, kategori produk, harga pokok pembelian (HPP), harga jual eceran, serta jumlah stok riil yang tersedia. Fitur pencarian instan dan penyaringan berdasarkan kategori ditempatkan di atas tabel guna mempercepat petugas dalam menemukan produk tertentu di antara ratusan item yang terdaftar.
+
+Pada sudut kanan atas antarmuka, disediakan tombol aksi utama untuk membuka formulir penambahan barang baru, sementara pada setiap baris tabel terdapat tombol tindakan untuk mengubah rincian informasi atau menghapus data produk yang tidak lagi diperjualbelikan. Melalui antarmuka yang terorganisir ini, administrator koperasi dapat mengontrol penetapan margin keuntungan dan menjaga ketertiban klasifikasi barang dagangan secara mudah dan akurat.
 
 \begin{figure}[H]
     \centering
@@ -632,7 +639,9 @@ Gambar 3.17 merupakan tampilan \textit{low-fidelity} halaman manajemen barang ya
 
 \noindent 6. Tampilan Dashboard Laporan Penjualan\par
 
-Gambar 3.18 merupakan tampilan \textit{low-fidelity} halaman laporan penjualan yang difokuskan pada pemantauan dan rekapitulasi riwayat transaksi. Halaman ini memprioritaskan fitur penyajian informasi keuangan secara terstruktur melalui opsi penyaringan (\textit{filtering}) berdasarkan periode waktu tertentu, guna memudahkan admin dalam melihat rincian data secara komprehensif, seperti daftar barang yang terjual, tanggal transaksi, serta akumulasi total pendapatan.
+Gambar \ref{fig:dashboard-laporan-penjualan} merupakan rancangan antarmuka \textit{low-fidelity} halaman laporan penjualan yang dirancang sebagai media rekapitulasi dan analisis performa komersial koperasi dalam rentang periode waktu tertentu. Bagian atas antarmuka dilengkapi dengan bilah filter yang memungkinkan pengguna memilih rentang tanggal transaksi, memilih kasir pelaksana, serta menentukan metode pembayaran yang ingin dianalisis. Di samping formulir penyaringan, terdapat kartu ringkasan keuangan yang mengalkulasikan secara otomatis total pendapatan kotor, akumulasi laba bersih, dan kuantitas transaksi yang berhasil dibukukan.
+
+Di bawah panel penyaringan, disajikan tabel perincian riwayat nota penjualan yang mencakup nomor faktur transaksi, tanggal dan jam pembayaran, identitas kasir, rincian barang belanjaan, nominal pembayaran, hingga uang kembalian. Halaman ini juga dilengkapi fasilitas ekspor data ke format lembar kerja digital (\textit{spreadsheet}) serta tombol cetak laporan, guna mempermudah proses audit keuangan berkala bagi pengurus Koperasi SMAN 2 Bandar Lampung.
 
 \begin{figure}[H]
     \centering
@@ -643,7 +652,9 @@ Gambar 3.18 merupakan tampilan \textit{low-fidelity} halaman laporan penjualan y
 
 \noindent 7. Tampilan Dashboard Kelola User\par
 
-Gambar 3.19 merupakan tampilan \textit{low-fidelity} halaman manajemen pengguna yang difokuskan pada pengelolaan data akun dan hak akses sistem. Halaman ini memprioritaskan fitur penyajian daftar pengguna secara terstruktur melalui ketersediaan tombol aksi utama untuk menambah, mengubah, dan menghapus data akun, guna memudahkan admin dalam mengatur rincian akses secara komprehensif, seperti nama pengguna, penetapan peran (\textit{role}) sebagai kasir atau pengelola stok, serta status keaktifan akun.
+Gambar \ref{fig:dashboard-Kelola-User} merupakan rancangan antarmuka \textit{low-fidelity} halaman manajemen pengguna yang dirancang khusus untuk mengelola akun akses dan menegakkan kebijakan keamanan berbasis peran (\textit{Role-Based Access Control} / RBAC). Antarmuka menyajikan tabel daftar pengguna sistem yang memuat informasi nama lengkap, nama pengguna (\textit{username}), penetapan tingkatan hak akses (administrator, kasir, atau petugas gudang), serta indikator status keaktifan akun. Struktur tabel yang transparan ini memberikan kemudahan bagi administrator utama dalam mengawasi seluruh personel yang berwenang mengoperasikan sistem koperasi.
+
+Halaman ini memuat tombol tindakan untuk mendaftarkan akun baru, mereset kata sandi staf yang lupa kredensial, serta menonaktifkan hak akses sementara bagi staf yang sedang tidak bertugas. Dengan pemisahan peran yang tegas pada tata letak antarmuka ini, integritas sistem dapat terlindungi dari potensi penyalahgunaan wewenang antar-divisi operasional koperasi.
 
 \begin{figure}[H]
     \centering
@@ -654,7 +665,9 @@ Gambar 3.19 merupakan tampilan \textit{low-fidelity} halaman manajemen pengguna 
 
 \noindent 8. Tampilan Dashboard Barang Titipan\par
 
-Gambar 3.20 merupakan tampilan \textit{low-fidelity} halaman manajemen barang titipan yang difokuskan pada pengelolaan data konsinyasi dan pelacakan barang dari pihak penitip (vendor). Halaman ini memprioritaskan fitur penyajian daftar barang titipan secara terstruktur melalui ketersediaan tombol aksi utama untuk menambah, mengubah, dan menghapus rincian data konsinyasi, guna memudahkan admin dalam mencatat informasi secara komprehensif, seperti identitas penitip, nama barang, penentuan sistem bagi hasil (\textit{profit sharing}) atau \textit{charge}, serta status ketersediaan barang tersebut di koperasi.
+Gambar \ref{fig:dashboard-Barang-Titipan} merupakan rancangan antarmuka \textit{low-fidelity} halaman barang titipan yang dirancang sebagai modul tata kelola produk konsinyasi yang berasal dari mitra luar atau vendor kantin sekolah. Antarmuka ini menampilkan daftar rincian barang konsinyasi secara terstruktur, memuat identitas nama pemilik titipan, nama produk makanan atau barang, kuantitas stok yang dititipkan, harga jual satuan, serta skema penentuan pembagian hasil keuntungan (\textit{profit sharing}) yang telah disepakati bersama pihak koperasi.
+
+Pada bagian tabel pengelolaan, pengembang menyediakan tombol aksi untuk mencatat penambahan stok titipan baru, memperbarui data barang, serta memantau jumlah produk yang telah terjual pada periode berjalan. Halaman ini juga terintegrasi dengan modul kalkulasi utang konsinyasi, sehingga bendahara koperasi dapat melakukan verifikasi dan penyelesaian pembayaran bagi hasil kepada para mitra penitip secara tepat, transparan, dan terbebas dari kekeliruan perhitungan manual.
 
 \begin{figure}[H]
     \centering
@@ -663,11 +676,9 @@ Gambar 3.20 merupakan tampilan \textit{low-fidelity} halaman manajemen barang ti
     \label{fig:dashboard-Barang-Titipan}
 \end{figure}
 
-
-
 \noindent 9. Tampilan Dashboard Admin Mobile\par
 
-Gambar 3.21 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama admin versi \textit{mobile} yang difokuskan pada penyajian ringkasan aktivitas operasional koperasi secara menyeluruh. Halaman ini memprioritaskan fitur visualisasi data operasional yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan admin dalam memantau kinerja koperasi secara komprehensif, seperti total pendapatan harian, ringkasan transaksi, metrik ketersediaan stok barang, serta pintasan menuju modul manajemen sistem lainnya.
+Gambar \ref{fig:dashboard-Admin-Mobile} merupakan rancangan antarmuka \textit{low-fidelity} halaman \textit{dashboard admin} versi \textit{mobile} yang mengoptimalkan tata letak responsif untuk pemantauan portabel. Antarmuka menyajikan kartu metrik ringkas pendapatan harian, status stok barang, serta menu navigasi vertikal guna mempermudah administrator memantau kinerja operasional koperasi dari gawai pintar kapan pun diperlukan.
 
 \begin{figure}[H]
     \centering
@@ -676,11 +687,9 @@ Gambar 3.21 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} 
     \label{fig:dashboard-Admin-Mobile}
 \end{figure}
 
-
-
 \noindent 10. Tampilan Dashboard Gudang Mobile\par
 
-Gambar 3.22 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama pengelola gudang versi \textit{mobile} yang difokuskan pada penyajian ringkasan status persediaan barang koperasi. Halaman ini memprioritaskan fitur visualisasi data inventaris yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan petugas gudang dalam memantau pergerakan barang secara komprehensif, seperti metrik ketersediaan stok terkini, peringatan barang menipis (\textit{low stock alert}), riwayat mutasi stok, serta pintasan menuju modul pembaruan jumlah barang.
+Gambar \ref{fig:dashboard-gudang-mobile} merupakan rancangan antarmuka \textit{low-fidelity} halaman \textit{dashboard gudang} versi \textit{mobile} yang dirancang ergonomis untuk mendukung mobilitas petugas saat memeriksa fisik barang di area penyimpanan. Halaman ini menonjolkan kartu peringatan stok kritis dan tombol akses cepat pembaruan mutasi persediaan langsung melalui peramban telepon genggam.
 
 \begin{figure}[H]
     \centering
@@ -691,7 +700,7 @@ Gambar 3.22 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} 
 
 \noindent 11. Tampilan Dashboard Kasir Mobile\par
 
-Gambar 3.23 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} utama kasir versi \textit{mobile} yang difokuskan pada kelancaran operasional transaksi penjualan harian koperasi. Halaman ini memprioritaskan fitur antarmuka pelayanan yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kartu informasi (\textit{information cards}) serta akses menu navigasi cepat, guna memudahkan kasir dalam memantau aktivitas penjualan secara komprehensif, seperti ringkasan pendapatan pada sif (\textit{shift}) berjalan, riwayat transaksi terakhir, pengecekan ketersediaan stok barang, serta pintasan utama menuju modul mesin kasir (\textit{Point of Sale}).
+Gambar \ref{fig:dashboard-kasir-mobile} merupakan rancangan antarmuka \textit{low-fidelity} halaman \textit{dashboard kasir} versi \textit{mobile} yang memfasilitasi transaksi penjualan fleksibel di luar meja kasir utama. Antarmuka menampilkan ringkasan omzet sif berjalan, riwayat penjualan terakhir, serta tombol navigasi menuju keranjang belanja digital yang responsif terhadap input layar sentuh.
 
 \begin{figure}[H]
     \centering
@@ -702,7 +711,7 @@ Gambar 3.23 merupakan tampilan \textit{low-fidelity} halaman \textit{dashboard} 
 
 \noindent 12. Tampilan Dashboard Kasir Cari Barang\par
 
-Gambar 3.24 merupakan tampilan \textit{low-fidelity} halaman pencarian barang versi \textit{mobile} yang difokuskan pada percepatan proses identifikasi dan pemilihan produk saat transaksi penjualan berlangsung. Halaman ini memprioritaskan fitur navigasi katalog yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan kolom pencarian (\textit{search bar}) serta penyaringan kategori (\textit{filtering}), guna memudahkan kasir dalam menemukan dan memilih barang secara komprehensif, seperti menampilkan nama produk, harga jual, ketersediaan stok secara \textit{real-time}, serta tombol aksi untuk memasukkan item tersebut ke dalam keranjang belanja (\textit{cart}).
+Gambar \ref{fig:dashboard-kasir-cari-barang} merupakan rancangan antarmuka \textit{low-fidelity} halaman pencarian barang versi \textit{mobile} yang memprioritaskan kecepatan penemuan produk melalui kolom pencarian instan dan tombol filter kategori. Kasir dapat melihat daftar barang, harga, dan sisa stok secara langsung, serta menambahkan item ke keranjang belanja dengan satu sentuhan.
 
 \begin{figure}[H]
     \centering
@@ -713,7 +722,7 @@ Gambar 3.24 merupakan tampilan \textit{low-fidelity} halaman pencarian barang ve
 
 \noindent 13. Tampilan Dashboard Kasir Scan Produk\par
 
-Gambar 3.25 merupakan tampilan \textit{low-fidelity} halaman pemindaian produk versi \textit{mobile} yang difokuskan pada otomatisasi dan percepatan proses identifikasi barang saat transaksi penjualan berlangsung. Halaman ini memprioritaskan antarmuka pemindai (\textit{scanner}) yang terintegrasi langsung dengan kamera perangkat genggam, melalui ketersediaan area pembacaan kode batang (\textit{barcode}), guna memudahkan kasir dalam mendata barang secara instan, seperti mengenali rincian produk secara otomatis, menampilkan harga secara \textit{real-time}, serta langsung memasukkan item tersebut ke dalam keranjang belanja (\textit{cart}) tanpa harus melakukan pencarian manual.
+Gambar \ref{fig:dashboard-kasir-scan-produk} merupakan rancangan antarmuka \textit{low-fidelity} halaman pemindaian produk versi \textit{mobile} yang mengintegrasikan kamera ponsel cerdas sebagai pembaca kode batang secara langsung. Antarmuka menampilkan jendela bidik kamera yang responsif untuk mendeteksi kode produk secara otomatis dan memasukkannya ke transaksi tanpa perlu pemindai perangkat keras terpisah.
 
 \begin{figure}[H]
     \centering
@@ -724,7 +733,7 @@ Gambar 3.25 merupakan tampilan \textit{low-fidelity} halaman pemindaian produk v
 
 \noindent 14. Tampilan Dashboard Kasir History Transaksi\par
 
-Gambar 3.26 merupakan tampilan \textit{low-fidelity} halaman riwayat transaksi versi \textit{mobile} yang difokuskan pada pelacakan dan peninjauan ulang data penjualan yang telah diselesaikan. Halaman ini memprioritaskan fitur penyajian log transaksi yang terstruktur dan responsif pada layar perangkat genggam, melalui ketersediaan daftar riwayat penjualan serta opsi pencarian nomor referensi (\textit{invoice}), guna memudahkan kasir dalam memvalidasi rincian transaksi secara komprehensif, seperti menampilkan tanggal dan waktu transaksi, rincian item barang yang terjual, metode pembayaran, serta total nominal transaksi dari setiap pesanan.
+Gambar \ref{fig:dashboard-kasir-history-transaksi} merupakan rancangan antarmuka \textit{low-fidelity} halaman riwayat transaksi versi \textit{mobile} yang menampilkan daftar kronologis penjualan yang telah berhasil diselesaikan oleh kasir. Setiap entri transaksi memuat rincian tanggal, nomor nota, metode pembayaran, dan nominal belanja, yang dilengkapi fitur pencarian untuk mempermudah pengecekan ulang nota.
 
 \begin{figure}[H]
     \centering
@@ -763,10 +772,10 @@ Fase implementasi merupakan tahapan akhir yang berfokus pada integrasi keseluruh
 
 Evaluasi sistem pada penelitian ini menerapkan metode \textit{Black Box Testing} melalui strategi pengujian dua lapis (\textit{two-tier testing strategy}) yang secara komprehensif mengintegrasikan tiga teknik pengujian perangkat lunak utama, yaitu \textit{Equivalence Partitioning} (EP), \textit{Boundary Value Analysis} (BVA), dan \textit{Use Case Testing}:
 \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
-    \item \textbf{Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools})}:
+    \item Pengujian Menggunakan \textit{Tools} (\textit{Testing Tools}):
     Pengujian teknis tingkat lanjut dilaksanakan secara terprogram menggunakan instrumen pengujian fungsional (\textit{Black Box Test Suite Tool}) berbasis skrip CLI PHP (\texttt{blackbox\_test\_suite.php}) yang memanfaatkan protokol cURL dan koneksi basis data langsung untuk memverifikasi fungsionalitas sistem secara \textit{end-to-end} pada 8 domain sistem (36 kasus uji). Pengujian berbasis \textit{tools} ini menerapkan dua teknik spesifikasi pengujian perangkat lunak. Teknik pertama adalah \textit{Equivalence Partitioning} (EP), yaitu membagi data masukan ke dalam partisi valid dan tidak valid. Contoh penerapannya meliputi pengujian masukan kredensial pengguna (kredensial sah vs kata sandi salah vs formulir kosong), proteksi keabsahan token CSRF, validasi hak akses (\textit{Role-Based Access Control} / RBAC) untuk memastikan peran kasir/gudang ditolak saat mengakses modul terlarang, serta ketahanan terhadap masukan berbahaya (\textit{input fuzzing} berupa injeksi SQL dan skrip XSS). Teknik kedua adalah \textit{Boundary Value Analysis} (BVA), yaitu menguji respon sistem pada kondisi nilai batas ekstrem (\textit{boundary limits}). Contoh penerapannya meliputi pengujian transaksi ketika stok barang berada pada batas minimum (stok = 1), penolakan transaksi ketika stok habis (stok = 0), penolakan kuantitas pembelian melebihi stok yang tersedia, validasi nominal harga barang dan pengeluaran biaya operasional bernilai nol atau negatif ($\le 0$), penolakan keranjang belanja bernilai nol, serta pengujian ambang batas toleransi kegagalan login (\textit{brute force lockout}) tepat pada percobaan ke-5.
     
-    \item \textbf{Pengujian Kasus Penggunaan Pengguna Lapangan (\textit{User Use Case Testing})}:
+    \item Pengujian Kasus Penggunaan Pengguna Lapangan (\textit{User Use Case Testing}):
     Pengujian operasional dilakukan menggunakan teknik \textit{Use Case Testing} yang dievaluasi langsung oleh para aktor pengguna di Koperasi SMAN 2 Bandar Lampung (admin, kasir, dan pengelola gudang). Pendekatan ini berfokus pada validasi keselarasan skenario kasus penggunaan nyata dengan tampilan antarmuka visual sistem dalam alur operasional harian koperasi. Pengujian ini mencakup 13 skenario alur kerja fungsional utama, yang juga mengonfirmasi penerapan partisi valid/invalid (EP) dan ketepatan kalkulasi nilai batas (BVA) seperti akurasi pemotongan stok dan kalkulasi uang kembalian kasir. Rincian skenario pengujian kasus penggunaan fungsionalitas tersebut didokumentasikan pada Tabel \ref{table:blackbox-skenario}.
 \end{enumerate}
 
