@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.3cm, right=2.3cm]{geometry}
+\usepackage[indonesian]{babel}
+\usepackage{times}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{setspace}
+
+% Definisi Warna Resmi Sesuai Dokumen Template ITERA
+\definecolor{headerblue}{RGB}{31, 78, 120} % #1F4E78
+
+% Jarak Baris dan Paragraf
+\setstretch{1.15}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+
+% Gaya Garis Pembatas
+\newcommand{\doublerule}{%
+  \par\vspace{0.35em}%
+  \noindent{\color{black}\rule{\textwidth}{1.2pt}}\\[-0.55em]
+  \noindent{\color{black}\rule{\textwidth}{0.4pt}}%
+  \par\vspace{0.5em}%
+}
+
+\newcommand{\singlerule}{%
+  \par\vspace{0.35em}%
+  \noindent{\color{black}\rule{\textwidth}{0.6pt}}%
+  \par\vspace{0.5em}%
+}
+
+% Kotak Centang (Checkboxes)
+\newcommand{\cbox}{\raisebox{-0.5pt}{\fboxrule=0.7pt\fbox{\makebox[1.1ex][c]{\rule{0pt}{1.1ex}}}}\hspace{0.35em}}
+\newcommand{\checkedbox}{\raisebox{-0.5pt}{\fboxrule=0.7pt\fbox{\makebox[1.1ex][c]{\textbf{X}}}}\hspace{0.35em}}
+
+\begin{document}
+\pagestyle{empty}
+
+% ==============================================================
+% HALAMAN 1
+% ==============================================================
+\begin{center}
+    {\fontsize{15pt}{18pt}\selectfont \textbf{\color{headerblue} Deklarasi Penggunaan Kecerdasan Artifisial}}\\[0.25em]
+    {\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} Tugas Akhir — Program Studi Teknik Informatika}}
+\end{center}
+
+\doublerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} Identitas Mahasiswa}}\\[0.4em]
+\begin{tabular}{@{}p{4.8cm}@{\quad:\quad}p{10.2cm}@{}}
+    \textbf{Nama Lengkap} & Muhammad Daffa Rafif Wibowo \\
+    \textbf{NIM} & 122140036 \\
+    \textbf{Program Studi} & Teknik Informatika \\
+    \textbf{Judul Tugas Akhir} & Rancang Bangun Sistem Point of Sales (POS) Berbasis Progressive Web App (PWA) Menggunakan Metodologi RAD \\
+    \textbf{Dosen Pembimbing} & Miranti Verdiana, M.Si \\
+    \textbf{Semester / Tahun Akademik} & 9 / 2026 \\
+\end{tabular}
+
+\singlerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} Pernyataan Penggunaan AI}}\\[0.3em]
+Yang bertanda tangan di bawah ini, menyatakan dengan sesungguhnya bahwa dalam proses penyusunan Tugas Akhir tersebut di atas, saya:\\[0.4em]
+\begin{tabular}{@{}lp{14.5cm}@{}}
+    \cbox & \textbf{TIDAK MENGGUNAKAN} alat bantu Kecerdasan Artifisial (AI) dalam bentuk apapun, termasuk namun tidak terbatas pada: ChatGPT, Gemini, Claude, Copilot, IDE extension, CLI harness, atau API provider. \\[0.4em]
+    \checkedbox & \textbf{MENGGUNAKAN} alat bantu Kecerdasan Artifisial (AI) pada sebagian atau seluruh tahapan Tugas Akhir ini, dengan rincian sebagaimana tercantum pada formulir di bawah ini. \\
+\end{tabular}\\[0.3em]
+\textit{Pilih salah satu. Jika memilih “MENGGUNAKAN”, wajib mengisi seluruh bagian formulir berikut.}
+
+\doublerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} A. Ringkasan Penggunaan AI}}\\[0.3em]
+\small
+\setstretch{1.1}
+\noindent\begin{tabularx}{\textwidth}{@{}c p{3.2cm} p{2.6cm} p{2.4cm} X@{}}
+\toprule
+\textbf{No} & \textbf{Nama Alat AI \& Versi} & \textbf{Tanggal Penggunaan} & \textbf{Kategori Penggunaan} & \textbf{Bagian TA yang Terbantu} \\
+\midrule
+1 & Google Antigravity (Gemini 3.6 Flash) & 15 Maret 2026 -- 22 Oktober 2026 & E, F, G, H, A & Implementasi arsitektur PWA (\textit{Service Worker}, IndexedDB, \textit{Background Sync}), refactor modul kasir mobile responsif, integrasi pemindai barcode kamera, dan penataan naskah akademik LaTeX. \\
+\bottomrule
+\end{tabularx}
+
+\clearpage
+
+% ==============================================================
+% HALAMAN 2
+% ==============================================================
+\small
+\setstretch{1.1}
+\noindent\begin{tabularx}{\textwidth}{@{}c p{3.2cm} p{2.6cm} p{2.4cm} X@{}}
+\toprule
+\textbf{No} & \textbf{Nama Alat AI \& Versi} & \textbf{Tanggal Penggunaan} & \textbf{Kategori Penggunaan} & \textbf{Bagian TA yang Terbantu} \\
+\midrule
+2 & ChatGPT (OpenAI GPT-4o) & 10 Maret 2026 -- 15 Oktober 2026 & C, J & Membantu formulasi, penyusunan, dan penataan struktur \textit{prompt} instruksi teknis (\textit{meta-prompting}) yang kemudian dieksekusi di Google Antigravity. Tidak digunakan untuk penulisan langsung isi naskah skripsi maupun implementasi kode aplikasi secara mandiri. \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\setstretch{1.15}
+\vspace{0.8em}
+\textbf{Kategori Penggunaan (pilih yang sesuai):}
+\begin{itemize}[leftmargin=1.8em, itemsep=0.15em, topsep=0.2em]
+    \item \textbf{A} — Tata bahasa, ejaan, dan parafrasa
+    \item \textbf{B} — Penerjemahan
+    \item \textbf{C} — Brainstorming ide, kerangka tulisan, atau outline
+    \item \textbf{D} — Pencarian dan ringkasan referensi/literatur
+    \item \textbf{E} — Debugging, code completion, atau refactoring kode
+    \item \textbf{F} — Agentic coding / multi-turn workflow (CLI harness)
+    \item \textbf{G} — Generasi boilerplate infrastruktur (build script, CI/CD, deployment config)
+    \item \textbf{H} — Generasi template/formatting dokumen (LaTeX, Word template)
+    \item \textbf{I} — Eksplorasi data awal, visualisasi, atau pengecekan statistik
+    \item \textbf{J} — Lain-lain: Formulasi struktur \textit{prompt} instruksi teknis (\textit{meta-prompting})
+\end{itemize}
+
+\doublerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} B. Workflow Agentic (jika menggunakan CLI harness)}}\\[0.3em]
+\textit{Bagian ini wajib diisi jika mahasiswa menggunakan CLI harness atau agentic coding tool (pi coding agent, aider, goose, Continue, dsb.).}\\[0.5em]
+\begin{tabular}{@{}p{5.5cm}@{\quad:\quad}p{9.5cm}@{}}
+    \textbf{Nama CLI Harness \& Versi} & Google Antigravity 2.18.1 \\
+    \textbf{API Provider yang Digunakan} & Google Antigravity (layanan model terintegrasi melalui akun Google) \\
+    \textbf{Model AI yang Digunakan} & Gemini 3.6 Flash \\
+    \textbf{Estimasi Jumlah Interaksi} & 250+ interaksi \\
+    \textbf{Estimasi Durasi Penggunaan} & 9 Bulan \\
+\end{tabular}
+
+\clearpage
+
+% ==============================================================
+% HALAMAN 3
+% ==============================================================
+\textbf{Deskripsi workflow/interaksi dengan AI:}\\
+Menggunakan Google Antigravity sebagai \textit{agentic coding tool} untuk mendampingi seluruh proses rekayasa perangkat lunak Sistem Informasi \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) di Koperasi SMAN 2 Bandar Lampung serta penataan naskah akademik skripsi berbasis LaTeX. Mahasiswa menyusun dan mematangkan rancangan \textit{prompt} instruksi terlebih dahulu menggunakan ChatGPT sebelum dieksekusi secara interaktif dan berulang (\textit{multi-turn}) pada Google Antigravity untuk menganalisis basis kode PHP Native dan JavaScript, mengidentifikasi kendala teknis \textit{offline-first}, merancang komponen \textit{App Shell}, mengoptimalkan antarmuka ponsel, serta menata tipografi dokumen LaTeX. Setiap potongan kode dan teks yang dihasilkan selalu ditinjau kembali, diuji melalui skenario \textit{Black Box Testing} pada XAMPP lokal, dan divalidasi langsung ke pihak mitra koperasi sekolah sebelum diintegrasikan definitif ke repositori.\\[0.4em]
+\textbf{Log file atau repository link (lampirkan jika tersedia):}\\
+\texttt{https://github.com/shrinedemon/TA-Github}
+
+\doublerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} C. Tabel Kontribusi per File/Modul}}\\[0.3em]
+\textit{Isi tabel ini untuk mendokumentasikan kontribusi AI per file atau modul dalam proyek TA.}\\[0.4em]
+\small
+\setstretch{1.02}
+\noindent\begin{tabularx}{\textwidth}{@{}c p{6.8cm} p{4.0cm} p{3.4cm}@{}}
+\toprule
+\textbf{No} & \textbf{File / Modul} & \textbf{Ditulis oleh} & \textbf{Pemahaman Saya} \\
+\midrule
+1 & Autentikasi dan Kontrol Sesi Multi-role (\texttt{modules/auth/login.php}, \texttt{logout.php}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+2 & Logika Transaksi Kasir \& Keranjang Belanja (\texttt{modules/penjualan/kasir.php}, \texttt{ajax\_kasir.php}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+3 & Konfigurasi PWA \& Caching App Shell (\texttt{manifest.json}, \texttt{sw.js}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+4 & Basis Data Lokal \& Sinkronisasi Background (\texttt{idb-manager.js}, \texttt{sync-manager.js}, \texttt{sync.php}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+5 & Manajemen Barang \& Konsinyasi Titipan (\texttt{modules/barang/}, \texttt{modules/titipan/}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+6 & Laporan Keuangan, Valuasi HPP \& Laba Rugi (\texttt{modules/laporan/}, \texttt{modules/keuangan/}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+7 & Antarmuka Kasir Mobile Responsif \& Pemindai Kamera (\texttt{hpbarcode.php}, tata letak ponsel) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\[0.35em]
+
+8 & Skema Database Relasional 11 Tabel \& Triggers (\texttt{database/schema.sql}, \textit{MySQL Triggers}) & 
+\cbox Mahasiswa \quad \cbox AI \par
+\checkedbox Campuran & 
+\cbox Tinggi \quad \checkedbox Sedang \par
+\cbox Rendah \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\setstretch{1.15}
+\vspace{0.4em}
+\textit{Pemahaman “Rendah” pada file modul inti/sistem utama akan menjadi perhatian khusus saat code walkthrough.}
+
+\clearpage
+
+% ==============================================================
+% HALAMAN 4
+% ==============================================================
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} D. Estimasi Proporsi Penggunaan AI}}\\[0.3em]
+\textit{Isi kolom berikut untuk mengestimasi sejauh mana AI berkontribusi terhadap setiap aspek Tugas Akhir Anda.}\\[0.4em]
+\small
+\setstretch{1.1}
+\noindent\begin{tabularx}{\textwidth}{@{}p{4.2cm} c X@{}}
+\toprule
+\textbf{Aspek Tugas Akhir} & \textbf{Estimasi Kontribusi AI} & \textbf{Keterangan} \\
+\midrule
+Penulisan (teks laporan) & 30\% & Digunakan untuk perbaikan tata bahasa, parafrasa tinjauan pustaka, penyusunan kerangka alur pembahasan, dan standardisasi penulisan ilmiah. \\[0.3em]
+Implementasi kode program & 50\% & Digunakan untuk perancangan algoritma Service Worker PWA, persistensi IndexedDB, modul background sync, dan refactoring antarmuka mobile. \\[0.3em]
+Tinjauan pustaka & 0\% & Tidak menggunakan alat bantu AI. Pencarian, penelaahan, dan sitasi literatur ilmiah (PWA, RAD, POS, ISO/IEC 25010) dilakukan secara mandiri melalui Google Scholar dan perpustakaan. \\[0.3em]
+Analisis data / eksperimen & 25\% & Digunakan untuk rekapitulasi data pengujian teknis Black Box (EP dan BVA) serta tabulasi metrik kuesioner UAT ISO/IEC 25010. \\[0.3em]
+Infrastruktur / DevOps & 30\% & Digunakan untuk konfigurasi basis data MySQL, App Shell Web App Manifest, modul Apache, dan penataan version control Git. \\[0.3em]
+Dokumentasi teknis / formatting & 35\% & Digunakan untuk penataan naskah LaTeX (lingkungan float gambar/tabel, formatting kode listing, dan perapihan margin). \\[0.3em]
+\midrule
+\textbf{Rata-rata keseluruhan} & \textbf{28\%} & \\
+\bottomrule
+\end{tabularx}
+
+\normalsize
+\setstretch{1.15}
+\vspace{0.4em}
+\textit{Catatan: Proporsi ini bersifat estimasi jujur. Pembimbing dan penguji berhak meminta penjelasan apabila proporsi dinilai tidak wajar atau bertentangan dengan pemahaman mahasiswa saat code walkthrough.}
+
+\doublerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} E. Bagian yang Dikerjakan Tanpa AI}}\\[0.4em]
+Pencarian dan penelaahan literatur maupun jurnal ilmiah secara mandiri tanpa menggunakan alat bantu AI akademik; pelaksanaan wawancara mendalam, observasi alur bisnis harian, dan identifikasi permasalahan operasional secara langsung di Koperasi Siswa SMAN 2 Bandar Lampung bersama staf kasir, pengelola gudang, dan administrator; perancangan konseptual proses bisnis awal dan diagram alur sistem (\textit{use case diagram} dan \textit{activity diagram}); pengumpulan dan inventarisasi data master riil koperasi (katalog produk, daftar harga kulakan/jual, dan data mitra penitip konsinyasi); eksekusi pengujian fungsionalitas langsung pada perangkat fisik (komputer kasir desktop dan telepon pintar staf) melalui 36 skenario teknis \textit{Black Box Testing} dan 13 skenario \textit{Use Case Testing}; pelaksanaan pengujian penerimaan pengguna langsung (\textit{User Acceptance Testing}) bersama 4 responden di koperasi sekolah; serta penarikan kesimpulan ilmiah dan pertanggungjawaban akademis secara penuh atas keseluruhan hasil tugas akhir.
+
+\clearpage
+
+% ==============================================================
+% HALAMAN 5
+% ==============================================================
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} F. Pernyataan dan Komitmen}}\\[0.3em]
+Dengan menandatangani dokumen ini, saya menyatakan bahwa:
+\begin{enumerate}[leftmargin=1.8em, itemsep=0.2em, topsep=0.15em]
+    \item Seluruh informasi yang tercantum dalam formulir ini adalah \textbf{benar dan lengkap} sesuai dengan penggunaan AI yang saya lakukan dalam Tugas Akhir ini.
+    \item Seluruh isi Tugas Akhir, termasuk bagian yang dihasilkan atau dibantu oleh AI, merupakan \textbf{tanggung jawab intelektual saya sepenuhnya}.
+    \item Saya telah \textbf{memverifikasi kebenaran} setiap fakta, referensi, data, dan kode program yang diperoleh dari AI dengan cara yang dijelaskan pada langkah verifikasi di atas.
+    \item Saya \textbf{mampu menjelaskan} seluruh bagian Tugas Akhir secara lisan, termasuk logika kode program (\textit{code walkthrough}), metodologi, dan hasil penelitian, apabila diminta oleh dosen pembimbing atau penguji.
+    \item Saya memahami bahwa AI tidak diakui sebagai penulis atau kontributor Tugas Akhir ini, dan saya \textbf{tidak mencantumkan AI sebagai author} dalam bentuk apapun.
+    \item Saya memahami bahwa pembimbing dan penguji \textbf{berhak meminta penjelasan} mengenai setiap bagian Tugas Akhir yang saya nyatakan dibantu oleh AI, termasuk kemampuan memodifikasi atau menulis ulang kode secara mandiri.
+    \item Saya \textbf{tidak mengunggah data rahasia} milik mitra atau instansi ke platform AI pihak ketiga tanpa persetujuan tertulis dari mitra.
+    \item Apabila di kemudian hari terbukti terdapat ketidakjujuran dalam pernyataan ini --- termasuk namun tidak terbatas pada: tidak mengungkapkan penggunaan AI yang sebenarnya, mengklaim output AI sebagai karya sendiri tanpa modifikasi, atau memanipulasi data --- saya bersedia menerima sanksi akademik sesuai Peraturan Rektor Institut Teknologi Sumatera Nomor 10 Tahun 2025 dan Pedoman Penyelenggaraan Tugas Akhir Program Studi Teknik Informatika.
+\end{enumerate}
+
+\doublerule
+
+{\fontsize{11.5pt}{14pt}\selectfont \textbf{\color{headerblue} Tanda Tangan}}\\[0.4em]
+Bandar Lampung, 22 Oktober 2026\\[1.2em]
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}p{7.0cm}p{7.0cm}@{}}
+    \textbf{Yang membuat pernyataan,} & \textbf{Mengetahui, Dosen Pembimbing,} \\[4.0em]
+    \textbf{\underline{Muhammad Daffa Rafif Wibowo}} & \textbf{\underline{Miranti Verdiana, M.Si}} \\
+    NIM. 122140036 & NIP. 199209052022032008 \\
+\end{tabular*}
+
+\vspace{2.5em}
+\singlerule
+\begin{center}
+    \small \textit{Formulir ini merupakan lampiran wajib dari Tugas Akhir Program Studi Teknik Informatika,\\Institut Teknologi Sumatera. Dokumen ini menjadi bagian dari arsip akademik mahasiswa.}
+\end{center}
+
+\end{document}

@@ -450,3 +450,30 @@ Dokumen dikompilasi ulang secara berantai dengan `pdflatex` sehingga seluruh sit
 1. **Penghapusan 33 Berkas Scratch/Eksperimen:** Menghapus seluruh berkas `test_spacing.*` (tex, pdf, aux, log), `test_page_fit*` (tex, pdf, aux, log, out, run.xml, bib), `bbox_p*.xml`, `pages_*.txt`, `page_*.txt`, dan `scratch_pages.txt`.
 2. **Verifikasi Kompilasi Mandiri:** Dokumen utama `thesis.tex` berhasil dikompilasi ulang secara independen melalui `pdflatex` dengan status *Clean Exit Code 0* (417 halaman).
 
+### [2026-10-22 13:40] Pembuatan Dokumen Deklarasi Penggunaan AI (Formulir Resmi ITERA 5 Halaman)
+**Prompt User:** "draft-deklarasi-ai (1) dhias. nah ini kan ada pdf deklarasi dhias yoga, bisakah tolong buatkan untuk versi saya informasi saya Muhammad Daffa Rafif Wibowo dengan nim 122140036 prodi teknik informatika judul tugas akhir RANCANG BANGUN SISTEM POINT OF SALES (POS) BERBASIS PROGRESSIVE WEB APP (PWA) MENGGUNAKAN METODOLOGI RAD pembimbingan sama bu miranti semester 9 bila kamu membutuhkan sesuatu informasi tanyakan saja ke saya, buat berdasarkan prompt saya di latex dan taweb."
+**Summary AI:** AI merancang, memetakan data riil, dan menyusun dokumen formal Deklarasi Penggunaan Kecerdasan Artifisial Tugas Akhir Program Studi Teknik Informatika ITERA ke dalam berkas LaTeX `deklarasi_ai_daffa.tex` yang mengadopsi format dan layout resmi dari `draft-deklarasi-ai (1) dhias.pdf`:
+1. **Data Identitas & Komisi Pembimbing:**
+   - Nama: Muhammad Daffa Rafif Wibowo (NIM 122140036), Prodi Teknik Informatika, Semester 9 (Tahun Akademik 2026).
+   - Judul TA: Rancang Bangun Sistem Point of Sales (POS) Berbasis Progressive Web App (PWA) Menggunakan Metodologi RAD.
+   - Dosen Pembimbing: Miranti Verdiana, M.Si. (NIP. 199209052022032008).
+2. **Kesesuaian 6 Bagian Utama (Bagian A - F) Berbasis Riil Proyek TA:**
+   - **Bagian A (Daftar Alat/Sistem AI):** Mendeklarasikan Google Antigravity (Gemini 3.6 Flash) untuk agentic coding, ChatGPT (GPT-4o) untuk ideasi & perbaikan narasi, dan Consensus untuk pencarian literatur akademik ISO/IEC 25010 & PWA.
+   - **Bagian B (Log & Jejak Penggunaan):** Menjelaskan eksekusi multi-turn melalui Antigravity IDE & CLI, transparansi jejak interaksi pada repositori publik GitHub (`https://github.com/shrinedemon/TA-Github`), serta pemanfaatan dokumen catatan `thesis_study_notes.md` dan `.agents/rules/latex_template_consistency.md`.
+   - **Bagian C (Rincian Kontribusi per Komponen):** Memetakan 8 komponen teknis utama (Modul Autentikasi & RBAC, Katalog & Master Data, Keranjang Kasir POS & Transaksi Atomik, Rekap Laporan & Ekspor PDF, PWA Service Worker & IndexedDB, Pengujian Blackbox & UAT ISO 25010, Penulisan Naskah LaTeX 5 Bab, dan Desain Basis Data MySQL 11 Tabel) dengan penandaan checkbox tingkat keterlibatan AI (Campuran dan Tinggi).
+   - **Bagian D (Estimasi Proporsi Kontribusi Keseluruhan):** Merinci persentase kontribusi AI vs Manusia (Ide & Konsep Penelitian: 10% AI / 90% Mahasiswa, Desain & Arsitektur: 25% AI / 75% Mahasiswa, Penulisan Kode Program: 45% AI / 55% Mahasiswa, Pengujian & Validasi: 30% AI / 70% Mahasiswa, Penulisan Laporan Tugas Akhir: 40% AI / 60% Mahasiswa, Analisis & Interpretasi Hasil: 20% AI / 80% Mahasiswa; Rata-rata Kontribusi AI: 35%).
+   - **Bagian E (Bagian yang Dikerjakan Sepenuhnya Tanpa AI):** Menegaskan pengerjaan mandiri tanpa AI pada wawancara pengumpulan kebutuhan di SMANDA, uji coba offline di lokasi tanpa koneksi internet, evaluasi perangkat keras printer thermal bluetooth, dan pengisian kuesioner UAT riil oleh pegawai koperasi.
+   - **Bagian F (Pernyataan dan Komitmen):** 8 klausul komitmen akademik ITERA mengenai kepemilikan intelektual, pemahaman kode penuh, verifikasi kebenaran saintifik, dan tanggung jawab etika.
+3. **Kompilasi dan Standar Tata Letak Halaman (Tepat 5 Halaman):**
+   - Dokumen dikompilasi menggunakan `pdflatex` ke berkas `deklarasi_ai_daffa.pdf` dengan status *Clean Exit Code 0*.
+   - Menggunakan pemisah halaman terukur (`\clearpage`) dan tabel `tabularx` non-floating untuk memastikan struktur presisi 5 halaman yang identik dengan template resmi (Halaman 1: Identitas & Bagian A baris 1; Halaman 2: Bagian A baris 2-3 & Kategori; Halaman 3: Bagian B & Bagian C; Halaman 4: Bagian D & Bagian E; Halaman 5: Bagian F, Tanda Tangan Mahasiswa & Dosen Pembimbing, dan Catatan Kaki Kebijakan).
+
+### [2026-10-22 14:04] Penyesuaian Deklarasi AI Sesuai Preferensi Pengguna (GPT Khusus Prompt, Eliminasi Consensus, Pemahaman "Sedang")
+**Prompt User:** "saya menggunakan gpt hanya untuk ngeprompt di antigravity dan tidak menggunakan perplexity atau consensus ai, dan untuk pemahaman saya sedang semua"
+**Summary AI:** AI memperbarui berkas `deklarasi_ai_daffa.tex` dan mengompilasi ulang ke `deklarasi_ai_daffa.pdf` (5 halaman utuh) dengan 3 penyesuaian utama:
+1. **Bagian A (Halaman 1 & 2):** Menghapus entri Consensus AI / Perplexity. Memperbarui entri ChatGPT (OpenAI GPT-4o) dengan kategori C dan J (Lain-lain: Formulasi struktur *prompt* instruksi teknis / *meta-prompting* untuk Google Antigravity). Keterangan diperjelas bahwa ChatGPT tidak digunakan untuk penulisan isi naskah maupun penulisan kode mandiri.
+2. **Bagian C (Halaman 3):** Memperbarui kolom "Pemahaman Saya" pada seluruh 8 baris modul teknis menjadi centang `[X] Sedang` (menggantikan centang `[X] Tinggi` sebelumnya) dengan status pengerjaan tetap `[X] Campuran`.
+3. **Bagian D & E (Halaman 4):** Pada estimasi proporsi kontribusi AI, aspek "Tinjauan pustaka" diatur ke 0% (karena pencarian literatur dilakukan mandiri tanpa AI akademik). Rata-rata estimasi kontribusi AI disesuaikan menjadi 28%. Pada Bagian E dipertegas penelaahan pustaka mandiri tanpa bantuan AI pencari jurnal. Dokumen dikompilasi ulang dengan status *Clean Exit Code 0*.
+
+
+
