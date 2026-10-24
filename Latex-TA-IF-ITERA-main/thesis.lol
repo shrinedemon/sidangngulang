@@ -46,11 +46,11 @@
 \contentsline {lstlisting}{\numberline {4.46}{\ignorespaces Formulir Autentikasi dan CSS Responsif Login Mobile}}{303}{lstlisting.4.46}%
 \contentsline {lstlisting}{\numberline {4.47}{\ignorespaces Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile}}{305}{lstlisting.4.47}%
 \contentsline {lstlisting}{\numberline {4.48}{\ignorespaces Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}}{308}{lstlisting.4.48}%
-\contentsline {lstlisting}{\numberline {4.49}{\ignorespaces Implementasi Modal Pemindai Barcode Kamera Ponsel}}{311}{lstlisting.4.49}%
+\contentsline {lstlisting}{\numberline {4.49}{\ignorespaces Implementasi Modal Pemindai Barcode Kamera Ponsel}}{310}{lstlisting.4.49}%
 \contentsline {lstlisting}{\numberline {4.50}{\ignorespaces Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}}{313}{lstlisting.4.50}%
-\contentsline {lstlisting}{\numberline {4.51}{\ignorespaces Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}}{316}{lstlisting.4.51}%
-\contentsline {lstlisting}{\numberline {4.52}{\ignorespaces Konfigurasi Web App Manifest (manifest.json)}}{318}{lstlisting.4.52}%
-\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}}{320}{lstlisting.4.53}%
-\contentsline {lstlisting}{\numberline {4.54}{\ignorespaces Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}}{323}{lstlisting.4.54}%
+\contentsline {lstlisting}{\numberline {4.51}{\ignorespaces Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}}{315}{lstlisting.4.51}%
+\contentsline {lstlisting}{\numberline {4.52}{\ignorespaces Konfigurasi Web App Manifest (manifest.json)}}{317}{lstlisting.4.52}%
+\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}}{319}{lstlisting.4.53}%
+\contentsline {lstlisting}{\numberline {4.54}{\ignorespaces Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}}{322}{lstlisting.4.54}%
 \contentsline {lstlisting}{\numberline {4.55}{\ignorespaces Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}}{325}{lstlisting.4.55}%
 \contentsline {lstlisting}{\numberline {4.56}{\ignorespaces Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}}{328}{lstlisting.4.56}%
