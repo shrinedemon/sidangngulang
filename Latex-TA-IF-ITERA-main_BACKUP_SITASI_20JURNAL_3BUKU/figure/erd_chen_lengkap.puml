@@ -1,0 +1,197 @@
+@startuml ERD_Chen_Sistem_POS_Koperasi
+
+skinparam roundcorner 0
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI", "Arial", sans-serif
+skinparam defaultFontSize 11
+
+skinparam rectangle {
+    BackgroundColor #F8FAFC
+    BorderColor #1E293B
+    BorderThickness 1.5
+    FontSize 12
+    FontStyle bold
+}
+
+skinparam hexagon {
+    BackgroundColor #FFFFFF
+    BorderColor #1E293B
+    BorderThickness 1.2
+    FontSize 11
+}
+
+skinparam usecase {
+    BackgroundColor #FFFFFF
+    BorderColor #334155
+    BorderThickness 1.0
+    FontSize 10
+}
+
+skinparam arrow {
+    Color #1E293B
+    FontColor #000000
+    FontSize 11
+    Thickness 1.2
+}
+
+' ================= ENTITAS =================
+rectangle "User" as user
+rectangle "Penjualan" as penjualan
+rectangle "Barang" as barang
+rectangle "Pemilik\nTitipan" as pemilik
+rectangle "Metode\nBayar" as metode
+rectangle "Pengeluaran" as pengeluaran
+rectangle "Pembayaran\nTitipan" as bayar_titipan
+rectangle "Log Stok" as log_stok
+rectangle "Log Aktivitas" as log_act
+
+' ================= ATRIBUT USER =================
+usecase "__id_user__" as u_id
+usecase "nama_user" as u_nama
+usecase "username" as u_user
+usecase "password" as u_pass
+usecase "level" as u_level
+user -up- u_id
+user -up- u_nama
+user -left- u_user
+user -left- u_pass
+user -left- u_level
+
+' ================= ATRIBUT PENJUALAN =================
+usecase "__id_penjualan__" as p_id
+usecase "no_faktur" as p_faktur
+usecase "tanggal" as p_tgl
+usecase "total_harga" as p_total
+usecase "total_bayar" as p_bayar
+usecase "kembalian" as p_kembali
+penjualan -left- p_id
+penjualan -left- p_faktur
+penjualan -left- p_tgl
+penjualan -down- p_total
+penjualan -down- p_bayar
+penjualan -down- p_kembali
+
+' ================= ATRIBUT BARANG =================
+usecase "__id_barang__" as b_id
+usecase "kode_barang" as b_kode
+usecase "nama_barang" as b_nama
+usecase "harga_pokok" as b_hp
+usecase "harga_jual" as b_hj
+usecase "stok" as b_stok
+barang -right- b_id
+barang -right- b_kode
+barang -right- b_nama
+barang -down- b_hp
+barang -down- b_hj
+barang -down- b_stok
+
+' ================= ATRIBUT PEMILIK =================
+usecase "__id_pemilik__" as pem_id
+usecase "nama_pemilik" as pem_nama
+usecase "no_telp" as pem_telp
+usecase "alamat" as pem_alamat
+pemilik -up- pem_id
+pemilik -right- pem_nama
+pemilik -right- pem_telp
+pemilik -right- pem_alamat
+
+' ================= ATRIBUT METODE =================
+usecase "__id_metode__" as m_id
+usecase "nama_metode" as m_nama
+metode -left- m_id
+metode -left- m_nama
+
+' ================= ATRIBUT PENGELUARAN =================
+usecase "__id_pengeluaran__" as peng_id
+usecase "jenis" as peng_jenis
+usecase "keterangan" as peng_ket
+usecase "jumlah" as peng_jml
+usecase "tanggal" as peng_tgl
+pengeluaran -up- peng_id
+pengeluaran -left- peng_jenis
+pengeluaran -down- peng_ket
+pengeluaran -down- peng_jml
+pengeluaran -down- peng_tgl
+
+' ================= ATRIBUT PEMBAYARAN TITIPAN =================
+usecase "__id_pembayaran__" as pt_id
+usecase "total_dibayar" as pt_total
+usecase "tanggal" as pt_tgl
+usecase "keterangan" as pt_ket
+bayar_titipan -up- pt_id
+bayar_titipan -right- pt_total
+bayar_titipan -down- pt_tgl
+bayar_titipan -down- pt_ket
+
+' ================= ATRIBUT LOG STOK =================
+usecase "__id_log__" as ls_id
+usecase "stok_sebelum" as ls_seb
+usecase "stok_sesudah" as ls_ses
+usecase "selisih" as ls_sel
+usecase "jenis" as ls_jns
+log_stok -down- ls_id
+log_stok -down- ls_seb
+log_stok -down- ls_ses
+log_stok -down- ls_sel
+log_stok -down- ls_jns
+
+' ================= ATRIBUT LOG AKTIVITAS =================
+usecase "__id_log__" as la_id
+usecase "activity_type" as la_type
+usecase "activity_module" as la_mod
+usecase "description" as la_desc
+usecase "waktu" as la_waktu
+log_act -up- la_id
+log_act -left- la_type
+log_act -left- la_mod
+log_act -down- la_desc
+log_act -down- la_waktu
+
+' ================= RELASI =================
+hexagon "melayani" as rel_melayani
+user "1" -down- rel_melayani
+rel_melayani -down- "N" penjualan
+
+hexagon "terdiri_dari" as rel_terdiri
+usecase "qty" as r_qty
+usecase "harga_satuan" as r_hs
+usecase "subtotal" as r_sub
+rel_terdiri -- r_qty
+rel_terdiri -- r_hs
+rel_terdiri -- r_sub
+penjualan "M" -right- rel_terdiri
+rel_terdiri -right- "N" barang
+
+hexagon "digunakan_pada" as rel_metode
+metode "1" -down- rel_metode
+rel_metode -down- "N" penjualan
+
+hexagon "menitipkan" as rel_titip
+pemilik "1" -down- rel_titip
+rel_titip -down- "N" barang
+
+hexagon "menerima" as rel_menerima
+pemilik "1" -down- rel_menerima
+rel_menerima -down- "N" bayar_titipan
+
+hexagon "memproses" as rel_proses
+user "1" -right- rel_proses
+rel_proses -right- "N" bayar_titipan
+
+hexagon "mencatat" as rel_catat_peng
+user "1" -left- rel_catat_peng
+rel_catat_peng -left- "N" pengeluaran
+
+hexagon "mencatat_log" as rel_log_brg
+barang "1" -down- rel_log_brg
+rel_log_brg -down- "N" log_stok
+
+hexagon "mengubah" as rel_ubah_stok
+user "1" -down- rel_ubah_stok
+rel_ubah_stok -down- "N" log_stok
+
+hexagon "merekam" as rel_rekam_act
+user "1" -up- rel_rekam_act
+rel_rekam_act -up- "N" log_act
+
+@enduml
