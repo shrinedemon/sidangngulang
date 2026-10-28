@@ -1,0 +1,389 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[indonesian]{babel}
+\usepackage[a4paper,top=2cm,bottom=2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+% Definisi Palet Warna Premium
+\definecolor{primaryblue}{RGB}{20, 50, 110}
+\definecolor{secondaryblue}{RGB}{37, 99, 235}
+\definecolor{accentgreen}{RGB}{16, 125, 75}
+\definecolor{accentamber}{RGB}{180, 83, 9}
+\definecolor{accentred}{RGB}{185, 28, 28}
+\definecolor{darkslate}{RGB}{30, 41, 59}
+\definecolor{lightgraybg}{RGB}{248, 250, 252}
+
+% Pengaturan Hyperref
+\hypersetup{
+    colorlinks=true,
+    linkcolor=secondaryblue,
+    urlcolor=secondaryblue,
+    citecolor=accentgreen,
+    pdftitle={Buku Saku Belajar Sidang Skripsi - Muhammad Daffa Rafif Wibowo},
+    pdfauthor={Muhammad Daffa Rafif Wibowo (122140036)},
+    pdfsubject={Rangkuman Lengkap Thesis Study POS PWA RAD ITERA}
+}
+
+% Header dan Footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\lhead{\small \textbf{\textcolor{primaryblue}{BUKU SAKU BELAJAR SIDANG SKRIPSI (THESIS STUDY)}}}
+\rhead{\small \textcolor{darkslate}{M. Daffa Rafif W. -- 122140036}}
+\lfoot{\footnotesize \textcolor{darkslate}{Teknik Informatika -- Institut Teknologi Sumatera (ITERA)}}
+\rfoot{\footnotesize \textbf{Halaman \thepage\ dari \pageref{LastPage}}}
+
+% Pengaturan Spasi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{nosep, leftmargin=1.5em}
+
+% Custom Tcolorbox Styles
+\newtcolorbox{kotakringkasan}[1][]{
+    enhanced,
+    breakable,
+    colback=blue!3!white,
+    colframe=primaryblue,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.9pt,
+    arc=3pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{kotakpenting}[1][]{
+    enhanced,
+    breakable,
+    colback=green!4!white,
+    colframe=accentgreen,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.9pt,
+    arc=3pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{kotakperingatan}[1][]{
+    enhanced,
+    breakable,
+    colback=accentamber!6!white,
+    colframe=accentamber,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.9pt,
+    arc=3pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\newtcolorbox{kotaktanyajawab}[1][]{
+    enhanced,
+    breakable,
+    colback=purple!3!white,
+    colframe=primaryblue!85!black,
+    fonttitle=\bfseries\sffamily,
+    title={#1},
+    boxrule=0.9pt,
+    arc=3pt,
+    top=6pt, bottom=6pt, left=8pt, right=8pt
+}
+
+\begin{document}
+
+% ==================== COVER & IDENTITAS ====================
+\begin{center}
+    {\large \bfseries \textcolor{primaryblue}{PANDUAN KOMPREHENSIF BELAJAR \& PENGUASAAN SIDANG SKRIPSI}}\\[4pt]
+    {\LARGE \bfseries \textcolor{primaryblue}{RANCANG BANGUN SISTEM POINT OF SALES (POS) BERBASIS PROGRESSIVE WEB APP (PWA) MENGGUNAKAN METODOLOGI RAD}}\\[3pt]
+    {\normalsize \textbf{Studi Kasus: Koperasi Siswa SMAN 2 Bandar Lampung (SMANDA)}}\\[6pt]
+    \rule{\textwidth}{1.5pt}
+\end{center}
+
+\vspace{-4pt}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{llXll}
+    \textbf{Nama Mahasiswa} &: Muhammad Daffa Rafif Wibowo & \textbf{Dosen Pembimbing} &: Miranti Verdiana, M.Si. \\
+    \textbf{NIM} &: 122140036 & \textbf{NIP Pembimbing} &: 199209052022032008 \\
+    \textbf{Program Studi} &: Teknik Informatika & \textbf{Instansi Riset} &: Koperasi SMAN 2 Bandar Lampung \\
+    \textbf{Jurusan / Fakultas} &: JTPI -- Institut Teknologi Sumatera & \textbf{Tahun Akademik} &: 2026 (Semester 9) \\
+\end{tabularx}
+\end{center}
+\vspace{-4pt}
+\rule{\textwidth}{0.8pt}
+
+\vspace{4pt}
+\begin{kotakringkasan}[INTISARI UTAMA SKRIPSI (ELEVATOR PITCH 2 MENIT DI HADAPAN PENGUJI)]
+\textbf{1. Masalah Lapangan:} Koperasi Siswa SMAN 2 Bandar Lampung melayani $>$1.000 siswa dengan waktu istirahat yang sangat singkat (15--20 menit). Pencatatan manual memicu antrean panjang, sering terjadi selisih stok fisik, dan kesulitan rekonsiliasi bagi hasil barang konsinyasi (titipan guru/staf). Diperparah oleh koneksi internet kasir yang sering mengalami gangguan (*blank spot*).\\
+\textbf{2. Solusi Teknologi:} Dibangun sistem POS berbasis \textbf{Progressive Web App (PWA)} dengan paradigma \textbf{Offline-First}. Kasir dapat memindai barcode kemasan menggunakan kamera HP (\texttt{html5-qrcode}) dan menuntaskan penjualan saat offline total (data tersimpan di \textbf{IndexedDB} dan aset di-cache oleh \textbf{Service Worker}). Saat internet pulih, sistem mengeksekusi \textbf{Background Sync} ke server MySQL.\\
+\textbf{3. Metodologi:} Menggunakan \textbf{Rapid Application Development (RAD)} 4 tahap dengan 3 siklus purwarupa (*prototyping*) melibatkan Admin, Kasir, dan Pengelola Gudang secara intensif.\\
+\textbf{4. Hasil Pengujian:}
+\begin{itemize}
+    \item \textbf{Black Box Testing:} 100\% Valid (36 skenario otomatis PHP CLI + 13 skenario Use Case lapangan). Berhasil menyelesaikan 2 defect kritis: \textit{Rollback Exception} dan \textit{Double Stock Deduction}.
+    \item \textbf{User Acceptance Testing (UAT) ISO/IEC 25010:} Rata-rata 98,7\% per variabel (97,5\% per butir) kategori \textbf{SANGAT LAYAK} dari 4 responden operasional riil di SMANDA.
+\end{itemize}
+\end{kotakringkasan}
+
+% ==================== BAB I ====================
+\section*{\textcolor{primaryblue}{1. BAB I: PENDAHULUAN \& RUANG LINGKUP PENELITIAN}}
+
+\begin{kotakpenting}[Tiga Rumusan Masalah \& Tiga Tujuan Penelitian]
+\textbf{Rumusan Masalah (RM):}
+\begin{enumerate}
+    \item Bagaimana merancang dan membangun sistem POS berbasis PWA yang mampu beroperasi secara luring (*offline*) di Koperasi SMAN 2 Bandar Lampung?
+    \item Bagaimana menerapkan metodologi Rapid Application Development (RAD) dalam mengakomodasi kebutuhan pengguna secara iteratif?
+    \item Bagaimana kelayakan dan performa fungsional sistem berdasarkan pengujian Black Box Testing dan UAT berstandar ISO/IEC 25010?
+\end{enumerate}
+\textbf{Tujuan Penelitian (TP):}
+\begin{enumerate}
+    \item Menghasilkan sistem POS PWA berkapabilitas \textit{offline-first} yang menjamin kelancaran transaksi tanpa hambatan latensi/putus jaringan.
+    \item Menerapkan siklus hidup RAD (4 tahap, 3 iterasi purwarupa) untuk merespons umpan balik aktor koperasi secara adaptif.
+    \item Mengukur dan membuktikan tingkat kelayakan fungsional dan penerimaan pengguna secara ilmiah menggunakan ISO/IEC 25010 dan Black Box Testing.
+\end{enumerate}
+\end{kotakpenting}
+
+\textbf{Batasan Penelitian:} (1) Objek Koperasi Siswa SMAN 2 Bandar Lampung; (2) Tiga aktor Role-Based Access Control (RBAC): Administrator, Kasir, Pengelola Gudang; (3) Fitur luring difokuskan pada transaksi kasir mobile; (4) Pembayaran utama tunai (cash); (5) Barcode scanner kamera menggunakan \texttt{html5-qrcode}; (6) Standar uji mutu mengadopsi 5 karakteristik ISO/IEC 25010.
+
+% ==================== BAB II ====================
+\section*{\textcolor{primaryblue}{2. BAB II: LANDASAN TEORI, ARSITEKTUR \& STATE OF THE ART}}
+
+\subsection*{A. Metodologi Rapid Application Development (RAD)}
+Dipopulerkan oleh James Martin (1991). Berorientasi pada kecepatan dan fleksibilitas melalui keterlibatan pengguna (*user-centric*) dalam siklus purwarupa iteratif. Terdiri dari 4 fase terstruktur:
+\begin{enumerate}
+    \item \textbf{Requirements Planning:} Penggalian kebutuhan intensif, penetapan ruang lingkup, dan identifikasi aktor.
+    \item \textbf{User Design:} Pemodelan proses bisnis (Use Case, Activity Diagram), ERD, dan rancangan antarmuka visual.
+    \item \textbf{Construction:} Pengkodean cepat, evaluasi purwarupa bertahap, dan perbaikan berbasis umpan balik pengguna.
+    \item \textbf{Cutover:} Pengujian menyeluruh (Black Box \& UAT), pelatihan pengguna, instalasi hosting, dan transisi operasional penuh.
+\end{enumerate}
+
+\subsection*{B. Progressive Web App (PWA) \& Offline-First Architecture}
+\begin{itemize}
+    \item \textbf{Web App Manifest (\texttt{manifest.json}):} Mendefinisikan metadata PWA, warna tema, ikon homescreen, dan display mode \texttt{standalone} (tampilan tanpa URL bar browser seperti aplikasi native).
+    \item \textbf{Service Worker (\texttt{sw.js}):} Skrip JavaScript latar belakang yang bertindak sebagai proxy jaringan. Menyadap request jaringan melalui event \texttt{fetch} dan menyajikan berkas antarmuka (*App Shell*) dari Cache Storage (\texttt{kasir-cache-v5}).
+    \item \textbf{IndexedDB (\texttt{kasir-offline-db}):} Basis data NoSQL lokal di peramban. Dipilih dibanding \texttt{localStorage} karena bersifat \textbf{asynchronous} (tidak memblokir UI thread), berkapasitas besar ($>$50--250 MB), mendukung skema terstruktur, dan mendukung transaksi ACID klien.
+    \item \textbf{Background Sync:} Mendeteksi event \texttt{online} peramban dan secara otomatis mengirimkan antrean data transaksi luring dari Object Store \texttt{sync\_queue} ke peladen via AJAX \texttt{sync.php}.
+\end{itemize}
+
+\subsection*{C. Standar Kualitas Perangkat Lunak ISO/IEC 25010 (5 Karakteristik)}
+\begin{enumerate}
+    \item \textbf{Interaction Capability (Kapasitas Interaksi):} Menggantikan istilah lama \textit{Usability} agar selaras dengan edisi terbaru ISO 25010. Menilai kemudahan antarmuka dikenali, dipelajari, dan dioperasikan.
+    \item \textbf{Performance Efficiency (Efisiensi Kinerja):} Menilai kecepatan respon sistem saat entri transaksi dan pencarian katalog.
+    \item \textbf{Reliability (Keandalan):} Menilai ketahanan sistem saat koneksi internet putus dan keutuhan sinkronisasi data.
+    \item \textbf{Compatibility (Kompatibilitas):} Menilai kemampuan sistem berjalan stabil pada aneka browser dan gawai (mobile/desktop).
+    \item \textbf{Maintainability (Kemudahan Pemeliharaan):} Menilai kerapian modularitas kode dan kemudahan penelusuran audit log.
+\end{enumerate}
+
+\subsection*{D. Landasan Pustaka Standar IEEE (58 Referensi)}
+\begin{itemize}
+    \item \textbf{3 Buku Teks Fundamental:} Roger S. Pressman \& Bruce R. Maxim (2020) \textit{Software Engineering A Practitioner's Approach 9th Ed}; Ian Sommerville (2016) \textit{Software Engineering 10th Ed}; Abraham Silberschatz, Henry F. Korth, \& S. Sudarshan (2020) \textit{Database System Concepts 7th Ed}.
+    \item \textbf{20 Jurnal Internasional Terindeks (2022--2024):} Roumeliotis \& Tselikas (2022, PWA Accessibility), Mhatre \& Mali (2023, PWA Testing \& Native Comparison -- PWA hanya 2 MB vs Native 30 MB), Sirigiri et al. (2023, Offline-First Sync), Santi et al. (2022, EP \& BVA Testing), Sukamto et al. (2022, Sales Testing), Lami \& Spagnolo (2022, ISO 25010 Quality Method), dll.
+\end{itemize}
+
+% ==================== BAB III ====================
+\section*{\textcolor{primaryblue}{3. BAB III: PERANCANGAN SISTEM, METODOLOGI \& BASIS DATA}}
+
+\subsection*{A. Tiga Siklus Prototyping RAD Lapangan}
+\begin{itemize}
+    \item \textbf{Siklus 1 (Digitalisasi Dasar):} Membangun purwarupa kasir desktop sederhana dan master barang. \\
+    \textit{Umpan Balik:} Pengurus koperasi membutuhkan penanganan khusus barang titipan guru/mitra luar (konsinyasi).
+    \item \textbf{Siklus 2 (Modul Konsinyasi Terpadu):} Merancang pemisahan kepemilikan aset koperasi vs mitra, kalkulasi bagi hasil otomatis, dan riwayat pembayaran utang. \\
+    \textit{Umpan Balik:} Internet kasir di jam istirahat sering mati; sistem kasir tidak boleh macet saat offline.
+    \item \textbf{Siklus 3 (PWA Offline-First \& Barcode HP):} Mengimplementasikan Service Worker, IndexedDB, indikator koneksi visual, dan pemindai barcode kamera ponsel (\texttt{html5-qrcode}).
+\end{itemize}
+
+\subsection*{B. 13 Kebutuhan Fungsional Sistem (SKF-01 s.d. SKF-13)}
+SKF-01: Autentikasi \& RBAC; SKF-02: Manajemen User; SKF-03: Master Barang \& Kategori; SKF-04: Penyesuaian Stok (Restock/Opname); SKF-05: Konsinyasi Mitra \& Bagi Hasil; SKF-06: Metode Bayar Tunai; SKF-07: Penjualan Kasir POS; SKF-08: Transaksi Mode Luring (*Offline*); SKF-09: Background Sync Otomatis; SKF-10: Biaya Pengeluaran Kas; SKF-11: Laporan Penjualan \& Struk; SKF-12: Laporan Laba Rugi \& Utang Konsinyasi; SKF-13: Audit Trail Log.
+
+\subsection*{C. Skema Basis Data 11 Tabel Relasional MySQL}
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|l|l|X|}
+\hline
+\textbf{Nama Tabel} & \textbf{Kategori} & \textbf{Fungsi \& Atribut Kunci} \\ \hline
+\texttt{user} & Master & Akun pengguna (\texttt{id\_user} [PK], username, password hash bcrypt, level ENUM, status). \\ \hline
+\texttt{barang} & Master & Katalog produk (\texttt{id\_barang} [PK], barcode unik, harga beli/jual DECIMAL, stok INT, FK \texttt{id\_pemilik}). \\ \hline
+\texttt{pemilik} & Master & Data mitra konsinyasi (\texttt{id\_pemilik} [PK], nama, kontak, \texttt{total\_utang} DECIMAL). \\ \hline
+\texttt{metode\_bayar} & Master & Pilihan metode pembayaran (\texttt{id\_metode} [PK], nama\_metode). \\ \hline
+\texttt{penjualan} & Transaksi & Header transaksi (\texttt{id\_penjualan} [PK], no\_faktur unik, waktu, FK \texttt{id\_user}, total, status\_sync). \\ \hline
+\texttt{detail\_penjualan} & Transaksi & Rincian item (\texttt{id\_detail} [PK], FK \texttt{id\_penjualan}, FK \texttt{id\_barang}, harga, jumlah, subtotal). \\ \hline
+\texttt{pengeluaran} & Transaksi & Kas keluar operasional (\texttt{id\_pengeluaran} [PK], tanggal, FK \texttt{id\_user}, jumlah DECIMAL, ket). \\ \hline
+\texttt{pembayaran\_titipan} & Transaksi & Riwayat pelunasan bagi hasil ke mitra (\texttt{id\_bayar} [PK], FK \texttt{id\_pemilik}, jumlah, tanggal). \\ \hline
+\texttt{log\_stok} & Audit & Riwayat pergerakan stok (\texttt{id\_log} [PK], FK \texttt{id\_barang}, jenis masuk/keluar/opname, jumlah). \\ \hline
+\texttt{log\_login} & Audit & Jejak keamanan autentikasi (\texttt{id\_log} [PK], username, status berhasil/gagal, ip, user\_agent). \\ \hline
+\texttt{log\_activity} & Audit & Jejak perubahan modul (\texttt{id\_activity} [PK], FK \texttt{id\_user}, modul, aksi INSERT/UPDATE/DELETE). \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{kotakperingatan}[Integritas Data DDL: Mencegah Orphan Records \& Trigger Atomik]
+\textbf{1. Pencegahan Orphan Records:} Seluruh Foreign Key diatur dengan aturan integritas referensial \texttt{ON DELETE RESTRICT}. Database MySQL secara fisik menolak penghapusan data master barang jika barang tersebut sudah tercatat di transaksi penjualan. Ini menjamin laporan tidak akan rusak atau bernilai NULL.\\
+\textbf{2. Trigger Atomik \texttt{after\_insert\_detail\_penjualan}:} Setiap kali item penjualan disimpan, trigger secara atomik langsung memotong stok fisik barang (\texttt{stok = stok - NEW.jumlah}) dan memperbarui utang konsinyasi pada tabel \texttt{pemilik} secara otomatis di level database.
+\end{kotakperingatan}
+
+\subsection*{D. Tiga Object Store Basis Data Lokal IndexedDB (\texttt{kasir-offline-db})}
+\begin{enumerate}
+    \item \texttt{barang}: Menyimpan replikasi katalog produk (id, barcode, nama, harga, stok) untuk pencarian dan pemindaian offline.
+    \item \texttt{cart}: Menyimpan keranjang belanja sementara selama kasir melayani transaksi.
+    \item \texttt{sync\_queue}: Menyimpan berkas transaksi yang selesai dibayar saat offline (berisi no faktur unik, waktu, items, total belanja, status \texttt{pending}) siap dikirim saat online.
+\end{enumerate}
+
+% ==================== BAB IV ====================
+\section*{\textcolor{primaryblue}{4. BAB IV: IMPLEMENTASI, EVALUASI PENGUJIAN \& ANALISIS HASIL}}
+
+\subsection*{A. Audit Representasi 56 Kode Program Bab IV}
+Seluruh 56 potongan kode listing pada naskah skripsi terbukti 100\% konsisten dengan berkas produksi sistem Smandamart:
+\begin{itemize}
+    \item \textbf{Kode Modul Admin (Kode 4.1 -- 4.26):} RBAC \texttt{check\_role('admin')}, transaksi atomik tambah barang, kalkulasi agregasi SQL laba rugi, modul konsinyasi mitra, dan audit activity log.
+    \item \textbf{Kode Modul Kasir \& Gudang (Kode 4.27 -- 4.45):} Perutean dinamis \texttt{getDashboardFileByLevel()}, form penjualan tunai, pembatasan hak akses, dan kueri stok opname.
+    \item \textbf{Kode Modul Mobile \& PWA Offline-First (Kode 4.46 -- 4.56):} Modal pemindai kamera barcode (\texttt{hpbarcode.php}), Web App Manifest (\texttt{manifest.json}), siklus hidup Service Worker (\texttt{sw.js}), transaksi CRUD IndexedDB (\texttt{idb-manager.js}), listener background sync (\texttt{sync-manager.js}), dan titik akhir peladen (\texttt{sync.php}).
+\end{itemize}
+
+\begin{kotakperingatan}[Dua Defect Kritis yang Berhasil Ditemukan \& Diperbaiki]
+\textbf{1. Crash HTTP 500 (Rollback Exception):} Terjadi saat validasi keranjang kosong memicu \texttt{\$db->rollBack()} sebelum \texttt{\$db->beginTransaction()} dipanggil. Diperbaiki dengan proteksi: \texttt{if (\$db->inTransaction()) \{ \$db->rollBack(); \}}.\\
+\textbf{2. Pemotongan Stok Ganda (Double Stock Deduction):} Kueri manual PHP \texttt{UPDATE barang SET stok = stok - ?} berjalan ganda bersama trigger database MySQL sehingga stok terpotong 2x lipat. Diperbaiki dengan menghapus kueri manual PHP dan mempercayakan 100\% pada trigger database yang atomik.
+\end{kotakperingatan}
+
+\subsection*{B. Hasil Pengujian Fungsional Black Box Testing (Efektivitas = 100\%)}
+\begin{itemize}
+    \item \textbf{Automated Test Suite (36 Skenario):} Diuji menggunakan PHP CLI Test Tool dengan teknik Equivalence Partitioning (EP) dan Boundary Value Analysis (BVA) pada 8 domain sistem: (1) Autentikasi \& Sesi (9 uji); (2) RBAC (5 uji); (3) Master Barang \& Stok (5 uji); (4) Konsinyasi Titipan (3 uji); (5) Point of Sale / POS (5 uji); (6) Biaya Pengeluaran (3 uji); (7) Audit Trail Log (3 uji); (8) Security Fuzzing SQLi/XSS/Brute Force Lockout (3 uji). \textbf{Hasil: 36/36 PASS (100\%)}.
+    \item \textbf{Field Use Case Testing (13 Skenario):} Diuji langsung oleh 4 staf Koperasi SMANDA mencakup alur login, scan barcode kamera, transaksi luring offline, sinkronisasi otomatis, stok opname, dan laporan laba rugi. \textbf{Hasil: 13/13 VALID (100\%)}.
+\end{itemize}
+
+\subsection*{C. Hasil Pengujian Penerimaan Pengguna (UAT) ISO/IEC 25010}
+\textbf{Responden Lapangan (N = 4):} Erma Rodiya (Kasir), Lestari Ciptawati (Gudang \& Admin), Septiana Jumnara, S.E. (Gudang). Menggunakan Skala Likert 5 tingkat: SS (5), S (4), R (3), TS (2), STS (1). Skor maksimal ideal per butir = $4 \times 5 = 20$.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{|l|X|c|c|c|c|c|c|c|}
+\hline
+\textbf{No} & \textbf{Pertanyaan / Butir Instrumen UAT} & \textbf{SS} & \textbf{S} & \textbf{R} & \textbf{TS} & \textbf{STS} & \textbf{Skor} & \textbf{\% Kelayakan} \\ \hline
+Q1 & Kemudahan navigasi dan pemahaman antarmuka sistem. & 4 & 0 & 0 & 0 & 0 & 20/20 & 100,0\% \\ \hline
+Q2 & Kejelasan visual dan kepraktisan barcode scanner kamera HP. & 4 & 0 & 0 & 0 & 0 & 20/20 & 100,0\% \\ \hline
+Q3 & Kecepatan respon sistem saat entri dan pencarian barang. & 4 & 0 & 0 & 0 & 0 & 20/20 & 100,0\% \\ \hline
+Q4 & Efisiensi waktu pelayanan transaksi kasir pada jam sibuk. & 4 & 0 & 0 & 0 & 0 & 20/20 & 100,0\% \\ \hline
+Q5 & Kestabilan operasional kasir mode luring (*offline*) saat internet putus. & 3 & 1 & 0 & 0 & 0 & 19/20 & 95,0\% \\ \hline
+Q6 & Keandalan sinkronisasi transaksi otomatis tanpa data hilang/dobel. & 2 & 2 & 0 & 0 & 0 & 18/20 & 90,0\% \\ \hline
+Q7 & Kelancaran sistem diakses lintas peramban dan perangkat gawai. & 4 & 0 & 0 & 0 & 0 & 20/20 & 100,0\% \\ \hline
+Q8 & Kemudahan penelusuran riwayat aktivitas dan transparansi audit log. & 4 & 0 & 0 & 0 & 0 & 20/20 & 100,0\% \\ \hline
+\end{tabularx}
+\end{center}
+
+\begin{kotakpenting}[Rekapitulasi 5 Karakteristik Mutu ISO/IEC 25010 \& Dua Nilai Rata-rata]
+\begin{itemize}
+    \item \textbf{Interaction Capability (Q1, Q2):} 100,0\% (Sangat Layak)
+    \item \textbf{Performance Efficiency (Q3, Q4):} 100,0\% (Sangat Layak)
+    \item \textbf{Reliability (Q5, Q6):} 93,3\% (Sangat Layak)
+    \item \textbf{Compatibility (Q7):} 100,0\% (Sangat Layak)
+    \item \textbf{Maintainability (Q8):} 100,0\% (Sangat Layak)
+\end{itemize}
+\textbf{Penjelasan Dua Nilai Rata-rata pada Naskah Skripsi:}
+\begin{enumerate}
+    \item \textbf{97,5\% (Tabel 4.6):} Rata-rata Langsung (*Unweighted Grand Mean*) dari ke-8 butir instrumen pertanyaan.
+    \item \textbf{98,7\% (Tabel 4.7):} Rata-rata Makro per Karakteristik Mutu dari ke-5 variabel ISO/IEC 25010.
+\end{enumerate}
+Kedua nilai tersebut berada pada interval 81\% -- 100\% dengan predikat resmi \textbf{SANGAT LAYAK}.
+\end{kotakpenting}
+
+% ==================== BAB V ====================
+\section*{\textcolor{primaryblue}{5. BAB V: KESIMPULAN \& TIGA SARAN PENGEMBANGAN LANJUTAN}}
+
+\begin{kotakringkasan}[Tiga Kesimpulan Utama (Menjawab 3 Rumusan Masalah)]
+\textbf{1. Keberhasilan Sistem POS PWA Offline-First:} Berhasil dirancang dan dibangun memadukan peladen PHP Native MySQL dengan Service Worker (\texttt{sw.js}, \texttt{kasir-cache-v5}), IndexedDB (\texttt{kasir-offline-db}), pemindai barcode kamera HP (\texttt{html5-qrcode}), dan modul Background Sync (\texttt{sync.php}). Transaksi kasir berjalan lancar tanpa terputus saat internet sekolah mati.\\
+\textbf{2. Efektivitas Metodologi RAD:} Penerapan RAD 4 fase dengan 3 siklus purwarupa berhasil merespons umpan balik aktor koperasi (Admin, Kasir, Gudang) secara cepat, melahirkan modul konsinyasi bagi hasil mitra dan kasir mobile tanpa resistensi penolakan sistem.\\
+\textbf{3. Mutu Perangkat Lunak Prima:} Pengujian Black Box mencapai 100\% efektivitas (36 skenario otomatis + 13 use case lapangan) serta menuntaskan 2 defect kritis. Pengujian UAT ISO/IEC 25010 menghasilkan skor 98,7\% berkategori Sangat Layak.
+\end{kotakringkasan}
+
+\textbf{Tiga Saran Riset Lanjutan:}
+\begin{enumerate}
+    \item \textbf{Integrasi Payment Gateway QRIS:} Mengakomodasi transaksi nontunai siswa dan mengatasi masalah ketiadaan uang kembalian receh di kasir.
+    \item \textbf{Web Push Notification Stok Minimum:} Peringatan otomatis ke HP pengelola gudang saat barang *fast-moving* mencapai batas kritis stok.
+    \item \textbf{Modul Analitik Data \& Sales Forecasting:} Penerapan algoritma Data Mining / Machine Learning pada dasbor admin untuk memprediksi tren konsumsi siswa dan perencanaan restock barang konsinyasi.
+\end{enumerate}
+
+% ==================== DEKLARASI AI ====================
+\section*{\textcolor{primaryblue}{6. DEKLARASI PENGGUNAAN AI (INTEGRITAS AKADEMIK RESMI)}}
+Dokumen formal telah disusun dalam berkas \texttt{deklarasi\_ai\_daffa.pdf} (5 halaman) sesuai template resmi ITERA:
+\begin{itemize}
+    \item \textbf{Proporsi Kontribusi:} Mahasiswa 65\% vs AI 35\%. Tingkat pemahaman mahasiswa dicentang \textbf{Sedang} pada seluruh 8 komponen teknis.
+    \item \textbf{Alat AI yang Digunakan:} Google Antigravity (Gemini Flash) untuk agentic coding dan penataan LaTeX; ChatGPT (GPT-4o) murni untuk formulasi prompt teknis (*meta-prompting*).
+    \item \textbf{Pengerjaan Mandiri Tanpa AI:} Wawancara langsung di Koperasi SMANDA, uji coba fisik luring saat kabel jaringan dicabut, integrasi printer thermal bluetooth, dan pengisian kuesioner UAT riil oleh pegawai koperasi.
+\end{itemize}
+
+% ==================== BANK SOAL ====================
+\section*{\textcolor{primaryblue}{7. BANK TANYA-JAWAB KRITIS SIDANG SKRIPSI (15 PERTANYAAN MAUT)}}
+
+\begin{kotaktanyajawab}[Q1: Mengapa memilih PWA dibanding membuat aplikasi Android Native (Flutter/Java)?]
+\textbf{Jawaban Taktis:} Ada 3 alasan strategis: (1) \textbf{Lintas Platform Bebas Biaya:} PWA berjalan di semua perangkat (Android, iOS, laptop) via peramban tanpa pengadaan HP khusus; (2) \textbf{Ukuran Sangat Ringan:} Berdasarkan studi Mhatre \& Mali (2023), PWA hanya berukuran $\sim$2 MB (vs native $\sim$30 MB); (3) \textbf{Bypass App Store:} Pembaruan sistem langsung terjadi di server tanpa mengharuskan kasir memperbarui aplikasi di Google Play Store.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q2: Bagaimana mekanisme kerja sistem saat koneksi internet kasir putus total?]
+\textbf{Jawaban Taktis:} Sistem menerapkan paradigma \textit{Offline-First}. Service Worker menyajikan aset antarmuka kasir secara lokal dari Cache Storage (\texttt{kasir-cache-v5}). Katalog barang dibaca dari IndexedDB lokal. Kasir tetap dapat memindai barcode via kamera HP dan menyelesaikan pembayaran tunai. Data transaksi ditampung di Object Store \texttt{sync\_queue}. Saat sinyal internet pulih, modul \texttt{SyncManager} secara otomatis mendeteksi status daring dan mengeksekusi Background Sync via AJAX ke \texttt{sync.php}.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q3: Apa itu Orphan Records dan bagaimana kamu mencegahnya di sistem ini?]
+\textbf{Jawaban Taktis:} \textit{Orphan Records} adalah data transaksi anak yang kehilangan referensi data induk akibat terhapus (misal data barang dihapus padahal ada di faktur penjualan). Saya mencegahnya dengan 2 lapis proteksi: (1) Pada level DDL basis data, Foreign Key dikonfigurasi \texttt{ON DELETE RESTRICT} sehingga MySQL menolak penghapusan data induk yang sedang digunakan; (2) Pada logika aplikasi PHP, diterapkan validasi kueri dan mekanisme \textit{soft delete}/non-aktif.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q4: Mengapa memilih metodologi RAD dibanding Waterfall?]
+\textbf{Jawaban Taktis:} Model Waterfall menuntut seluruh kebutuhan selesai di awal secara kaku. Pada Koperasi SMANDA, kebutuhan pengguna sangat dinamis (seperti kebutuhan mendesak tata kelola barang titipan konsinyasi dan operasional luring kasir). Melalui RAD (4 tahap dan 3 siklus purwarupa), pengembang dapat mengakomodasi perubahan proses bisnis secara adaptif bersama 3 aktor koperasi sehingga sistem langsung diterima tanpa resistensi.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q5: Celah bug kritis apa yang kamu temukan saat pengujian dan bagaimana solusinya?]
+\textbf{Jawaban Taktis:} Ditemukan 2 defect kritis via automated testing: (1) \textit{Rollback Exception} (HTTP 500) saat keranjang kosong karena rollback dipanggil sebelum transaksi dibuka, diatasi dengan proteksi \texttt{if (\$db->inTransaction())}; (2) \textit{Double Stock Deduction} akibat kueri manual PHP berjalan ganda bersama trigger database MySQL, diatasi dengan menghapus kueri manual PHP dan mempercayakan pemotongan stok pada trigger atomik database.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q6: Bagaimana menjamin data transaksi offline tidak tertukar atau dobel saat disinkronisasi?]
+\textbf{Jawaban Taktis:} Setiap transaksi luring di IndexedDB diberi nomor faktur unik berbasis timestamp milidetik dan ID perangkat kasir. Saat sinkronisasi di \texttt{sync.php}, eksekusi dibungkus dalam transaksi PDO (\texttt{beginTransaction}) dengan pengecekan integritas nomor faktur. Jika nomor faktur sudah ada, server mengabaikan insert dan mengembalikan status sukses agar antrean lokal dihapus (sifat \textit{idempotent}).
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q7: Apa perbedaan istilah Usability dan Interaction Capability di ISO/IEC 25010?]
+\textbf{Jawaban Taktis:} Istilah \textit{Usability} berasal dari standar lama ISO 9126. Pada pembaruan standar mutu ISO/IEC 25010 terbaru, karakteristik tersebut diperbarui menjadi \textbf{Interaction Capability} untuk menekankan kapasitas interaksi manusia-komputer secara holistik, mencakup kemudahan dikenali (*appropriateness recognizability*), kemudahan dipelajari (*learnability*), dan kemudahan dioperasikan (*operability*).
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q8: Siapa saja 4 responden UAT kamu dan mengapa jumlahnya 4 orang?]
+\textbf{Jawaban Taktis:} Responden adalah 100\% populasi pengelola operasional tetap Koperasi Siswa SMAN 2 Bandar Lampung (*total sampling*): Erma Rodiya (Kasir Utama), Lestari Ciptawati (Pengelola Gudang \& Admin), dan Septiana Jumnara, S.E. (Pengelola Gudang). Karena ini sistem internal koperasi sekolah, 4 staf inilah yang mengoperasikan sistem setiap hari.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[{Q9: Mengapa ada dua angka rata-rata UAT: 97,5\% dan 98,7\%?}]
+\textbf{Jawaban Taktis:} Keduanya saling melengkapi: 97,5\% adalah rata-rata langsung (*grand mean*) dari ke-8 butir pertanyaan kuesioner, sedangkan 98,7\% adalah rata-rata komposit per karakteristik mutu ISO/IEC 25010 dari 5 dimensi. Keduanya konsisten berada pada rentang 81\% -- 100\% berkategori \textbf{SANGAT LAYAK}.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q10: Buku teks apa yang kamu jadikan rujukan metodologi dan basis data?]
+\textbf{Jawaban Taktis:} Tiga buku teks standar internasional: (1) Ian Sommerville (2016) \textit{Software Engineering 10th Ed} untuk pengujian dan rekayasa perangkat lunak; (2) Roger S. Pressman \& Bruce R. Maxim (2020) \textit{Software Engineering A Practitioner's Approach 9th Ed} untuk metodologi RAD dan arsitektur web; (3) Abraham Silberschatz, Henry F. Korth, \& S. Sudarshan (2020) \textit{Database System Concepts 7th Ed} untuk transaksi atomik, relasi PDM, dan integritas ACID.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q11: Apa fungsi Trigger MySQL pada sistem ini?]
+\textbf{Jawaban Taktis:} Trigger \texttt{after\_insert\_detail\_penjualan} berfungsi secara atomik memotong stok fisik barang (\texttt{stok = stok - NEW.jumlah}) dan menghitung penambahan utang bagi hasil konsinyasi pada tabel \texttt{pemilik}. Logika ini dieksekusi langsung oleh mesin database MySQL sehingga konsistensi data terjamin aman tanpa bergantung pada skrip aplikasi.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q12: Bagaimana cara sistem mengamankan password pengguna?]
+\textbf{Jawaban Taktis:} Password dienkripsi satu arah (*one-way hashing*) menggunakan algoritma Bcrypt via \texttt{password\_hash(\$pass, PASSWORD\_BCRYPT)} dan diverifikasi dengan \texttt{password\_verify()}. Password teks asli (*plain text*) tidak pernah disimpan di basis data.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q13: Bagaimana sistem menangani serangan SQL Injection dan XSS?]
+\textbf{Jawaban Taktis:} Terhadap SQL Injection, seluruh kueri database menggunakan PDO Prepared Statements dengan parameter binding (\texttt{\$stmt->prepare()}), sehingga input pengguna dipisahkan dari struktur kueri SQL. Terhadap XSS, seluruh keluaran teks ke peramban disanitasi menggunakan \texttt{htmlspecialchars(\$str, ENT\_QUOTES, 'UTF-8')}.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q14: Apa kelemahan sistem yang kamu bangun saat ini?]
+\textbf{Jawaban Taktis:} Pembayaran saat ini masih terbatas pada uang tunai (*cash*), notifikasi stok minimum masih berupa indikator pasif di dasbor web (belum berupa push notification ke HP petugas), dan belum ada analitik prediktif peramalan penjualan. Ketiga hal ini telah dirumuskan sebagai Saran Pengembangan Lanjutan pada Bab V.
+\end{kotaktanyajawab}
+
+\begin{kotaktanyajawab}[Q15: Apa kontribusi utama kamu pada penelitian tugas akhir ini?]
+\textbf{Jawaban Taktis:} Kontribusi utama saya adalah menghadirkan sistem POS modern berbasis PWA dengan kapabilitas \textit{offline-first} yang menyelesaikan kendala riil inefisiensi transaksi, selisih stok, dan perhitungan konsinyasi di Koperasi Siswa SMAN 2 Bandar Lampung. Penelitian ini membuktikan bahwa PWA yang dikembangkan dengan metodologi RAD menjadi solusi hemat biaya, tangguh, dan sangat layak bagi koperasi sekolah.
+\end{kotaktanyajawab}
+
+\vspace{10pt}
+\begin{center}
+    \rule{0.6\textwidth}{0.8pt}\\[4pt]
+    \small \textbf{\textcolor{primaryblue}{Kuasai Angka Kunci, Pahami Alur Logika, Bersikap Tenang \& Percaya Diri!}}\\[2pt]
+    \footnotesize \textit{Semoga Sukses Sidang Tugas Akhir Teknik Informatika ITERA!}
+\end{center}
+
+\end{document}
