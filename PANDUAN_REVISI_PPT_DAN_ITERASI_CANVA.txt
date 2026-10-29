@@ -1,0 +1,255 @@
+====================================================================================================
+               PANDUAN LENGKAP AUDIT, REVISI PPT, DAN KONTEN ITERASI CANVA
+      TUGAS AKHIR: RANCANG BANGUN POS KOPERASI SEKOLAH BERBASIS PWA (SMAN 2 KALIANDA)
+====================================================================================================
+Nama Mahasiswa : Fahril Hadi (NIM 122140036)
+Pembimbing 1   : Aidil Afriansyah, S.Kom., M.Kom.
+Pembimbing 2   : Rajif Agung Yunmar, S.Kom., M.Cs.
+Mitra          : Koperasi SMAN 2 Kalianda (SMANDA)
+Dokumen Acuan  : Latex-TA-IF-ITERA-main/thesis.pdf & File LaTeX Bab 1 s.d. Bab 5
+File PPT Asal  : 122140036_ppt.pdf (30 Halaman)
+====================================================================================================
+
+
+----------------------------------------------------------------------------------------------------
+[BAGIAN 1] TEMUAN KRITIS (CRITICAL FLAWS) YANG WAJIB SEGERA DIPERBAIKI
+----------------------------------------------------------------------------------------------------
+
+1. HEADER SLIDE 1 (COVER) - FATAL ERROR
+   - Kondisi Saat Ini : Tertulis "SEMINAR PROPOSAL TUGAS AKHIR".
+   - Masalah           : Konten PPT sudah memuat Bab 4 lengkap (Hasil 3 Iterasi RAD, Black Box 36 skenario,
+                         UAT 4 responden riil 98.7%, dan foto dokumentasi lapangan). Ini adalah presentasi
+                         SEMINAR HASIL (SEMHAS) atau SIDANG SKRIPSI / TUGAS AKHIR.
+   - Solusi Perbaikan  : Ganti header menjadi:
+                         "SEMINAR HASIL TUGAS AKHIR" atau "SIDANG TUGAS AKHIR"
+
+2. RUMUSAN MASALAH (SLIDE 3) & TUJUAN PENELITIAN (SLIDE 4) KURANG 1 POIN
+   - Kondisi Saat Ini : Hanya ada 2 poin rumusan masalah dan 2 poin tujuan penelitian.
+   - Dokumen Skripsi  : Di Bab 1 terdapat 3 poin rumusan masalah dan 3 tujuan penelitian.
+   - Solusi Perbaikan  : Tambahkan poin ke-2 berikut pada Slide 3 dan Slide 4:
+     * Rumusan Masalah 2:
+       "Bagaimana menerapkan metodologi Rapid Application Development (RAD) secara iteratif melalui
+       siklus Purwarupa, Uji Coba, dan Penyempurnaan untuk merespons umpan balik pengguna secara cepat?"
+     * Tujuan Penelitian 2:
+       "Menerapkan metodologi Rapid Application Development (RAD) secara iteratif guna mengadaptasi
+       kebutuhan nyata mitra dan mengatasi kendala operasional kasir secara cepat dan terarah."
+
+3. TYPO PADA DIAGRAM ALUR PENELITIAN (SLIDE 8)
+   - Kondisi Saat Ini : Pada belah ketupat keputusan "Perbaikan?", cabang ke bawah bertuliskan "Text".
+   - Solusi Perbaikan  : Ganti tulisan "Text" menjadi "Tidak" (menuju tahap Pengujian dan Evaluasi Sistem).
+
+4. SLIDE ITERASI 1, 2, DAN 3 (SLIDE 17, 18, 19) MASIH KOSONG & GAMBAR PLACEHOLDER DUPLIKAT
+   - Kondisi Saat Ini : Hanya ada judul slide dan 2 gambar wireframe scanner barcode HP yang diulang-ulang.
+   - Solusi Perbaikan  : Terapkan format 3 kolom (Prototype, Test, Refine) dengan teks dan screenshot
+                         sesuai panduan detail pada Bagian 2 di bawah.
+
+5. TABEL KUESIONER UAT (SLIDE 23) TERPOTONG
+   - Kondisi Saat Ini : Tabel pertanyaan UAT terpotong di bagian bawah, hanya tampil pertanyaan 1 s.d. 5.
+   - Solusi Perbaikan  : Atur layout font/spacing tabel di Canva agar 8 pertanyaan ISO/IEC 25010 muat lengkap.
+
+6. BAB 5 (KESIMPULAN & SARAN) SAMA SEKALI BELUM ADA DI PPT
+   - Kondisi Saat Ini : PPT langsung melompat dari UAT (Slide 28) ke Foto Dokumentasi (Slide 29) & Terima Kasih.
+   - Solusi Perbaikan  : Wajib menyisipkan 2 slide baru (Slide Kesimpulan & Slide Saran) sebelum Slide 29.
+
+
+====================================================================================================
+[BAGIAN 2] PANDUAN LENGKAP KONTEN DAN VISUAL SLIDE ITERASI (SLIDE 17, 18, 19)
+====================================================================================================
+
+TATA LETAK DESAIN CANVA:
+Bagi halaman slide menjadi 3 Kotak / Kolom Berdampingan:
+- Kolom Kiri   : [PROTOTYPE] (Purwarupa yang Dibangun)
+- Kolom Tengah : [TEST] (Uji Coba Bersama Pengguna & Masukan Lapangan)
+- Kolom Kanan  : [REFINE] (Penyempurnaan / Tindak Lanjut pada Siklus Berikutnya)
+
+----------------------------------------------------------------------------------------------------
+SLIDE 17: ITERASI 1 - DIGITALISASI TRANSAKSI DASAR & INVENTORI KOPERASI
+----------------------------------------------------------------------------------------------------
+* Subjudul Slide: Fokus Digitalisasi Kasir Desktop & Manajemen Barang Koperasi
+
+* Gambar yang Diunggah ke Canva (Ambil dari folder: Latex-TA-IF-ITERA-main/figure/):
+  1. modekasirfix.png             -> Tampilan antarmuka kasir desktop (Web POS)
+  2. barangdaftarbarangfix.png    -> Tampilan master data inventori & daftar barang
+
+* Teks Siap Copy-Paste ke Canva:
+  [PROTOTYPE]
+  - Pembangunan sistem Point of Sale (POS) berbasis Web Desktop.
+  - Manajemen master data barang, kategori produk, harga beli/jual, dan stok opname dasar.
+  - Pencatatan transaksi kasir tunai, kalkulasi kembalian, dan cetak struk nota belanja.
+
+  [TEST (PENGUJIAN PENGGUNA)]
+  - Aktor Penguji: Admin Koperasi (Ibu Siti) & Kasir (Ibu Eka).
+  - Evaluasi: Fungsi dasar penjualan dan pengelolaan stok berhasil berjalan baik.
+  - Masukan Kritis Lapangan: Koperasi menjual produk makanan/minuman titipan dari guru dan siswa
+    (konsinyasi). Sistem belum memiliki pencatatan barang titipan, perhitungan bagi hasil margin koperasi,
+    serta rekap saldo hutang ke pemilik titipan.
+
+  [REFINE (TINDAK LANJUT / PENYEMPURNAAN)]
+  - Menambahkan modul Entitas Penitip (Master Data Pemilik Barang).
+  - Membuat sub-modul Barang Titipan & HPP Konsinyasi.
+  - Membangun fitur Saldo Hutang Konsinyasi per penitip dan form Bayar ke Pemilik (Settlement).
+  - Pemisahan otomatis pendapatan bersih koperasi vs kewajiban hutang penitip saat checkout kasir.
+
+----------------------------------------------------------------------------------------------------
+SLIDE 18: ITERASI 2 - INTEGRASI MODUL KONSINYASI & KENDALA INFRASTRUKTUR
+----------------------------------------------------------------------------------------------------
+* Subjudul Slide: Fokus Modul Titipan/Konsinyasi & Penyesuaian Infrastruktur Lapangan
+
+* Gambar yang Diunggah ke Canva (Ambil dari folder: Latex-TA-IF-ITERA-main/figure/):
+  1. barangtitipanfix.png         -> Tampilan daftar barang titipan & harga titip
+  2. saldohutangfix.png           -> Tampilan ringkasan saldo hutang ke pemilik titipan
+  3. bayarpemilikfix.png          -> Form pembayaran pelunasan / settlement ke penitip
+
+* Teks Siap Copy-Paste ke Canva:
+  [PROTOTYPE]
+  - Penerapan modul konsinyasi terpadu: Data Pemilik, Barang Titipan, Saldo Hutang, dan Riwayat Pelunasan.
+  - Otomasi pemotongan komisi koperasi per produk titipan saat transaksi penjualan kasir.
+
+  [TEST (PENGUJIAN PENGGUNA)]
+  - Aktor Penguji: Admin Koperasi, Kasir, dan Kepala Koperasi (Ibu Marlina).
+  - Evaluasi: Modul konsinyasi berhasil menyelesaikan masalah pencatatan titipan makanan secara akurat.
+  - Masukan Kritis Lapangan:
+    1. Jaringan internet / WiFi sekolah sering fluktuatif / putus (offline) saat jam sibuk istirahat,
+       mengakibatkan sistem web POS tidak bisa diakses.
+    2. Keterbatasan komputer di meja kasir menimbulkan antrean panjang siswa. Dibutuhkan perangkat
+       fleksibel tambahan untuk melayani kasir mobile.
+
+  [REFINE (TINDAK LANJUT / PENYEMPURNAAN)]
+  - Transformasi arsitektur web konvensional menjadi Progressive Web App (PWA) Offline-First.
+  - Mengimplementasikan IndexedDB & Service Worker (Workbox) untuk caching data dan transaksi lokal saat offline.
+  - Membangun antrean sinkronisasi latar belakang (Background Sync / Sync Queue) ke server MySQL.
+  - Merancang antarmuka Mobile POS responsif agar kasir dapat menggunakan smartphone saat antrean padat.
+
+----------------------------------------------------------------------------------------------------
+SLIDE 19: ITERASI 3 - PWA OFFLINE-FIRST & MOBILE BARCODE CAMERA SCANNER
+----------------------------------------------------------------------------------------------------
+* Subjudul Slide: Fokus Operasional Offline, Mobile Scanner Kamera, & Validasi Final
+
+* Gambar yang Diunggah ke Canva (Ambil dari folder: Latex-TA-IF-ITERA-main/figure/):
+  1. kasir_hp_scanner.png         -> Scan barcode produk langsung menggunakan kamera smartphone
+  2. kasir_hp_transaksi.png       -> Antarmuka keranjang belanja mobile kasir
+  3. Mobilepwa.jpeg               -> Aplikasi terpasang di Homescreen Android (Add to Home Screen)
+
+* Teks Siap Copy-Paste ke Canva:
+  [PROTOTYPE]
+  - Fitur PWA aktif: Aplikasi dapat di-install langsung ke Homescreen Android/iOS tanpa App Store.
+  - Scanner Barcode Kamera: Memanfaatkan kamera smartphone via pustaka HTML5-QRCode tanpa alat scanner laser.
+  - Penyimpanan transaksi lokal pada IndexedDB saat perangkat berstatus Offline.
+  - Mekanisme otomatisasi Background Sync saat koneksi internet kembali pulih ke basis data MariaDB/MySQL.
+
+  [TEST (PENGUJIAN PENGGUNA)]
+  - Aktor Penguji: Seluruh aktor (Kepala Koperasi, Admin, Kasir, dan Gudang).
+  - Evaluasi Hasil:
+    * Pengujian Simulasi Offline: Kasir tetap dapat melakukan scan barcode dan checkout tanpa kendala.
+    * Sinkronisasi Otomatis: Begitu terhubung internet, 100% data transaksi di IndexedDB terunggah
+      ke MySQL server tanpa terjadi duplikasi data.
+    * Efisiensi Waktu: Antrean siswa saat jam istirahat berhasil terurai cepat dengan kasir mobile smartphone.
+
+  [REFINE (HASIL AKHIR SIKLUS RAD)]
+  - Status Akhir: Validasi Penuh (Sign-Off Disetujui Pengguna).
+  - Pengguna menyatakan seluruh kebutuhan operasional telah terpenuhi tanpa catatan revisi (Zero Refinement).
+  - Siklus RAD selesai pada Iterasi 3 dan sistem dinyatakan siap untuk Pengujian Black Box & UAT formal.
+
+
+====================================================================================================
+[BAGIAN 3] CHECKLIST EVALUASI KONSISTENSI PPT (SLIDE 1 - 30) VS NASKAH SKRIPSI
+====================================================================================================
+
+| No | Topik Slide PPT                | Status       | Tindakan yang Harus Dilakukan                        |
+|:--:|:-------------------------------|:------------:|:-----------------------------------------------------|
+| 1  | Cover Judul                    | REVISI       | Ganti "SEMINAR PROPOSAL" menjadi "SEMINAR HASIL".    |
+| 2  | Latar Belakang Masalah         | OKE          | Sudah sinkron dengan 4 isu di Bab 1.                 |
+| 3  | Rumusan Masalah                | REVISI       | Tambahkan poin ke-2 tentang metodologi iteratif RAD. |
+| 4  | Tujuan Penelitian              | REVISI       | Tambahkan poin ke-2 tentang penerapan iteratif RAD.  |
+| 5  | Manfaat Penelitian             | OKE          | Sudah mencakup Siswa, Mitra, dan Peneliti.           |
+| 6  | Ruang Lingkup & Batasan        | OKE          | 5 poin batasan sudah sinkron dengan Subbab 1.3.      |
+| 7  | Penelitian Terkait             | OKE          | 5 literatur terdahulu sinkron dengan Bab 2.          |
+| 8  | Diagram Alur Penelitian        | REVISI       | Typo: ubah kata "Text" pada cabang Tidak jadi "Tidak"|
+| 9  | Kebutuhan Sistem               | OKE (NOTE)   | Beri keterangan: Menampilkan kebutuhan inti          |
+|    |                                |              | (Total 13 Fungsional F01-F13 & 8 Non-Fungsional).    |
+| 10 | Use Case Diagram               | OKE          | 4 aktor & relasi use case sinkron Gambar 3.3 tesis.  |
+| 11 | Activity Diagram: Login        | OKE          | Konsisten dengan Gambar 3.4.                         |
+| 12 | Activity Diagram: Kasir        | OKE          | Konsisten dengan Gambar 3.5.                         |
+| 13 | Activity Diagram: Gudang       | OKE          | Konsisten dengan Gambar 3.6.                         |
+| 14 | Activity Diagram: PWA Sync     | OKE          | Konsisten dengan Gambar 3.7.                         |
+| 15 | ERD Notasi Chen (6 Entitas)    | OKE          | Sesuai dengan Gambar 3.8 di Bab 3.                   |
+| 16 | PDM (11 Tabel Relasional)      | OKE          | Sesuai dengan Gambar 3.9 di Bab 3.                   |
+| 17 | RAD Iterasi 1                  | REVISI       | Update teks Prototype, Test, Refine & upload gambar. |
+| 18 | RAD Iterasi 2                  | REVISI       | Update teks Prototype, Test, Refine & upload gambar. |
+| 19 | RAD Iterasi 3                  | REVISI       | Update teks Prototype, Test, Refine & upload gambar. |
+| 20 | Black Box Testing (Metode)     | OKE          | Menjelaskan Equivalence Partitioning & Boundary Val. |
+| 21 | Hasil Black Box Testing        | OKE          | 36 skenario unit + 13 usecase (100% Sukses/Valid).   |
+| 22 | Uji Khusus: PWA Offline        | OKE          | Validasi IndexedDB & background sync terbukti valid. |
+| 23 | Kuesioner UAT (ISO 25010)      | REVISI       | Rapikan tabel yang terpotong di Canva (butir 1 - 8). |
+| 24 | Skor Responden UAT             | OKE          | 4 responden (Kepala Koperasi, Admin, Kasir, Gudang). |
+| 25 | Aspek Functional Suitability   | OKE          | Skor 98.7% (Kategori Sangat Baik).                   |
+| 26 | Aspek Usability                | OKE          | Skor 98.7% (Kategori Sangat Baik).                   |
+| 27 | Aspek Reliability              | OKE          | Skor 98.7% (Kategori Sangat Baik).                   |
+| 28 | Aspek Performance Efficiency   | OKE          | Skor 98.7% (Kategori Sangat Baik).                   |
+| 29 | Dokumentasi Penelitian         | OKE          | Foto riil pengujian di SMAN 2 Kalianda.              |
+| 30 | Penutup (Terima Kasih)         | KURANG       | Sisipkan 2 slide (Kesimpulan & Saran) sebelum ini.   |
+
+
+====================================================================================================
+[BAGIAN 4] KONTEN SLIDE BARU: KESIMPULAN & SARAN (BAB 5)
+====================================================================================================
+
+Sisipkan 2 Slide Baru ini tepat setelah Slide 28 (UAT) dan sebelum Slide 29 (Dokumentasi):
+
+----------------------------------------------------------------------------------------------------
+SLIDE BARU 1: KESIMPULAN (Menjawab 3 Rumusan Masalah Penelitian)
+----------------------------------------------------------------------------------------------------
+1. Rancang Bangun POS PWA Offline-First Berhasil Diwujudkan:
+   Sistem POS Koperasi SMAN 2 Kalianda berhasil dibangun berbasis web dengan teknologi Progressive
+   Web App (PWA) dan arsitektur Offline-First. Sistem mendukung operasional kasir fleksibel (Desktop
+   & Smartphone) dengan pemanfaatan kamera sebagai barcode scanner, serta mengelola transaksi, stok,
+   dan konsinyasi titipan secara terpadu.
+
+2. Metodologi RAD Efektif Mengakomodasi Kebutuhan Lapangan:
+   Siklus iteratif RAD (3 iterasi) terbukti responsif dalam menindaklanjuti kebutuhan riil mitra:
+   - Iterasi 1: Menyelesaikan digitalisasi kasir dasar & menemukan urgensi sistem konsinyasi.
+   - Iterasi 2: Membangun modul konsinyasi & mendeteksi kendala koneksi internet sekolah.
+   - Iterasi 3: Menerapkan PWA offline-first & scanner kamera mobile hingga tervalidasi 100%.
+
+3. Kualitas & Kepuasan Pengguna Teruji Sangat Baik:
+   - Pengujian fungsionalitas (Black Box Testing) menghasilkan tingkat keberhasilan 100% Valid
+     pada 36 skenario otomatis unit/CLI dan 13 skenario use case lapangan.
+   - Pengujian kepuasan pengguna (UAT) berbasis ISO/IEC 25010 melibatkan 4 aktor riil dengan hasil
+     rata-rata kepuasan 98.7% (Kategori Sangat Baik).
+
+----------------------------------------------------------------------------------------------------
+SLIDE BARU 2: SARAN (Pengembangan Sistem di Masa Depan)
+----------------------------------------------------------------------------------------------------
+1. Integrasi Pembayaran Digital (QRIS):
+   Menghubungkan sistem POS dengan payment gateway resmi untuk memfasilitasi transaksi non-tunai
+   (cashless) bagi guru dan siswa.
+
+2. Penerapan Analisis & Prediksi Stok (Machine Learning):
+   Mengimplementasikan algoritma prediksi data (misalnya time-series forecasting atau market basket
+   analysis) guna meramalkan pola penjualan dan optimalisasi pengadaan stok barang.
+
+3. Penanganan Konflik Data Multi-Perangkat Tingkat Lanjut:
+   Menyempurnakan algoritma rekonsiliasi data berbasis stempel waktu (timestamp conflict-resolution)
+   apabila sistem dioperasikan secara offline oleh banyak kasir sekaligus secara bersamaan.
+
+
+====================================================================================================
+[BAGIAN 5] DAFTAR FILE ASSET GAMBAR UNTUK CANVA
+====================================================================================================
+Seluruh file screenshot UI sistem yang siap digunakan berada di:
+Folder: c:\xampp\htdocs\tagithubril\Latex-TA-IF-ITERA-main\figure\
+
+Daftar file yang direkomendasikan untuk diunggah ke Canva:
+1. modekasirfix.png                          -> UI Kasir Web Desktop (Iterasi 1)
+2. barangdaftarbarangfix.png                 -> UI Daftar Master Barang (Iterasi 1)
+3. barangtitipanfix.png                      -> UI Barang Titipan Konsinyasi (Iterasi 2)
+4. saldohutangfix.png                        -> UI Rekap Saldo Hutang Penitip (Iterasi 2)
+5. bayarpemilikfix.png                       -> UI Pelunasan / Settlement Penitip (Iterasi 2)
+6. kasir_hp_scanner.png                      -> UI Scanner Barcode Kamera HP (Iterasi 3)
+7. kasir_hp_transaksi.png                    -> UI Keranjang Belanja Mobile Kasir (Iterasi 3)
+8. Mobilepwa.jpeg                            -> UI Aplikasi terpasang di Homescreen Android (Iterasi 3)
+9. kasir_hp_dashboard.png                    -> UI Beranda Dashboard Kasir Mobile (Opsional)
+10. Printstruk.pdf (di-convert ke gambar)    -> Bukti Fisik Cetak Struk Kasir (Opsional)
+====================================================================================================
+                           DOKUMEN INI SIAP DIGUNAKAN UNTUK EDITING CANVA
+====================================================================================================

@@ -1,0 +1,301 @@
+=== PAGE 1 ===
+RANCANG BANGUN SISTEM POINT OF SALES (POS)
+BERBASIS PROGRESSIVE WEB APP (PWA) MENGGUNAKAN
+METODOLOGI RAD (STUDI KASUS: KOPERASI SMAN 2
+BANDAR LAMPUNG)
+Muhammad Daffa Rafif Wibowo
+NIM : 122140036
+SEMINAR PROPOSAL
+TUGAS AKHIR
+Dosen Pembimbing
+Miranti Verdiana, M.Si
+Dosen Penguji 1 Dosen Penguji 2
+Aidil Afriansyah, 
+S.Kom., M.Kom.
+Rajif Agung Yunmar 
+S.Kom., M.Cs.
+
+=== PAGE 2 ===
+LATAR BELAKANG
+Keterbatasan Jaringan Internet
+Kendala Operasional Manual
+Solusi Sistem POS Berbasis PWA
+Pengembangan Point of Sales terintegrasi
+menggunakan teknologi Progressive Web App (PWA)
+dan metode RAD, yang memungkinkan sistem tetap
+beroperasi maksimal secara offline.
+Pencatatan transaksi dan manajemen
+inventaris masih mengandalkan buku fisik,
+memicu inefisiensi waktu rekapitulasi harian
+dan rentan terhadap human error saat jam
+operasional ramai.
+Implementasi sistem kasir digital (POS)
+konvensional sulit dilakukan karena kondisi
+konektivitas internet di area Koperasi SMAN 2
+Bandar Lampung yang sangat terbatas dan tidak
+stabil.
+
+
+=== PAGE 3 ===
+RUMUSAN MASALAH
+Masalah 1 Masalah 2
+Bagaimana merancang dan
+membangun sistem informasi kasir
+berbasis
+website dengan fitur PWA yang dapat
+memenuhi kebutuhan transaksi
+dan manajemen stok di Koperasi
+Siswa SMA Negeri 2 Bandar Lampung
+menggunakan metode RAD?
+Bagaimana hasil pengujian
+fungsionalitas dan penerimaan
+pengguna
+terhadap sistem informasi kasir yang
+dibangun dalam menangani
+permasalahan operasional di
+koperasi?
+
+=== PAGE 4 ===
+TUJUAN PENELITIAN
+Membangun sistem informasi kasir berbasis website dengan kemampuan
+PWA di Koperasi Siswa SMA Negeri 2 Bandar Lampung menggunakan
+metode Rapid Application Development.
+Mengetahui hasil analisis pengujian fungsionalitas dan penerimaan
+pengguna terhadap sistem informasi kasir dengan metode Black Box
+Testing dan User Acceptance Testing.
+Tujuan 1
+Tujuan 2
+
+=== PAGE 5 ===
+MANFAAT PENELITIAN
+Meningkatkan efisiensi waktu
+transaksi, akurasi pencatatan
+stok, serta
+mengurangi kesalahan manual
+dalam pengelolaan koperasi.
+Manfaat 2
+Manfaat 1
+Menghasilkan sistem kasir yang
+disesuaikan dengan kebutuhan
+operasional Koperasi Siswa SMA
+Negeri 2 Bandar Lampung dan
+mampu
+beroperasi dalam kondisi jaringan
+terbatas.
+
+
+=== PAGE 6 ===
+BATASAN MASALAH
+Sistem yang dikembangkan
+mencakup fitur manajemen
+barang, transaksi
+kasir, pengelolaan stok, laporan
+penjualan, dan operasi offline
+dengan
+fokus pada kebutuhan Koperasi
+Siswa SMA Negeri 2 Bandar
+Lampung
+penelitian ini hanya berfokus
+pada pengembangan sistem
+informasi kasir
+berbasis website dengan fitur
+PWA, tidak termasuk
+pengembangan versi
+aplikasi native untuk mobile
+atau desktop
+Sistem informasi kasir hanya
+dapat diakses oleh pengguna
+yang memiliki
+akun terdaftar dengan peran
+tertentu, seperti admin, kasir,
+dan manajer
+stok.
+
+
+=== PAGE 7 ===
+Penulis & Tahun Judul Metode Hasil Penelitian
+I. D. Prayudha,
+dkk., 2024
+Rancang Bangun Aplikasi Point of
+Sale (POS App) Berbasis
+Progressive Web App untuk
+Usaha Mikro Kecil dan Menengah
+Extreme
+Programming
+Aplikasi POS Berbasis PWA berhasil
+memudahkan transaksi dan pengelolaan data
+secara responsif.
+N. R. Feta & M.
+P. Camyla., 2024
+Pembangunan Aplikasi Digital
+Library Berbasis Web
+Menggunakan PHP Native
+pada SMP Negeri 40 Satap
+Langkeang
+Waterfall
+Sistem perpustakaan digital berbasis PHP
+Native yang mempercepat proses sirkulasi dan
+pelaporan data.
+M. A. Sumarto., 2023
+Analisis dan Perancangan
+Aplikasi Point of Sale Berbasis
+Mobile Menggunakan Framework
+Flutter dengan Metode Rapid
+Application Development (RAD)
+RAD
+Aplikasi POS berbasis mobile (Flutter) yang
+efisien dalam mempercepat transaksi dan
+monitoring stok.
+A. Muawwal., 2024
+The Implementation of PWA
+(Progressive Web App)
+Technology in Enhancing Website
+Performance & Mobile
+Accessibility
+Experimental
+Implementatio
+n
+Penerapan PWA terbukti meningkatkan
+kecepatan loading dan aksesibilitas website
+pada perangkat mobile.
+A. Handini, dkk., 2025
+Sistem Informasi Pemesanan
+Pada Cafe Kenyenyat Berbasis
+Website Menggunakan Metode
+RAD
+RAD
+Sistem informasi pemesanan berbasis web
+yang meminimalisir kesalahan order dan
+mempercepat pelayanan.
+TINJAUAN PUSTAKA
+
+=== PAGE 8 ===
+ALUR
+PENELITIAN
+
+=== PAGE 9 ===
+KEBUTUHAN
+FUNGSIONAL
+KEBUTUHAN NON
+FUNGSIONAL
+
+=== PAGE 10 ===
+USECASE
+DIAGRAM
+
+=== PAGE 11 ===
+ACTIVITY DIAGRAM
+Login Logout Penjualan Kasir
+
+=== PAGE 12 ===
+ACTIVITY DIAGRAM
+Manajemen Barang Kelola Stok Laporan
+
+=== PAGE 13 ===
+ACTIVITY DIAGRAM
+Pengeluaran Titipan Metode Pembayaran
+
+=== PAGE 14 ===
+ACTIVITY DIAGRAM
+PWA
+
+=== PAGE 15 ===
+ERD
+Entity Relationship Diagram
+
+=== PAGE 16 ===
+PDM
+Physical Data Model
+
+=== PAGE 17 ===
+ITERASI 1
+
+=== PAGE 18 ===
+ITERASI 2
+
+=== PAGE 19 ===
+ITERASI 3
+
+=== PAGE 20 ===
+METODE PENGUJIAN
+Black Box Testing User Acceptance Testing
+Pengujian yang berfokus pada evaluasi
+fungsionalitas fitur utama sistem (seperti
+kalkulasi transaksi, manajemen stok, dan
+mode offline PWA) tanpa menganalisis
+struktur kode internal. Pengujian ini
+memastikan setiap input pengguna
+menghasilkan output yang bebas error
+dan sesuai dengan spesifikasi kebutuhan.
+Pengujian tahap akhir yang dilakukan
+langsung oleh pengguna (admin, kasir,
+dan pengelola gudang) untuk
+memastikan sistem layak
+diimplementasikan pada lingkungan
+koperasi yang nyata. Tingkat penerimaan
+pengguna dievaluasi secara terstruktur
+menggunakan kuesioner berskala Likert
+yang mengacu pada standar pengujian
+internasional ISO/IEC 25010:2011.
+
+=== PAGE 21 ===
+HASIL PENGUJIAN
+Black Box Testing User Acceptance Testing
+Pengujian Black Box mengevaluasi
+fungsionalitas sistem tanpa memeriksa
+struktur kode internal melalui validasi
+dua tingkat. Menggunakan testing tools
+skrip CLI pada 36 skenario teknis (EP dan
+BVA) serta 13 use case operasional,
+memastikan seluruh keluaran valid
+dengan efektivitas 100%.
+Pengujian tahap akhir melibatkan 4
+responden operasional (admin, kasir, dan
+pengelola gudang) guna memastikan
+kelayakan sistem di lingkungan koperasi
+nyata. Evaluasi menggunakan kuesioner
+skala Likert berbasis 5 pilar ISO/IEC
+25010, menghasilkan skor rata-rata
+98,7% dengan predikat Sangat Layak.
+
+=== PAGE 22 ===
+Black Box Testing
+Hasil pengujian Black Box Testing yang diterapkan melalui strategi dua
+lapis (two-tier testing) membuktikan bahwa seluruh fungsionalitas sistem
+beroperasi sempurna dengan tingkat efektivitas absolut mencapai 100%.
+Pengujian teknis menggunakan testing tools berbasis skrip CLI PHP
+mengevaluasi 36 skenario uji (Equivalence Partitioning dan Boundary Value
+Analysis) pada 8 domain sistem, sementara validasi operasional lapangan
+melalui Use Case Testing menguji 33 butir kasus uji pada 13 fitur
+fungsional utama bersama admin, kasir, dan pengelola gudang. Seluruh
+skenario menghasilkan status Valid dengan keluaran aktual yang selaras
+dengan ekspektasi, menjamin keandalan sistem mulai dari kontrol hak
+akses RBAC, akurasi kalkulasi transaksi kasir dan stok konsinyasi, hingga
+mekanisme sinkronisasi data offline PWA.
+
+=== PAGE 23 ===
+User Acceptance Testing
+
+=== PAGE 24 ===
+User Acceptance Testing
+
+=== PAGE 25 ===
+User Acceptance Testing
+
+=== PAGE 26 ===
+User Acceptance Testing
+
+=== PAGE 27 ===
+User Acceptance Testing
+
+=== PAGE 28 ===
+User Acceptance Testing
+
+=== PAGE 29 ===
+LAMPIRAN
+Manual Pengujian
+
+=== PAGE 30 ===
+TERIMAKASIH
+
+
