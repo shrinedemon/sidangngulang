@@ -1,0 +1,2 @@
+192.36.70.212 - - [22/Oct/2026:19:49:37 +0700] "GET / HTTP/2" 302 0 "http://warung.smandabdl.sch.id/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 Agency/93.8.2357.5"
+151.248.6.165 - - [22/Oct/2026:19:49:38 +0700] "GET /modules/auth/login.php HTTP/2" 200 1823 "https://warung.smandabdl.sch.id/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 Agency/93.8.2357.5"
