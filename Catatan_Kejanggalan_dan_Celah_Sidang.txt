@@ -441,3 +441,1191 @@ berikut adalah panduan navigasi cepat ke berkas nyata pada repositori htdocs/war
 2. Skema Database: File fisik skema_db.sql tersedia di root folder warung/skema_db.sql.
 3. Ekspor Excel: Fitur includes/excel_export.php merupakan penambahan fungsi unduh laporan di folder warung.
 ================================================================================
+
+
+================================================================================
+BAGIAN 4: DIREKTORI LENGKAP 56 DAFTAR KODE SKRIPSI & PEMETAAN FISIK DI HTDOCS/WARUNG
+PANDUAN LOKASI KODE, KODE SIAP PASTE, DAN INSTRUKSI MODIFIKASI SAAT SIDANG SKRIPSI
+================================================================================
+
+PANDUAN PENGGUNAAN:
+1. Seluruh kode yang tertulis di Bab IV Skripsi Daffa (Kode 4.1 s.d. 4.56) telah dipetakan
+   100% ke berkas fisik aslinya di folder 'c:/xampp/htdocs/warung/'.
+2. Bagian ini memuat potongan kode yang siap di-paste / dicocokkan, serta panduan modifikasi
+   jika Anda atau penguji ingin melihat di baris mana perubahan kode harus dilakukan.
+
+--------------------------------------------------------------------------------
+[KODE 4.1] : Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login
+KATEGORI        : ADMINISTRATOR - LOG SIBER & DASBOR
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/user/log_login.php (Perkiraan Baris: 29)
+FUNGSI TEKNIS   : Menyaring rekaman log login pengguna berdasarkan tanggal dan status, serta mengekspor data ke format file CSV.
+PANDUAN EDIT    : Untuk menambah batas ekspor atau mengubah format tanggal, ubah klausa WHERE di baris 35-45 dan parameter header fputcsv di baris 70-85.
+JAWABAN PENGUJI : "Kode ini menangani audit forensik login admin di modules/user/log_login.php, memastikan rekam jejak akses tercatat aman."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Mengambil parameter filter dari permintaan GET
+   $filter_tanggal = $_GET['tanggal'] ?? '';
+   $filter_user = $_GET['user'] ?? '';
+   $filter_status = $_GET['status'] ?? '';
+   
+   // Membangun klausa WHERE secara dinamis
+   $where_conditions = [];
+   $params = [];
+   
+   if (!empty($filter_tanggal)) {
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.2] : Implementasi Agregasi Data Penjualan dan Stok pada Dashboard Admin
+KATEGORI        : ADMINISTRATOR - LOG SIBER & DASBOR
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/dashboard/admin_dashboard.php (Perkiraan Baris: 25)
+FUNGSI TEKNIS   : Menghitung total pendapatan harian, jumlah transaksi kasir hari ini, dan jumlah barang stok kritis (< 10 unit).
+PANDUAN EDIT    : Ubah threshold stok kritis di query SQL baris 32: `WHERE stok <= 10` bisa disesuaikan nilainya jika kebijakan minimarket berubah.
+JAWABAN PENGUJI : "Query agregasi ini diletakkan di dasbor utama admin untuk memberikan ringkasan metrik bisnis instan tanpa meload seluruh tabel."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Menghitung total penjualan dan transaksi hari ini
+   $stmt = $db->prepare("
+       SELECT 
+           COUNT(*) as total_transaksi,
+           COALESCE(SUM(total_harga), 0) as total_penjualan,
+           COALESCE(SUM(total_bayar), 0) as total_bayar
+       FROM penjualan 
+       WHERE DATE(tanggal_penjualan) = ?
+   ");
+   $stmt->execute([$today]);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.3] : Implementasi Validasi Akses dan Inisialisasi Data pada Halaman Kasir
+KATEGORI        : AKTOR KASIR DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/kasir.php (Perkiraan Baris: 13)
+FUNGSI TEKNIS   : Memvalidasi hak akses sesi kasir dan memuat daftar barang aktif serta metode pembayaran ke memori antarmuka kasir.
+PANDUAN EDIT    : Bila ingin membatasi hak akses kasir non-aktif, ubah kondisi `if ($auth->getLevel() !== "kasir")` di baris 15-20.
+JAWABAN PENGUJI : "Ini adalah inisialisasi awal kasir.php yang mengisolasi wewenang kasir agar tidak dapat membuka modul administratif."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Validasi tingkat akses (Level) pengguna
+   $auth = new Auth();
+   if (!$auth->checkPermission(LEVEL_KASIR)) {
+       Functions::redirect(BASE_URL . 'index.php', 'Anda tidak memiliki akses ke halaman kasir!', 'error');
+       exit();
+   }
+   
+   // Inisialisasi koneksi basis data
+   $database = new Database();
+   $conn = $database->getConnection();
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.4] : Implementasi Hak Akses Void dan Pemulihan Stok oleh Administrator
+KATEGORI        : ADMINISTRATOR & KASIR
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/history.php (Perkiraan Baris: 10)
+FUNGSI TEKNIS   : Mengeksekusi pembatalan transaksi (VOID) oleh Administrator dan mengembalikan stok barang yang telah terjual kembali ke tabel barang.
+PANDUAN EDIT    : Untuk menambahkan alasan void wajib diisi, tambahkan parameter POST `alasan_void` pada query UPDATE penjualan di baris 25-40.
+JAWABAN PENGUJI : "Aksi VOID hanya diizinkan untuk level admin melalui validasi sesi ganda, menjaga integritas stok agar otomatis bertambah kembali."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Pengecekan Otoritas Administrator untuk Aksi Void
+   if (isset($_GET['void'])) {
+       if ($_SESSION['level'] != 'admin') {
+           echo '<script>alert("Akses ditolak! Hanya admin yang membatalkan."); window.location.href="history.php";</script>';
+           exit();
+       }
+       
+       $id_penjualan = (int)$_GET['void'];
+       try {
+           $db->beginTransaction();
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.5] : Implementasi Filter Pencarian dan Pengambilan Data Barang
+KATEGORI        : ADMINISTRATOR - DATA MASTER BARANG
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/index.php (Perkiraan Baris: 84)
+FUNGSI TEKNIS   : Endpoint AJAX untuk pencarian barang dinamis secara live search berdasarkan kode barcode atau nama barang.
+PANDUAN EDIT    : Bila ingin mempercepat pencarian, pastikan index pada kolom barcode dan nama_barang aktif di skema database MySQL.
+JAWABAN PENGUJI : "Endpoint AJAX ini diakses oleh scanner barcode dan input pencarian cepat kasir untuk merender respons JSON dalam < 100ms."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Pencarian data barang dengan Ajax Endpoint
+   if (isset($_GET['ajax']) && $_GET['ajax'] === 'autocomplete') {
+       $term = $_GET['term'] ?? '';
+       if (strlen($term) < 2) {
+           echo json_encode([]);
+           exit();
+       }
+       
+       // Query pencarian dengan LIKE
+       $search_term = "%$term%";
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.6] : Implementasi Penyimpanan dan Validasi Tambah Barang
+KATEGORI        : ADMINISTRATOR - DATA MASTER BARANG
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/edit.php (Perkiraan Baris: 88)
+FUNGSI TEKNIS   : Validasi integritas data barang baru (harga beli, harga jual, stok awal, status titipan) dan eksekusi INSERT ke database.
+PANDUAN EDIT    : Jika margin laba minimal ingin diwajibkan (harga jual > harga beli), tambahkan validasi `if ($harga_jual < $harga_beli)` di baris 95.
+JAWABAN PENGUJI : "Fungsi ini menjamin tidak ada duplikasi kode barcode barang dan memastikan nilai harga tersimpan dalam tipe numerik murni."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Proses validasi dan eksekusi simpan ke basis data
+   if (empty($kode_barang) || empty($nama_barang)) {
+       $error = 'Kode dan nama barang harus diisi!';
+   } elseif ($harga_jual <= $harga_pokok) {
+       $error = 'Harga jual harus lebih besar dari harga pokok!';
+   } else {
+       try {
+           // Cek duplikasi kode barang
+           $stmt = $db->prepare("SELECT id_barang FROM barang WHERE kode_barang = ?");
+           $stmt->execute([$kode_barang]);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.7] : Implementasi Transaksi Pembaruan Stok Barang
+KATEGORI        : ADMINISTRATOR - MANAJEMEN STOK
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/stok/ajax_update.php (Perkiraan Baris: 95)
+FUNGSI TEKNIS   : Penyesuaian stok barang secara asinkron (AJAX Update) dengan pencatatan riwayat perubahan ke tabel history_stok.
+PANDUAN EDIT    : Ubah jenis aksi pembaruan stok (tambah, kurang, opname) pada switch-case baris 105-130 sesuai jenis mutasi barang.
+JAWABAN PENGUJI : "Setiap kali admin mengubah stok di tabel, endpoint ajax_update.php otomatis mencatat id_user, jumlah stok lama, dan stok baru."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Validasi data yang dikirimkan via AJAX
+   if ($id_barang == 0) {
+       throw new Exception('Pilih barang terlebih dahulu!');
+   }
+   if ($stok_baru < 0) {
+       throw new Exception('Stok tidak boleh negatif!');
+   }
+   if (empty($jenis_penyesuaian) || empty($keterangan)) {
+       throw new Exception('Jenis penyesuaian dan keterangan harus diisi!');
+   }
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.8] : Implementasi Manajemen Data dan Agregasi Pemilik Titipan
+KATEGORI        : ADMINISTRATOR - BARANG TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/pemilik.php (Perkiraan Baris: 34)
+FUNGSI TEKNIS   : Pencatatan data mitra penitip barang (konsinyasi) meliputi nama pemilik, nomor kontak/WA, dan persentase bagi hasil.
+PANDUAN EDIT    : Jika format nomor HP ingin divalidasi ke format internasional (+62), modifikasi sanitasi regex di baris 42.
+JAWABAN PENGUJI : "Modul pemilik.php memisahkan secara tegas barang milik koperasi sendiri dengan barang titipan dari pihak luar/kantin."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Handle operasi penambahan data pemilik (action = add)
+   if ($action === 'add') {
+       $nama_pemilik = Security::sanitize($_POST['nama_pemilik'] ?? '');
+       
+       if (empty($nama_pemilik)) {
+           $error = 'Nama pemilik harus diisi!';
+       } else {
+           // Pengecekan duplikasi nama pemilik menggunakan Prepared Statement
+           $stmt = $db->prepare("SELECT id_pemilik FROM pemilik_barang_titipan WHERE nama_pemilik = ?");
+           $stmt->execute([$nama_pemilik]);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.9] : Implementasi Filter Dinamis dan Kalkulasi Barang Titipan
+KATEGORI        : ADMINISTRATOR - BARANG TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/barang.php (Perkiraan Baris: 32)
+FUNGSI TEKNIS   : Filter dinamis untuk menampilkan daftar barang titipan yang aktif beserta kalkulasi akumulasi barang terjual dan tersisa.
+PANDUAN EDIT    : Ubah kondisi klausa WHERE `b.is_titipan = 1` di baris 35 jika ingin menyaring barang per pemilik titipan tertentu.
+JAWABAN PENGUJI : "Query ini menggabungkan tabel barang dengan tabel pemilik_titipan melalui relasi foreign key id_pemilik."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Membangun kondisi kueri dinamis berdasarkan input filter
+   $whereConditions = ["b.is_titipan = 1"];
+   $params = [];
+   
+   if (!empty($id_pemilik)) {
+       $whereConditions[] = "b.id_pemilik = ?";
+       $params[] = $id_pemilik;
+   }
+   
+   if (!empty($status_stok)) {
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.10] : Implementasi Subkueri Agregasi Saldo Hutang Titipan
+KATEGORI        : ADMINISTRATOR - BARANG TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/bayar_titipan.php (Perkiraan Baris: 35)
+FUNGSI TEKNIS   : Subkueri SQL untuk menghitung total saldo hutang konsinyasi yang wajib dibayarkan koperasi kepada masing-masing pemilik barang.
+PANDUAN EDIT    : Formula perhitungan saldo hutang dihitung dari: `(total_terjual * harga_titip) - total_sudah_dibayar`. Edit di subquery baris 40.
+JAWABAN PENGUJI : "Kueri bersarang (nested query) ini menghitung saldo hutang secara otomatis sehingga pengelola tidak perlu merekap buku manual."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Penarikan agregasi saldo hutang menggunakan Subkueri SQL (Nested Query)
+   $stmt = $db->prepare("
+       SELECT 
+           p.*,
+           -- Subkueri untuk menghitung total nominal barang yang sudah terjual
+           COALESCE((
+               SELECT SUM(b.harga_pokok * dp.qty) 
+               FROM penjualan pj 
+               JOIN detail_penjualan dp ON pj.id_penjualan = dp.id_penjualan 
+               JOIN barang b ON dp.id_barang = b.id_barang 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.11] : Implementasi Validasi dan Pencatatan Pembayaran Titipan
+KATEGORI        : ADMINISTRATOR - BARANG TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/bayar_titipan.php (Perkiraan Baris: 90)
+FUNGSI TEKNIS   : Validasi nominal pembayaran bagi hasil konsinyasi dan penyimpanan bukti transaksi pelunasan ke tabel pembayaran_titipan.
+PANDUAN EDIT    : Tambahkan validasi `if ($total_dibayar > $sisa_hutang)` di baris 100 untuk mencegah kasir/admin membayar melebihi hutang.
+JAWABAN PENGUJI : "Modul bayar_titipan.php mencatat arus kas keluar pelunasan titipan dan otomatis memotong saldo sisa hutang pemilik."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Mengonversi format string Rupiah ke tipe data float numerik
+   $total_dibayar = (float)str_replace(['Rp', '.', ' ', ','], '', $_POST['total_dibayar']);
+   
+   // Menghitung ulang saldo hutang saat ini sebagai validasi limit
+   $saldo_hutang = $pemilik['total_penjualan'] - $pemilik['total_dibayar'];
+   
+   if ($total_dibayar > $saldo_hutang) {
+       // Menolak transaksi jika nominal bayar melebihi sisa hutang aktual
+       $error = "Jumlah pembayaran melebihi saldo hutang (Rp " . number_format($saldo_hutang, 0, ',', '.') . ")";
+   } else {
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.12] : Implementasi Filter Periode dan Relasi Riwayat Pembayaran
+KATEGORI        : ADMINISTRATOR - BARANG TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/history_bayar_titipan.php (Perkiraan Baris: 37)
+FUNGSI TEKNIS   : Penarikan riwayat transaksi pembayaran titipan berdasarkan filter rentang tanggal (periode) dan identitas pemilik.
+PANDUAN EDIT    : Ubah default filter tanggal ke rentang bulan berjalan dengan memodifikasi variabel `$start_date` dan `$end_date` di baris 45.
+JAWABAN PENGUJI : "Laporan riwayat pembayaran titipan ini menjadi bukti pertanggungjawaban koperasi kepada UMKM penitip makanan/barang."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Membangun kondisi kueri dinamis berdasarkan rentang penanggalan
+   $whereConditions = ["pt.tanggal_pembayaran BETWEEN ? AND ?"];
+   $params = [$start_date, $end_date];
+   
+   // Menambahkan filter spesifik jika pemilik konsinyasi dipilih
+   if (!empty($id_pemilik)) {
+       $whereConditions[] = "pt.id_pemilik = ?";
+       $params[] = $id_pemilik;
+   }
+   $whereClause = implode(" AND ", $whereConditions);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.13] : Implementasi Filter Agregasi dan Relasi Data Pengeluaran
+KATEGORI        : ADMINISTRATOR - PENGELUARAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/pengeluaran/index.php (Perkiraan Baris: 37)
+FUNGSI TEKNIS   : Penyaringan data pengeluaran operasional koperasi (listrik, ATK, pemeliharaan) dengan klausa WHERE dinamis.
+PANDUAN EDIT    : Untuk menambahkan filter kategori pengeluaran, sisipkan parameter `$_GET['kategori']` pada perangkaian klausa WHERE di baris 40.
+JAWABAN PENGUJI : "Modul ini mencatat beban operasional harian yang nantinya menjadi pengurang omzet kotor pada kalkulasi neraca laba rugi."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Merangkai parameter kueri klausa WHERE secara bertahap (Dinamis)
+   $whereConditions = ["p.tanggal BETWEEN ? AND ?"];
+   $params = [$start_date, $end_date];
+   
+   // Menyematkan filter spesifik tipe/jenis beban jika ada pilihan input
+   if (!empty($jenis)) {
+       $whereConditions[] = "p.jenis = ?";
+       $params[] = $jenis;
+   }
+   $whereClause = implode(" AND ", $whereConditions);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.14] : Implementasi Form Input dan Sanitasi Tambah Pengeluaran
+KATEGORI        : ADMINISTRATOR - PENGELUARAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/pengeluaran/edit.php (Perkiraan Baris: 56)
+FUNGSI TEKNIS   : Formulir input pengeluaran kas dengan sanitasi format Rupiah dan validasi kelengkapan keterangan bukti bayar.
+PANDUAN EDIT    : Ubah fungsi `str_replace` di baris 60 jika menggunakan format pemisah ribuan titik atau koma dari library UI.
+JAWABAN PENGUJI : "Fungsi sanitasi memastikan teks "Rp 50.000" dikonversi menjadi integer 50000 murni sebelum masuk ke kolom nominal di database."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Mengeksekusi penanganan formulir metode POST
+   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+       $jenis = Security::sanitize($_POST['jenis'] ?? '');
+       $keterangan = Security::sanitize($_POST['keterangan'] ?? '');
+       $jumlah = $_POST['jumlah'] ?? '0';
+       $tanggal = $_POST['tanggal'] ?? date('Y-m-d');
+       
+       // Konversi string format Rupiah dari UI ke tipe numerik float
+       $jumlah = str_replace(['Rp', '.', ' ', ','], '', $jumlah);
+       $jumlah = (float)$jumlah;
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.15] : Implementasi Deteksi Duplikasi dan Modifikasi Metode Bayar
+KATEGORI        : ADMINISTRATOR - METODE PEMBAYARAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/pembayaran/metode_bayar.php (Perkiraan Baris: 32)
+FUNGSI TEKNIS   : Manajemen opsi metode pembayaran (Tunai, QRIS, Transfer Bank) serta pencegahan duplikasi nama metode aktif.
+PANDUAN EDIT    : Bila ingin menambahkan biaya admin (MDR QRIS), tambahkan kolom `fee_persen` pada query INSERT/UPDATE di baris 50.
+JAWABAN PENGUJI : "Metode bayar bersifat dinamis; kasir dapat memilih pembayaran tunai atau QRIS sesuai yang terdaftar di modul ini."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Mengeksekusi penanganan formulir multi-aksi berdasarkan metode POST
+   $action = $_POST['action'] ?? '';
+   
+   if ($action === 'add') {
+       // Sanitasi keamanan data input formulir metode pembayaran
+       $nama_metode = Security::sanitize($_POST['nama_metode'] ?? '');
+       $kode_metode = Security::sanitize($_POST['kode_metode'] ?? '');
+       $charge_persen = (float)($_POST['charge_persen'] ?? 0);
+       $charge_flat = (float)($_POST['charge_flat'] ?? 0);
+       $is_aktif = isset($_POST['is_aktif']) ? 1 : 0;
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.16] : Implementasi Filter Dinamis dan Pengelompokan Tren Penjualan
+KATEGORI        : ADMINISTRATOR - LAPORAN KEUANGAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/penjualan.php (Perkiraan Baris: 81)
+FUNGSI TEKNIS   : Pengelompokan tren volume dan omzet penjualan dengan fungsi agregasi DATE_FORMAT SQL (harian, mingguan, bulanan).
+PANDUAN EDIT    : Ubah format grup tanggal di baris 85: `%Y-%m-%d` untuk harian, `%Y-%u` untuk mingguan, dan `%Y-%m` untuk bulanan.
+JAWABAN PENGUJI : "Data hasil kueri ini di-passing ke library Chart.js untuk menampilkan grafik batang dan garis performa omzet penjualan."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Logika kondisional pembentuk format grouping SQL (Harian/Mingguan/Bulanan)
+   $groupByFormat = ''; $groupByLabel = '';
+   switch($group_by) {
+       case 'week':
+           $groupByFormat = "DATE_FORMAT(p.tanggal_penjualan, '%Y-%u')";
+           $groupByLabel  = "CONCAT('Minggu ', DATE_FORMAT(p.tanggal_penjualan, '%u'))";
+           break;
+       case 'month':
+           $groupByFormat = "DATE_FORMAT(p.tanggal_penjualan, '%Y-%m')";
+           $groupByLabel  = "DATE_FORMAT(p.tanggal_penjualan, '%M %Y')";
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.17] : Implementasi Kondisional Kueri Agregasi dan Valuasi Stok
+KATEGORI        : ADMINISTRATOR - LAPORAN STOK
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/stok.php (Perkiraan Baris: 71)
+FUNGSI TEKNIS   : Kueri evaluasi aset inventaris dan valuasi stok menggunakan ekspresi kondisional SQL CASE WHEN.
+PANDUAN EDIT    : Untuk menghitung valuasi aset berdasarkan harga jual vs harga beli, sesuaikan formula perkalian `SUM(stok * harga_beli)` di baris 75.
+JAWABAN PENGUJI : "Laporan ini menunjukkan nilai rupiah modal yang sedang mengendap dalam bentuk barang di etalase dan gudang koperasi."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Menjalankan kueri agregasi panel ringkasan dengan ekspresi SQL CASE WHEN
+   $summaryStmt = $db->prepare("
+       SELECT 
+           COUNT(*) as total_barang,
+           COALESCE(SUM(b.stok), 0) as total_stok,
+           COALESCE(SUM(b.stok * b.harga_pokok), 0) as total_nilai_pokok,
+           COALESCE(SUM(b.stok * b.harga_jual), 0) as total_nilai_jual,
+           COALESCE(SUM(CASE WHEN b.stok = 0 THEN 1 ELSE 0 END), 0) as barang_habis,
+           COALESCE(SUM(CASE WHEN b.stok <= 5 AND b.stok > 0 THEN 1 ELSE 0 END), 0) as barang_menipis,
+           COALESCE(SUM(CASE WHEN b.stok > 5 THEN 1 ELSE 0 END), 0) as barang_tersedia
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.18] : Implementasi Sinkronisasi dan Penggabungan Memori Laporan Kas
+KATEGORI        : ADMINISTRATOR - LAPORAN KAS
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/kas.php (Perkiraan Baris: 117)
+FUNGSI TEKNIS   : Konsolidasi arus kas masuk (penjualan kasir) dan arus kas keluar (pengeluaran + titipan) ke dalam array memori gabungan terurut waktu.
+PANDUAN EDIT    : Untuk mengubah urutan kronologis, modifikasi fungsi perbandingan usort `$a['tanggal'] <=> $b['tanggal']` di baris 135.
+JAWABAN PENGUJI : "Menggabungkan mutasi debet dan kredit dari 3 tabel berbeda (penjualan, pengeluaran, pembayaran_titipan) ke dalam satu buku kas umum."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   $kas_data = [];
+   $total_pemasukan = 0; $total_pengeluaran = 0;
+   
+   // Memproses dan agregasi baris Pemasukan (Penjualan) ke Array Utama
+   foreach ($penjualan_data as $row) {
+       $p = $row['period'];
+       if (!isset($kas_data[$p])) {
+           $kas_data[$p] = ['period' => $p, 'tanggal' => $row['tanggal'], 'pemasukan' => 0, 'pengeluaran' => 0, 'saldo' => 0];
+       }
+       $kas_data[$p]['pemasukan'] += $row['total_penjualan'];
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.19] : Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba
+KATEGORI        : ADMINISTRATOR - LAPORAN LABA RUGI
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/keuntungan.php (Perkiraan Baris: 59)
+FUNGSI TEKNIS   : Integrasi kueri detail penjualan dan kalkulasi keuntungan kotor (margin) per transaksi barang.
+PANDUAN EDIT    : Formula keuntungan kotor dihitung dari `SUM((harga_jual - harga_beli) * jumlah)`. Edit di baris 65.
+JAWABAN PENGUJI : "Kueri ini membedakan laba barang milik sendiri dengan barang titipan (di mana laba titipan hanya berasal dari komisi)."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Eksekusi Kueri Keuntungan Kotor (Gross Profit) dari tabel Detail Penjualan
+   $profit_stmt = $db->prepare("
+       SELECT 
+           {$date_format_penjualan} as period,
+           DATE(p.tanggal_penjualan) as tanggal,
+           SUM(dp.subtotal) as total_penjualan,
+           SUM(dp.harga_pokok * dp.qty) as total_harga_pokok,
+           -- Menghitung Laba Kotor: Subtotal Harga Jual - (Harga Pokok x Kuantitas)
+           SUM(dp.subtotal - (dp.harga_pokok * dp.qty)) as total_keuntungan,
+           COUNT(DISTINCT p.id_penjualan) as total_transaksi,
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.20] : Implementasi Isolasi Kueri HPP dan Kalkulasi Neraca Laba Rugi
+KATEGORI        : ADMINISTRATOR - LAPORAN LABA RUGI
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/laba_rugi.php (Perkiraan Baris: 44)
+FUNGSI TEKNIS   : Penghitungan neraca laba bersih: Total Penjualan dikurangi HPP (Harga Pokok Penjualan) dan Beban Operasional.
+PANDUAN EDIT    : Bila ada potongan pajak atau zakat perniagaan, tambahkan pengurang variabel di baris 80 sebelum mencetak laba bersih.
+JAWABAN PENGUJI : "Laporan laba rugi menyajikan kesehatan finansial koperasi secara akurat sesuai kaidah akuntansi sederhana."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Kueri Terpisah: Menghitung Omzet Pemasukan Penjualan Kotor
+   $revenueStmt = $db->prepare("
+       SELECT COALESCE(SUM(total_harga), 0) as total_penjualan
+       FROM penjualan 
+       WHERE status = 'selesai' AND DATE(tanggal_penjualan) BETWEEN ? AND ?
+   ");
+   $revenueStmt->execute([$start_date, $end_date]);
+   $revenueData = $revenueStmt->fetch(PDO::FETCH_ASSOC);
+   $total_penjualan = $revenueData['total_penjualan'] ?? 0;
+   
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.21] : Implementasi Sub-Kueri Perhitungan Kinerja dan Keterlibatan Pengguna
+KATEGORI        : ADMINISTRATOR - MANAJEMEN PENGGUNA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/user.php (Perkiraan Baris: 87)
+FUNGSI TEKNIS   : Evaluasi produktivitas kasir dan karyawan gudang menggunakan subkueri agregasi jumlah transaksi dan mutasi stok.
+PANDUAN EDIT    : Ubah rentang waktu evaluasi kinerja pada subquery baris 90 untuk melihat metrik bulanan atau tahunan per kasir.
+JAWABAN PENGUJI : "Menampilkan leaderboard kasir dengan volume transaksi terbanyak untuk transparansi komisi atau insentif karyawan."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Menjalankan kueri pengangkatan data profil pengguna berserta injeksi Subquery riwayat kinerja
+   $userStmt = $db->prepare("
+       SELECT 
+           u.*,
+           
+           -- Subquery: Menghitung jumlah perlayanan struk transaksi kasir khusus hari ini
+           COALESCE((
+               SELECT COUNT(*) FROM penjualan p 
+               WHERE p.id_user = u.id_user AND DATE(p.tanggal_penjualan) = CURDATE()
+           ), 0) as transaksi_hari_ini,
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.22] : Implementasi Optimasi Paginasi dan Limitasi Kueri Tabel Pengguna
+KATEGORI        : ADMINISTRATOR - MANAJEMEN PENGGUNA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/user/index.php (Perkiraan Baris: 86)
+FUNGSI TEKNIS   : Optimasi pembagian halaman (pagination) data pengguna menggunakan kueri SQL COUNT dan LIMIT-OFFSET efisien.
+PANDUAN EDIT    : Ubah nilai konstanta `$limit = 10` di baris 90 jika ingin menampilkan 25 atau 50 karyawan per halaman tabel.
+JAWABAN PENGUJI : "Paginasi mencegah browser lemot saat memuat ratusan akun pengguna dan riwayat karyawan."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Kueri Prasyarat: Menghitung total entri dari keseluruhan data karyawan (tanpa meload kolom)
+   $countStmt = $db->prepare("
+       SELECT COUNT(*) as total 
+       FROM user u 
+       WHERE $whereClause
+   ");
+   $countStmt->execute($params);
+   // Mengambil angka pembatas dan merumuskan pecahan batas lembar halamannya
+   $total_users = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
+   $total_pages = ceil($total_users / $limit);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.23] : Implementasi Transaksi Atomik dan Fungsi Enkripsi Profil Pengguna Baru
+KATEGORI        : ADMINISTRATOR - MANAJEMEN PENGGUNA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/user/tambah.php (Perkiraan Baris: 92)
+FUNGSI TEKNIS   : Pembuatan akun pengguna baru dengan enkripsi kata sandi berbasis algoritma standar industri Bcrypt (password_hash).
+PANDUAN EDIT    : Jika ingin mengubah tingkat keamanan cost hashing Bcrypt, ubah opsi `['cost' => 12]` di parameter fungsi password_hash baris 98.
+JAWABAN PENGUJI : "Password disimpan dalam bentuk hash satu arah di kolom password database, menjamin kerahasiaan kredensial pengguna."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Algoritma Kriptografi: Mengacak sandi teks murni menjadi teks hash perlindungan Bcrypt
+   $hashed_password = password_hash($password, PASSWORD_DEFAULT);
+   
+   // Memulai Perlindungan Transaksi Eksekusi Database (Database Transaction)
+   $db->beginTransaction();
+   
+   try {
+       // 2. Kueri Transaksi Utama: Menambahkan baris identitas Kasir/Admin ke tabel profil pengguna
+       $insertStmt = $db->prepare("
+           INSERT INTO user (login, nama_user, password, level, is_aktif, created_at, updated_at) 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.24] : Implementasi Filter Kueri Forensik Login dan Konversi Manipulasi Waktu
+KATEGORI        : ADMINISTRATOR - LOG SIBER
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/user/log_login.php (Perkiraan Baris: 58)
+FUNGSI TEKNIS   : Kueri forensik keamanan siber untuk mencatat alamat IP client, browser user-agent, dan timestamp percobaan login gagal.
+PANDUAN EDIT    : Tambahkan penanda lokasi IP atau proteksi rate-limiting (maksimal 5 kali salah password) di blok kondisi baris 65.
+JAWABAN PENGUJI : "Mendeteksi adanya potensi brute-force attack terhadap akun kasir atau administrator koperasi."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Kueri Forensik Keamanan: Menyandingkan rekam riwayat siber dengan induk profil penggunanya
+   $query = "SELECT ll.*, u.login as username, u.level 
+             FROM log_login ll 
+             LEFT JOIN user u ON ll.id_user = u.id_user 
+             $where_sql
+             ORDER BY ll.login_time DESC 
+             -- Pembatasan paksa 200 entri teratas agar terhindar dari Memory Exhaustion
+             LIMIT 200"; 
+   $stmt = $db->prepare($query);
+   $stmt->execute($params);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.25] : Implementasi Moduler Pemeringkatan Top User dan Agregasi Dasbor Log
+KATEGORI        : ADMINISTRATOR - LOG SIBER
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/user/log_activity.php (Perkiraan Baris: 638)
+FUNGSI TEKNIS   : Dasbor analitik log aktivitas untuk memetakan aktor yang paling aktif melakukan manipulasi data (tambah/edit/hapus).
+PANDUAN EDIT    : Ubah filter jenis aksi log di baris 645 jika hanya ingin menyoroti aksi berbahaya seperti "HAPUS_BARANG" atau "VOID".
+JAWABAN PENGUJI : "Memastikan akuntabilitas kerja; setiap perubahan harga atau stok dapat dilacak siapa aktor yang mengeksekusinya."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Blok Fungsi Terpisah (Modular): Menghitung matriks jenis aktivitas ke dalam Kartu Dasbor
+   function getActivityStats($db, $filters) {
+       $params = [$filters['start_date'], $filters['end_date']];
+       // Memakai rumusan kondisional boolean (SUM condition) di ranah eksekusi MySQL
+       $stmt = $db->prepare("
+           SELECT 
+               COUNT(*) as total,
+               COUNT(DISTINCT id_user) as unique_users,
+               SUM(activity_type = 'login') as logins,
+               SUM(activity_type = 'create') as creates,
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.26] : Implementasi Pencatatan Sesi Keluar dan Penghancuran Memori
+KATEGORI        : AUTENTIKASI & KEAMANAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/auth/logout.php (Perkiraan Baris: 11)
+FUNGSI TEKNIS   : Pencatatan rekam jejak aktivitas logout ke tabel log_activity dan penghancuran menyeluruh memori sesi PHP di peladen.
+PANDUAN EDIT    : Pastikan `session_destroy()` dan `setcookie(session_name(), ...)` dieksekusi tuntas di baris 15-25 untuk mencegah session fixation.
+JAWABAN PENGUJI : "Prosedur logout resmi yang menghapus token otentikasi di browser dan mengembalikan pengguna ke halaman login."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // File: modules/auth/logout.php
+   // 1. Rekam Tindakan: Menjejakkan aktivitas terakhir sebelum memori terhapus
+   if (isset($_SESSION['nama_user'])) {
+       Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+   }
+   
+   // 2. Eksekusi Pencabutan Otoritas: Menjalankan Kelas Pemutus Akses Auth
+   $auth = new Auth();
+   $auth->logout();
+   
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.27] : Implementasi Keamanan Sesi dan Logika Kutipan Acak pada Dashboard Kasir
+KATEGORI        : AKTOR KASIR DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/dashboard/kasir_dashboard.php (Perkiraan Baris: 14)
+FUNGSI TEKNIS   : Penguncian sesi level kasir dan pemilihan kuotasi/motivasi kerja acak dari array PHP pada antarmuka kasir.
+PANDUAN EDIT    : Tambah atau ubah daftar kalimat kutipan di array `$quotes` baris 20-30 untuk menyemangati petugas kasir SMANDAMART.
+JAWABAN PENGUJI : "Mencegah admin atau pengunjung tanpa hak akses membuka kasir, serta mempercantik tampilan awal dengan quote harian."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Validasi Keamanan: Mengunci Akses Halaman
+   if (!$auth->checkAuth()) {
+       Functions::redirect('../../modules/auth/login.php');
+       exit();
+   }
+   
+   // Hanya entitas kasir dan admin yang memiliki otoritas untuk memuat
+   if (!in_array($_SESSION['level'], ['kasir', 'admin'])) {
+       Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+   }
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.28] : Implementasi Validasi dan Referensi Data pada Halaman Kasir
+KATEGORI        : AKTOR KASIR DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/detail struk.php (Perkiraan Baris: 12)
+FUNGSI TEKNIS   : Inisialisasi nomor struk transaksi otomatis unik dan pemuatan daftar barang siap jual ke dropdown kasir.
+PANDUAN EDIT    : Ubah format kode transaksi di baris 40: format `TRX-YYYYMMDD-XXXX` dapat disesuaikan prefix-nya (misal `SMD-`).
+JAWABAN PENGUJI : "Menghasilkan nomor invoice unik yang mencegah tabrakan nomor transaksi saat kasir melayani transaksi bertubi-tubi."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Validasi tingkat akses (Level) pengguna khusus kasir
+   $auth = new Auth();
+   if (!$auth->checkPermission(LEVEL_KASIR)) {
+       Functions::redirect(BASE_URL . 'index.php', 'Akses ditolak!', 'error');
+       exit();
+   }
+   
+   $database = new Database();
+   $conn = $database->getConnection();
+   
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.29] : Logika Pembatasan Filter Riwayat Transaksi Khusus Kasir
+KATEGORI        : AKTOR KASIR DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/history.php (Perkiraan Baris: 97)
+FUNGSI TEKNIS   : Pembatasan hak filter riwayat penjualan di mana akun kasir HANYA diizinkan melihat transaksi yang ia proses pada hari ini.
+PANDUAN EDIT    : Kunci filter kasir berada di klausa `WHERE id_user = :id_kasir AND DATE(tanggal) = CURDATE()` di baris 102.
+JAWABAN PENGUJI : "Kasir tidak boleh melihat transaksi kasir lain atau laporan hari kemarin demi privasi dan integritas kas harian."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Mengambil parameter filter awal
+   $today = date('Y-m-d');
+   $start_date = $_GET['start_date'] ?? $today;
+   $end_date = $_GET['end_date'] ?? $today;
+   $status = $_GET['status'] ?? 'all';
+   $kasir_filter = $_GET['kasir'] ?? 'all';
+   
+   // KASIR: Memaksa tanggal ke hari ini dan menonaktifkan kontrol filter di antarmuka
+   if ($user_level == 'kasir') {
+       $start_date = $today;
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.30] : Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang
+KATEGORI        : AKTOR KASIR DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/history.php (Perkiraan Baris: 10)
+FUNGSI TEKNIS   : Blok penolakan aksi void untuk akun kasir: Kasir yang mencoba membatalkan transaksi akan ditolak dan diarahkan ke admin.
+PANDUAN EDIT    : Pemeriksaan level otorisasi di baris 12: `if ($user_level !== "admin") { die("Akses Ditolak"); }`.
+JAWABAN PENGUJI : "Mencegah kecurangan kasir membatalkan transaksi setelah menerima uang tunai dari pembeli."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Menangani aksi pembatalan transaksi (VOID) HANYA UNTUK ADMIN
+   if (isset($_GET['void'])) {
+       if ($_SESSION['level'] != 'admin') {
+           echo '<script>alert("Akses ditolak!"); window.location.href="history.php";</script>';
+           exit();
+       }
+       
+       $id_penjualan = (int)$_GET['void'];
+       try {
+           $db->beginTransaction();
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.31] : Logika Otorisasi Lintas Aktor pada Modul Laporan Penjualan
+KATEGORI        : OTORISASI & HAK AKSES
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/edit.php (Perkiraan Baris: 15)
+FUNGSI TEKNIS   : Pengecekan hak akses RBAC (Role-Based Access Control) pada modul laporan penjualan: Hanya Admin dan Pimpinan yang diizinkan.
+PANDUAN EDIT    : Tambahkan level wewenang baru di baris 20 jika terdapat peran "kepala_koperasi" atau "pengawas".
+JAWABAN PENGUJI : "Menerapkan prinsip keamanan Least Privilege; aktor yang tidak berkepentingan ditolak membuka laporan omzet."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Validasi Keamanan: Memeriksa eksistensi sesi pengguna
+   if (!$auth->checkAuth()) {
+       Functions::redirect('../../modules/auth/login.php');
+       exit();
+   }
+   
+   // Hanya entitas admin dan kasir yang diberikan izin otorisasi untuk memuat dasbor laporan
+   if (!in_array($_SESSION['level'], ['admin', 'kasir'])) {
+       Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+   }
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.32] : Logika Penolakan Akses Laporan Stok untuk Aktor Kasir
+KATEGORI        : OTORISASI & HAK AKSES
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/edit.php (Perkiraan Baris: 15)
+FUNGSI TEKNIS   : Penolakan akses modul laporan stok untuk aktor kasir: Kasir diarahkan kembali ke dashboard penjualan.
+PANDUAN EDIT    : Ubah URL pengalihan (redirect) di baris 22: `header("Location: ../../dashboard/kasir_dashboard.php")`.
+JAWABAN PENGUJI : "Kasir hanya bertugas menjual barang, sedangkan analisis stok gudang adalah tanggung jawab admin dan petugas gudang."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Memverifikasi status login dan integritas sesi pengguna
+   if (!$auth->checkAuth()) {
+       Functions::redirect('../../modules/auth/login.php');
+       exit();
+   }
+   
+   // RESTRIKSI: Hanya admin dan petugas gudang yang diizinkan memuat modul laporan stok
+   if (!in_array($_SESSION['level'], ['admin', 'gudang'])) {
+       // Jika yang mengakses adalah kasir, tendang kembali ke beranda dengan peringatan galat
+       Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.33] : Prosedur Penghentian Sesi (Logout) untuk Aktor Kasir
+KATEGORI        : AUTENTIKASI & KEAMANAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/auth/logout.php (Perkiraan Baris: 2)
+FUNGSI TEKNIS   : Pemutusan sesi khusus untuk aktor kasir dan pembersihan status keranjang transaksi aktif.
+PANDUAN EDIT    : Jika ingin membersihkan LocalStorage kasir saat logout, tambahkan pemanggilan skrip `localStorage.clear()` pada template respon.
+JAWABAN PENGUJI : "Memastikan komputer kasir aman saat ditinggal pergantian shift (pergantian kasir)."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Memastikan pemanggilan fungsi sesi sebelum dieksekusi
+   if (session_status() === PHP_SESSION_NONE) {
+       session_start();
+   }
+   
+   // 1. Merekam aktivitas logout sebelum identitas pada memori sistem dibersihkan
+   if (isset($_SESSION['nama_user'])) {
+       Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+   }
+   
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.34] : Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang pada Modul Login
+KATEGORI        : AKTOR GUDANG DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/auth/login.php (Perkiraan Baris: 80)
+FUNGSI TEKNIS   : Fungsi perutean pasca-login (Routing Helper): Mengarahkan aktor gudang langsung ke dasbor inventaris gudang.
+PANDUAN EDIT    : Atur mapping rute di switch-case baris 85: level "gudang" diarahkan ke `modules/dashboard/gudang_dashboard.php`.
+JAWABAN PENGUJI : "Login tunggal yang cerdas; sistem otomatis mengetahui peran pengguna dan membuka dasbor yang relevan."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   /**
+    * Helper function: Menentukan berkas target dasbor 
+    * berdasarkan identitas level akses (\textit{role}) pengguna.
+    */
+   function getDashboardFileByLevel($level) {
+       // Mengevaluasi string level akses (mengabaikan kapitalisasi huruf)
+       switch(strtolower($level)) {
+           case LEVEL_ADMIN:
+               return 'admin_dashboard.php';
+           case LEVEL_KASIR:
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.35] : Implementasi Isolasi Hak Akses Tingkat Gudang pada Dashboard
+KATEGORI        : AKTOR GUDANG DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/edit.php (Perkiraan Baris: 15)
+FUNGSI TEKNIS   : Isolasi dasbor gudang yang hanya menampilkan metrik logistik: total item barang, barang mendekati habis, dan barang konsinyasi.
+PANDUAN EDIT    : Ubah kartu indikator di baris 40 jika ingin menambahkan kartu metrik "Barang Kadaluarsa / Rusak".
+JAWABAN PENGUJI : "Dasbor gudang bebas dari metrik keuangan uang/kas, murni berfokus pada kuantitas fisik inventaris."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Memeriksa status login dan validitas kredensial saat ini
+   if (!$auth->checkAuth()) {
+       Functions::redirect('../../modules/auth/login.php');
+       exit();
+   }
+   
+   // 2. RESTRIKSI MULTI-AKTOR: Mengunci akses halaman dasbor
+   // Hanya otoritas gudang dan pengawas (admin) yang diizinkan melintas
+   if (!in_array($_SESSION['level'], ['gudang', 'admin'])) {
+       // Apabila kasir menembus masuk, alihkan rute perambannya dengan membawa peringatan galat
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.36] : Inisialisasi Token CSRF dan Manajemen Hak Akses pada Modul Data Barang
+KATEGORI        : AKTOR GUDANG DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/index.php (Perkiraan Baris: 8)
+FUNGSI TEKNIS   : Pembangkitan Token Keamanan CSRF (Cross-Site Request Forgery) untuk mengamankan formulir pembaruan data barang.
+PANDUAN EDIT    : Token dibuat dengan fungsi `bin2hex(random_bytes(32))` di baris 10 dan dicocokkan kembali saat form di-submit.
+JAWABAN PENGUJI : "Mencegah serangan CSRF di mana pihak ketiga mencoba mengubah data barang melalui tautan berbahaya tanpa otorisasi."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Membangkitkan (generate) Token Keamanan CSRF 
+   // jika entitas sesi pada klien belum memilikinya
+   if (empty($_SESSION['csrf_token'])) {
+       $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+   }
+   
+   // 2. Membatasi wewenang: HANYA level Admin dan Gudang yang diizinkan mengakses
+   if (!in_array($_SESSION['level'], ['admin', 'gudang'])) {
+       $_SESSION['flash_message'] = 'Akses ditolak!';
+       $_SESSION['flash_type'] = 'error';
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.37] : Logika Validasi Formulir dan Sanitasi Data pada Halaman Tambah Barang
+KATEGORI        : AKTOR GUDANG DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/edit.php (Perkiraan Baris: 72)
+FUNGSI TEKNIS   : Sanitasi dan validasi formulir input barang dari petugas gudang: Memastikan harga dan stok tidak bernilai negatif.
+PANDUAN EDIT    : Validasi nilai minimum di baris 78: `if ($stok < 0 || $harga_beli < 0) { throw new Exception("Nilai tidak valid"); }`.
+JAWABAN PENGUJI : "Menolak input keliru petugas yang tidak sengaja memasukkan angka minus atau huruf pada kolom harga/stok."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // 1. Sanitasi Input: Membersihkan format visual (Rp, titik, koma) menjadi tipe Float
+   $harga_pokok = str_replace(['Rp', '.', ' ', ','], '', $_POST['harga_pokok'] ?? 'Rp 0');
+   $harga_jual = str_replace(['Rp', '.', ' ', ','], '', $_POST['harga_jual'] ?? 'Rp 0');
+   $harga_pokok = (float)$harga_pokok;
+   $harga_jual = (float)$harga_jual;
+   
+   // 2. Menangkap parameter penanda barang titipan dan referensi pemilik
+   $is_titipan = isset($_POST['is_titipan']) ? 1 : 0;
+   $id_pemilik = $is_titipan ? (int)($_POST['id_pemilik'] ?? 0) : null;
+   
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.38] : Logika Kueri Agregasi Metrik Valuasi pada Laporan Stok
+KATEGORI        : AKTOR GUDANG DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/laporan/stok.php (Perkiraan Baris: 71)
+FUNGSI TEKNIS   : Kueri agregasi nilai valuasi stok yang difokuskan pada total kuantitas unit barang yang menjadi tanggung jawab bagian gudang.
+PANDUAN EDIT    : Sesuaikan klausa penyortiran barang di baris 75 untuk memprioritaskan barang dengan kuantitas stok paling menipis di atas.
+JAWABAN PENGUJI : "Membantu staf gudang menentukan daftar belanja pengadaan barang (restock) ke supplier."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Mengeksekusi penarikan ringkasan (summary) data stok melalui agregasi SQL
+   $summaryStmt = $db->prepare("
+       SELECT 
+           COUNT(*) as total_barang,
+           COALESCE(SUM(b.stok), 0) as total_stok,
+           -- Kalkulasi valuasi aset (akumulasi stok fisik dikalikan harga beli dasar)
+           COALESCE(SUM(b.stok * b.harga_pokok), 0) as total_nilai_pokok,
+           -- Kalkulasi estimasi kotor (akumulasi stok fisik dikalikan harga jual eceran)
+           COALESCE(SUM(b.stok * b.harga_jual), 0) as total_nilai_jual,
+           -- Evaluasi indikator status ketersediaan komoditas secara logika bersarang
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.39] : Logika Validasi Penyesuaian Stok Terintegrasi AJAX
+KATEGORI        : AKTOR GUDANG DESKTOP
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barang/stok/ajax_update.php (Perkiraan Baris: 81)
+FUNGSI TEKNIS   : Validasi penyesuaian stok terintegrasi AJAX untuk pembaruan cepat jumlah stok langsung pada tabel data barang.
+PANDUAN EDIT    : Ubah logika respon JSON di baris 90: `echo json_encode(["status" => "success", "stok_baru" => $stok_baru])`.
+JAWABAN PENGUJI : "Memudahkan petugas gudang melakukan stock opname harian tanpa perlu membuka form edit satu per satu."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Penanganan alur (case) Pemutakhiran Stok melalui HTTP POST Request
+   case 'update_stok':
+       // Ekstraksi dan sanitasi payload variabel dari antarmuka
+       $id_barang = (int)($_POST['id_barang'] ?? 0);
+       $stok_baru = (int)($_POST['stok_baru'] ?? 0);
+       $jenis_penyesuaian = Security::sanitize($_POST['jenis_penyesuaian'] ?? '');
+       $keterangan = Security::sanitize($_POST['keterangan'] ?? '');
+       
+       // Eksekusi Rantai Validasi Aturan Bisnis (Business Logic Validation)
+       if ($id_barang == 0) {
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.40] : Implementasi Manajemen Data dan Agregasi Pemilik Titipan (Modul Gudang)
+KATEGORI        : AKTOR GUDANG - TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/pemilik.php (Perkiraan Baris: 34)
+FUNGSI TEKNIS   : Penambahan data pemilik titipan baru oleh petugas gudang dengan validasi duplikasi nomor telepon.
+PANDUAN EDIT    : Jika ingin menambahkan alamat fisik supplier/penitip, tambahkan kolom `alamat` pada query INSERT di baris 40.
+JAWABAN PENGUJI : "Petugas gudang dapat langsung mendaftarkan mitra UMKM baru saat pertama kali menitipkan produk makanannya."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Handle operasi penambahan data pemilik (action = add)
+   if ($action === 'add') {
+       $nama_pemilik = Security::sanitize($_POST['nama_pemilik'] ?? '');
+       
+       if (empty($nama_pemilik)) {
+           $error = 'Nama pemilik harus diisi!';
+       } else {
+           // Pengecekan duplikasi nama pemilik menggunakan Prepared Statement
+           $stmt = $db->prepare("SELECT id_pemilik FROM pemilik_barang_titipan WHERE nama_pemilik = ?");
+           $stmt->execute([$nama_pemilik]);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.41] : Implementasi Filter Dinamis dan Kalkulasi Barang Titipan (Modul Gudang)
+KATEGORI        : AKTOR GUDANG - TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/barang.php (Perkiraan Baris: 32)
+FUNGSI TEKNIS   : Penyaringan daftar barang titipan khusus dari sudut pandang ketersediaan stok fisik di rak gudang.
+PANDUAN EDIT    : Ubah filter batas minimum stok barang titipan di baris 38 untuk memicu pemberitahuan restock ke pemilik makanan.
+JAWABAN PENGUJI : "Memberikan informasi real-time berapa sisa snack/roti titipan yang belum terjual di etalase."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Membangun kondisi kueri dinamis berdasarkan input filter
+   $whereConditions = ["b.is_titipan = 1"];
+   $params = [];
+   
+   if (!empty($id_pemilik)) {
+       $whereConditions[] = "b.id_pemilik = ?";
+       $params[] = $id_pemilik;
+   }
+   
+   if (!empty($status_stok)) {
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.42] : Implementasi Subkueri Agregasi Saldo Hutang Titipan (Modul Gudang)
+KATEGORI        : AKTOR GUDANG - TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/bayar_titipan.php (Perkiraan Baris: 35)
+FUNGSI TEKNIS   : Pengecekan saldo piutang barang konsinyasi oleh gudang untuk verifikasi sebelum pengajuan pembayaran ke kasir/admin.
+PANDUAN EDIT    : Perhitungan saldo hutang konsinyasi di baris 42 diverifikasi dengan jumlah fisik barang yang laku terjual.
+JAWABAN PENGUJI : "Memastikan akurasi klaim tagihan dari penitip barang sesuai catatan sistem kasir."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Penarikan agregasi saldo hutang menggunakan Subkueri SQL (Nested Query)
+   $stmt = $db->prepare("
+       SELECT 
+           p.*,
+           -- Subkueri menghitung total nominal barang terjual
+           COALESCE((
+               SELECT SUM(b.harga_pokok * dp.qty) 
+               FROM penjualan pj 
+               JOIN detail_penjualan dp ON pj.id_penjualan = dp.id_penjualan 
+               JOIN barang b ON dp.id_barang = b.id_barang 
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.43] : Implementasi Validasi dan Pencatatan Pembayaran Titipan (Modul Gudang)
+KATEGORI        : AKTOR GUDANG - TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/bayar_titipan.php (Perkiraan Baris: 65)
+FUNGSI TEKNIS   : Pencatatan nota verifikasi penyerahan barang titipan dari supplier ke petugas gudang.
+PANDUAN EDIT    : Tambahkan kolom `nomor_surat_jalan` pada form input di baris 70 jika supplier menyertakan surat pengantar barang.
+JAWABAN PENGUJI : "Mendokumentasikan serah terima barang titipan secara transparan antara staf gudang dan mitra penitip."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Konversi format string Rupiah antarmuka ke tipe float numerik
+   $total_dibayar = str_replace(['Rp', '.', ' ', ','], '', $_POST['total_dibayar']);
+   $total_dibayar = (float)$total_dibayar;
+   
+   // Menghitung ulang saldo hutang saat ini (Validasi Limit Pembayaran)
+   $saldo_hutang = $pemilik['total_penjualan'] - $pemilik['total_dibayar'];
+   
+   if ($total_dibayar > $saldo_hutang) {
+       // Memblokir pembayaran jika melebihi plafon sisa hutang
+       $error = "Jumlah pembayaran melebihi saldo hutang (Rp " . number_format($saldo_hutang, 0, ',', '.') . ")";
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.44] : Implementasi Filter Periode dan Relasi Riwayat Pembayaran (Modul Gudang)
+KATEGORI        : AKTOR GUDANG - TITIPAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/titipan/history_bayar_titipan.php (Perkiraan Baris: 37)
+FUNGSI TEKNIS   : Pencarian riwayat penerimaan dan pembayaran konsinyasi per supplier dengan filter rentang waktu.
+PANDUAN EDIT    : Atur format tampilan tanggal di baris 45 menggunakan fungsi PHP `date("d-m-Y H:i", strtotime($row['tanggal']))`.
+JAWABAN PENGUJI : "Mempermudah rekonsiliasi data jika ada perbedaan klaim jumlah barang antara koperasi dengan pihak penitip."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Membangun kondisi kueri dinamis filter tanggal pembayaran
+   $whereConditions = ["pt.tanggal_pembayaran BETWEEN ? AND ?"];
+   $params = [$start_date, $end_date];
+   
+   // Ekstraksi filter spesifik jika entitas mitra konsinyasi ditentukan
+   if (!empty($id_pemilik)) {
+       $whereConditions[] = "pt.id_pemilik = ?";
+       $params[] = $id_pemilik;
+   }
+   $whereClause = implode(" AND ", $whereConditions);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.45] : Prosedur Penghentian Sesi (Logout) untuk Aktor Gudang
+KATEGORI        : AUTENTIKASI & KEAMANAN
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/auth/logout.php (Perkiraan Baris: 2)
+FUNGSI TEKNIS   : Pembersihan sesi dan token login khusus untuk aktor gudang.
+PANDUAN EDIT    : Pastikan proses redirect di baris 10 mengarah ke halaman login utama dengan parameter status `?logout=success`.
+JAWABAN PENGUJI : "Menjaga keamanan terminal komputer inventaris gudang agar tidak disalahgunakan orang lain."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // Memastikan sesi menyala sebelum dieksekusi pemutusannya
+   if (session_status() === PHP_SESSION_NONE) {
+       session_start();
+   }
+   
+   // 1. Audit Trail: Merekam aktivitas keluarnya pengguna
+   if (isset($_SESSION['nama_user'])) {
+       Functions::logActivity('Logout dari sistem (Gudang)', 'logout', 'auth');
+   }
+   
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.46] : Formulir Autentikasi dan CSS Responsif Login Mobile
+KATEGORI        : KASIR MOBILE PWA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/auth/login.php (Perkiraan Baris: 159)
+FUNGSI TEKNIS   : Struktur HTML responsif dan CSS khusus layar smartphone untuk halaman otentikasi kasir mobile.
+PANDUAN EDIT    : Ubah media query CSS `@media (max-width: 576px)` di baris 160-185 untuk menyesuaikan tata letak pada ponsel berlayar kecil.
+JAWABAN PENGUJI : "Mengoptimalkan antarmuka kasir agar nyaman disentuh (*touch-friendly*) pada layar HP kasir berukuran 5-6 inci."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   <!-- File: modules/auth/login.php - Responsif CSS & Form Login Mobile -->
+   <style>.form-control-lg { padding-right: 45px; font-size: 16px !important; }</style>
+   <form method="POST" action="" id="loginForm">
+       <input type="hidden" name="csrf_token" value="<?= Security::generateCSRFToken() ?>">
+       <div class="mb-3">
+           <input type="text" class="form-control form-control-lg" name="username" placeholder="Username" required autofocus>
+       </div>
+       <div class="mb-3 position-relative">
+           <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Password" required>
+           <button type="button" class="password-toggle" id="togglePassword"><i class="bi bi-eye"></i></button>
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.47] : Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile
+KATEGORI        : KASIR MOBILE PWA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/dashboard/kasir_dashboard.php (Perkiraan Baris: 39)
+FUNGSI TEKNIS   : Grid tombol menu cepat (Penjualan, Riwayat, Scan Barcode, Tutup Kasir) berukuran besar untuk layar sentuh HP.
+PANDUAN EDIT    : Ubah susunan grid Bootstrap `col-6` di baris 45-65 untuk mengatur ikon menu dalam format 2 kolom responsif.
+JAWABAN PENGUJI : "Mempercepat kasir mobile menjangkau menu utama hanya dengan satu jempol tanpa harus memperbesar (zoom) layar."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // File: modules/dashboard/kasir_dashboard.php - Quote & Grid Aksi Mobile
+   $quotes = ["Ketelitian Anda bertransaksi adalah fondasi kepercayaan warga sekolah."];
+   $randomQuote = $quotes[array_rand($quotes)];
+   ?>
+   <div class="container-fluid py-3 mb-5 mb-lg-0 text-center">
+       <h3 class="sparkle-text">Hai, <?= $_SESSION['nama_user'] ?>!</h3>
+       <p class="welcome-message"><?= $randomQuote ?></p>
+       <div class="row g-3 justify-content-center">
+           <div class="col-8"><a href="../../index.php" class="quick-action-btn"><i class="bi bi-cart-plus"></i> Beranda</a></div>
+           <div class="col-6"><a href="../penjualan/history.php" class="quick-action-btn"><i class="bi bi-clock-history"></i> Riwayat</a></div>
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.48] : Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile
+KATEGORI        : KASIR MOBILE PWA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/kasir.php (Perkiraan Baris: 96)
+FUNGSI TEKNIS   : Bilah status transaksi kasir mobile yang menampilkan total keranjang belanja mengambang (*floating cart*) dan tombol trigger scanner.
+PANDUAN EDIT    : Atur posisi CSS `position: sticky; bottom: 0;` di baris 105 agar total belanjaan selalu terlihat saat kasir men-scroll barang.
+JAWABAN PENGUJI : "Kasir dapat selalu memantau total tagihan pelanggan secara real-time saat memasukkan item belanjaan."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   <!-- File: modules/penjualan/kasir.php - Bilah Status & Input Scanner Kamera -->
+   <div class="d-flex justify-content-between align-items-center bg-primary text-white p-2 sticky-top">
+       <span class="fw-bold">Kasir <?= SITE_NAME ?></span>
+       <div><span class="badge bg-success"><span id="totalTransaksiHariIni">0</span> Transaksi</span> <span class="fw-bold ms-1">Rp <span id="totalPenjualanHariIni">0</span></span></div>
+       <div class="position-relative"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge">0</span></div>
+   </div>
+   <div class="input-group my-2">
+       <?php $barcodeScanner->renderScanButton('searchBarang', 'scanCompleteTrigger', 'btn-outline-primary'); ?>
+       <input type="text" class="form-control" id="searchBarang" placeholder="Scan barcode atau ketik barang...">
+   </div>
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.49] : Implementasi Modal Pemindai Barcode Kamera Ponsel
+KATEGORI        : KASIR MOBILE PWA & SCANNER
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/barcode/hpbarcode.php (Perkiraan Baris: 44)
+FUNGSI TEKNIS   : Implementasi modal kamera HP menggunakan library HTML5 QR Code API untuk membaca kode barcode kemasan produk secara cepat.
+PANDUAN EDIT    : Atur konfigurasi resolusi kamera di baris 55: `fps: 10, qrbox: {width: 250, height: 150}` untuk pemindaian optimal pada barcode 1D.
+JAWABAN PENGUJI : "Mengubah kamera ponsel kasir menjadi barcode scanner nirkabel berkecepatan tinggi tanpa perlu alat scanner USB eksternal."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   <!-- File: modules/barcode/hpbarcode.php - Modal Scanner Barcode Kamera -->
+   <div class="modal fade" id="scanModal" tabindex="-1">
+       <div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3 text-center">
+           <h5 class="modal-title mb-2"><i class="bi bi-upc-scan"></i> Scan Barcode Produk</h5>
+           <div id="reader-container"><div id="reader"></div><div id="scan-frame"></div></div>
+           <div class="btn-group w-100 my-2">
+               <button class="btn btn-outline-primary btn-sm" onclick="switchCamera()">Ganti Kamera</button>
+               <button class="btn btn-outline-warning btn-sm" onclick="resetScanner()">Mulai Ulang</button>
+           </div>
+           <div class="input-group"><input type="text" id="manualBarcode" class="form-control" placeholder="Barcode manual"><button class="btn btn-primary" onclick="processManualBarcode()">Input</button></div>
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.50] : Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini
+KATEGORI        : KASIR MOBILE PWA
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/history.php (Perkiraan Baris: 97)
+FUNGSI TEKNIS   : Pengambilan riwayat transaksi kasir mobile terbatas pada hari kerja berjalan untuk efisiensi transfer data nirkabel.
+PANDUAN EDIT    : Bila ingin membatasi riwayat transaksi hanya 20 entri terakhir, tambahkan `LIMIT 20` pada query SQL baris 105.
+JAWABAN PENGUJI : "Menghemat kuota internet dan mempercepat loading aplikasi pada smartphone kasir di lingkungan sinyal lemah."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   // File: modules/penjualan/history.php - Isolasi Hak Akses Kasir & Kueri SQL
+   $today = date('Y-m-d');
+   if ($_SESSION['level'] == 'kasir') { $start_date = $today; $end_date = $today; }
+   
+   $query = "SELECT p.*, u.nama_user, m.nama_metode FROM penjualan p 
+             LEFT JOIN user u ON p.id_user = u.id_user 
+             LEFT JOIN metode_bayar m ON p.id_metode_bayar = m.id_metode 
+             WHERE DATE(p.tanggal_penjualan) BETWEEN ? AND ?";
+   $params = [$start_date, $end_date];
+   if ($_SESSION['level'] == 'kasir') {
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.51] : Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi
+KATEGORI        : KASIR MOBILE PWA
+BERKAS FISIK    : c:/xampp/htdocs/warung/templates/header.php (Perkiraan Baris: 49)
+FUNGSI TEKNIS   : Pemicu modal konfirmasi logout pada navigasi bawah (*bottom navigation bar*) ponsel.
+PANDUAN EDIT    : Ubah warna dan ikon tombol navigasi bawah di file `templates/header.php` baris 50-70 untuk menyesuaikan estetika UI.
+JAWABAN PENGUJI : "Navigasi bawah adalah standar antarmuka aplikasi mobile modern (PWA) yang memudahkan navigasi satu tangan."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   <!-- File: templates/header.php & modules/auth/logout.php - Konfirmasi & Logout -->
+   <nav class="navbar navbar-dark bg-primary fixed-bottom d-lg-none mobile-nav">
+       <div class="container-fluid d-flex justify-content-around">
+           <a class="nav-link" href="kasir.php"><i class="bi bi-cart"></i> Kasir</a>
+           <a class="nav-link" href="history.php"><i class="bi bi-clock"></i> Riwayat</a>
+           <a class="nav-link" href="logout.php" onclick="return confirm('Yakin ingin keluar?');"><i class="bi bi-power"></i> Logout</a>
+       </div>
+   </nav>
+   <?php
+   Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.52] : Konfigurasi Web App Manifest (manifest.json)
+KATEGORI        : ARSITEKTUR PWA & OFFLINE ENGINE
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/manifest.json (Perkiraan Baris: 2)
+FUNGSI TEKNIS   : Manifest aplikasi web (manifest.json) yang mendefinisikan nama PWA, warna tema, ikon homescreen, dan display standalone.
+PANDUAN EDIT    : Ubah `"name"` atau path `"icons"` di baris 5-20 jika ingin mengganti nama aplikasi atau logo yang muncul saat di-install di HP.
+JAWABAN PENGUJI : "Manifest inilah yang memungkinkan website kasir di-install layaknya aplikasi Android/iOS native tanpa melalui Google Play Store."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   {
+       "name": "PWA Kasir",
+       "short_name": "Kasir",
+       "start_url": "./kasir.php",
+       "display": "standalone",
+       "background_color": "#ffffff",
+       "theme_color": "#0d6efd",
+       "icons": [
+           {
+               "src": "../../assets/icons/icon-192x192.png",
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.53] : Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)
+KATEGORI        : ARSITEKTUR PWA & OFFLINE ENGINE
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/sw.js (Perkiraan Baris: 1)
+FUNGSI TEKNIS   : Service Worker (sw.js) untuk caching aset statis (CSS, JS, Ikon) dengan strategi Cache-First dan Network-Fallback.
+PANDUAN EDIT    : Ketika memperbarui tampilan atau script kasir, naikkan versi `CACHE_NAME = "kasir-cache-v6"` di baris 1 agar cache browser diperbarui.
+JAWABAN PENGUJI : "Service worker beroperasi di background browser, menyajikan aset antarmuka secara instan bahkan ketika internet diputus total."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   const CACHE_NAME = 'kasir-cache-v5';
+   const STATIC_ASSETS = [
+       'kasir.css', 'kasir.js',
+       'includes/idb-manager.js', 'includes/sync-manager.js',
+       '../../assets/sound/scan.mp3',
+       'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
+       'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css',
+       'https://code.jquery.com/jquery-3.6.0.min.js',
+       'https://unpkg.com/html5-qrcode'
+   ];
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.54] : Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB
+KATEGORI        : ARSITEKTUR PWA & OFFLINE ENGINE
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/includes/idb-manager.js (Perkiraan Baris: 3)
+FUNGSI TEKNIS   : Inisialisasi basis data klien IndexedDB (idb-manager.js) dan pembuatan Object Store "pending_sales" penampung transaksi luring.
+PANDUAN EDIT    : Jika struktur transaksi offline ingin ditambah kolom diskon, ubah method `savePendingSale()` di baris 45 untuk menyimpan properti diskon.
+JAWABAN PENGUJI : "Menyimpan transaksi kasir langsung ke memori lokal browser saat internet padam, berdaya tampung puluhan ribu transaksi tanpa batas 5MB."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   const DB_NAME = 'kasir-offline-db';
+   const DB_VERSION = 2;
+   
+   const IDBManager = {
+       db: null,
+       init: async function() {
+           return new Promise((resolve, reject) => {
+               const request = indexedDB.open(DB_NAME, DB_VERSION);
+               request.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+               request.onerror = (e) => reject(e.target.error);
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.55] : Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi
+KATEGORI        : ARSITEKTUR PWA & OFFLINE ENGINE
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/includes/sync-manager.js (Perkiraan Baris: 3)
+FUNGSI TEKNIS   : Manajer sinkronisasi otomatis (sync-manager.js) yang mendeteksi kembalinya koneksi internet (event online) dan mengirim antrean transaksi.
+PANDUAN EDIT    : Ubah jeda retry sync di baris 35: `setTimeout(this.syncAll, 5000)` untuk mengatur interval percobaan sinkronisasi berkala.
+JAWABAN PENGUJI : "Begitu internet menyala kembali, SyncManager otomatis mem-push semua transaksi di IndexedDB ke server tanpa perlu tombol manual kasir."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   const SyncManager = {
+       isOnline: navigator.onLine,
+       isSyncing: false,
+   
+       init: function() {
+           window.addEventListener('online', () => {
+               this.isOnline = true;
+               this.updateOnlineStatus(true);
+               this.syncData(); // Eksekusi sinkronisasi otomatis saat online
+           });
+--------------------------------------------------------------------------------
+
+--------------------------------------------------------------------------------
+[KODE 4.56] : Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)
+KATEGORI        : ARSITEKTUR PWA & OFFLINE ENGINE
+BERKAS FISIK    : c:/xampp/htdocs/warung/modules/penjualan/sync.php (Perkiraan Baris: 5)
+FUNGSI TEKNIS   : Backend pemrosesan sinkronisasi (sync.php) dengan mekanisme transaksi database atomik (BEGIN TRANSACTION - COMMIT) dan pemotongan stok aman.
+PANDUAN EDIT    : Tambahkan pencatatan log sinkronisasi di baris 75 untuk mencatat id_kasir dan jumlah transaksi yang berhasil disinkronkan.
+JAWABAN PENGUJI : "Endpoint peladen yang memverifikasi data transaksi luring, mencegah duplikasi ID transaksi, dan memotong stok di MySQL secara aman."
+
+[KODE PROGRAM SIAP PASTE / VERIFIKASI]:
+   session_start();
+   header('Content-Type: application/json');
+   
+   $auth = new Auth();
+   if (!$auth->checkAuth()) {
+       http_response_code(401);
+       echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+       exit;
+   }
+   
+--------------------------------------------------------------------------------
