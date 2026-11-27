@@ -103,7 +103,7 @@ Keputusan untuk tidak menerapkan Foreign Key fisik bertingkat (Cascading Foreign
 ################################################################################
 TOPIK 03: GENERATOR NOMOR FAKTUR MT_RAND(1, 9999) VS BEBAN PUNCAK 700 TRANSAKSI (BIRTHDAY PARADOX)
 ################################################################################
-LOKASI NASKAH / KODE : TAweb/includes/security.php Baris 34 (Method generateNoFaktur())
+LOKASI NASKAH / KODE : warung/includes/security.php Baris 34 (Method generateNoFaktur())
 --------------------------------------------------------------------------------
 [FAKTA & KEJANGGALAN NYATA]
 Kode nomor faktur dibuat dengan pola:
@@ -172,10 +172,10 @@ Dengan demikian, pemisahan threshold ini memberikan hierarki visibilitas yang te
 ################################################################################
 TOPIK 05: BERKAS PROTOTIPE PROSES.PHP MENYIMPAN BUG PRA-PERBAIKAN BLACK BOX CLI VS SYNC.PHP
 ################################################################################
-LOKASI NASKAH / KODE : TAweb/modules/penjualan/proses.php (L37-46 & L120) vs chapters/chapter-4.tex (Listing 4.56 sync.php)
+LOKASI NASKAH / KODE : warung/modules/penjualan/proses.php (L37-46 & L120) vs chapters/chapter-4.tex (Listing 4.56 sync.php)
 --------------------------------------------------------------------------------
 [FAKTA & KEJANGGALAN NYATA]
-Di dalam berkas TAweb/modules/penjualan/proses.php, terdapat anomali:
+Di dalam berkas warung/modules/penjualan/proses.php, terdapat anomali:
 1. Validasi keranjang belanja kosong melempar Exception SEBELUM PDO beginTransaction(), sehingga pada blok catch pemanggilan $pdo->rollBack() menyebabkan fatal uncaught PDOException (HTTP 500) karena tidak ada transaksi aktif.
 2. Masih terdapat kueri manual UPDATE barang SET stok = stok - ? yang jika dijalankan bersama trigger akan memicu double deduction.
 Sementara di berkas sync.php (Listing Kode 4.56 naskah), kode sudah bersih 100% dan sepenuhnya mengandalkan trigger.
@@ -185,7 +185,7 @@ Ini adalah pertanyaan jebakan kode langsung (code walkthrough inspection). Dosen
 
 --------------------------------------------------------------------------------
 >>> SKENARIO PERTANYAAN DOSEN PENGUJI (HOST A):
-"Coba kita buka kode Anda di TAweb/modules/penjualan/proses.php baris 37 sampai 46. Mengapa Anda melempar exception sebelum beginTransaction, padahal di catch ada rollback? Dan di baris 120 masih ada kueri UPDATE stok manual! Katanya Anda pakai trigger database untuk potong stok? Kalau kueri ini jalan bersama trigger, bukankah stok berkurang dua kali?"
+"Coba kita buka kode Anda di warung/modules/penjualan/proses.php baris 37 sampai 46. Mengapa Anda melempar exception sebelum beginTransaction, padahal di catch ada rollback? Dan di baris 120 masih ada kueri UPDATE stok manual! Katanya Anda pakai trigger database untuk potong stok? Kalau kueri ini jalan bersama trigger, bukankah stok berkurang dua kali?"
 
 >>> STRATEGI JAWABAN LISAN SKOR 'A' DAFFA (HOST B):
 "Ketelitian Bapak/Ibu Penguji sangat luar biasa. Izin mengklarifikasi posisi berkas tersebut di dalam penelitian ini.
@@ -207,7 +207,7 @@ Berdasarkan temuan cacat pada pengujian Black Box tersebut, saya melakukan refac
 ################################################################################
 TOPIK 06: FOREIGN KEY LOG_LOGIN.ID_USER VS EKSEKUSI AUTH::LOGIN(0, ...) SAAT AUTENTIKASI GAGAL
 ################################################################################
-LOKASI NASKAH / KODE : TAweb/includes/auth.php Baris 37 & skema_db.sql (Tabel log_login)
+LOKASI NASKAH / KODE : warung/includes/auth.php Baris 37 & skema_db.sql (Tabel log_login)
 --------------------------------------------------------------------------------
 [FAKTA & KEJANGGALAN NYATA]
 Pada auth.php baris 37, saat pengguna memasukkan username yang tidak terdaftar di database, sistem memanggil:
@@ -413,4 +413,31 @@ CONTOH SKRIP RESPON ELEGAN JIKA TERPOJOK OLEH PENGUJI:
 Hal tersebut merupakan batasan implementasi yang sangat berharga dan belum
 tercover pada lingkup penelitian saat ini. Saya akan mencatat temuan ini secara
 eksplisit sebagai rekomendasi utama pada Saran Pengembangan Sistem di Bab V."
+================================================================================
+
+================================================================================
+2.2 DAFTAR CEPAT LOKASI BERKAS KUNCI JIKA DIMINTA BUKA LAPTOP (FOLDER WARUNG)
+================================================================================
+Ketika dosen penguji meminta: "Coba buka kodingan/laptop Anda, tunjukkan berkas...",
+berikut adalah panduan navigasi cepat ke berkas nyata pada repositori htdocs/warung:
+
++--------------------+---------------------------------------------------+------------------------------------+
+| Komponen           | Lokasi Berkas Nyata (Folder warung)               | Fokus Pemeriksaan                  |
++--------------------+---------------------------------------------------+------------------------------------+
+| Skema Basis Data   | warung/skema_db.sql                               | 11 tabel, trigger after_insert     |
+| Keamanan & Faktur  | warung/includes/security.php                      | Baris 34: generateNoFaktur()       |
+| Autentikasi & RBAC | warung/includes/auth.php                          | Baris 37: logLogin(0, ...)         |
+| Service Worker PWA | warung/modules/penjualan/sw.js                    | Caching strategy & offline assets  |
+| IndexedDB Storage  | warung/modules/penjualan/includes/idb-manager.js  | Object store pending_sales         |
+| Sync Manager       | warung/modules/penjualan/includes/sync-manager.js | Auto-sync saat event online        |
+| Endpoint Transaksi | warung/modules/penjualan/sync.php                 | Listing 4.56: PDO bersih           |
+| Data Mentah UAT    | tagithubril/pengujian/hasil_pengujian_uat.md      | Data kuesioner N=4 responden       |
+| Formulir AI ITERA  | tagithubril/deklarasi_ai_daffa.tex                | Porsi 28% AI / 72% Mahasiswa       |
++--------------------+---------------------------------------------------+------------------------------------+
+
+[PANDUAN NAVIGASI CEPAT KETIKA PENGUJI MEMINTA DEMO KODE]:
+1. Modul PWA Offline: Seluruh mesin PWA berada di subdirektori modules/penjualan/.
+   Berkas idb-manager.js & sync-manager.js terletak di modules/penjualan/includes/ (BUKAN di assets/js/).
+2. Skema Database: File fisik skema_db.sql tersedia di root folder warung/skema_db.sql.
+3. Ekspor Excel: Fitur includes/excel_export.php merupakan penambahan fungsi unduh laporan di folder warung.
 ================================================================================
