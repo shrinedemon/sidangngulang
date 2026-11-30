@@ -22,7 +22,7 @@ Penelitian ini dilaksanakan melalui rangkaian tahapan yang sistematis dan terstr
 Tahap ketiga adalah \textit{Implementation}, di mana setelah desain dinyatakan valid, dilakukan pengembangan sistem secara penuh hingga tahap \textit{deployment}. Kualitas sistem pada fase ini dipastikan melalui pengujian \textit{Black Box Testing} untuk validasi fungsi teknis secara menyeluruh dan \textit{User Acceptance Testing} (UAT) berdasarkan standar ISO/IEC 25010 untuk mengukur tingkat penerimaan pengguna. Apabila hasil pengujian menunjukkan masih terdapat kekurangan, dilakukan proses evaluasi dan perbaikan hingga sistem benar-benar memenuhi kriteria kelayakan operasional. Tahap akhir penelitian adalah analisis hasil dan penarikan kesimpulan yang mencakup evaluasi terhadap efektivitas sistem dalam menyelesaikan masalah, yang kemudian didokumentasikan secara komprehensif ke dalam laporan akhir penelitian sebagai dokumentasi dari keseluruhan proses penelitian yang telah dilakukan.
 \subsection{Identifikasi Masalah}
 
-Berdasarkan hasil observasi dan wawancara yang dilakukan di Koperasi Siswa SMA Negeri 2 Bandar Lampung, teridentifikasi beberapa permasalahan utama dalam sistem operasional yang berjalan saat ini. Proses pencatatan transaksi masih dilakukan secara manual menggunakan buku, sehingga rentan terhadap kesalahan pencatatan (\textit{human error}), terutama pada saat jam operasional yang padat. Selain itu, proses rekapitulasi transaksi harian memerlukan waktu yang cukup lama, bahkan dapat mencapai satu jam setiap harinya, sehingga menurunkan efisiensi kerja dan memperlambat penyusunan laporan keuangan. Permasalahan juga ditemukan pada pengelolaan stok barang yang belum terintegrasi dengan baik, sehingga sering terjadi ketidaksesuaian antara stok fisik dan data yang tercatat. Di sisi lain, pengelola koperasi mengalami kesulitan dalam memantau data penjualan, stok, dan laporan secara \textit{real-time}, yang berdampak pada kurang optimalnya pengambilan keputusan. Selain itu, keterbatasan jaringan internet di area koperasi menjadi kendala dalam penerapan sistem berbasis \textit{online} secara penuh, sehingga diperlukan solusi sistem yang tetap dapat berjalan secara optimal meskipun dalam kondisi \textit{offline}.
+Berdasarkan hasil observasi dan wawancara yang dilakukan di Koperasi Siswa SMA Negeri 2 Bandar Lampung, teridentifikasi beberapa permasalahan utama dalam sistem operasional yang berjalan saat ini. Proses pencatatan transaksi masih dilakukan secara manual menggunakan buku, sehingga rentan terhadap kesalahan pencatatan (\textit{human error}), terutama pada saat jam operasional yang padat. Selain itu, proses rekapitulasi transaksi harian memerlukan waktu yang cukup lama, bahkan dapat mencapai satu jam setiap harinya, sehingga menurunkan efisiensi kerja dan memperlambat penyusunan laporan keuangan. Permasalahan juga ditemukan pada pengelolaan stok barang yang belum terintegrasi dengan baik, sehingga sering terjadi ketidaksesuaian antara stok fisik dan data yang tercatat. Di sisi lain, pengelola koperasi mengalami kesulitan dalam memantau data penjualan, stok, dan laporan secara \textit{real-time}, serta membutuhkan sistem yang portabel untuk diakses dari komputer kasir, laptop pengelola, maupun ponsel petugas gudang tanpa aplikasi \textit{native} terpisah.
 
 \subsubsection{BPMN} \label{II.Teori2}
 Operasional harian di Koperasi Siswa SMA Negeri 2 Bandar Lampung saat ini masih menerapkan sistem konvensional yang mengandalkan pencatatan fisik. Alur kerja dimulai ketika siswa memilih barang, yang kemudian diserahkan kepada kasir untuk dibawa ke meja pembayaran guna dihitung total harganya menggunakan kalkulator. Seluruh rincian transaksi tersebut dicatat secara manual ke dalam buku penjualan, yang pada akhir hari akan dikumpulkan oleh pengelola untuk proses rekapitulasi selama kurang lebih satu jam. Gambar 3.2 menyajikan BPMN Proses Bisnis Manual yang mengidentifikasi adanya titik inefisiensi waktu dan risiko selisih stok akibat metode pencatatan yang belum terintegrasi secara digital \cite{Hamijaya2024BPMN}.
@@ -39,7 +39,7 @@ Operasional harian di Koperasi Siswa SMA Negeri 2 Bandar Lampung saat ini masih 
 
 Berdasarkan hasil identifikasi masalah yang telah dilakukan, sistem yang akan dikembangkan perlu mampu memenuhi kebutuhan operasional Koperasi Siswa SMA Negeri 2 Bandar Lampung secara efektif, adaptif, dan efisien. Sistem harus menyediakan fitur pencatatan transaksi secara otomatis untuk mengeliminasi kesalahan pencatatan manual (\textit{human error}) serta mempercepat proses pelayanan pada saat jam istirahat sekolah yang sangat padat. Selain itu, sistem perlu dilengkapi dengan manajemen stok yang terintegrasi secara \textit{real-time} agar dapat meminimalisir ketidaksesuaian antara stok fisik dan data pembukuan. Sistem juga harus mampu menghasilkan laporan penjualan, arus kas, dan rekonsiliasi bagi hasil barang titipan (konsinyasi) secara otomatis dan akurat guna mendukung transparansi pengambilan keputusan oleh pengelola koperasi.
 
-Mengingat keterbatasan dan ketidakstabilan infrastruktur jaringan internet di lokasi kasir koperasi (sebagaimana terkonfirmasi pada hasil wawancara), sistem mutlak dirancang dengan mengadopsi arsitektur \textit{Progressive Web App} (PWA) berbasis pendekatan \textit{offline-first}. Arsitektur PWA ini memungkinkan sistem kasir tetap beroperasi secara mandiri tanpa koneksi internet melalui pemanfaatan \textit{Service Worker} untuk menyajikan kerangka antarmuka (\textit{App Shell}) dari memori \textit{cache}, serta memanfaatkan basis data lokal peramban IndexedDB untuk menyimpan katalog barang dan menampung antrean data penjualan saat luring. Ketika jaringan internet kembali tersedia, sistem secara otomatis mengeksekusi sinkronisasi data di latar belakang (\textit{background sync}) menuju pangkalan data peladen pusat MySQL tanpa risiko kehilangan maupun duplikasi data transaksi. Selain itu, sistem harus memiliki antarmuka yang intuitif dan responsif bagi seluruh aktor (kasir, admin, dan pengelola stok), mendukung integrasi pemindaian kode batang (\textit{barcode}) melalui \textit{Web API} kamera, serta dapat dipasang (\textit{installable}) langsung ke layar utama perangkat tanpa membebani kapasitas penyimpanan gawai.
+Untuk memenuhi kebutuhan akses lintas perangkat oleh admin, kasir, dan petugas gudang, sistem dirancang mengadopsi arsitektur \textit{Progressive Web App} (PWA) yang berfokus pada portabilitas lintas platform (\textit{cross-platform portability}). Melalui satu basis kode web terpadu, aplikasi dapat dipasang (\textit{installable}) langsung ke layar utama perangkat desktop maupun seluler via \textit{Web App Manifest}, mendukung pemindaian kode batang langsung melalui \textit{Web API} kamera tanpa aplikasi \textit{native} tambahan, serta mempercepat pemuatan antarmuka menggunakan \textit{Service Worker} (\textit{App Shell caching}). Demi menjaga keamanan dan akuntabilitas transaksi keuangan, seluruh pencatatan pembayaran dan pemotongan stok tetap dieksekusi langsung secara daring menuju basis data relasional MySQL pada peladen pusat menggunakan transaksi atomik PDO, bukan melalui konektivitas SQL luring di sisi klien yang berisiko terhadap integritas nominal uang. Basis data lokal peramban \textit{IndexedDB} dibatasi fungsinya sebagai penyangga katalog produk non-finansial, keranjang sementara, serta mekanisme cadangan pemulihan darurat (\textit{fallback}) apabila koneksi jaringan sesaat terganggu.
 
 \subsubsection{Wawancara}
 
@@ -247,9 +247,9 @@ F11 & Pencarian Data \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang
 - F11.2: Tampilan informasi komunikatif (\textit{empty state}) jika data tidak ditemukan. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 8, 16)}} \\ \hline
 
-F12 & Kapabilitas Luring \& Sinkronisasi (PWA) \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA berbasis \textit{offline-first} guna mengatasi kendala jaringan internet: \par
-- F12.1: Transaksi kasir tetap aktif saat luring melalui \textit{cache Service Worker} dan penyimpanan antrean nota di IndexedDB (\textit{sync\_queue}). \par
-- F12.2: Sinkronisasi otomatis di latar belakang (\textit{background sync}) ke MySQL peladen saat internet pulih tanpa risiko kehilangan atau duplikasi data. \par
+F12 & Portabilitas \& Cadangan Pemulihan PWA \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA yang berfokus pada portabilitas lintas perangkat dan kecepatan muat antarmuka dengan mekanisme cadangan darurat: \par
+- F12.1: Antarmuka kasir portabel melalui \textit{App Shell Service Worker} dan penyangga katalog IndexedDB, disertai penyimpanan cadangan sementara saat gangguan koneksi sesaat. \par
+- F12.2: Verifikasi dan pencatatan ke MySQL peladen secara atomik (\textit{background sync fallback}) saat koneksi kembali stabil tanpa duplikasi data. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 20)}} \\ \hline
 
 F13 & Dashboard Informasi \newline {\footnotesize \textit{Aktor: Admin, Kasir}} & Dasbor visual interaktif untuk ringkasan metrik bisnis dan sistem peringatan dini: \par
@@ -293,11 +293,11 @@ NF07 & & Sistem harus dapat menangani peningkatan jumlah data barang, transaksi,
 
 NF03 & \multirow{3}{=}{\textit{Reliability}} & Sistem harus berjalan stabil dan meminimalkan terjadinya error saat digunakan dalam operasional harian koperasi. \\ \cline{1-1} \cline{3-3}
 
-NF04 & & Sistem harus tetap dapat diakses dan digunakan untuk memproses transaksi kasir dalam kondisi tanpa internet melalui kapabilitas \textit{offline} PWA (\textit{Service Worker} dan IndexedDB). \\ \cline{1-1} \cline{3-3}
+NF04 & & Sistem harus tetap dapat memuat antarmuka portabelnya melalui \textit{cache App Shell} serta menyediakan mekanisme cadangan sementara saat terjadi gangguan sinyal sesaat sebelum divalidasi oleh peladen. \\ \cline{1-1} \cline{3-3}
 
-NF06 & & Data transaksi luring dan pembaruan stok harus tersimpan dengan konsisten serta tidak menimbulkan duplikasi saat proses sinkronisasi otomatis ke peladen MySQL. \\ \hline
+NF06 & & Data transaksi yang diteruskan melalui pemulihan cadangan ke peladen MySQL wajib tersimpan konsisten, tervalidasi oleh transaksi atomik peladen, dan bebas duplikasi. \\ \hline
 
-NF05 & \textit{Compatibility} & Sistem harus dapat berjalan responsif dan dapat diinstalasi (\textit{installable}) pada berbagai perangkat (\textit{desktop}, laptop, \textit{tablet}, dan \textit{smartphone}) serta kompatibel pada peramban modern yang mendukung standar PWA. \\ \hline
+NF05 & \textit{Compatibility} & Sistem harus memiliki portabilitas lintas platform yang berjalan responsif dan dapat dipasang (\textit{installable}) pada berbagai perangkat (\textit{desktop}, laptop, \textit{tablet}, dan \textit{smartphone}) serta peramban modern. \\ \hline
 
 NF08 & \textit{Maintainability} & Struktur kode dan database harus mudah dipelihara serta memungkinkan pengembangan fitur di masa mendatang. \\ \hline
 \end{longtable}
@@ -441,38 +441,38 @@ Berdasarkan Gambar \ref{fig:activity-pengeluaran}, \textit{activity diagram} pad
     \label{fig:activity-metode-pembayaran}
 \end{figure}
 
-\noindent \textbf{10. Progressive Web App (offline \& Sinkronisasi)}\par
+\noindent \textbf{10. Progressive Web App (Portabilitas Antarmuka \& Pemulihan Darurat)}\par
 
-\textit{Activity diagram} pada modul \textit{Progressive Web App} (PWA) menggambarkan mekanisme orkestrasi pemrosesan luring (\textit{offline processing}) dan sinkronisasi otomatis di latar belakang (\textit{background synchronization}) yang menjadi keunggulan arsitektural utama dalam penelitian ini. Alur kerja ini dirancang secara khusus untuk menjamin kelangsungan operasional kasir di Koperasi SMAN 2 Bandar Lampung tanpa terhenti saat terjadi fluktuasi sinyal Wi-Fi atau putusnya jaringan internet sekolah. Alur interaksi dalam diagram ini melibatkan enam entitas sistem yang saling berkoordinasi, yaitu Aktor Kasir, Antarmuka Kasir (\textit{Frontend UI}), Manajer Basis Data Lokal (\textit{IDBManager}), Manajer Sinkronisasi (\textit{SyncManager}), \textit{Service Worker} (\texttt{sw.js}), dan Skrip Peladen Pusat (\texttt{sync.php} serta MySQL).
+\textit{Activity diagram} pada modul \textit{Progressive Web App} (PWA) menggambarkan orkestrasi penyajian antarmuka cepat (\textit{App Shell}) untuk mendukung portabilitas lintas perangkat serta mekanisme penyangga pemulihan darurat (\textit{fallback}) saat sambungan menuju peladen terganggu sesaat. Dalam desain operasional utama, transaksi keuangan tetap diproses secara daring waktu nyata pada peladen MySQL agar keamanan pencatatan uang, harga, dan stok tetap terjamin; mekanisme lokal di peramban hanya berfungsi sebagai cadangan sementara sebelum diverifikasi ulang secara atomik di peladen. Alur interaksi melibatkan enam entitas sistem, yaitu Aktor Kasir, Antarmuka Kasir (\textit{Frontend UI}), Manajer Penyimpanan Lokal (\textit{IDBManager}), Manajer Sinkronisasi (\textit{SyncManager}), \textit{Service Worker} (\texttt{sw.js}), dan Skrip Peladen Pusat (\texttt{sync.php} serta MySQL).
 
-Secara sistematis, alur kerja PWA ini terbagi ke dalam dua skenario operasional utama:
+Secara sistematis, alur cadangan pemulihan darurat PWA ini terbagi ke dalam dua skenario:
 \begin{enumerate}[label=\alph*., leftmargin=*, align=left]
-    \item Skenario Pemrosesan Transaksi Penjualan Mode Luring (\textit{Offline Mode}):
+    \item Skenario Penyajian \textit{App Shell} dan Penyangga Sementara Saat Koneksi Terputus Sesaat:
     \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
-        \item Alur dimulai saat kasir membuka halaman transaksi. \textit{Service Worker} yang telah aktif mencegat permintaan navigasi dan menyajikan berkas antarmuka (\textit{App Shell}: HTML, CSS, JavaScript) langsung dari memori \textit{Cache Storage} peramban, sehingga halaman kasir tetap terbuka seketika meskipun jaringan terputus total.
-        \item Kasir memindai kode batang (\textit{barcode}) atau mencari nama barang belanjaan siswa. Sistem melalui \texttt{IDBManager} mencari data produk langsung dari basis data lokal IndexedDB pada \textit{object store} \texttt{barang} yang sebelumnya telah direplikasi dari peladen saat kondisi daring.
+        \item Alur dimulai saat kasir membuka halaman transaksi di perangkat desktop maupun seluler. \textit{Service Worker} menyajikan berkas antarmuka (\textit{App Shell}: HTML, CSS, JavaScript) langsung dari memori \textit{Cache Storage} peramban agar antarmuka portabel terbuka instan.
+        \item Kasir memindai kode batang (\textit{barcode}) atau mencari nama barang belanjaan siswa. Sistem melalui \texttt{IDBManager} membaca salinan katalog non-finansial dari \textit{object store} \texttt{barang} yang telah direplikasi saat kondisi daring.
         \item Kasir memasukkan nominal uang pembayaran dari siswa dan menekan tombol "Proses Transaksi".
-        \item Sistem memeriksa status konektivitas perangkat menggunakan properti peramban \texttt{navigator.onLine}. Ketika terdeteksi status luring (\texttt{isOnline = false}), sistem secara otomatis mengalihkan alur eksekusi dari permintaan HTTP peladen ke penanganan lokal di sisi klien.
-        \item Sistem menyusun objek data transaksi terstruktur yang memuat nomor faktur luring unik (\textit{timestamp-based offline invoice}), tanggal dan jam transaksi, identitas kasir, daftar rincian barang belanja, total harga, uang bayar, serta kembalian.
-        \item Objek transaksi tersebut kemudian disimpan secara asinkron ke dalam \textit{object store} \texttt{sync\_queue} di IndexedDB \texttt{kasir-offline-db}.
-        \item Secara simultan, sistem memperbarui sisa kuantitas stok barang pada memori lokal IndexedDB guna mencegah kasir menjual barang yang sudah habis, mencetak struk belanja dengan indikator status luring, serta mengosongkan keranjang belanja kasir.
-        \item Antarmuka kasir secara visual menampilkan lencana status koneksi berwarna abu-abu bertuliskan "Offline" dan memperbarui lencana penghitung antrean sinkronisasi (\textit{sync queue counter}) untuk menginformasikan jumlah nota yang menunggu pengiriman ke peladen.
+        \item Sistem memeriksa status konektivitas perangkat menggunakan \texttt{navigator.onLine}. Apabila koneksi terputus sesaat (\texttt{isOnline = false}), sistem memberi peringatan status dan mengaktifkan penyangga cadangan sementara di klien.
+        \item Sistem menyusun objek cadangan transaksi sementara dengan penanda waktu unik, tanggal dan jam, identitas kasir, rincian barang, total harga, uang bayar, serta kembalian.
+        \item Objek sementara tersebut ditampung secara asinkron ke dalam \textit{object store} \texttt{sync\_queue} di IndexedDB \texttt{kasir-offline-db}.
+        \item Secara simultan, sistem memperbarui tampilan estimasi stok lokal sementara agar kasir tidak menginput barang melebihi batas katalog yang tersedia serta mengosongkan keranjang belanja.
+        \item Antarmuka kasir secara visual menampilkan lencana peringatan berwarna abu-abu bertuliskan "Offline" dan penghitung antrean agar kasir mengetahui data masih menunggu verifikasi peladen SQL pusat.
     \end{enumerate}
 
-    \item Skenario Sinkronisasi Otomatis di Latar Belakang (\textit{Auto Re-Synchronization}):
+    \item Skenario Verifikasi dan Rekonsiliasi ke Peladen MySQL Saat Koneksi Pulih:
     \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
-        \item Ketika jaringan Wi-Fi sekolah atau koneksi internet perangkat kembali stabil, sistem operasi peramban secara otomatis memicu \textit{event} global \texttt{window.addEventListener('online')}.
-        \item Komponen \texttt{SyncManager} menangkap sinyal tersebut, memperbarui status konektivitas menjadi \texttt{isOnline = true}, serta mengubah lencana visual di bilah atas antarmuka kasir menjadi hijau bertuliskan "Online".
-        \item \texttt{SyncManager} secara otomatis memanggil metode sinkronisasi data (\texttt{syncData()}) tanpa memerlukan intervensi tombol manual dari petugas kasir. Selain itu, sistem juga memasang pengatur interval otomatis (\textit{interval timer}) yang melakukan pengecekan antrean setiap 60 detik saat daring.
-        \item Sistem membuka transaksi baca ke \textit{object store} \texttt{sync\_queue} di IndexedDB dan mengekstraksi seluruh rekaman transaksi yang masih tertunda.
-        \item Seluruh data transaksi luring dikemas ke dalam format JSON dan dikirimkan secara asinkron via AJAX POST menuju titik akhir peladen \texttt{sync.php}.
-        \item Di sisi peladen, skrip PHP membuka transaksi atomik basis data MySQL (\texttt{beginTransaction()}). Sistem melakukan validasi keutuhan data, merekam data ke tabel \texttt{penjualan} dan \texttt{detail\_penjualan}, memicu \textit{database trigger} untuk pemotongan stok permanen di MySQL, dan mengeksekusi perintah \texttt{commit()}.
-        \item Peladen mengembalikan respons status keberhasilan (\textit{HTTP 200 OK} dengan payload \texttt{\{"success": true\}}) beserta daftar ID antrean yang telah terverifikasi tersimpan.
-        \item Menerima konfirmasi tersebut, \texttt{IDBManager} menghapus data transaksi yang bersangkutan dari \textit{object store} \texttt{sync\_queue} di IndexedDB lokal guna mencegah terjadinya redudansi atau pengiriman ganda (\textit{double post}), serta menampilkan notifikasi (\textit{toast alert}) yang mengonfirmasi bahwa seluruh transaksi luring telah berhasil disinkronkan ke pangkalan data pusat koperasi.
+        \item Ketika jaringan internet perangkat kembali terhubung, peramban memicu \textit{event} global \texttt{window.addEventListener('online')}.
+        \item Komponen \texttt{SyncManager} menangkap sinyal tersebut, memperbarui status menjadi \texttt{isOnline = true}, dan mengembalikan lencana indikator menjadi hijau bertuliskan "Online".
+        \item \texttt{SyncManager} memanggil metode \texttt{syncData()} secara otomatis (maupun melalui pemeriksaan berkala setiap 60 detik saat daring) untuk mengirim data tertunda ke peladen SQL agar segera divalidasi.
+        \item Sistem membaca catatan cadangan pada \textit{object store} \texttt{sync\_queue} di IndexedDB secara berurutan.
+        \item Data dikemas dalam format JSON dan dikirimkan via HTTPS/AJAX POST menuju titik akhir peladen \texttt{sync.php}.
+        \item Di sisi peladen, skrip PHP membuka transaksi atomik basis data MySQL (\texttt{beginTransaction()}), memvalidasi keabsahan transaksi keuangan, mencatat ke tabel \texttt{penjualan} dan \texttt{detail\_penjualan}, memicu \textit{database trigger} untuk pemotongan stok permanen di MySQL, dan mengeksekusi \texttt{commit()}.
+        \item Peladen mengembalikan respons keberhasilan (\textit{HTTP 200 OK} dengan payload \texttt{\{"success": true\}}) setelah data resmi tersimpan di MySQL.
+        \item Menerima konfirmasi dari peladen pusat, \texttt{IDBManager} menghapus catatan sementara tersebut dari \texttt{sync\_queue} guna mencegah pengiriman ganda serta menampilkan notifikasi konfirmasi bahwa data telah divalidasi dan tersimpan di pangkalan data pusat koperasi.
     \end{enumerate}
 \end{enumerate}
 
-Representasi visual dari koordinasi alur pemrosesan luring dan sinkronisasi otomatis PWA ini disajikan pada Gambar \ref{fig:activity-pwa}.
+Representasi visual alur kerja penyajian \textit{App Shell} dan cadangan sinkronisasi PWA ini disajikan pada Gambar \ref{fig:activity-pwa}.
 
 \begin{figure}[H]
     \centering
@@ -499,7 +499,7 @@ Pada aspek transaksi penjualan, entitas Penjualan dirancang memiliki relasi kard
 
 \subsubsection{\textit{Physical Data Model} (PDM)}
 
-Berdasarkan rancangan konseptual ERD yang telah didefinisikan sebelumnya, \textit{Physical Data Model} (PDM) untuk sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung diimplementasikan menggunakan arsitektur basis data relasional MySQL. Transformasi fisik ini memetakan seluruh entitas beserta atributnya ke dalam bentuk tabel yang saling berelasi dengan spesifikasi tipe data dan batasan (\textit{constraint}) yang disesuaikan untuk mengoptimalkan proses baca-tulis (\textit{read/write}) data, khususnya saat sistem melakukan sinkronisasi setelah mode \textit{offline}.
+Berdasarkan rancangan konseptual ERD yang telah didefinisikan sebelumnya, \textit{Physical Data Model} (PDM) untuk sistem \textit{Point of Sales} (POS) Koperasi SMAN 2 Bandar Lampung diimplementasikan menggunakan arsitektur basis data relasional MySQL pada peladen pusat. Transformasi fisik ini memetakan seluruh entitas beserta atributnya ke dalam bentuk tabel yang saling berelasi dengan spesifikasi tipe data dan batasan (\textit{constraint}) yang ketat guna menjamin keamanan, integritas nominal keuangan, serta konsistensi operasi baca-tulis secara daring waktu nyata.
 
 Pada modul autentikasi dan otorisasi, sistem menggunakan tabel \texttt{user}. Tabel ini dirancang dengan kunci utama (\textit{Primary Key}) \texttt{id\_user} bertipe data \textit{Integer} yang bersifat \textit{Auto Increment}. Untuk menjaga keamanan akses, data kredensial disimpan dalam kolom \texttt{password} menggunakan tipe data \textit{Varchar} dengan algoritma \textit{hashing}, serta kolom \texttt{level} bertipe \textit{Enum} untuk mengidentifikasi hak akses pengguna sebagai admin, kasir, atau bagian gudang.
 
@@ -527,13 +527,13 @@ Berdasarkan ERD konseptual pada Gambar \ref{fig:erd}, terdapat relasi \textit{Ma
 
 \subsubsection{Perancangan Basis Data Sisi Klien (\textit{Client-Side Database} IndexedDB)}
 
-Selain perancangan skema relasional MySQL pada sisi peladen, arsitektur \textit{Progressive Web App} (PWA) berbasis \textit{offline-first} dalam penelitian ini memerlukan perancangan basis data lokal di sisi peramban klien. Basis data lokal ini diimplementasikan menggunakan \textit{Indexed Database API} (IndexedDB) dengan nama basis data \texttt{kasir-offline-db} (versi 2). Berbeda dengan basis data relasional yang berorientasi tabel, IndexedDB berorientasi pada penyimpanan kumpulan objek (\textit{object stores}) tanpa skema yang kaku (\textit{schema-less}), sehingga sangat adaptif dalam menampung struktur data JavaScript yang kompleks secara asinkron.
+Selain perancangan skema relasional MySQL sebagai pusat otoritas transaksi keuangan di peladen, arsitektur \textit{Progressive Web App} (PWA) juga menyediakan penyimpanan lokal di sisi peramban klien menggunakan \textit{Indexed Database API} (IndexedDB) dengan nama \texttt{kasir-offline-db} (versi 2). Karena pemrosesan transaksi uang secara terputus dari peladen SQL berisiko terhadap integritas nominal rupiah dan keabsahan stok, penggunaan IndexedDB pada sistem ini dibatasi sebagai penyangga katalog non-finansial, persistensi keranjang aktif, dan penampung cadangan darurat apabila koneksi terputus sesaat.
 
-Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \textit{object store} utama guna menjamin kelancaran transaksi kasir saat tanpa koneksi internet, sebagaimana dirangkum pada Tabel \ref{table:skema_indexeddb}:
+Struktur IndexedDB dirancang secara modular ke dalam tiga \textit{object store} sebagaimana dirangkum pada Tabel \ref{table:skema_indexeddb}:
 \begin{enumerate}[label=\arabic*., leftmargin=*, align=left]
-    \item \textit{Object Store} \texttt{barang}: Berfungsi sebagai replika lokal dari tabel master \texttt{barang} MySQL di peladen pusat. \textit{Store} ini memiliki kunci utama (\textit{KeyPath}) berupa atribut \texttt{id}. Untuk mempercepat proses pencarian produk saat kasir memindai kode batang atau mengetikkan nama barang secara luring, dibuat dua indeks pencarian khusus, yaitu indeks \texttt{kode} dan indeks \texttt{nama}.
-    \item \textit{Object Store} \texttt{sync\_queue}: Berfungsi sebagai wadah penampung antrean transaksi luring (\textit{offline transaction queue}). \textit{Store} ini dirancang menggunakan \textit{KeyPath} berupa atribut \texttt{id} dengan konfigurasi \textit{autoIncrement} bernilai \texttt{true}, sehingga setiap nota transaksi penjualan yang diselesaikan saat \textit{offline} akan otomatis memperoleh nomor urut lokal. Dilengkapi dengan indeks \texttt{created\_at} guna memastikan antrean transaksi dikirimkan ke peladen pusat secara berurutan sesuai kronologi waktu terjadinya transaksi (\textit{First-In, First-Out} / FIFO).
-    \item \textit{Object Store} \texttt{cart}: Berfungsi untuk mengabadikan status keranjang belanja kasir yang sedang berjalan. \textit{Store} ini menggunakan \textit{KeyPath} \texttt{id\_barang} dan menyimpan rincian kuantitas, harga satuan, dan subtotal dari setiap item yang sedang dibeli siswa, sehingga kasir tidak akan kehilangan data belanjaan yang sedang diinput apabila terjadi gangguan listrik pada komputer kasir atau peramban tidak sengaja tertutup.
+    \item \textit{Object Store} \texttt{barang}: Berfungsi sebagai salinan baca-saja (\textit{cache}) katalog dari tabel master \texttt{barang} MySQL peladen dengan \textit{KeyPath} \texttt{id} serta indeks \texttt{kode} dan \texttt{nama} guna mempercepat pencarian dan pemindaian kode batang di berbagai perangkat kasir.
+    \item \textit{Object Store} \texttt{sync\_queue}: Berfungsi sebagai penyangga cadangan sementara dengan \textit{KeyPath} \texttt{id} (\textit{autoIncrement}) dan indeks \texttt{created\_at} untuk menampung catatan sementara saat gangguan sinyal sesaat sebelum dikirim untuk divalidasi ulang oleh transaksi PDO peladen secara berurutan (FIFO).
+    \item \textit{Object Store} \texttt{cart}: Berfungsi mempertahankan status keranjang belanja kasir yang sedang berjalan menggunakan \textit{KeyPath} \texttt{id\_barang} agar daftar item tidak hilang ketika peramban tidak sengaja tertutup atau disegarkan.
 \end{enumerate}
 
 \setlength\LTpre{5pt}
@@ -561,9 +561,9 @@ Struktur basis data lokal IndexedDB dirancang secara modular ke dalam tiga \text
 \hline
 \endlastfoot
 
-\texttt{barang} & \texttt{id} & \texttt{kode}, \texttt{nama} & Menyimpan replikasi data katalog barang untuk pencarian dan pemindaian \textit{barcode} saat luring. \\ \hline
+\texttt{barang} & \texttt{id} & \texttt{kode}, \texttt{nama} & Menyimpan salinan \textit{cache} katalog barang untuk pencarian dan pemindaian \textit{barcode} secara cepat lintas perangkat. \\ \hline
 
-\texttt{sync\_queue} & \texttt{id} (\textit{autoIncrement}) & \texttt{created\_at} & Menampung antrean nota transaksi penjualan luring untuk disinkronkan ke peladen MySQL. \\ \hline
+\texttt{sync\_queue} & \texttt{id} (\textit{autoIncrement}) & \texttt{created\_at} & Penyangga cadangan sementara saat gangguan koneksi sesaat sebelum divalidasi ke peladen MySQL. \\ \hline
 
 \texttt{cart} & \texttt{id\_barang} & - & Menyimpan status keranjang belanja aktif kasir secara persisten di memori peramban. \\ \hline
 \end{longtable}
@@ -872,10 +872,10 @@ F11.1 & Pencarian Data Ditemukan & Mengetikkan kata kunci (nama produk atau kode
 
 F11.2 & Pencarian Tidak Ditemukan & Mengetikkan kata kunci pencarian yang tidak terdapat di dalam data sistem. & Sistem menampilkan keterangan notifikasi bahwa data yang dicari tidak ditemukan. \\ \hline
 
-% F12: Kapabilitas Luring dan Sinkronisasi PWA
-F12.1 & Transaksi Mode \textit{Offline} PWA & Memutuskan koneksi internet lalu memproses transaksi penjualan kasir baru menggunakan antarmuka cache Service Worker. & Transaksi kasir berhasil diproses secara luring dan nota tersimpan ke antrean IndexedDB lokal. \\ \hline
+% F12: Portabilitas dan Mekanisme Cadangan PWA
+F12.1 & Antarmuka Portabel \& Penyangga Sesaat & Memuat antarmuka kasir di perangkat desktop maupun seluler serta menguji penyangga cadangan saat koneksi terputus sesaat. & Antarmuka \textit{App Shell} PWA termuat instan lintas perangkat dan data sementara tertampung aman di IndexedDB sebelum validasi peladen. \\ \hline
 
-F12.2 & Sinkronisasi Saat \textit{Online} & Menghubungkan kembali koneksi internet setelah transaksi luring selesai dilakukan. & Sistem mendeteksi status online dan otomatis menyinkronkan seluruh antrean transaksi lokal ke MySQL peladen tanpa duplikasi. \\ \hline
+F12.2 & Validasi ke Peladen Saat \textit{Online} & Menghubungkan kembali koneksi internet setelah gangguan sesaat. & Sistem mendeteksi status online dan mengirim data tertunda ke \texttt{sync.php} untuk diverifikasi transaksi atomik MySQL tanpa duplikasi. \\ \hline
 
 % F13: Dashboard Informasi
 F13.1 & Ringkasan Metrik Kasir & Membuka halaman utama (\textit{dashboard}) sesaat setelah proses autentikasi berhasil. & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara \textit{real-time}. \\ \hline
@@ -894,9 +894,9 @@ Tiga karakteristik lainnya tidak diikutsertakan dalam instrumen pengujian UAT de
 
 Karakteristik kedua yang tidak diikutsertakan adalah Keamanan (\textit{Security}). Sistem POS ini ditujukan untuk lingkungan operasional intranet koperasi sekolah yang bersifat tertutup, sehingga pengujian keamanan teknis tingkat lanjut (seperti \textit{penetration testing}) berada di luar batasan masalah penelitian. Sistem ini telah menerapkan keamanan dasar berupa autentikasi akses berdasarkan level pengguna, yang validasinya sudah diwakilkan pada pengujian \textit{Black Box}. Selain itu, aspek keamanan dari sisi peladen (\textit{server-side}) cukup sulit untuk diukur secara objektif oleh responden non-teknis melalui sebuah kuesioner.
 
-Karakteristik terakhir yang tidak dimasukkan ke dalam kuesioner adalah Portabilitas (\textit{Portability}). Teknologi PWA pada dasarnya memiliki keunggulan utama dalam kemampuannya untuk berjalan melintasi berbagai platform (\textit{cross-platform}) tanpa memerlukan proses instalasi \textit{native} yang rumit. Fleksibilitas ini secara fungsional telah terwakili dan diuji secara langsung di dalam aspek \textit{Compatibility}, yakni kapabilitas sistem untuk berjalan di berbagai peramban (\textit{browser}) dan perangkat. Oleh karena itu, variabel portabilitas dinilai sudah tercakup dan tidak perlu diuji secara terpisah.
+Karakteristik terakhir yang tidak dipisahkan sebagai variabel tersendiri dalam kuesioner adalah Portabilitas (\textit{Portability}). Padahal, fokus utama adopsi teknologi PWA dalam penelitian ini justru terletak pada portabilitas lintas platform, yakni kemampuan satu basis kode aplikasi untuk dipasang dan dijalankan seragam di perangkat komputer kasir, laptop, tablet, maupun ponsel pintar tanpa instalasi \textit{native} yang rumit. Aspek portabilitas tersebut secara operasional terwakili dan diuji langsung pada variabel \textit{Compatibility} (NF05) yang mengukur kelancaran sistem di berbagai perangkat serta peramban web, sehingga tidak diulang sebagai variabel terpisah.
 
-Instrumen pengujian terdiri dari serangkaian butir pertanyaan yang dirancang untuk mewakili variabel kualitas perangkat lunak berdasarkan standar internasional, mencakup aspek \textit{Interaction Capability} untuk mengukur kemudahan antarmuka, \textit{Performance Efficiency} terkait kecepatan akses data, \textit{Reliability} guna menguji keandalan fitur \textit{offline} PWA, \textit{Compatibility} untuk pengujian lintas perangkat, serta \textit{Maintainability} terkait kemudahan pengelolaan sistem. Daftar pertanyaan yang diberikan kepada para responden guna mengevaluasi tingkat penerimaan pengguna melalui metode UAT dalam penelitian ini secara terperinci dapat dilihat pada Tabel 3.6. Dan Interpretasi Skor dapat dilihat pada Tabel 3.7.
+Instrumen pengujian terdiri dari serangkaian butir pertanyaan yang dirancang untuk mewakili variabel kualitas perangkat lunak berdasarkan standar internasional, mencakup aspek \textit{Interaction Capability} untuk mengukur kemudahan antarmuka, \textit{Performance Efficiency} terkait kecepatan akses data dan pemuatan \textit{App Shell}, \textit{Reliability} untuk mengukur stabilitas sistem serta keutuhan data transaksi di peladen termasuk pemulihan dari gangguan koneksi sesaat, \textit{Compatibility} untuk pengujian portabilitas lintas perangkat dan peramban, serta \textit{Maintainability} terkait kemudahan pengelolaan sistem. Daftar pertanyaan yang diberikan kepada para responden guna mengevaluasi tingkat penerimaan pengguna melalui metode UAT dalam penelitian ini secara terperinci dapat dilihat pada Tabel 3.6. Dan Interpretasi Skor dapat dilihat pada Tabel 3.7.
 
 \begingroup
 \footnotesize
