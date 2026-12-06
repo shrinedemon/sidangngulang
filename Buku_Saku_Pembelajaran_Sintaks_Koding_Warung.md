@@ -1,105 +1,459 @@
 # BUKU SAKU & PANDUAN PEMBELAJARAN SINTAKS KODING PROYEK WARUNG
 ## SMANDAMART POS PROGRESSIVE WEB APP (PWA) — KOPERASI SMAN 2 BANDAR LAMPUNG
-**Penyusun:** Muhammad Daffa Pratama (121140130) | **Program Studi:** Teknik Informatika ITERA
-**Fokus Dokumen:** Hafalan Cepat List Perbandingan Sintaks ('X untuk ini, sedangkan Y untuk itu') & Kotak Detail Bedah 54 Sintaks Koding untuk Persiapan Sidang Ulang Skripsi.
+**Penyusun:** Muhammad Daffa Rafif Wibowo (122140036) | **Program Studi:** Teknik Informatika ITERA
+**Fokus Dokumen:** Hafalan Cepat Sintaks Beserta Contoh 1 Baris Nyata untuk Seluruh 56 Kode Implementasi Bab IV (`Kode 4.1`–`4.56`) & Pembaruan *Cutover Pure SQL* (`warung no offline`) + Kotak Detail Bedah 54 Sintaks untuk Sidang Skripsi.
 
 ---
 
-# BAGIAN 1: FORMULA HAFALAN KILAT PERBANDINGAN SINTAKS ("X UNTUK INI, SEDANGKAN Y UNTUK ITU")
-> 💡 **Gunakan bagian ini untuk hafalan super cepat (10 menit sebelum masuk ruang sidang)!**
+# BAGIAN 1: FORMULA HAFALAN KILAT PERBANDINGAN SINTAKS BESERTA CONTOH KODE NYATA
+> **Panduan Belajar:** Setiap simbol dilengkapi 1 baris kode nyata dari seluruh **56 Daftar Kode Bab IV Implementasi** (`Kode 4.1` s.d. `Kode 4.56`) serta pembaruan versi final *Cutover* (`warung no offline`), lengkap dengan uraian rinci cara kerja sintaks dan fungsi aplikasi yang dihasilkannya. Pada akhir Bagian 1 tersedia tabel **Indeks Pelacakan 56 Kode Implementasi Bab IV** untuk pencarian cepat saat sidang.
 
-### 📌 KELOMPOK 01: OPERATOR SAMA DENGAN & PEMBANDING
-- **`= (Satu Sama Dengan)`** : Untuk MENGISI / MENUGASKAN nilai ke dalam variabel (Assignment). Contoh: $total = 50000;
-- **`== (Dua Sama Dengan)`** : Untuk MEMBANDINGKAN NILAI SAJA tanpa peduli tipe datanya (Loose Equality). Contoh: '5' == 5 bernilai TRUE karena PHP otomatis mengonversi string ke integer.
-- **`=== (Tiga Sama Dengan)`** : Untuk MEMBANDINGKAN NILAI DAN TIPE DATA SEKALIGUS secara mutlak (Strict Equality). Contoh: '5' === 5 bernilai FALSE karena string tidak sama dengan integer. Wajib untuk cek hak akses kasir agar tidak tembus bypass.
-- **`!= (Tidak Sama Dengan)`** : Untuk mengecek apakah nilainya berbeda tanpa mengecek tipe data (Loose Inequality).
-- **`!== (Tidak Identik)`** : Untuk mengecek apakah nilai ATAU tipe datanya berbeda secara mutlak (Strict Inequality). Wajib untuk mengecek hasil false boolean vs angka 0.
+### KELOMPOK 01: OPERATOR SAMA DENGAN & PEMBANDING
+- **`= (Satu Sama Dengan)`** : Untuk MENGISI / MENUGASKAN nilai ke dalam variabel (*Assignment*). Contoh umum: `$total = 50000;`
+  - *Contoh Nyata (`Kode 4.1`):* `$filter_tanggal = $_GET['tanggal'] ?? '';`
+  - *Menjadi Fungsi Apa:* Simbol `=` mengisi variabel `$filter_tanggal` dengan masukan query URL dari tombol cari; bila kosong otomatis berisi string kosong agar halaman Log Login Admin langsung dapat menyaring riwayat berdasarkan tanggal pilihan.
+  - *Contoh Nyata (`Kode 4.29`):* `$today = date('Y-m-d');`
+  - *Menjadi Fungsi Apa:* Menugaskan tanggal peladen saat ini berformat tahun-bulan-tanggal ke variabel `$today` sebagai batas harian mutlak ketika kasir membuka daftar riwayat transaksi penjualan.
+  - *Contoh Nyata (`Kode 4.37`):* `$harga_pokok = str_replace(['Rp', '.', ' ', ','], '', $_POST['harga_pokok'] ?? 'Rp 0');`
+  - *Menjadi Fungsi Apa:* Menyimpan hasil pembersihan input form tambah barang gudang (membuang teks `Rp`, titik, koma, dan spasi) ke `$harga_pokok` agar siap diubah ke tipe desimal sebelum masuk basis data.
+- **`== (Dua Sama Dengan)`** : Untuk MEMBANDINGKAN NILAI SAJA tanpa peduli tipe datanya (*Loose Equality*). Contoh: `'5' == 5` bernilai TRUE karena PHP otomatis mengonversi string ke integer.
+  - *Contoh Nyata (`Kode 4.1`):* `if (isset($_GET['export']) && $_GET['export'] == 'csv') {`
+  - *Menjadi Fungsi Apa:* Memeriksa apakah nilai parameter URL `export` sama dengan teks `'csv'` guna memicu fungsi pengunduhan laporan audit log login admin menjadi berkas spreadsheet `.csv`.
+  - *Contoh Nyata (`Kode 4.7`):* `if ($id_barang == 0) {`
+  - *Menjadi Fungsi Apa:* Mengecek apakah ID barang bernilai nol (termasuk `'0'` dari form AJAX), yang langsung melempar pesan gagal agar penyesuaian stok admin tidak berjalan pada produk kosong.
+  - *Contoh Nyata (`Kode 4.39`):* `if ($id_barang == 0) {`
+  - *Menjadi Fungsi Apa:* Melakukan validasi serupa pada modul penyesuaian stok gudang untuk memastikan staf benar-benar memilih referensi produk sebelum transaksi pemutakhiran stok dimulai.
+  - *Contoh Nyata (`Kode 4.50`):* `if ($_SESSION['level'] == 'kasir') { $start_date = $today; $end_date = $today; }`
+  - *Menjadi Fungsi Apa:* Membandingkan peran sesi yang sedang login terhadap teks `'kasir'`; jika benar, sistem memaksa tanggal awal dan akhir riwayat transaksi kasir mobile terkunci hanya pada hari ini.
+- **`=== (Tiga Sama Dengan)`** : Untuk MEMBANDINGKAN NILAI DAN TIPE DATA SEKALIGUS secara mutlak (*Strict Equality*). Wajib dipakai untuk cek rute aksi dan status sesi agar tidak tembus *type juggling*.
+  - *Contoh Nyata (`Kode 4.5`):* `if (isset($_GET['ajax']) && $_GET['ajax'] === 'autocomplete') {`
+  - *Menjadi Fungsi Apa:* Mengunci rute endpoint pencarian barang agar hanya mengeksekusi keluaran saran cepat JSON ketika parameter HTTP tepat bertipe string `'autocomplete'`.
+  - *Contoh Nyata (`Kode 4.8`):* `if ($action === 'add') {`
+  - *Menjadi Fungsi Apa:* Menyeleksi cabang logika penambahan mitra pemilik barang titipan admin hanya jika nilai dan tipe data `$action` persis string `'add'`.
+  - *Contoh Nyata (`Kode 4.33`):* `if (session_status() === PHP_SESSION_NONE) {`
+  - *Menjadi Fungsi Apa:* Mengecek kesamaan identik antara status sesi PHP dan konstanta integer `PHP_SESSION_NONE` sebelum memanggil `session_start()` pada prosedur logout aktor kasir.
+  - *Contoh Nyata (`Kode 4.45`):* `if (session_status() === PHP_SESSION_NONE) {`
+  - *Menjadi Fungsi Apa:* Memastikan sesi PHP belum menyala sebelum menginisiasi ulang sesi pada skrip logout staf gudang agar perekaman log aktivitas keluar tidak memicu peringatan sesi ganda.
+- **`!= (Tidak Sama Dengan)`** : Untuk mengecek apakah nilainya berbeda tanpa mengecek tipe data (*Loose Inequality*).
+  - *Contoh Nyata (`Kode 4.4`):* `if ($_SESSION['level'] != 'admin') {`
+  - *Menjadi Fungsi Apa:* Menjadi gerbang pengaman fungsi pembatalan nota (*void*) dan pemulihan stok di riwayat admin; pengguna selain admin otomatis ditolak dan dikembalikan ke daftar riwayat.
+  - *Contoh Nyata (`Kode 4.30`):* `if ($_SESSION['level'] != 'admin') {`
+  - *Menjadi Fungsi Apa:* Menerapkan penolakan otorisasi yang sama pada fitur *void* riwayat penjualan kasir sehingga kasir tidak bisa membatalkan nota yang sudah tercetak tanpa izin administrator.
+- **`!== (Tidak Identik)`** : Untuk mengecek apakah nilai ATAU tipe datanya berbeda secara mutlak (*Strict Inequality*). Wajib untuk membedakan integer `0` dengan boolean `false` atau `1`.
+  - *Contoh Nyata (`Kode 4.53` purwarupa `sw.js`):* `if (key !== CACHE_NAME) return caches.delete(key);`
+  - *Menjadi Fungsi Apa:* Pada fase *activate Service Worker*, membandingkan nama kontainer cache peramban satu per satu secara ketat terhadap konstanta `CACHE_NAME` baru guna menghapus cache versi lama.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:262`):* `if (!$metode || intval($metode['is_aktif']) !== 1) {`
+  - *Menjadi Fungsi Apa:* Memblokir metode pembayaran pada proses bayar *Cutover Pure SQL* apabila metode tidak ditemukan di MySQL atau nilai integer kolom `is_aktif` bukan mutlak `1`.
 
-### 📌 KELOMPOK 02: SIMBOL TANDA TANYA & PENGUJIAN KONDISI
-- **`? (Tanda Tanya SQL)`** : Placeholder parameter aman pada Prepared Statement PDO (WHERE id = ?). Mencegah 100% SQL Injection karena data disuntikkan terpisah dari instruksi SQL.
-- **`? dan : (Operator Ternary)`** : Shorthand IF-ELSE satu baris: (kondisi) ? nilai_true : nilai_false. Digunakan untuk pewarnaan badge status kasir.
-- **`?? (Null Coalescing)`** : Untuk memberikan NILAI DEFAULT FALLBACK jika variabel bernilai NULL atau belum diset ($_GET['cari'] ?? ''). Mencegah error PHP Warning Undefined key.
-- **`?: (Elvis Operator)`** : Ternary singkat tanpa nilai tengah: $a ?: $default (jika $a truthy gunakan $a, jika falsy/kosong gunakan $default).
+### KELOMPOK 02: SIMBOL TANDA TANYA & PENGUJIAN KONDISI
+- **`? (Tanda Tanya SQL)`** : *Placeholder* parameter aman pada *Prepared Statement* PDO. Mencegah 100 persen *SQL Injection* karena nilai disuntikkan terpisah dari instruksi kueri SQL.
+  - *Contoh Nyata (`Kode 4.12`):* `$whereConditions = ["pt.tanggal_pembayaran BETWEEN ? AND ?"];`
+  - *Menjadi Fungsi Apa:* Menyiapkan dua slot parameter tanggal aman untuk menyaring rentang riwayat pembayaran setoran barang titipan di modul admin dari ancaman injeksi kueri.
+  - *Contoh Nyata (`Kode 4.44`):* `$whereConditions = ["pt.tanggal_pembayaran BETWEEN ? AND ?"];`
+  - *Menjadi Fungsi Apa:* Menahan nilai tanggal awal dan akhir pada kueri riwayat pembayaran konsinyasi di modul staf gudang sebelum dieksekusi dengan larik `$params`.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:134`):* `$stmt = $db->prepare("SELECT stok FROM barang WHERE id_barang = ?");`
+  - *Menjadi Fungsi Apa:* Memeriksa ketersediaan stok barang nyata langsung ke peladen SQL (*Pure SQL*) saat kasir menambahkan item atau mengubah kuantitas keranjang.
+- **`? dan : (Operator Ternary)`** : Shorthand IF-ELSE satu baris: `(kondisi) ? nilai_true : nilai_false`. Mengubah kondisi boolean menjadi nilai atau label tampilan ringkas.
+  - *Contoh Nyata (`Kode 4.15`):* `$is_aktif = isset($_POST['is_aktif']) ? 1 : 0;`
+  - *Menjadi Fungsi Apa:* Mengonversi keberadaan centang formulir metode bayar (`isset(...)`) menjadi angka `1` jika dicentang atau `0` bila kosong sebelum disimpan ke tabel `metode_bayar`.
+  - *Contoh Nyata (`Kode 4.37`):* `$id_pemilik = $is_titipan ? (int)($_POST['id_pemilik'] ?? 0) : null;`
+  - *Menjadi Fungsi Apa:* Mengisi `$id_pemilik` dari pilihan dropdown mitra apabila barang ditandai sebagai titipan (`$is_titipan`), atau otomatis mengisinya `null` jika barang milik pribadi koperasi.
+- **`?? (Null Coalescing)`** : Untuk memberikan NILAI DEFAULT FALLBACK jika variabel bernilai NULL atau belum diset tanpa memicu PHP Warning *Undefined array key*.
+  - *Contoh Nyata (`Kode 4.29`):* `$kasir_filter = $_GET['kasir'] ?? 'all';`
+  - *Menjadi Fungsi Apa:* Memberi nilai bawaan `'all'` pada filter kasir riwayat penjualan saat halaman pertama kali dibuka tanpa parameter URL `?kasir=...`.
+  - *Contoh Nyata (`Kode 4.31`):* `$end_date = $_GET['end_date'] ?? date('Y-m-d');`
+  - *Menjadi Fungsi Apa:* Mengisi otomatis tanggal akhir laporan penjualan dengan tanggal hari ini jika administrator atau kasir tidak mengirimkan parameter `end_date` di URL.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:46`):* `$id_user = $_SESSION['user_id'] ?? 0;`
+  - *Menjadi Fungsi Apa:* Membaca ID kasir yang sedang aktif dengan cadangan angka `0` agar pengecekan otorisasi sesi tidak gagal ketika kunci sesi belum terbentuk.
+- **`?: (Elvis Operator)`** : Ternary singkat tanpa nilai tengah (`$a ?: $default`); jika `$a` bernilai truthy pakai `$a`, bila falsy/kosong pakai `$default`.
+  - *Contoh Nyata (`warung no offline/database.php:118`):* `$id_user = $id_user ?: ($_SESSION['user_id'] ?? 0);`
+  - *Menjadi Fungsi Apa:* Mengisi otomatis ID pelaku aktivitas dari sesi berjalan apabila pemanggil fungsi pencatat log sistem tidak menyertakan argumen ID pengguna secara manual.
+- **`switch ... case (Percabangan Banyak Kasus)`** : Struktur seleksi multi-cabang yang mengevaluasi satu ekspresi terhadap beberapa nilai konstan sekaligus agar kode jauh lebih rapi daripada rantai `elseif`.
+  - *Contoh Nyata (`Kode 4.16`):* `switch($group_by) {`
+  - *Menjadi Fungsi Apa:* Memilih pola format tanggal SQL (`'%Y-%u'` untuk minggu atau `'%Y-%m'` untuk bulan) guna membentuk sumbu waktu grafik analisis tren penjualan admin.
+  - *Contoh Nyata (`Kode 4.34`):* `switch(strtolower($level)) {`
+  - *Menjadi Fungsi Apa:* Fungsi pembantu perutean pasca-login (`getDashboardFileByLevel`) yang memetakan peran `'admin'`, `'kasir'`, dan `'gudang'` ke file dasbor masing-masing (`admin_dashboard.php`, `kasir_dashboard.php`, `gudang_dashboard.php`).
 
-### 📌 KELOMPOK 03: SIMBOL PANAH & AKSES OBJEK
-- **`-> (Single Arrow Objek)`** : Untuk MEMANGGIL METHOD ATAU PROPERTI OBJEK dari class yang di-instansiasi via 'new' ($db->prepare(), $auth->checkPermission()).
-- **`=> (Double Arrow Array)`** : Untuk MEMASANGKAN KUNCI (KEY) DENGAN NILAI (VALUE) pada Array Asosiatif (['status' => 'success', 'total' => 15000]).
-- **`:: (Scope Resolution Operator)`** : Untuk MEMANGGIL METHOD STATIS ATAU KONSTANTA langsung dari nama class tanpa membuat objek 'new' (Functions::redirect(), PDO::FETCH_ASSOC).
-- **`$this-> (Pseudo-variable)`** : Merujuk ke instance objek yang sedang aktif berjalan di dalam class saat ini ($this->conn).
+### KELOMPOK 03: SIMBOL PANAH & AKSES OBJEK
+- **`-> (Single Arrow Objek)`** : Untuk MEMANGGIL METHOD ATAU PROPERTI OBJEK dari class yang sudah di-instansiasi via `new`.
+  - *Contoh Nyata (`Kode 4.3`):* `if (!$auth->checkPermission(LEVEL_KASIR)) {`
+  - *Menjadi Fungsi Apa:* Memanggil metode pemeriksa hak akses `checkPermission()` dari objek `$auth` guna menolak akun di luar level kasir/admin memasuki halaman POS kasir.
+  - *Contoh Nyata (`Kode 4.28`):* `$metode_bayar_result = $conn->query("SELECT id_metode, nama_metode FROM metode_bayar WHERE is_aktif = 1");`
+  - *Menjadi Fungsi Apa:* Menjalankan kueri SQL langsung melalui objek koneksi `$conn` pada inisialisasi kasir untuk mengambil daftar metode pembayaran aktif (`Tunai`, `QRIS`, dll.).
+  - *Contoh Nyata (`Kode 4.48`):* `<?php $barcodeScanner->renderScanButton('searchBarang', 'scanCompleteTrigger', 'btn-outline-primary'); ?>`
+  - *Menjadi Fungsi Apa:* Memanggil metode objek pemindai `$barcodeScanner` langsung dari templat HTML kasir mobile guna merender tombol pemicu kamera barcode terhubung ke input `#searchBarang`.
+- **`=> (Double Arrow Array)`** : Untuk MEMASANGKAN KUNCI (*KEY*) DENGAN NILAI (*VALUE*) pada Array Asosiatif PHP.
+  - *Contoh Nyata (`Kode 4.18`):* `$kas_data[$p] = ['period' => $p, 'tanggal' => $row['tanggal'], 'pemasukan' => 0, 'pengeluaran' => 0, 'saldo' => 0];`
+  - *Menjadi Fungsi Apa:* Membangun kerangka asosiatif berisi lima kunci terstruktur per periode waktu di memori PHP agar data pemasukan penjualan dan biaya pengeluaran bisa disatukan dalam satu tabel laporan kas.
+  - *Contoh Nyata (`Kode 4.56` purwarupa `sync.php`):* `echo json_encode(['success' => false, 'message' => 'Unauthorized']);`
+  - *Menjadi Fungsi Apa:* Memasangkan kunci status penolakan (`'success' => false`) beserta keterangannya (`'message'`) guna membentuk respons JSON HTTP 401 ketika sinkronisasi luring purwarupa belum memiliki sesi login sah.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:16`):* `$response = ['success' => $success];`
+  - *Menjadi Fungsi Apa:* Menjadi dasar array respon standar endpoint AJAX kasir versi final sebelum digabungkan dengan payload keranjang atau nomor faktur terbaru.
+- **`:: (Scope Resolution Operator)`** : Untuk MEMANGGIL METHOD STATIS ATAU KONSTANTA langsung dari nama class tanpa membuat objek `new`.
+  - *Contoh Nyata (`Kode 4.2`):* `$today_sales = $stmt->fetch(PDO::FETCH_ASSOC);`
+  - *Menjadi Fungsi Apa:* Mengakses konstanta mode pengambilan kelas bawaan `PDO` agar hasil rekapitulasi penjualan harian dasbor admin kembali dalam bentuk array berindeks nama kolom (`total_transaksi`, `total_penjualan`).
+  - *Contoh Nyata (`Kode 4.26`):* `Functions::logActivity('Logout dari sistem', 'logout', 'auth');`
+  - *Menjadi Fungsi Apa:* Memanggil fungsi utilitas statis `logActivity()` milik class `Functions` untuk merekam jejak logout aktor admin/pengguna ke tabel audit sebelum memori sesi dihancurkan.
+  - *Contoh Nyata (`Kode 4.35`):* `Functions::redirect('../../modules/auth/login.php');`
+  - *Menjadi Fungsi Apa:* Memanggil pengalih rute statis di awal halaman dasbor staf gudang guna memaksa pengguna yang belum terautentikasi kembali ke formulir login.
+  - *Contoh Nyata (`Kode 4.46`):* `<input type="hidden" name="csrf_token" value="<?= Security::generateCSRFToken() ?>">`
+  - *Menjadi Fungsi Apa:* Menjalankan metode statis `Security::generateCSRFToken()` secara langsung di formulir login mobile untuk menanamkan token anti-pemalsuan form.
+- **`$this-> (Pseudo-variable)`** : Merujuk ke *instance* objek yang sedang aktif berjalan di dalam definisi class saat ini (di JavaScript menggunakan `this.`).
+  - *Contoh Nyata (`Kode 4.26`):* `$this->logLogout($_SESSION['user_id']);`
+  - *Menjadi Fungsi Apa:* Memanggil metode internal `logLogout()` milik class `Auth` sendiri guna mencatat waktu `logout_time` ke tabel `log_login` ketika pengguna keluar.
+  - *Contoh Nyata (`Kode 4.55` purwarupa `SyncManager`):* `this.syncData();`
+  - *Menjadi Fungsi Apa:* Pada pendengar event `'online'` di JavaScript purwarupa, `this.` merujuk ke objek `SyncManager` aktif untuk langsung memicu pengunggahan antrean transaksi dari IndexedDB ke peladen.
 
-### 📌 KELOMPOK 04: SIMBOL TEKS STRING & ARITMATIKA
-- **`. (Titik Penggabung)`** : Khusus untuk MENGGABUNGKAN DUA TEKS STRING di PHP ('Halo ' . 'Daffa' = 'Halo Daffa'). Jangan pakai + untuk string di PHP.
-- **`+ (Tanda Tambah)`** : Khusus untuk OPERASI PENJUMLAHAN ANGKA MATEMATIKA (10 + 5 = 15).
-- **`.= (Titik Sama Dengan)`** : Untuk MENAMBAHKAN TEKS BARU ke akhir variabel teks yang sudah ada ($query .= ' AND status = 1').
-- **`+= dan -=`** : Untuk MENAMBAH ATAU MENGURANG angka pada variabel yang sama ($total += $subtotal; $stok -= $qty).
-- **`++ dan --`** : Untuk MENAMBAH 1 ANGKA (Increment) atau MENGURANG 1 ANGKA (Decrement) pada counter perulangan.
+### KELOMPOK 04: SIMBOL TEKS STRING & ARITMATIKA
+- **`. (Titik Penggabung)`** : Khusus untuk MENGGABUNGKAN DUA TEKS STRING di PHP (jangan pernah memakai `+` untuk menggabung teks di PHP).
+  - *Contoh Nyata (`Kode 4.3`):* `Functions::redirect(BASE_URL . 'index.php', 'Anda tidak memiliki akses ke halaman kasir!', 'error');`
+  - *Menjadi Fungsi Apa:* Merangkai konstanta URL dasar aplikasi `BASE_URL` dengan string `'index.php'` untuk menghasilkan alamat pengalihan penuh saat akses halaman kasir ditolak.
+  - *Contoh Nyata (`Kode 4.19`):* `$profit_stmt->execute([$start_date . ' 00:00:00', $end_date . ' 23:59:59']);`
+  - *Menjadi Fungsi Apa:* Menggabungkan teks jam awal `' 00:00:00'` dan jam akhir `' 23:59:59'` ke filter tanggal agar laporan laba rugi mencakup transaksi dari detik pertama hingga detik terakhir hari terpilih.
+- **`+ dan - (Penjumlahan & Pengurangan Aritmatika)`** : Operasi matematis murni di PHP, SQL, maupun JavaScript (penambahan nilai stok/angka maupun pengurangan saldo dan laba bersih).
+  - *Contoh Nyata (`Kode 4.4` — Pemulihan Stok):* `$stmt = $db->prepare("UPDATE barang SET stok = stok + ? WHERE id_barang = ?");`
+  - *Menjadi Fungsi Apa:* Menggunakan operator `+` di dalam SQL untuk menambahkan kembali kuantitas item yang dibatalkan (*void*) oleh admin langsung ke kolom `stok` barang di MySQL.
+  - *Contoh Nyata (`Kode 4.11` & `Kode 4.43` — Selisih Hutang Konsinyasi):* `$saldo_hutang = $pemilik['total_penjualan'] - $pemilik['total_dibayar'];`
+  - *Menjadi Fungsi Apa:* Menggunakan operator `-` untuk menghitung sisa kewajiban koperasi kepada mitra penitip (total barang terjual dikurangi total setoran terbayar) pada panel admin (`Kode 4.11`) maupun panel gudang (`Kode 4.43`).
+  - *Contoh Nyata (`warung no offline/assets/js/main.js:244`):* `let month = String(d.getMonth() + 1).padStart(2, '0');`
+  - *Menjadi Fungsi Apa:* Menambahkan `1` pada indeks bulan JavaScript berbasis nol (0–11) menjadi angka bulan kalender standar (`01`–`12`) untuk pratinjau filter tanggal.
+- **`.= (Titik Sama Dengan)`** : Untuk MENAMBAHKAN TEKS BARU ke akhir variabel string yang sudah ada secara bertahap (Append String).
+  - *Contoh Nyata (`Kode 4.50`):* `$query .= " ORDER BY p.tanggal_penjualan DESC";`
+  - *Menjadi Fungsi Apa:* Menyambung klausa pengurutan waktu ke akhir kueri `$query` riwayat penjualan mobile setelah pembatasan filter kasir hari ini disusun sebelumnya, sehingga nota terbaru selalu muncul di baris teratas.
+- **`+= dan -= (Akumulator Variabel)`** : Untuk MENAMBAH ATAU MENGURANG angka secara langsung ke dalam variabel akumulator yang sama.
+  - *Contoh Nyata (`Kode 4.18`):* `$total_pemasukan += $row['total_penjualan'];`
+  - *Menjadi Fungsi Apa:* Terus menambahkan nilai `total_penjualan` dari setiap periode di perulangan `foreach` ke total pemasukan laporan arus kas agar angka ringkasan bagian bawah terhitung akurat.
+- **`++ dan --`** : Untuk MENAMBAH 1 ANGKA (*Increment*) atau MENGURANG 1 ANGKA (*Decrement*) pada penghitung perulangan.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:271`):* `for ($attempt = 0; $attempt < 5; $attempt++) {`
+  - *Menjadi Fungsi Apa:* Menambah pencacah `$attempt` satu angka setiap putaran pencarian nomor faktur unik agar sistem mencoba maksimal 5 kali sebelum melempar galat bila terjadi tabrakan nomor nota.
 
-### 📌 KELOMPOK 05: OPERATOR LOGIKA & EVALUASI CEPAT
-- **`&& (Logical AND)`** : KEDUA SYARAT WAJIB BENAR SEMUA. Menerapkan Short-circuit: jika syarat kiri salah, syarat kanan tidak pernah dieksekusi.
-- **`|| (Logical OR)`** : SALAH SATU SYARAT SAJA SUDAH CUKUP BENAR. Jika syarat kiri benar, syarat kanan langsung dilewati.
-- **`! (Logical NOT)`** : MEMBALIKKAN KONDISI BOOLEAN (!empty($cari) artinya jika variabel cari tidak kosong).
+### KELOMPOK 05: OPERATOR LOGIKA & EVALUASI CEPAT
+- **`&& (Logical AND)`** : KEDUA SYARAT WAJIB BENAR SEMUA dengan sifat *Short-circuit*: jika syarat kiri salah, syarat kanan langsung dilewati agar tidak memicu error.
+  - *Contoh Nyata (`Kode 4.5`):* `if (isset($_GET['ajax']) && $_GET['ajax'] === 'autocomplete') {`
+  - *Menjadi Fungsi Apa:* Mengecek keberadaan kunci `'ajax'` terlebih dahulu sebelum membaca isinya, menjamin endpoint pencarian barang otomatis aman dari peringatan kunci kosong bila dibuka tanpa parameter.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:328`):* `if (isset($db) && $db->inTransaction()) {`
+  - *Menjadi Fungsi Apa:* Memastikan objek koneksi `$db` sudah tercipta sebelum memeriksa `inTransaction()` agar pemanggilan pembatalan transaksi tidak menimbulkan fatal error HTTP 500.
+- **`|| (Logical OR)`** : SALAH SATU SYARAT SAJA SUDAH CUKUP BENAR untuk langsung masuk ke blok penolakan atau validasi formulir.
+  - *Contoh Nyata (`Kode 4.6`):* `if (empty($kode_barang) || empty($nama_barang)) {`
+  - *Menjadi Fungsi Apa:* Menolak penyimpanan barang baru jika admin membiarkan kode barang kosong ATAU nama barang kosong, menjaga keutuhan atribut identitas utama produk.
+  - *Contoh Nyata (`Kode 4.7`):* `if (empty($jenis_penyesuaian) || empty($keterangan)) {`
+  - *Menjadi Fungsi Apa:* Memblokir pembaruan stok AJAX admin apabila salah satu alasan audit (`jenis_penyesuaian` atau `keterangan`) belum diisi.
+  - *Contoh Nyata (`Kode 4.37`):* `if (empty($kode_barang) || empty($nama_barang)) {`
+  - *Menjadi Fungsi Apa:* Validasi wajib pada halaman tambah barang aktor gudang untuk memastikan tidak ada barang yang masuk ke basis data tanpa kode dan nama lengkap.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:75`):* `if ($id_barang <= 0 || $qty <= 0) {`
+  - *Menjadi Fungsi Apa:* Menjalankan aturan pengujian batas (*Boundary Value Analysis*) guna menolak item keranjang apabila ID barang tidak valid atau kuantitas bernilai nol/negatif.
+- **`! (Logical NOT)`** : MEMBALIKKAN KONDISI BOOLEAN menjadi kebalikannya (`true` jadi `false`, tidak diizinkan menjadi diblokir).
+  - *Contoh Nyata (`Kode 4.9` & `Kode 4.41`):* `if (!empty($id_pemilik)) {`
+  - *Menjadi Fungsi Apa:* Membalik hasil fungsi `empty()` agar klausa filter mitra penitip hanya disisipkan ke kueri daftar barang titipan admin (`Kode 4.9`) maupun gudang (`Kode 4.41`) apabila user memilih pemilik tertentu.
+  - *Contoh Nyata (`Kode 4.27`):* `if (!in_array($_SESSION['level'], ['kasir', 'admin'])) {`
+  - *Menjadi Fungsi Apa:* Membentuk gerbang otorisasi RBAC pada dasbor kasir: jika peran pengguna tidak berada dalam daftar `['kasir', 'admin']`, sistem langsung mengalihkan akses keluar.
+  - *Contoh Nyata (`Kode 4.31`):* `if (!in_array($_SESSION['level'], ['admin', 'kasir'])) {`
+  - *Menjadi Fungsi Apa:* Mengunci halaman laporan penjualan agar aktor gudang atau tamu yang bukan `admin`/`kasir` otomatis ditolak dengan pesan akses ditolak.
+  - *Contoh Nyata (`Kode 4.32`):* `if (!in_array($_SESSION['level'], ['admin', 'gudang'])) {`
+  - *Menjadi Fungsi Apa:* Membatasi laporan stok barang agar kasir tidak dapat mengakses modul valuasi persediaan gudang dan admin.
+  - *Contoh Nyata (`Kode 4.35`):* `if (!in_array($_SESSION['level'], ['gudang', 'admin'])) {`
+  - *Menjadi Fungsi Apa:* Mengunci akses dasbor khusus staf gudang sehingga hanya aktor berlevel `gudang` maupun `admin` yang diizinkan melintas.
 
-### 📌 KELOMPOK 06: SUPERGLOBALS & PROTOKOL HTTP
-- **`$_POST`** : Menerima data dari HTTP REQUEST BODY di balik layar. Wajib untuk login & transaksi bayar kasir karena aman dan tidak muncul di URL bar.
-- **`$_GET`** : Menerima data dari URL QUERY STRING (?id=5&cari=kopi). Cocok untuk pencarian, filter laporan, dan pagination agar link bisa di-copy/bookmark.
-- **`$_SESSION`** : Menyimpan status login dan hak akses pengguna DI SERVER, dihubungkan dengan token cookie PHPSESSID di browser kasir.
-- **`$_SERVER`** : Menyimpan metadata server Apache ($_SERVER['REQUEST_METHOD'] === 'POST' untuk validasi form).
-- **`header('Location: ...')`** : Mengalihkan peramban pengguna ke halaman lain (HTTP 302 Redirect).
-- **`exit() / die()`** : MENGHENTIKAN INTERPRETER SERVER SEKETIKA. Wajib dipanggil setelah redirect agar baris kode rahasia di bawahnya tidak bocor dieksekusi!
+### KELOMPOK 06: SUPERGLOBALS & PROTOKOL HTTP
+- **`$_POST`** : Menerima data tersembunyi dari HTTP REQUEST BODY untuk login, simpan barang, pelunasan hutang, dan pembayaran kasir agar tidak bocor di bilah alamat URL.
+  - *Contoh Nyata (`Kode 4.8` & `Kode 4.40`):* `$nama_pemilik = Security::sanitize($_POST['nama_pemilik'] ?? '');`
+  - *Menjadi Fungsi Apa:* Mengambil nama mitra penitip dari formulir POST pada manajemen titipan admin (`Kode 4.8`) maupun gudang (`Kode 4.40`) sekaligus langsung menyaring karakter berbahaya sebelum cek duplikasi.
+  - *Contoh Nyata (`Kode 4.11`):* `$total_dibayar = (float)str_replace(['Rp', '.', ' ', ','], '', $_POST['total_dibayar']);`
+  - *Menjadi Fungsi Apa:* Menangkap masukan uang pembayaran setoran konsinyasi dari form POST admin, membuang awalan `Rp`, titik, spasi, dan koma, lalu mengonversinya langsung menjadi float untuk memvalidasi batas saldo hutang.
+  - *Contoh Nyata (`Kode 4.43`):* `$total_dibayar = str_replace(['Rp', '.', ' ', ','], '', $_POST['total_dibayar']);`
+  - *Menjadi Fungsi Apa:* Membersihkan teks format Rupiah dari input POST modul pembayaran konsinyasi gudang sebelum di-cast ke `(float)$total_dibayar` dan dibandingkan dengan batas saldo hutang mitra.
+- **`$_GET`** : Menerima parameter publik dari URL QUERY STRING untuk pencarian cepat, filter laporan, dan tombol aksi pembatalan nota.
+  - *Contoh Nyata (`Kode 4.1`):* `$filter_tanggal = $_GET['tanggal'] ?? '';`
+  - *Menjadi Fungsi Apa:* Menangkap nilai tanggal dari alamat URL formulir filter GET pada halaman riwayat login agar query `log_login` tersaring sesuai pilihan admin.
+  - *Contoh Nyata (`Kode 4.4` & `Kode 4.30`):* `if (isset($_GET['void'])) {`
+  - *Menjadi Fungsi Apa:* Mendeteksi klik tombol batal transaksi yang mengirim parameter `?void=ID` lewat URL pada modul riwayat admin (`Kode 4.4`) dan modul pembatalan penjualan (`Kode 4.30`) untuk memulai rutinitas pemulihan stok.
+- **`$_SESSION`** : Menyimpan status autentikasi, hak akses, nama pengguna, dan keranjang belanja DI MEMORI SERVER terkait cookie `PHPSESSID` peramban.
+  - *Contoh Nyata (`Kode 4.47`):* `<h3 class="sparkle-text">Hai, <?= $_SESSION['nama_user'] ?>!</h3>`
+  - *Menjadi Fungsi Apa:* Mengambil nama lengkap pengguna yang tersimpan di variabel sesi peladen untuk mencetak sapaan personal pada layar sambutan dasbor kasir mobile.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:42`):* `if (!isset($_SESSION['keranjang'])) {`
+  - *Menjadi Fungsi Apa:* Menginisialisasi wadah keranjang belanja sesi di peladen saat kasir pertama kali memindai barang agar daftar item tetap konsisten di sepanjang transaksi.
+- **`$_SERVER`** : Menyimpan metadata peladen Apache seperti metode HTTP (`GET`/`POST`), alamat IP klien, dan *User-Agent* untuk keamanan form serta audit forensik.
+  - *Contoh Nyata (`Kode 4.14`):* `if ($_SERVER['REQUEST_METHOD'] === 'POST') {`
+  - *Menjadi Fungsi Apa:* Mengunci handler penyimpanan biaya pengeluaran operasional (`modules/pengeluaran/add.php`) supaya hanya mengeksekusi query `INSERT` saat request benar-benar datang dari pengiriman form POST yang sah.
+- **`header('Location: ...') & header('Content-Type: ...')`** : Mengirim header kontrol HTTP langsung ke peramban sebelum konten HTML/JSON dicetak, baik untuk pengalihan halaman (`302 Redirect`) maupun deklarasi tipe konten (`application/json`).
+  - *Contoh Nyata (`Kode 4.36`):* `header("Location: ../../index.php");`
+  - *Menjadi Fungsi Apa:* Memerintahkan peramban pengguna agar seketika berpindah ke halaman utama saat gagal lolos pemeriksaan otorisasi pada modul master data barang.
+  - *Contoh Nyata (`Kode 4.56` purwarupa `sync.php`):* `header('Content-Type: application/json');`
+  - *Menjadi Fungsi Apa:* Menetapkan tipe MIME balasan endpoint sinkronisasi sebagai `application/json` agar script `SyncManager` di sisi peramban mem-parsing respon secara terstruktur.
+  - *Contoh Nyata (`warung no offline/index.php:35`):* `header("Location: modules/dashboard/$dashboardFile");`
+  - *Menjadi Fungsi Apa:* Mengarahkan pengguna yang sudah masuk langsung ke berkas dasbor sesuai hak akses jabatannya masing-masing.
+- **`exit() / die()`** : MENGHENTIKAN INTERPRETER PHP SEKETIKA agar kode sensitif atau HTML di baris bawahnya tidak ikut tereksekusi setelah redirect atau output JSON.
+  - *Contoh Nyata (`Kode 4.28`):* `exit();`
+  - *Menjadi Fungsi Apa:* Dipasang persis setelah `Functions::redirect(...)` di kepala halaman kasir (`Kode 4.28`) agar HTML keranjang, harga barang, dan scanner kasir tidak terunduh diam-diam oleh pengguna tak berhak.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:19`):* `exit;`
+  - *Menjadi Fungsi Apa:* Menghentikan skrip AJAX kasir seketika seusai `echo json_encode(...)` di dalam fungsi `sendResponse()` agar format JSON tidak rusak oleh karakter tambahan.
 
-### 📌 KELOMPOK 07: DATABASE PDO & INTEGRITAS DATA TRANSAKSI ACID
-- **`new PDO(...)`** : Koneksi basis data seragam berorientasi objek yang mendukung transaksi ACID dan mencegah SQL Injection.
-- **`$db->prepare()`** : Menyusun cetak biru query SQL dengan placeholder (?) agar data dipisahkan secara mutlak dari instruksi kode.
-- **`$stmt->execute()`** : Menyuntikkan array parameter data ke placeholder secara aman.
-- **`$stmt->fetch(PDO::FETCH_ASSOC)`** : Mengambil 1 BARIS data sebagai array asosiatif dengan nama kolom sebagai kuncinya (hemat memori RAM server).
-- **`$stmt->fetchAll()`** : Mengambil SELURUH BARIS data sekaligus ke memori (cocok untuk tabel data master).
-- **`$db->beginTransaction()`** : MENGUNCI TRANSAKSI DIMULAI. State basis data dibekukan, perubahan belum ditulis permanen ke disk.
-- **`$db->commit()`** : MENYIMPAN SELURUH OPERASI TRANSAKSI PERMANEN jika faktur, detail item, dan pengurangan stok semua sukses.
-- **`$db->rollBack()`** : MEMBATALKAN TOTAL SELURUH TRANSAKSI jika ada satu saja item yang gagal (Bukti nyata Integritas Data Kasir!).
-- **`$db->lastInsertId()`** : Mengambil ID auto-increment faktur terbaru secara thread-safe untuk dipasang sebagai foreign key di detail penjualan.
-- **`try ... catch`** : Menangkap error eksepsi basis data agar sistem tidak crash dan tidak membocorkan struktur tabel ke publik.
+### KELOMPOK 07: DATABASE PDO & INTEGRITAS DATA TRANSAKSI ACID
+- **`new PDO(...) & getConnection()`** : Membuka koneksi basis data MySQL berorientasi objek yang mendukung transaksi atomik ACID dan *Prepared Statements*.
+  - *Contoh Nyata (`Kode 4.31`):* `$db = (new Database())->getConnection();`
+  - *Menjadi Fungsi Apa:* Menginstansiasi kelas koneksi terpusat dan memanggil `getConnection()` guna mendapatkan objek PDO aktif bagi penarikan data laporan penjualan lintas aktor.
+  - *Contoh Nyata (`warung no offline/config/database.php:43`):* `$this->conn = new PDO($dsn, $this->username, $this->password);`
+  - *Menjadi Fungsi Apa:* Membentuk objek koneksi PDO inti aplikasi menuju basis data `warung` lokal maupun `rajj1525_warungdb` di peladen produksi.
+- **`$db->prepare()`** : Menyusun cetak biru kueri SQL ber-placeholder `?` agar data parameter dipisahkan mutlak dari struktur instruksi SQL.
+  - *Contoh Nyata (`Kode 4.13`):* `$countStmt = $db->prepare("`
+  - *Menjadi Fungsi Apa:* Menyiapkan kueri ringkasan `SELECT COUNT(*) as total, COALESCE(SUM(p.jumlah), 0)` di modul pengeluaran dengan klausa `WHERE` dinamis ber-placeholder aman sebelum dieksekusi.
+  - *Contoh Nyata (`Kode 4.22`):* `$countStmt = $db->prepare("`
+  - *Menjadi Fungsi Apa:* Mengompilasi kueri prasyarat penghitung jumlah total karyawan (`SELECT COUNT(*) as total FROM user u`) pada modul manajemen pengguna guna menyusun pembagian halaman (*pagination*) tanpa membebani memori.
+  - *Contoh Nyata (`Kode 4.38`):* `$summaryStmt = $db->prepare("`
+  - *Menjadi Fungsi Apa:* Menyiapkan templat kueri agregasi valuasi stok aset gudang (HPP dan nilai jual total) sebelum parameter filter dinamis disuntikkan.
+- **`$stmt->execute()`** : Menyuntikkan larik data masukan ke tanda tanya `?` SQL secara aman dan menjalankan kueri pada mesin InnoDB.
+  - *Contoh Nyata (`Kode 4.2`):* `$stmt->execute([$today]);`
+  - *Menjadi Fungsi Apa:* Memasukkan nilai tanggal `$today` ke kueri ringkasan omzet dan jumlah nota hari ini yang tampil di kartu utama dasbor admin.
+  - *Contoh Nyata (`Kode 4.12` & `Kode 4.44`):* `$stmt->execute($params);`
+  - *Menjadi Fungsi Apa:* Mengirim larik dinamis `$params` berisi tanggal awal, tanggal akhir, dan ID pemilik opsional untuk mengeksekusi riwayat pembayaran titipan di modul admin (`Kode 4.12`) maupun modul gudang (`Kode 4.44`).
+- **`$stmt->fetch(PDO::FETCH_ASSOC)`** : Mengambil 1 BARIS data hasil kueri sebagai array asosiatif bernama kolom (sangat hemat RAM peladen untuk metrik ringkasan).
+  - *Contoh Nyata (`Kode 4.17`):* `$summary = $summaryStmt->fetch(PDO::FETCH_ASSOC);`
+  - *Menjadi Fungsi Apa:* Menarik satu baris hasil rekapitulasi kondisi persediaan (total item, jumlah barang habis stok nol, barang menipis) ke array `$summary` pada modul laporan stok admin.
+  - *Contoh Nyata (`Kode 4.20`):* `$revenueData = $revenueStmt->fetch(PDO::FETCH_ASSOC);`
+  - *Menjadi Fungsi Apa:* Mengambil satu baris angka omzet penjualan kotor periode terpilih pada laporan laba rugi sebelum dihitung selisihnya dengan kueri HPP.
+- **`$stmt->fetchAll()`** : Mengambil SELURUH BARIS hasil kueri sekaligus ke memori peladen untuk dicetak pada tabel panjang, ekspor file, atau data grafik.
+  - *Contoh Nyata (`Kode 4.1`):* `$logs = $stmt->fetchAll(PDO::FETCH_ASSOC);`
+  - *Menjadi Fungsi Apa:* Mengumpulkan seluruh baris riwayat autentikasi dari tabel `log_login` ke variabel `$logs` untuk dirender ke tabel HTML audit trail maupun diekspor ke CSV.
+  - *Contoh Nyata (`Kode 4.10`):* `$saldo_data = $stmt->fetchAll(PDO::FETCH_ASSOC);`
+  - *Menjadi Fungsi Apa:* Mengambil seluruh baris mitra pemilik titipan beserta total penjualan konsinyasi dan total pembayarannya agar tabel tagihan konsinyasi tampil lengkap.
+  - *Contoh Nyata (`Kode 4.16`):* `$sales_trend = $trendStmt->fetchAll(PDO::FETCH_ASSOC);`
+  - *Menjadi Fungsi Apa:* Menarik seluruh titik data agregasi penjualan harian/mingguan/bulanan untuk disuplai ke grafik tren pendapatan SMANDAMART.
+- **`$db->beginTransaction()`** : MENGUNCI TRANSAKSI DIMULAI sehingga seluruh operasi sisip nota, detail, dan ubah stok diperlakukan sebagai satu paket atomik ACID.
+  - *Contoh Nyata (`Kode 4.4`):* `$db->beginTransaction();`
+  - *Menjadi Fungsi Apa:* Memulai transaksi atomik pada fitur pembatalan penjualan (*void*) agar pengembalian stok per item barang dan perubahan status faktur menjadi `'batal'` diproses dalam satu kesatuan utuh.
+  - *Contoh Nyata (`Kode 4.39`):* `$db->beginTransaction();`
+  - *Menjadi Fungsi Apa:* Memulai penguncian transaksi pada penyesuaian stok gudang via AJAX sehingga pembaruan kolom `stok` di tabel `barang` selalu selaras dengan pencatatan riwayat di `log_stok`.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:208`):* `$db->beginTransaction();`
+  - *Menjadi Fungsi Apa:* Membuka mode transaksi ACID pada proses bayar kasir *Cutover Pure SQL* agar pembuatan faktur, detail penjualan, dan pemotongan stok via trigger MySQL tidak pernah sukses separuh.
+- **`$db->commit()`** : MENYIMPAN PERMANEN seluruh rangkaian operasi SQL sejak `beginTransaction()` jika seluruh validasi sukses tanpa eksepsi.
+  - *Contoh Nyata (`Kode 4.23`):* `$db->commit();`
+  - *Menjadi Fungsi Apa:* Mengesahkan penambahan akun staf baru beserta pencatatan log aktivitas admin secara permanen ke pangkalan data setelah validasi dan hashing selesai bebas galat.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:319`):* `$db->commit();`
+  - *Menjadi Fungsi Apa:* Menetapkan penulisan transaksi pembayaran kasir beserta potongan stok produk di MySQL secara permanen dan langsung melepas kunci baris InnoDB.
+- **`$db->rollBack()`** : MEMBATALKAN TOTAL seluruh rangkaian operasi sejak `beginTransaction()` apabila ada satu saja kesalahan agar data tidak rusak setengah jadi.
+  - *Contoh Nyata (`Kode 4.23`):* `$db->rollBack();`
+  - *Menjadi Fungsi Apa:* Memutar balik penyisipan data user baru apabila penulisan log aktivitas atau validasi gagal di tengah proses penambahan pengguna.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:329`):* `$db->rollBack();`
+  - *Menjadi Fungsi Apa:* Mengembalikan kondisi stok barang dan tabel penjualan seperti sebelum tombol bayar ditekan apabila terjadi galat stok kurang di tengah checkout kasir.
+- **`$db->inTransaction()`** : Memeriksa apakah koneksi PDO benar-benar sedang berada di dalam transaksi aktif sebelum memanggil pembatalan.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:328` & `proses.php:138`):* `if (isset($db) && $db->inTransaction()) {`
+  - *Menjadi Fungsi Apa:* Mencegah galat fatal *There is no active transaction* (HTTP 500) yang sempat ditemukan dalam pengujian *Black Box* ketika error validasi terjadi di luar blok transaksi aktif.
+- **`SELECT ... FOR UPDATE`** : Mengunci baris target pada level mesin InnoDB selama transaksi berlangsung agar transaksi konkuren lain menunggu hingga proses bayar selesai.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:214`):* `$stmt_lock = $db->prepare("SELECT id_barang, nama_barang, harga_pokok, harga_jual, stok FROM barang WHERE id_barang = ? FOR UPDATE");`
+  - *Menjadi Fungsi Apa:* Menutup celah *race condition* antarperangkat kasir dan menjamin kalkulasi total, HPP, serta pemeriksaan stok pada *Pure SQL* membaca angka terbaru dari peladen.
+- **`$db->lastInsertId()`** : Mengambil ID auto-increment baris yang baru saja dimasukkan secara *thread-safe* khusus milik sesi koneksi berjalan.
+  - *Contoh Nyata (`Kode 4.56` purwarupa `sync.php`):* `$id_penjualan = $conn->lastInsertId();`
+  - *Menjadi Fungsi Apa:* Menangkap ID faktur kepala (`penjualan`) yang baru disisipkan selama sinkronisasi purwarupa agar setiap item di tabel `detail_penjualan` tertaut ke ID faktur yang benar.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:294`):* `$id_penjualan = $db->lastInsertId();`
+  - *Menjadi Fungsi Apa:* Menautkan setiap baris produk belanja kasir final ke nomor urut ID nota `penjualan` yang baru terbit.
+- **`try ... catch`** : Menangkap eksepsi galat PDO maupun validasi logika bisnis agar program tidak membocorkan informasi peladen dan segera melakukan pemulihan bersih.
+  - *Contoh Nyata (`Kode 4.30`):* `try {`
+  - *Menjadi Fungsi Apa:* Membungkus seluruh rangkaian transaksi *void* dan pemulihan stok di dalam blok pelindung eksepsi sehingga kegagalan SQL langsung ditangkap blok `catch` untuk memicu `rollBack()`.
 
-### 📌 KELOMPOK 08: KEAMANAN SIBER, SESI & KRIPTOGRAFI
-- **`password_hash()`** : Mengamankan kata sandi menjadi HASH SATU ARAH BCRYPT dengan salt acak dan work factor tinggi (Anti Brute-Force & Rainbow Table).
-- **`password_verify()`** : Memverifikasi kecocokan sandi terhadap hash tanpa pernah membuka dekripsi hash (aman dari Timing Attack).
-- **`session_regenerate_id(true)`** : Menerbitkan ID sesi baru acak saat login sukses dan menghapus sesi lama untuk menolak serangan Session Fixation.
-- **`random_bytes(32) & bin2hex()`** : Menghasilkan token CSRF acak dengan entropi kriptografis dari kernel OS untuk melindungi formulir kasir.
-- **`htmlspecialchars()`** : Menetralkan karakter <script> menjadi entitas teks aman (&lt;script&gt;) saat dicetak ke layar HTML (Anti XSS).
-- **`number_format()`** : Mengubah angka mentah database menjadi format rupiah bertitik (Rp 15.000) untuk tampilan kasir.
+### KELOMPOK 08: KEAMANAN SIBER, SESI & KRIPTOGRAFI
+- **`password_hash()`** : Mengubah kata sandi teks biasa menjadi HASH SATU ARAH BCRYPT bergaram acak (*salted*) sehingga sandi asli tetap terlindungi meski basis data diretas.
+  - *Contoh Nyata (`Kode 4.23`):* `$hashed_password = password_hash($password, PASSWORD_DEFAULT);`
+  - *Menjadi Fungsi Apa:* Mengenkripsi kata sandi staf baru memakai algoritma Bcrypt standar PHP saat admin mendaftarkan akun pengguna baru.
+- **`password_verify()`** : Mencocokkan masukan kata sandi login pengguna dengan hash Bcrypt di basis data tanpa pernah mendekripsinya kembali.
+  - *Contoh Nyata (`warung no offline/includes/auth.php:27`):* `if (password_verify($password, $user['password'])) {`
+  - *Menjadi Fungsi Apa:* Memverifikasi keaslian kata sandi pengguna saat masuk ke sistem SMANDAMART secara kriptografis sebelum sesi diizinkan aktif.
+- **`session_regenerate_id(true)`** : Menerbitkan ID sesi baru acak dan langsung menghapus berkas sesi lama tepat setelah login sukses untuk mencegah *Session Fixation*.
+  - *Contoh Nyata (`warung no offline/modules/auth/login.php:54`):* `session_regenerate_id(true);`
+  - *Menjadi Fungsi Apa:* Memutus celah peretas yang mencoba menanam ID sesi tetap sebelum pengguna masuk ke dasbor kasir, gudang, atau admin.
+- **`random_bytes(32) & bin2hex()`** : Membentuk token acak kriptografis 64 karakter heksadesimal dari sumber acak aman OS untuk memvalidasi keaslian pengirim formulir.
+  - *Contoh Nyata (`Kode 4.36`):* `$_SESSION['csrf_token'] = bin2hex(random_bytes(32));`
+  - *Menjadi Fungsi Apa:* Membangkitkan token rahasia CSRF sekali sesi pada inisialisasi modul data barang agar aksi tambah, ubah, atau hapus barang tidak dapat dipalsukan dari situs luar.
+- **`htmlspecialchars()`** : Mengonversi tanda `<`, `>`, dan kutipan HTML menjadi entitas teks aman saat dicetak ke antarmuka guna mencegah *Cross-Site Scripting* (XSS).
+  - *Contoh Nyata (`warung no offline/modules/penjualan/kasir.php:141`):* `<strong><?php echo htmlspecialchars($barang['nama_barang']); ?></strong>`
+  - *Menjadi Fungsi Apa:* Menetralkan teks nama produk pada kartu pemilihan cepat kasir agar skrip HTML berbahaya yang mungkin tertulis di nama barang tidak dieksekusi oleh peramban.
+- **`number_format()`** : Memformat bilangan mentah menjadi string nominal mata uang rapi dengan pemisah ribuan titik (`Rp 15.000`).
+  - *Contoh Nyata (`Kode 4.11` & `Kode 4.43`):* `$error = "Jumlah pembayaran melebihi saldo hutang (Rp " . number_format($saldo_hutang, 0, ',', '.') . ")";`
+  - *Menjadi Fungsi Apa:* Menampilkan angka batas saldo hutang konsinyasi dalam format rupiah standar Indonesia yang mudah dibaca admin (`Kode 4.11`) maupun staf gudang (`Kode 4.43`) saat validasi nominal bayar berlebih ditolak.
 
-### 📌 KELOMPOK 09: SQL QUERY DATABASE MARIADB
-- **`COALESCE(SUM(total), 0)`** : MENGGANTI HASIL NULL DENGAN ANGKA 0 jika belum ada penjualan hari ini, mencegah error matematika PHP.
-- **`DATE(tanggal_penjualan)`** : MEMOTONG JAM-MENIT-DETIK dari kolom DATETIME agar filter transaksi harian akurat.
-- **`COUNT(*) vs SUM()`** : COUNT(*) menghitung TOTAL STRUK/BARIS transaksi, sedangkan SUM() menjumlahkan TOTAL RUPIAH/KUANTITAS.
-- **`INNER JOIN`** : HANYA MENAMPILKAN DATA JIKA KEDUA TABEL SALING BERHUBUNGAN (struk penjualan dengan rincian itemnya).
-- **`LEFT JOIN`** : MENAMPILKAN SEMUA DATA TABEL KIRI meskipun di tabel kanan kosong/NULL (barang toko tetap tampil meski bukan barang titipan).
+### KELOMPOK 09: SQL QUERY DATABASE MARIADB
+- **`COALESCE(SUM(total), 0)`** : Mengubah nilai `NULL` dari hasil fungsi agregasi pada himpunan baris kosong menjadi angka `0` agar perhitungan PHP/JS tidak rusak.
+  - *Contoh Nyata (`Kode 4.17` — Kombinasi `CASE WHEN`):* `COALESCE(SUM(CASE WHEN b.stok = 0 THEN 1 ELSE 0 END), 0) as barang_habis,`
+  - *Menjadi Fungsi Apa:* Menghitung berapa banyak jenis produk yang stoknya nol secara kondisional di tabel `barang` dan menjamin hasilnya minimal angka `0` untuk panel laporan stok admin.
+  - *Contoh Nyata (`Kode 4.20`):* `SELECT COALESCE(SUM(total_harga), 0) as total_penjualan`
+  - *Menjadi Fungsi Apa:* Mengamankan kueri omzet laporan laba rugi agar saat rentang tanggal belum memiliki transaksi selesai, omzet tetap terbaca `0` alih-alih `NULL`.
+  - *Contoh Nyata (`Kode 4.38`):* `COALESCE(SUM(b.stok * b.harga_pokok), 0) as total_nilai_pokok,`
+  - *Menjadi Fungsi Apa:* Menghitung total nilai modal aset seluruh stok barang yang tersedia di gudang (`stok` dikalikan `harga_pokok`) tanpa risiko mengembalikan `NULL` ketika gudang kosong.
+  - *Contoh Nyata (`Kode 4.42` — Correlated Subquery berpelindung COALESCE):* `SELECT SUM(b.harga_pokok * dp.qty)`
+  - *Menjadi Fungsi Apa:* Subkueri berkorelasi di dalam pembungkus `COALESCE(..., 0)` pada modul konsinyasi gudang yang menjumlahkan total hak penjualan barang titipan tiap mitra dengan nilai cadangan `0` jika mitra belum mencatatkan penjualan.
+- **`DATE() & CURDATE()`** : Memangkas jam-menit-detik pada kolom waktu SQL (`DATETIME`/`TIMESTAMP`) menjadi tanggal murni lalu mencocokkannya dengan tanggal peladen hari ini (`CURDATE()`).
+  - *Contoh Nyata (`Kode 4.21`):* `WHERE p.id_user = u.id_user AND DATE(p.tanggal_penjualan) = CURDATE()`
+  - *Menjadi Fungsi Apa:* Menjadi subkueri pengukur produktivitas pada daftar user yang menghitung khusus berapa banyak struk transaksi yang ditangani seorang kasir pada hari ini.
+  - *Contoh Nyata (`Kode 4.25`):* `SUM(DATE(created_at) = CURDATE()) as today`
+  - *Menjadi Fungsi Apa:* Memanfaatkan evaluasi kondisi boolean SQL (`1`/`0`) di dalam `SUM()` untuk merangkum total aktivitas sistem sepanjang hari ini secara instan di kartu statistik log aktivitas.
+- **`COUNT(*) vs SUM()`** : `COUNT(*)` menghitung cacah baris/struk transaksi, sedangkan `SUM()` menjumlahkan nilai kuantitatif rupiah atau jumlah unit.
+  - *Contoh Nyata (`Kode 4.13`):* `SELECT COUNT(*) as total, COALESCE(SUM(p.jumlah), 0) as total_jumlah`
+  - *Menjadi Fungsi Apa:* Mengambil dua metrik sekaligus dari tabel pengeluaran: jumlah frekuensi nota pengeluaran (`COUNT(*)`) serta total nominal rupiah biaya keluar (`SUM`) untuk kartu ringkasan atas.
+  - *Contoh Nyata (`Kode 4.22`):* `SELECT COUNT(*) as total`
+  - *Menjadi Fungsi Apa:* Menghitung total jumlah pengguna yang sesuai kriteria pencarian modul manajemen user guna menentukan jumlah total halaman pembagian tabel (*pagination*).
+- **`INNER JOIN` (alias `JOIN`)** : Menggabungkan dua tabel hanya untuk baris yang memiliki kecocokan kunci relasi di kedua tabel.
+  - *Contoh Nyata (`Kode 4.10`):* `JOIN detail_penjualan dp ON pj.id_penjualan = dp.id_penjualan`
+  - *Menjadi Fungsi Apa:* Memadukan faktur `penjualan` berstatus `'selesai'` dengan rincian `detail_penjualan` di subkueri admin agar hanya produk titipan yang sah laku terjual yang menambah nilai tagihan pemilik barang.
+  - *Contoh Nyata (`Kode 4.19`):* `SUM(dp.subtotal - (dp.harga_pokok * dp.qty)) as total_keuntungan,`
+  - *Menjadi Fungsi Apa:* Setelah menggabungkan tabel nota dengan detailnya via `JOIN`, menghitung laba kotor riil (`subtotal - HPP dikali qty`) dari setiap item yang berhasil terjual pada periode laporan laba rugi.
+  - *Contoh Nyata (`Kode 4.42`):* `JOIN detail_penjualan dp ON pj.id_penjualan = dp.id_penjualan`
+  - *Menjadi Fungsi Apa:* Menarik rincian unit barang konsinyasi yang laku dari tiap faktur guna menghitung saldo tagihan pemilik titipan pada dasbor dan modul gudang.
+- **`LEFT JOIN`** : Menampilkan SELURUH baris tabel utama di kiri meskipun pasangannya di tabel kanan belum ada atau bernilai `NULL`.
+  - *Contoh Nyata (`Kode 4.9` & `Kode 4.41`):* `LEFT JOIN pemilik_barang_titipan p ON b.id_pemilik = p.id_pemilik`
+  - *Menjadi Fungsi Apa:* Menyajikan daftar barang titipan lengkap di panel admin (`Kode 4.9`) maupun gudang (`Kode 4.41`) sambil menempelkan profil nama serta nomor telepon mitra penitipnya tanpa menghilangkan barang jika data pemilik terhapus/kosong.
+  - *Contoh Nyata (`Kode 4.24`):* `LEFT JOIN user u ON ll.id_user = u.id_user`
+  - *Menjadi Fungsi Apa:* Menampilkan seluruh rekaman forensik keamanan di tabel `log_login` termasuk upaya gagal masuk oleh username tak dikenal yang tidak memiliki `id_user` di tabel `user`.
 
-### 📌 KELOMPOK 10: JAVASCRIPT & AJAX CLIENT-SIDE
-- **`const`** : Variabel KONSTAN yang nilainya tetap dan tidak bisa di-reassign (URL API, konfigurasi).
-- **`let`** : Variabel DINAMIS dengan block-scope {} yang nilainya bisa berubah (total hitungan belanja kasir).
-- **`var`** : Sintaks variabel LAMA ber-function scope yang rawan bug hoisting (sudah ditinggalkan di JS modern).
-- **`async function`** : Fungsi yang berjalan ASINKRON DI LATAR BELAKANG dan mengembalikan Promise.
-- **`await`** : MENUNGGU HASIL PROMISE SELESAI tanpa membuat layar kasir freeze/macet (Non-blocking I/O).
-- **`fetch()`** : Mengirim dan menerima request HTTP secara AJAX modern tanpa me-reload halaman kasir.
-- **`JSON.stringify()`** : Mengubah OBJEK JavaScript menjadi TEKS STRING JSON agar bisa dikirim lewat jaringan.
-- **`JSON.parse()`** : Mengubah TEKS STRING JSON dari server menjadi OBJEK JavaScript aktif di memori browser.
-- **`event.preventDefault()`** : MENCEGAH FORM ME-RELOAD HALAMAN bawaan browser saat tombol bayar ditekan kasir.
+### KELOMPOK 10: JAVASCRIPT, AJAX & DOM CLIENT-SIDE
+- **`const`** : Mendeklarasikan variabel referensi TETAP (*block-scoped*) yang identitas rujukannya tidak boleh ditimpa ulang di dalam blok skrip.
+  - *Contoh Nyata (`Kode 4.53` purwarupa `sw.js`):* `const CACHE_NAME = 'kasir-cache-v5';`
+  - *Menjadi Fungsi Apa:* Mengunci nama versi kontainer *Cache Storage* pada purwarupa *Service Worker*; pada versi final *Cutover*, nilainya diselaraskan menjadi `'smandamart-appshell-v1'`.
+  - *Contoh Nyata (`Kode 4.54` purwarupa `idb-manager.js`):* `const DB_NAME = 'kasir-offline-db';`
+  - *Menjadi Fungsi Apa:* Mendefinisikan nama konstan pangkalan data NoSQL lokal peramban saat tahap purwarupa sebelum dibersihkan total saat transisi ke *Pure SQL*.
+- **`let`** : Mendeklarasikan variabel DINAMIS (*block-scoped*) yang nilainya memang dirancang terus berubah selama interaksi kasir berjalan.
+  - *Contoh Nyata (`warung no offline/kasir.js:4`):* `let cart = [];`
+  - *Menjadi Fungsi Apa:* Menjadi wadah larik keranjang belanja di memori peramban yang terus diperbarui isinya setiap kali kasir memindai barcode atau menghapus item.
+- **`var`** : Deklarasi variabel JavaScript generasi lama (*function-scoped*) yang rentan *hoisting* dan perlahan digantikan oleh `const` / `let`.
+  - *Contoh Nyata (`warung no offline/modules/barang/index.php:954`):* `var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'));`
+  - *Menjadi Fungsi Apa:* Masih muncul pada inisialisasi komponen *tooltip* Bootstrap bawaan tabel data barang, berbeda dari kode skrip kasir baru yang konsisten memakai `const` dan `let`.
+- **`async function`** : Menandai suatu fungsi berjalan secara asinkron tanpa memblokir antarmuka utama dan selalu mengembalikan sebuah objek *Promise*.
+  - *Contoh Nyata (`Kode 4.54` purwarupa `idb-manager.js`):* `init: async function() {`
+  - *Menjadi Fungsi Apa:* Menandai metode inisialisasi IndexedDB purwarupa agar pembukaan pangkalan data peramban berjalan di latar belakang tanpa membekukan layar tombol kasir.
+  - *Contoh Nyata (`warung no offline/kasir.php:304`):* `window.addEventListener('load', async () => {`
+  - *Menjadi Fungsi Apa:* Menjalankan pembersihan *Service Worker* usang serta pendaftaran *App Shell* baru secara asinkron tepat setelah halaman kasir selesai dimuat.
+- **`await`** : Menunda eksekusi baris kode berikutnya di dalam blok `async` sampai hasil *Promise* selesai diterima secara bersih.
+  - *Contoh Nyata (`warung no offline/kasir.php:306`):* `const regs = await navigator.serviceWorker.getRegistrations();`
+  - *Menjadi Fungsi Apa:* Memastikan peramban selesai menghimpun daftar seluruh *Service Worker* lama lebih dahulu sebelum loop penghapusan versi usang dijalankan.
+- **`fetch()`** : Antarmuka AJAX modern berbasis *Promise* untuk mengirim maupun menerima permintaan jaringan HTTP di latar belakang.
+  - *Contoh Nyata (`Kode 4.55` purwarupa `sync-manager.js`):* `const response = await fetch('sync.php', {`
+  - *Menjadi Fungsi Apa:* Mengirimkan satu per satu antrean transaksi luring purwarupa lewat permintaan HTTP POST asinkron ke endpoint peladen `sync.php`.
+  - *Contoh Nyata (`warung no offline/sw.js:55`):* `fetch(req).catch(() => new Response(..., { status: 503 }))`
+  - *Menjadi Fungsi Apa:* Meneruskan seluruh permintaan navigasi halaman PHP versi final *Cutover* langsung ke jaringan peladen SQL (*Network-Only*), bukan dari salinan cache lokal.
+- **`JSON.stringify()`** : Mengubah objek JavaScript di memori menjadi string teks JSON agar bisa dikirim lewat body permintaan HTTP.
+  - *Contoh Nyata (`Kode 4.55` purwarupa `sync-manager.js`):* `body: new URLSearchParams({ action: 'sync_transaction', data: JSON.stringify(item) })`
+  - *Menjadi Fungsi Apa:* Mengubah objek data belanja luring purwarupa (`item`) menjadi string JSON terformat agar bisa dikirimkan dalam parameter POST `'data'` menuju endpoint `sync.php`.
+- **`JSON.parse()`** : Mengonversi teks balasan JSON mentah dari peladen kembali menjadi objek atau array JavaScript aktif siap diolah DOM.
+  - *Contoh Nyata (`warung no offline/modules/barang/index.php:983`):* `const results = JSON.parse(currentRequest.responseText);`
+  - *Menjadi Fungsi Apa:* Memecah teks JSON hasil pencarian barang dari server agar dapat di-looping dan ditampilkan sebagai daftar saran otomatis (*autocomplete*) pada input pencarian.
+- **`event.preventDefault()`** : Mencegah aksi bawaan elemen peramban (seperti *reload* halaman otomatis ketika tombol submit atau tombol `Enter` ditekan).
+  - *Contoh Nyata (`warung no offline/kasir.js:423`):* `e.preventDefault();`
+  - *Menjadi Fungsi Apa:* Menghentikan perilaku pengiriman form standar saat kasir menekan `Enter` pada kolom scan barcode sehingga skrip langsung memanggil endpoint AJAX pencarian barang tanpa me-refresh layar.
+- **`onclick="..." (Event Handler HTML Inline)`** : Atribut HTML yang mengaitkan peristiwa klik pengguna langsung ke panggilan fungsi JavaScript atau dialog konfirmasi peramban.
+  - *Contoh Nyata (`Kode 4.49`):* `<button class="btn btn-outline-primary btn-sm" onclick="switchCamera()">Ganti Kamera</button>`
+  - *Menjadi Fungsi Apa:* Menjalankan fungsi `switchCamera()` ketika kasir mengetuk tombol di dalam modal pemindai barcode ponsel untuk beralih antara kamera depan dan belakang secara instan.
+  - *Contoh Nyata (`Kode 4.51`):* `<a class="nav-link" href="logout.php" onclick="return confirm('Yakin ingin keluar?');"><i class="bi bi-power"></i> Logout</a>`
+  - *Menjadi Fungsi Apa:* Menahan tautan keluar di bilah navigasi bawah ponsel melalui kata kunci `return`; jika kasir menekan Batal (`false`), navigasi ke `logout.php` urung dieksekusi sehingga transaksi yang belum selesai tetap aman.
 
-### 📌 KELOMPOK 11: ARSITEKTUR PWA, SERVICE WORKER & OFFLINE ENGINE
-- **`navigator.serviceWorker.register()`** : Mendaftarkan background worker thread sw.js untuk mengendalikan lalu lintas jaringan browser kasir.
-- **`caches.open() & caches.match()`** : Strategi CACHE-FIRST: menyimpan dan menyajikan aset visual kasir (HTML, CSS, JS) dari memori lokal saat offline.
-- **`event.respondWith()`** : Mencegat request HTTP browser dan menjawabnya langsung menggunakan aset dari Cache Storage lokal.
-- **`window.indexedDB.open()`** : Basis data NoSQL lokal browser kasir berkapasitas ratusan MB, asinkron, dan mendukung transaksi (jauh lebih unggul dari localStorage yang cuma 5MB).
-- **`navigator.onLine`** : Properti pendeteksi apakah perangkat kasir sedang terhubung jaringan atau offline, memicu sinkronisasi otomatis.
+### KELOMPOK 11: ARSITEKTUR PWA, MANIFEST, *SERVICE WORKER* & *CUTOVER INDEXEDDB*
+- **`start_url & display (manifest.json)`** : Properti kunci *Web App Manifest* yang menentukan URL pembuka saat ikon dipasang dan menghilangkan bilah navigasi peramban (`standalone`) layaknya aplikasi asli.
+  - *Contoh Nyata (`Kode 4.52` purwarupa `manifest.json`):* `"start_url": "./kasir.php",`
+  - *Menjadi Fungsi Apa:* Pada manifes awal purwarupa, mengarahkan ikon aplikasi terinstal agar membuka halaman `kasir.php` dalam mode `standalone` tanpa bilah URL Chrome; pada versi *Cutover* (`warung no offline/manifest.json`), rutenya diperbarui ke `index.php` agar mencakup semua peran SMANDAMART.
+- **`navigator.serviceWorker.register()`** : Mendaftarkan berkas pekerja latar belakang `sw.js` agar aplikasi web memenuhi syarat instalasi lintas perangkat PWA (*portabilitas*).
+  - *Contoh Nyata (`warung no offline/footer.php:13`, `login.php:266`, `kasir.php:312`):* `navigator.serviceWorker.register('<?= BASE_URL ?>sw.js', { scope: '<?= BASE_URL ?>' })`
+  - *Menjadi Fungsi Apa:* Memasang pengendali *App Shell* terpusat dari root proyek bagi seluruh pengguna (Login, Admin, Gudang, Kasir) sehingga aplikasi terpasang seragam di Windows maupun Android.
+- **`caches.open() & caches.keys()`** : Mengelola penyimpanan lokal `Cache Storage` hanya untuk aset statis *App Shell* dan menghapus kontainer versi usang tanpa menyentuh data transaksi.
+  - *Contoh Nyata (`Kode 4.53` purwarupa `sw.js`):* `caches.keys().then((keys) => Promise.all(`
+  - *Menjadi Fungsi Apa:* Menyisir seluruh nama cache tersimpan pada fase *activate* purwarupa untuk membersihkan kontainer cache versi lawas; pada versi final *Cutover* (`warung no offline/sw.js:15`), strategi diubah murni menjadi penyimpanan aset antarmuka `APP_SHELL_ASSETS` saja.
+- **`event.respondWith()`** : Mencegat setiap lalu lintas permintaan HTTP di peramban untuk dikendalikan peruteannya lewat *Service Worker*.
+  - *Contoh Nyata (`warung no offline/sw.js:54`):* `event.respondWith(fetch(req).catch(() => new Response(..., { status: 503 })));`
+  - *Menjadi Fungsi Apa:* Memaksa seluruh permintaan halaman `.php` dan API transaksi wajib menembak langsung ke peladen SQL (*Network-Only Pure SQL*) agar kasir tidak pernah melihat angka stok atau saldo hutang basi dari cache.
+- **`window.indexedDB.open() & deleteDatabase()`** : Basis data NoSQL lokal peramban yang diuji pada fase purwarupa (`Kode 4.54`), lalu dihapus pada fase final *Cutover* demi keutuhan integritas tunggal *Pure SQL*.
+  - *Contoh Nyata (`Kode 4.54` purwarupa `idb-manager.js`):* `const request = indexedDB.open(DB_NAME, DB_VERSION);`
+  - *Menjadi Fungsi Apa:* Pada fase purwarupa awal, membuka pangkalan data `kasir-offline-db` berversi 2 di peramban guna menampung cadangan transaksi luring sementara sebelum disinkronkan.
+  - *Contoh Nyata (`warung no offline/kasir.php:320` *Cutover*):* `indexedDB.deleteDatabase('kasir-offline-db');`
+  - *Menjadi Fungsi Apa:* Pada versi akhir *Cutover*, otomatis menyapu bersih pangkalan data `kasir-offline-db` dari peramban seluruh perangkat koperasi guna meniadakan risiko konflik stok konsinyasi maupun penjualan ganda (*overselling*).
+- **`navigator.onLine`** : Properti boolean bawaan peramban yang membaca ketersediaan jaringan perangkat pada suatu waktu.
+  - *Contoh Nyata (`Kode 4.55` purwarupa `sync-manager.js`):* `isOnline: navigator.onLine,`
+  - *Menjadi Fungsi Apa:* Pada tahap purwarupa, mendeteksi pulihnya sinyal daring agar fungsi `syncData()` otomatis mengunggah antrean transaksi dari IndexedDB ke peladen.
+  - *Contoh Nyata (`warung no offline/kasir.js:70` *Cutover Fail-Closed*):* `if (!navigator.onLine) { alert('Koneksi jaringan ke peladen terputus...'); return; }`
+  - *Menjadi Fungsi Apa:* Pada arsitektur final *Pure SQL*, bertransformasi menjadi gerbang pengaman *fail-closed* yang menampilkan spanduk peringatan `#connection-warning` sekaligus memblokir transaksi bayar ketika perangkat luring.
 
-### 📌 KELOMPOK 12: OOP (OBJECT ORIENTED PROGRAMMING) & STRUKTUR KELAS
-- **`class`** : Cetak biru / template pembungkus fungsi dan data terpadu.
-- **`new`** : Membuat instance objek nyata di memori berdasarkan cetak biru class ($auth = new Auth()).
-- **`public`** : Method atau properti yang BISA DIAKSES BEBAS dari luar class.
-- **`private`** : Method atau properti sensitif yang HANYA BISA DIAKSES DI DALAM class itu sendiri.
-- **`__construct()`** : Magic method yang OTOMATIS BERJALAN PERTAMA KALI saat objek dibuat via 'new'.
-- **`json_encode() & json_decode()`** : Jembatan serialisasi data antara backend PHP dengan frontend JavaScript kasir PWA.
-- **`PRIMARY KEY vs FOREIGN KEY`** : PRIMARY KEY menjamin keunikan identitas baris, sedangkan FOREIGN KEY menjaga integritas relasi antar-tabel dengan mesin InnoDB.
+### KELOMPOK 12: OOP (*OBJECT ORIENTED PROGRAMMING*) & STRUKTUR KELAS
+- **`class`** : Cetak biru pemrograman berorientasi objek yang menyatukan properti data dan metode perilaku terkait ke dalam satu modul logika bersih.
+  - *Contoh Nyata (`warung no offline/includes/auth.php:6`):* `class Auth {`
+  - *Menjadi Fungsi Apa:* Menyatukan logika autentikasi login, batas percobaan *brute force*, pembaruan sesi, serta verifikasi otorisasi peran ke dalam satu kelas terstruktur.
+- **`new`** : Kata kunci pencipta *instance* objek nyata di memori berdasarkan cetak biru `class` agar properti dan fungsinya bisa dipakai.
+  - *Contoh Nyata (`Kode 4.3` & `Kode 4.28`):* `$database = new Database();`
+  - *Menjadi Fungsi Apa:* Menciptakan objek pengelola koneksi basis data di awal halaman kasir (`Kode 4.28`) maupun objek `$auth = new Auth()` (`Kode 4.3`) sebelum otorisasi dan kueri dijalankan.
+- **`public`** : Penentu hak akses terbuka bagi metode atau properti kelas agar dapat dipanggil dari skrip modul mana pun di luar tubuh kelas.
+  - *Contoh Nyata (`Kode 4.26`):* `public function logout() {`
+  - *Menjadi Fungsi Apa:* Membuka metode `logout()` secara publik di kelas `Auth` agar halaman logout milik admin, kasir, maupun staf gudang sama-sama dapat mengeksekusi penghancuran sesi terpadu.
+- **`private`** : Penentu hak akses tertutup agar properti maupun fungsi sensitif hanya dapat dijalankan dari dalam kelas pemiliknya sendiri.
+  - *Contoh Nyata (`warung no offline/includes/auth.php:86`):* `private function logLogin($user_id, $nama_user, $status, $keterangan = '') {`
+  - *Menjadi Fungsi Apa:* Melindungi metode perekam ke tabel `log_login` agar skrip luar tidak dapat menyuntikkan jejak audit masuk palsu secara sembarangan.
+- **`function` (Deklarasi Fungsi Pembantu Modular)** : Membungkus blok algoritma atau kueri statistik yang sering dipakai ulang ke dalam satu fungsi bernama yang menerima parameter input.
+  - *Contoh Nyata (`Kode 4.25`):* `function getActivityStats($db, $filters) {`
+  - *Menjadi Fungsi Apa:* Memisahkan kueri kompleks penghitung jumlah aktivitas hari ini, jumlah user unik, aktivitas login, dan aksi tambah data ke dalam satu fungsi modular bersih bagi dasbor *Audit Trail* admin.
+- **`__construct()`** : Metode khusus (*Magic Method*) di dalam class yang otomatis dijalankan pertama kali tepat ketika objek diciptakan melalui kata kunci `new`.
+  - *Contoh Nyata (`warung no offline/includes/auth.php:9`):* `public function __construct() { $this->db = (new Database())->getConnection(); }`
+  - *Menjadi Fungsi Apa:* Otomatis menginisialisasi koneksi PDO database milik kelas `Auth` seketika `$auth = new Auth()` dipanggil tanpa memanggil prosedur penghubung tambahan.
+- **`json_encode() & json_decode()`** : Jembatan serialisasi format pertukaran data timbal balik antara PHP di sisi peladen dan JavaScript di sisi peramban.
+  - *Contoh Nyata (`Kode 4.56` purwarupa `sync.php`):* `$transaction = json_decode($_POST['data'] ?? '', true);`
+  - *Menjadi Fungsi Apa:* Mengurai kembali teks payload JSON transaksi yang dikirim peramban selama pengujian sinkronisasi purwarupa menjadi array asosiatif PHP (parameter `true`) siap sisip ke tabel penjualan.
+  - *Contoh Nyata (`warung no offline/ajax_kasir.php:18`):* `echo json_encode(array_merge($response, $data));`
+  - *Menjadi Fungsi Apa:* Mengubah larik PHP hasil keranjang atau pembayaran kasir final menjadi teks JSON agar jQuery dapat memutakhirkan layar kasir tanpa muat ulang halaman.
+- **`PRIMARY KEY vs FOREIGN KEY`** : `PRIMARY KEY` menjamin identitas baris tunggal yang unik, sedangkan `FOREIGN KEY` menjaga integritas referensial antartabel InnoDB.
+  - *Contoh Nyata (`warung no offline/skema_db.sql:437`):* `ADD CONSTRAINT barang_ibfk_1 FOREIGN KEY (id_pemilik) REFERENCES pemilik_barang_titipan (id_pemilik);`
+  - *Menjadi Fungsi Apa:* Mengikat setiap barang konsinyasi di tabel `barang` agar wajib menunjuk ke ID mitra penitip yang benar-benar terdaftar di tabel `pemilik_barang_titipan`.
+
+### INDEKS PELACAKAN LENGKAP 56 DAFTAR KODE BAB IV (KODE 4.1 - 4.56)
+| No. Kode | Judul Kode Implementasi (Bab IV) | Kelompok & Simbol Pembahas |
+| :--- | :--- | :--- |
+| `Kode 4.1` | Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login | Kel. 01 (`=`, `==`), Kel. 06 (`$_GET`), Kel. 07 (`fetchAll`) |
+| `Kode 4.2` | Implementasi Agregasi Data Penjualan dan Stok pada Dashboard Admin | Kel. 03 (`::`), Kel. 07 (`execute`) |
+| `Kode 4.3` | Implementasi Validasi Akses dan Inisialisasi Data pada Halaman Kasir | Kel. 03 (`->`), Kel. 04 (`.`), Kel. 12 (`new`) |
+| `Kode 4.4` | Implementasi Hak Akses Void dan Pemulihan Stok oleh Administrator | Kel. 01 (`!=`), Kel. 04 (`+`), Kel. 06 (`$_GET`), Kel. 07 (`beginTransaction`) |
+| `Kode 4.5` | Implementasi Filter Pencarian dan Pengambilan Data Barang | Kel. 01 (`===`), Kel. 05 (`&&`) |
+| `Kode 4.6` | Implementasi Penyimpanan dan Validasi Tambah Barang | Kel. 05 (`\|\|`) |
+| `Kode 4.7` | Implementasi Transaksi Pembaruan Stok Barang | Kel. 01 (`==`), Kel. 05 (`\|\|`) |
+| `Kode 4.8` | Implementasi Manajemen Data dan Agregasi Pemilik Titipan | Kel. 01 (`===`), Kel. 06 (`$_POST`) |
+| `Kode 4.9` | Implementasi Filter Dinamis dan Kalkulasi Barang Titipan | Kel. 05 (`!`), Kel. 09 (`LEFT JOIN`) |
+| `Kode 4.10` | Implementasi Subkueri Agregasi Saldo Hutang Titipan | Kel. 07 (`fetchAll`), Kel. 09 (`INNER JOIN`) |
+| `Kode 4.11` | Implementasi Validasi dan Pencatatan Pembayaran Titipan | Kel. 04 (`-`), Kel. 06 (`$_POST`), Kel. 08 (`number_format`) |
+| `Kode 4.12` | Implementasi Filter Periode dan Relasi Riwayat Pembayaran | Kel. 02 (`?`), Kel. 07 (`execute`) |
+| `Kode 4.13` | Implementasi Filter Agregasi dan Relasi Data Pengeluaran | Kel. 07 (`prepare`), Kel. 09 (`COUNT(*) vs SUM()`) |
+| `Kode 4.14` | Implementasi Form Input dan Sanitasi Tambah Pengeluaran | Kel. 06 (`$_SERVER`) |
+| `Kode 4.15` | Implementasi Deteksi Duplikasi dan Modifikasi Metode Bayar | Kel. 02 (`? dan :`) |
+| `Kode 4.16` | Implementasi Filter Dinamis dan Pengelompokan Tren Penjualan | Kel. 02 (`switch ... case`), Kel. 07 (`fetchAll`) |
+| `Kode 4.17` | Implementasi Kondisional Kueri Agregasi dan Valuasi Stok | Kel. 07 (`fetch`), Kel. 09 (`COALESCE`) |
+| `Kode 4.18` | Implementasi Sinkronisasi dan Penggabungan Memori Laporan Kas | Kel. 03 (`=>`), Kel. 04 (`+=`) |
+| `Kode 4.19` | Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba | Kel. 04 (`.`), Kel. 09 (`INNER JOIN`) |
+| `Kode 4.20` | Implementasi Isolasi Kueri HPP dan Kalkulasi Neraca Laba Rugi | Kel. 07 (`fetch`), Kel. 09 (`COALESCE`) |
+| `Kode 4.21` | Implementasi Sub-Kueri Perhitungan Kinerja dan Keterlibatan Pengguna | Kel. 09 (`DATE() & CURDATE()`) |
+| `Kode 4.22` | Implementasi Optimasi Paginasi dan Limitasi Kueri Tabel Pengguna | Kel. 07 (`prepare`), Kel. 09 (`COUNT(*) vs SUM()`) |
+| `Kode 4.23` | Implementasi Transaksi Atomik dan Fungsi Enkripsi Profil Pengguna Baru | Kel. 07 (`commit`, `rollBack`), Kel. 08 (`password_hash`) |
+| `Kode 4.24` | Implementasi Filter Kueri Forensik Login dan Konversi Manipulasi Waktu | Kel. 09 (`LEFT JOIN`) |
+| `Kode 4.25` | Implementasi Moduler Pemeringkatan Top User dan Agregasi Dasbor Log | Kel. 09 (`DATE() & CURDATE()`), Kel. 12 (`function`) |
+| `Kode 4.26` | Implementasi Pencatatan Sesi Keluar dan Penghancuran Memori | Kel. 03 (`::`, `$this->`), Kel. 12 (`public`) |
+| `Kode 4.27` | Implementasi Keamanan Sesi dan Logika Kutipan Acak pada Dashboard Kasir | Kel. 05 (`!`) |
+| `Kode 4.28` | Implementasi Validasi dan Referensi Data pada Halaman Kasir | Kel. 03 (`->`), Kel. 06 (`exit()`), Kel. 12 (`new`) |
+| `Kode 4.29` | Logika Pembatasan Filter Riwayat Transaksi Khusus Kasir | Kel. 01 (`=`), Kel. 02 (`??`) |
+| `Kode 4.30` | Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang | Kel. 01 (`!=`), Kel. 06 (`$_GET`), Kel. 07 (`try ... catch`) |
+| `Kode 4.31` | Logika Otorisasi Lintas Aktor pada Modul Laporan Penjualan | Kel. 02 (`??`), Kel. 05 (`!`), Kel. 07 (`new PDO`) |
+| `Kode 4.32` | Logika Penolakan Akses Laporan Stok untuk Aktor Kasir | Kel. 05 (`!`) |
+| `Kode 4.33` | Prosedur Penghentian Sesi (Logout) untuk Aktor Kasir | Kel. 01 (`===`) |
+| `Kode 4.34` | Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang pada Modul Login | Kel. 02 (`switch ... case`) |
+| `Kode 4.35` | Implementasi Isolasi Hak Akses Tingkat Gudang pada Dashboard | Kel. 03 (`::`), Kel. 05 (`!`) |
+| `Kode 4.36` | Inisialisasi Token CSRF dan Manajemen Hak Akses pada Modul Data Barang | Kel. 06 (`header`), Kel. 08 (`random_bytes & bin2hex`) |
+| `Kode 4.37` | Logika Validasi Formulir dan Sanitasi Data pada Halaman Tambah Barang | Kel. 01 (`=`), Kel. 02 (`? dan :`), Kel. 05 (`\|\|`) |
+| `Kode 4.38` | Logika Kueri Agregasi Metrik Valuasi pada Laporan Stok | Kel. 07 (`prepare`), Kel. 09 (`COALESCE`) |
+| `Kode 4.39` | Logika Validasi Penyesuaian Stok Terintegrasi AJAX | Kel. 01 (`==`), Kel. 07 (`beginTransaction`) |
+| `Kode 4.40` | Implementasi Manajemen Data dan Agregasi Pemilik Titipan (Modul Gudang) | Kel. 06 (`$_POST`) |
+| `Kode 4.41` | Implementasi Filter Dinamis dan Kalkulasi Barang Titipan (Modul Gudang) | Kel. 05 (`!`), Kel. 09 (`LEFT JOIN`) |
+| `Kode 4.42` | Implementasi Subkueri Agregasi Saldo Hutang Titipan (Modul Gudang) | Kel. 09 (`COALESCE`, `INNER JOIN`) |
+| `Kode 4.43` | Implementasi Validasi dan Pencatatan Pembayaran Titipan (Modul Gudang) | Kel. 04 (`-`), Kel. 06 (`$_POST`), Kel. 08 (`number_format`) |
+| `Kode 4.44` | Implementasi Filter Periode dan Relasi Riwayat Pembayaran (Modul Gudang) | Kel. 02 (`?`), Kel. 07 (`execute`) |
+| `Kode 4.45` | Prosedur Penghentian Sesi (Logout) untuk Aktor Gudang | Kel. 01 (`===`) |
+| `Kode 4.46` | Formulir Autentikasi dan CSS Responsif Login Mobile | Kel. 03 (`::`) |
+| `Kode 4.47` | Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile | Kel. 06 (`$_SESSION`) |
+| `Kode 4.48` | Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile | Kel. 03 (`->`) |
+| `Kode 4.49` | Implementasi Modal Pemindai Barcode Kamera Ponsel | Kel. 10 (`onclick="..."`) |
+| `Kode 4.50` | Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini | Kel. 01 (`==`), Kel. 04 (`.=`) |
+| `Kode 4.51` | Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi | Kel. 10 (`onclick="..."`) |
+| `Kode 4.52` | Konfigurasi Web App Manifest (manifest.json) | Kel. 11 (`start_url & display`) |
+| `Kode 4.53` | Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js) | Kel. 01 (`!==`), Kel. 10 (`const`), Kel. 11 (`caches.open()`) |
+| `Kode 4.54` | Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB | Kel. 10 (`const`, `async`), Kel. 11 (`window.indexedDB`) |
+| `Kode 4.55` | Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi | Kel. 03 (`this.`), Kel. 10 (`fetch()`, `JSON.stringify()`), Kel. 11 (`navigator.onLine`) |
+| `Kode 4.56` | Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php) | Kel. 03 (`=>`), Kel. 06 (`header`), Kel. 07 (`lastInsertId()`), Kel. 12 (`json_decode`) |
 
 
 ---
@@ -1040,168 +1394,153 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 ## ==============================================================================
-## MODUL 7: ARSITEKTUR PWA & OFFLINE ENGINE
+## MODUL 7: ARSITEKTUR PWA, *APP SHELL*, & EVALUASI PURWARUPA
 ## ==============================================================================
 
 ### [38] Portabilitas vs Konektivitas — Kenapa PWA Dipilih untuk Kasir?
 - **Bahasa / Lingkungan:** Konsep Arsitektur Rekayasa Perangkat Lunak
-- **Frekuensi Kemunculan:** Fondasi Arsitektur Skripsi
-- **Lokasi Berkas di `warung/`:** `Bab I, Bab III, Bab IV, dan seluruh modul PWA warung`
+- **Frekuensi Kemunculan:** Fondasi Arsitektur Skripsi (Bab I, II, III, IV Subbab 4.3.6)
+- **Lokasi Berkas di `warung/` & `warung no offline/`:** `manifest.json`, `sw.js`, `modules/penjualan/kasir.php`
 
 **Contoh Potongan Kode Nyata:**
 ```php
-// Konfigurasi Web App Manifest & Service Worker:
-// Memungkinkan aplikasi diinstal di Windows, Android, dan Linux tanpa kompilasi terpisah.
+// manifest.json (root warung no offline) & sw.js:
+// Fokus portabilitas lintas Windows & Android via App Shell, dengan transaksi Pure SQL peladen.
 ```
 
 **1. Mengapa Ditulis Begini? (Analisis Logika & Arsitektur):**
-Ini adalah jawaban langsung atas evaluasi penguji Anda! Mengapa PWA? PWA sejatinya bukan sekadar solusi saat mati lampu/konektivitas, melainkan keunggulan utama PWA adalah PORTABILITAS TINGGI (Cross-Platform Portability): satu basis kode web tunggal (HTML5, CSS3, JS, PHP) dapat berjalan dan diinstal layaknya aplikasi native di laptop kasir Windows, tablet iPad manajer koperasi, maupun smartphone Android staf gudang tanpa perlu membangun 3 aplikasi terpisah dengan Java Android, Swift iOS, dan C# Windows. Fitur Service Worker dan IndexedDB melengkapi portabilitas ini dengan ketahanan operasional saat sinyal wifi koperasi melemah.
+Ini adalah jawaban langsung atas evaluasi penguji Anda! Mengapa PWA? Keunggulan utama PWA pada penelitian ini adalah PORTABILITAS TINGGI (Cross-Platform Portability): satu basis kode web tunggal dapat dipasang layaknya aplikasi native di komputer kasir Windows, tablet iPad manajer koperasi, maupun smartphone Android staf gudang tanpa perlu membangun aplikasi terpisah. Pada tahap purwarupa (Kode 4.52–4.56), penyangga IndexedDB sempat diujicobakan untuk gangguan sinyal sesaat; namun setelah evaluasi UAT menunjukkan keraguan kasir pada butir NF04 dan merujuk analisis integritas ACID SQL vs BASE NoSQL, tahap Cutover menonaktifkan antrean lokal IndexedDB agar sistem beroperasi dalam arsitektur Pure SQL terpusat di MySQL disertai App Shell caching PWA.
 
 **2. Skrip Jawaban Lisan ke Dewan Penguji:**
-> "Izin Dewan Penguji, fokus utama pemilihan Progressive Web App (PWA) pada sistem SMANDAMART Koperasi ini berakar pada aspek Portabilitas Perangkat Lunak (Software Portability) sesuai standar ISO/IEC 25010. PWA memungkinkan satu basis kode terpadu diinstal secara mulus di berbagai lingkungan operasional koperasi—mulai dari komputer desktop kasir Windows hingga perangkat bergerak Android staf gudang tanpa perlu kompilasi terpisah. Fitur offline engine yang disediakan oleh Service Worker dan IndexedDB menjamin bahwa portabilitas tersebut tetap tangguh beroperasi secara mandiri saat terjadi fluktuasi jaringan, sementara integritas datanya tetap terjaga melalui mekanisme rekonsiliasi transaksi saat sistem kembali terhubung ke server pusat."
+> "Izin Dewan Penguji, fokus utama pemilihan Progressive Web App pada sistem SMANDAMART Koperasi ini adalah aspek Portabilitas Perangkat Lunak sesuai ISO/IEC 25010. Satu basis kode terpadu dapat dipasang seragam dari komputer kasir Windows hingga ponsel Android gudang tanpa kompilasi terpisah. Untuk menjaga integritas transaksi keuangan ACID pascaevaluasi UAT butir NF04, arsitektur tahap Cutover memusatkan seluruh pembukuan secara Pure SQL di MySQL peladen sementara Service Worker menjalankan App Shell caching guna mempercepat muat layar."
 
 **3. Celah Ujian / Jebakan Dewan Penguji:**
-> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Kenapa tidak membuat aplikasi Android native saja dengan Kotlin/Flutter?' (Jawab: Karena koperasi membutuhkan sistem kasir desktop dengan barcode scanner laser dan printer thermal USB di komputer Windows, sekaligus mobilitas di Android; membuat native terpisah membutuhkan biaya dan waktu pemeliharaan dua kali lipat, sedangkan PWA memberikan portabilitas multi-platform dengan single codebase).
+> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Kenapa tidak membuat aplikasi Android native saja dengan Kotlin/Flutter, dan kenapa IndexedDB dinonaktifkan di tahap Cutover?' (Jawab: Koperasi butuh operasi di komputer kasir Windows maupun ponsel gudang dari satu basis kode sehingga PWA lebih efisien; sedangkan penonaktifan IndexedDB pada tahap Cutover mencegah selisih stok dan pembukuan tertunda berdasarkan temuan keraguan kasir pada NF04).
 
 ---
 
-### [39] navigator.serviceWorker.register() — Pendaftaran Service Worker
+### [39] navigator.serviceWorker.register() — Pendaftaran Service Worker Global
 - **Bahasa / Lingkungan:** JavaScript PWA API
-- **Frekuensi Kemunculan:** 1 kali di modul kasir
-- **Lokasi Berkas di `warung/`:** `modules/penjualan/kasir.php:313, assets/js/main.js:40`
+- **Frekuensi Kemunculan:** Terdaftar di modul Login, Template Global, dan Kasir (`warung no offline`)
+- **Lokasi Berkas:** `templates/footer.php:13`, `modules/auth/login.php:266`, `modules/penjualan/kasir.php:312`
 
 **Contoh Potongan Kode Nyata:**
 ```php
 if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register(BASE_URL + 'sw.js')
-        .then(reg => console.log('Service Worker terdaftar di scope:', reg.scope))
-        .catch(err => console.error('Pendaftaran Service Worker gagal:', err));
+    navigator.serviceWorker.register('<?= BASE_URL ?>sw.js', { scope: '<?= BASE_URL ?>' })
+        .catch(err => console.warn('Service Worker skipped:', err));
 }
 ```
 
 **1. Mengapa Ditulis Begini? (Analisis Logika & Arsitektur):**
-Pengecekan 'serviceWorker' in navigator adalah bentuk 'Progressive Enhancement' (memastikan peramban browser kasir mendukung fitur PWA sebelum menjalankannya). Method register() mendaftarkan berkas 'sw.js' sebagai background worker thread independen yang berjalan di luar siklus hidup halaman web kasir. Berkas ini memiliki scope kendali jaringan terhadap seluruh request di folder tersebut.
+Pengecekan 'serviceWorker' in navigator menerapkan prinsip 'Progressive Enhancement' agar peramban lama tidak error. Pada versi final warung no offline, registrasi sw.js dipindahkan ke cakupan global (BASE_URL) di login.php, footer.php, dan kasir.php agar Admin, Gudang, dan Kasir semua memperoleh portabilitas instalasi PWA.
 
 **2. Skrip Jawaban Lisan ke Dewan Penguji:**
-> "Izin menjelaskan, method navigator.serviceWorker.register() bertugas mendaftarkan skrip sw.js sebagai thread Service Worker di latar belakang browser kasir. Pemeriksaan 'serviceWorker' in navigator menerapkan prinsip Progressive Enhancement agar sistem kasir tetap dapat digunakan secara normal pada peramban web lama yang belum mendukung PWA."
+> "Izin menjelaskan, navigator.serviceWorker.register() mendaftarkan sw.js dari cakupan root BASE_URL sehingga bukan hanya kasir, melainkan Admin dan Pengelola Gudang juga dapat memasang aplikasi secara portabel di desktop maupun ponsel."
 
 **3. Celah Ujian / Jebakan Dewan Penguji:**
-> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Kenapa Service Worker wajib dijalankan di atas protokol HTTPS atau localhost?' (Jawab: Karena Service Worker memiliki wewenang mencegat lalu lintas jaringan; demi keamanan dari serangan Man-in-the-Middle (MitM), browser mewajibkan koneksi terenkripsi HTTPS kecuali di lingkungan pengembangan localhost).
+> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Kenapa Service Worker wajib dijalankan di atas protokol HTTPS atau localhost?' (Jawab: Karena Service Worker memiliki wewenang mencegat lalu lintas jaringan; demi keamanan dari serangan Man-in-the-Middle, browser mewajibkan koneksi terenkripsi HTTPS kecuali di localhost).
 
 ---
 
-### [40] caches.open() & caches.match() — Mekanisme Caching UI Kasir
+### [40] caches.open() & caches.match() — Mekanisme Caching App Shell Statis
 - **Bahasa / Lingkungan:** JavaScript Cache Storage API
-- **Frekuensi Kemunculan:** Berkas sw.js
-- **Lokasi Berkas di `warung/`:** `modules/penjualan/sw.js:25-78`
+- **Frekuensi Kemunculan:** Berkas `sw.js` (`Kode 4.53` & `warung no offline/sw.js`)
+- **Lokasi Berkas:** `sw.js:15-83`
 
 **Contoh Potongan Kode Nyata:**
 ```php
-const CACHE_NAME = 'smandamart-v1';
-const ASSETS_TO_CACHE = [
-    './kasir.php',
-    './assets/css/style.css',
-    './assets/js/kasir.js',
-    './assets/img/logo.png'
+const CACHE_NAME = 'smandamart-appshell-v1';
+const APP_SHELL_ASSETS = [
+    './assets/css/style.css', './assets/js/main.js',
+    './assets/sound/scan.mp3', './modules/penjualan/kasir.js'
 ];
-
-// Saat instalasi: simpan aset ke cache lokal browser
 self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS_TO_CACHE))
-    );
+    event.waitUntil(caches.open(CACHE_NAME).then(c => Promise.allSettled(APP_SHELL_ASSETS.map(a => c.add(a)))));
 });
 ```
 
 **1. Mengapa Ditulis Begini? (Analisis Logika & Arsitektur):**
-Cache Storage API adalah sistem penyimpanan pasangan Request/Response HTTP di dalam browser. caches.open() membuka memori penyimpanan aset statis, dan cache.addAll() mengunduh seluruh file tampilan UI kasir saat pertama kali aplikasi dibuka. Ketika kasir offline, caches.match(event.request) mencari kecocokan file di memori lokal peramban. Jika ditemukan, file langsung disajikan tanpa membutuhkan koneksi internet sama sekali.
+Cache Storage API pada versi final Pure SQL difokuskan secara ketat sebagai penyimpan App Shell (aset statis CSS, JS, ikon, suara scan). Seluruh dokumen PHP dinamis serta permintaan API transaksi dikecualikan agar kasir tidak pernah melihat data stok atau harga kadaluwarsa.
 
 **2. Skrip Jawaban Lisan ke Dewan Penguji:**
-> "Izin Dewan Penguji, fungsi caches.open() dan caches.match() merupakan implementasi strategi Cache-First untuk aset antarmuka statis kasir (HTML shell, CSS, JS, dan icon). Melalui mekanisme ini, aset visual kasir telah di-cache ke dalam penyimpanan peramban pada event install, sehingga aplikasi kasir dapat dibuka secara instan meskipun koneksi jaringan server terputus sepenuhnya."
+> "Izin Dewan Penguji, caches.open() dan caches.match() menyimpan aset statis antarmuka App Shell agar halaman kasir terbuka seketika lintas perangkat. Berbeda dengan tahap purwarupa awal, versi final Cutover melarang penyimpanan respons halaman PHP di cache demi menjamin konsistensi data Pure SQL."
 
 **3. Celah Ujian / Jebakan Dewan Penguji:**
-> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Bagaimana cara memperbarui tampilan kasir jika ada perubahan kodingan CSS/JS di server?' (Jawab: Mengubah string versi CACHE_NAME dari 'v1' menjadi 'v2'; saat Service Worker baru terdeteksi, event activate akan menghapus cache lama v1 dan mengunduh aset baru v2).
+> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Bagaimana cara memperbarui tampilan kasir jika ada perubahan kodingan CSS/JS di server?' (Jawab: Menaikkan string versi CACHE_NAME misalnya dari v1 ke v2; saat Service Worker aktif, event activate otomatis menghapus cache versi lama).
 
 ---
 
-### [41] event.respondWith() — Pencegatan Request HTTP oleh Service Worker
+### [41] event.respondWith() — Pemisahan Jalur App Shell vs Network-Only Pure SQL
 - **Bahasa / Lingkungan:** JavaScript Service Worker Event
-- **Frekuensi Kemunculan:** 2 kali di berkas sw.js
-- **Lokasi Berkas di `warung/`:** `modules/penjualan/sw.js:65`
+- **Frekuensi Kemunculan:** 2 blok di berkas `sw.js`
+- **Lokasi Berkas:** `sw.js:54-83` (`warung no offline`)
 
 **Contoh Potongan Kode Nyata:**
 ```php
-self.addEventListener('fetch', event => {
-    event.respondWith(
-        caches.match(event.request).then(cachedResponse => {
-            return cachedResponse || fetch(event.request);
-        })
-    );
-});
+if (url.pathname.endsWith('.php') || req.mode === 'navigate') {
+    event.respondWith(fetch(req).catch(() => new Response('Koneksi Terputus', { status: 503 })));
+    return;
+}
 ```
 
 **1. Mengapa Ditulis Begini? (Analisis Logika & Arsitektur):**
-Service Worker bertindak sebagai Network Proxy internal di komputer kasir. Setiap kali browser meminta halaman web atau file (event 'fetch'), event.respondWith() membajak permintaan tersebut. Ia memeriksa: 'Apakah file ini ada di memori cache lokal?'. Jika ada, kirim dari memori lokal (cachedResponse). Jika tidak ada, barulah teruskan permintaan ke server internet melalui fetch(event.request). Ini menghasilkan arsitektur Offline-First yang tangguh.
+Service Worker bertindak sebagai proxy lalu lintas jaringan. Pada warung no offline, seluruh permintaan .php, navigasi HTML dinamis, dan POST dialirkan ketat secara Network-Only menuju peladen MySQL. Hanya aset statis (CSS, JS, gambar, audio) yang dilayani lewat Stale-While-Revalidate.
 
 **2. Skrip Jawaban Lisan ke Dewan Penguji:**
-> "Izin menjelaskan, event.respondWith() adalah method milik event fetch yang mencegat setiap permintaan lalu lintas HTTP keluar dari halaman kasir. Method ini mengevaluasi apakah permintaan tersebut dapat dipenuhi dari penyimpanan Cache Storage lokal sebelum memutuskan untuk meneruskannya ke jaringan fisik, menjamin kelancaran navigasi kasir saat offline."
+> "Izin menjelaskan, event.respondWith() memisahkan jalur permintaan HTTP: berkas PHP transaksi wajib berjalan Network-Only demi integritas Pure SQL dan mengembalikan status 503 bila terputus, sedangkan aset statis App Shell tetap dilayani cepat dari Cache Storage."
 
 **3. Celah Ujian / Jebakan Dewan Penguji:**
-> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Apakah request POST untuk simpan transaksi kasir boleh di-cache via event.respondWith()?' (Jawab: TIDAK BISA! Cache API browser hanya mendukung request ber-metode GET; request transaksi POST yang gagal harus dialihkan dan disimpan ke IndexedDB).
+> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Apakah request POST untuk simpan transaksi kasir boleh di-cache via event.respondWith()?' (Jawab: Tidak bisa dan tidak boleh! Cache API hanya mendukung GET; transaksi pembayaran POST wajib dieksekusi langsung secara atomik di peladen SQL).
 
 ---
 
-### [42] window.indexedDB.open() — Basis Data Lokal NoSQL Browser Kasir
+### [42] window.indexedDB.open() & deleteDatabase() — Jejak Purwarupa vs Cutover
 - **Bahasa / Lingkungan:** JavaScript IndexedDB API
-- **Frekuensi Kemunculan:** Modul penyimpanan offline warung
-- **Lokasi Berkas di `warung/`:** `modules/penjualan/includes/idb-manager.js:11`
+- **Frekuensi Kemunculan:** `Kode 4.54` (purwarupa) → dibersihkan di `warung no offline/kasir.php` & `footer.php`
+- **Lokasi Berkas:** `Kode 4.54 (Bab IV chapter-4.tex)`, `kasir.php:319-321 (warung no offline)`
 
 **Contoh Potongan Kode Nyata:**
 ```php
-const request = window.indexedDB.open('POS_Offline_DB', 1);
-request.onupgradeneeded = (e) => {
-    const db = e.target.result;
-    if (!db.objectStoreNames.contains('antrean_transaksi')) {
-        db.createObjectStore('antrean_transaksi', { keyPath: 'id', autoIncrement: true });
-    }
-};
+// Fase Purwarupa (Kode 4.54): const request = indexedDB.open('kasir-offline-db', 2);
+// Fase Cutover (warung no offline):
+if (window.indexedDB && typeof indexedDB.deleteDatabase === 'function') {
+    indexedDB.deleteDatabase('kasir-offline-db');
+}
 ```
 
 **1. Mengapa Ditulis Begini? (Analisis Logika & Arsitektur):**
-Kenapa IndexedDB, bukan localStorage? 1) localStorage terbatas hanya 5MB, beroperasi secara SINKRON (memperlambat kinerja UI kasir), dan hanya bisa menyimpan string sederhana; 2) Sebaliknya, IndexedDB adalah basis data NoSQL transaksional di dalam browser dengan kapasitas besar (ratusan Megabyte), beroperasi secara ASINKRON (tidak membuat browser freeze), mendukung transaksi atomik (IDBTransaction), dan mampu menyimpan objek JavaScript kompleks lengkap dengan detail item belanja kasir.
+Pada fase purwarupa Iterasi 3 (Kode 4.54), IndexedDB dipilih dibanding localStorage karena beroperasi asinkron dan berkapasitas besar untuk menyimpan wadah barang, cart, dan sync_queue. Namun pada tahap Cutover setelah mempertimbangkan temuan keraguan kasir di butir UAT NF04 serta risiko selisih stok antarperangkat, basis data klien tersebut dinonaktifkan dan dibersihkan via deleteDatabase().
 
 **2. Skrip Jawaban Lisan ke Dewan Penguji:**
-> "Izin Dewan Penguji, basis data lokal IndexedDB dipilih alih-alih localStorage karena IndexedDB menyediakan sistem penyimpanan NoSQL berbasis objek transaksional yang beroperasi secara asinkron. Kapasitas penyimpanan IndexedDB mencapai ratusan Megabyte dan mendukung Object Store dengan indexing, sehingga mampu menampung antrean ratusan transaksi kasir offline beserta detail itemnya tanpa memblokir thread antarmuka pengguna."
+> "Izin Dewan Penguji, IndexedDB awalnya diimplementasikan di purwarupa karena unggul secara asinkron dibanding localStorage. Namun setelah evaluasi UAT butir NF04 menunjukkan keraguan pengguna atas transaksi terputus dan untuk menjaga integritas pembukuan ACID, komponen ini dipensiunkan pada tahap Cutover sehingga transaksi hanya dicatat tunggal oleh MySQL peladen."
 
 **3. Celah Ujian / Jebakan Dewan Penguji:**
-> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Kapan event onupgradeneeded pada IndexedDB terpicu?' (Jawab: Terpicu saat basis data pertama kali dibuat, atau saat parameter versi basis data dinaikkan ke nomor yang lebih tinggi).
+> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Mengapa skrip idb-manager.js tetap ada di dokumen Bab IV skripsi jika sudah dinonaktifkan di tahap Cutover?' (Jawab: Karena Kode 4.54 mendokumentasikan artefak purwarupa Iterasi 3 yang benar-benar diuji pada Black Box F12 dan UAT NF04/NF06 sebelum keputusan penyederhanaan Cutover diambil secara ilmiah di Bab IV).
 
 ---
 
-### [43] navigator.onLine & Sinkronisasi Otomatis Antrean Kasir
+### [43] navigator.onLine — Penjaga Koneksi Fail-Closed Kasir Pure SQL
 - **Bahasa / Lingkungan:** JavaScript Browser API
-- **Frekuensi Kemunculan:** Modul sinkronisasi warung
-- **Lokasi Berkas di `warung/`:** `modules/penjualan/includes/sync-manager.js:25`
+- **Frekuensi Kemunculan:** `Kode 4.55` (purwarupa) → `kasir.php` & `kasir.js` (`warung no offline`)
+- **Lokasi Berkas:** `modules/penjualan/kasir.js:70, 240`, `modules/penjualan/kasir.php:323-336`
 
 **Contoh Potongan Kode Nyata:**
 ```php
-window.addEventListener('online', () => {
-    console.log('Jaringan kembali terhubung! Memulai sinkronisasi antrean...');
-    sinkronkanDataKeServer();
-});
-window.addEventListener('offline', () => {
-    console.warn('Jaringan terputus. Mengaktifkan mode kasir offline.');
-});
+if (!navigator.onLine) {
+    alert('Koneksi jaringan ke peladen terputus! Demi integritas Pure SQL, transaksi tidak diproses saat offline.');
+    return;
+}
 ```
 
 **1. Mengapa Ditulis Begini? (Analisis Logika & Arsitektur):**
-Properti 'navigator.onLine' mengembalikan nilai boolean (true jika terhubung, false jika offline). Event 'online' dan 'offline' mendeteksi perubahan status jaringan secara otomatis. Ketika kasir yang tadinya offline kembali mendapatkan sinyal wifi, event 'online' memicu fungsi sinkronisasi: membaca seluruh antrean transaksi di IndexedDB lalu mengirimkannya secara berurutan ke 'sync.php' di server MariaDB.
+Properti navigator.onLine mengembalikan nilai boolean apakah perangkat memiliki sambungan jaringan aktif. Pada versi purwarupa, event offline mengalihkan transaksi ke IndexedDB; sedangkan pada versi final Cutover (warung no offline), navigator.onLine memunculkan indikator peringatan #connection-warning serta menahan tombol bayar secara seketika agar integritas stok dan kas tetap aman di peladen.
 
 **2. Skrip Jawaban Lisan ke Dewan Penguji:**
-> "Izin menjelaskan, event listener online dan offline bertugas mendeteksi perubahan konektivitas perangkat kasir secara realtime. Saat peramban mendeteksi status online kembali aktif, sistem secara otomatis mengeksekusi modul rekonsiliasi untuk mengirimkan seluruh antrean transaksi yang tertampung di IndexedDB ke endpoint sync.php di server pusat secara terurut."
+> "Izin menjelaskan, event listener online dan offline serta pengecekan navigator.onLine pada versi final Cutover bertugas sebagai penjaga fail-closed: jika sambungan putus seketika, tombol bayar dikunci dan muncul spanduk peringatan sehingga tidak ada transaksi tanpa otorisasi MySQL."
 
 **3. Celah Ujian / Jebakan Dewan Penguji:**
-> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Apakah navigator.onLine menjamin 100% server bisa diakses?' (Jawab: Tidak selalu; navigator.onLine hanya memeriksa koneksi ke router/LAN lokal; jika internet/server mati tapi kasir masih terhubung ke router wifi, nilainya tetap true. Oleh karena itu sistem warung tetap menguji respon ping fetch HTTP sebelum mulai sinkronisasi).
+> ⚠️ **Perhatian Sidang:** Penguji bertanya: 'Apakah navigator.onLine menjamin 100% server MySQL pasti bisa diakses?' (Jawab: Tidak selalu, karena navigator.onLine hanya membaca status antarmuka jaringan perangkat ke router/Wi-Fi; oleh karena itu AJAX jQuery di kasir.js tetap memasang handler .fail() apabila permintaan ke ajax_kasir.php gagal menjangkau peladen)."
 
 ---
 

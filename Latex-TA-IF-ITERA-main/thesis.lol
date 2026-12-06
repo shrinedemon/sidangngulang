@@ -1,56 +1,56 @@
-\contentsline {lstlisting}{\numberline {L.1}{\ignorespaces Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login}}{258}{lstlisting.Alph0.1}%
-\contentsline {lstlisting}{\numberline {L.2}{\ignorespaces Implementasi Agregasi Data Penjualan dan Stok pada Dashboard Admin}}{259}{lstlisting.Alph0.2}%
-\contentsline {lstlisting}{\numberline {L.3}{\ignorespaces Implementasi Validasi Akses dan Inisialisasi Data pada Halaman Kasir}}{260}{lstlisting.Alph0.3}%
-\contentsline {lstlisting}{\numberline {L.4}{\ignorespaces Implementasi Hak Akses Void dan Pemulihan Stok oleh Administrator}}{261}{lstlisting.Alph0.4}%
-\contentsline {lstlisting}{\numberline {L.5}{\ignorespaces Implementasi Filter Pencarian dan Pengambilan Data Barang}}{262}{lstlisting.Alph0.5}%
-\contentsline {lstlisting}{\numberline {L.6}{\ignorespaces Implementasi Penyimpanan dan Validasi Tambah Barang}}{263}{lstlisting.Alph0.6}%
-\contentsline {lstlisting}{\numberline {L.7}{\ignorespaces Implementasi Transaksi Pembaruan Stok Barang}}{264}{lstlisting.Alph0.7}%
-\contentsline {lstlisting}{\numberline {L.8}{\ignorespaces Implementasi Manajemen Data dan Agregasi Pemilik Titipan}}{265}{lstlisting.Alph0.8}%
-\contentsline {lstlisting}{\numberline {L.9}{\ignorespaces Implementasi Filter Dinamis dan Kalkulasi Barang Titipan}}{266}{lstlisting.Alph0.9}%
-\contentsline {lstlisting}{\numberline {L.10}{\ignorespaces Implementasi Subkueri Agregasi Saldo Hutang Titipan}}{267}{lstlisting.Alph0.10}%
-\contentsline {lstlisting}{\numberline {L.11}{\ignorespaces Implementasi Validasi dan Pencatatan Pembayaran Titipan}}{268}{lstlisting.Alph0.11}%
-\contentsline {lstlisting}{\numberline {L.12}{\ignorespaces Implementasi Filter Periode dan Relasi Riwayat Pembayaran}}{269}{lstlisting.Alph0.12}%
-\contentsline {lstlisting}{\numberline {L.13}{\ignorespaces Implementasi Filter Agregasi dan Relasi Data Pengeluaran}}{269}{lstlisting.Alph0.13}%
-\contentsline {lstlisting}{\numberline {L.14}{\ignorespaces Implementasi Form Input dan Sanitasi Tambah Pengeluaran}}{270}{lstlisting.Alph0.14}%
-\contentsline {lstlisting}{\numberline {L.15}{\ignorespaces Implementasi Deteksi Duplikasi dan Modifikasi Metode Bayar}}{271}{lstlisting.Alph0.15}%
-\contentsline {lstlisting}{\numberline {L.16}{\ignorespaces Implementasi Filter Dinamis dan Pengelompokan Tren Penjualan}}{272}{lstlisting.Alph0.16}%
-\contentsline {lstlisting}{\numberline {L.17}{\ignorespaces Implementasi Kondisional Kueri Agregasi dan Valuasi Stok}}{273}{lstlisting.Alph0.17}%
-\contentsline {lstlisting}{\numberline {L.18}{\ignorespaces Implementasi Sinkronisasi dan Penggabungan Memori Laporan Kas}}{274}{lstlisting.Alph0.18}%
-\contentsline {lstlisting}{\numberline {L.19}{\ignorespaces Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba}}{275}{lstlisting.Alph0.19}%
-\contentsline {lstlisting}{\numberline {L.20}{\ignorespaces Implementasi Isolasi Kueri HPP dan Kalkulasi Neraca Laba Rugi}}{276}{lstlisting.Alph0.20}%
-\contentsline {lstlisting}{\numberline {L.21}{\ignorespaces Implementasi Sub-Kueri Perhitungan Kinerja dan Keterlibatan Pengguna}}{278}{lstlisting.Alph0.21}%
-\contentsline {lstlisting}{\numberline {L.22}{\ignorespaces Implementasi Optimasi Paginasi dan Limitasi Kueri Tabel Pengguna}}{279}{lstlisting.Alph0.22}%
-\contentsline {lstlisting}{\numberline {L.23}{\ignorespaces Implementasi Transaksi Atomik dan Fungsi Enkripsi Profil Pengguna Baru}}{280}{lstlisting.Alph0.23}%
-\contentsline {lstlisting}{\numberline {L.24}{\ignorespaces Implementasi Filter Kueri Forensik Login dan Konversi Manipulasi Waktu}}{281}{lstlisting.Alph0.24}%
-\contentsline {lstlisting}{\numberline {L.25}{\ignorespaces Implementasi Moduler Pemeringkatan Top User dan Agregasi Dasbor Log}}{282}{lstlisting.Alph0.25}%
-\contentsline {lstlisting}{\numberline {L.26}{\ignorespaces Implementasi Pencatatan Sesi Keluar dan Penghancuran Memori}}{284}{lstlisting.Alph0.26}%
-\contentsline {lstlisting}{\numberline {L.27}{\ignorespaces Implementasi Keamanan Sesi dan Logika Kutipan Acak pada Dashboard Kasir}}{285}{lstlisting.Alph0.27}%
-\contentsline {lstlisting}{\numberline {L.28}{\ignorespaces Implementasi Validasi dan Referensi Data pada Halaman Kasir}}{286}{lstlisting.Alph0.28}%
-\contentsline {lstlisting}{\numberline {L.29}{\ignorespaces Logika Pembatasan Filter Riwayat Transaksi Khusus Kasir}}{286}{lstlisting.Alph0.29}%
-\contentsline {lstlisting}{\numberline {L.30}{\ignorespaces Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang}}{287}{lstlisting.Alph0.30}%
-\contentsline {lstlisting}{\numberline {L.31}{\ignorespaces Logika Otorisasi Lintas Aktor pada Modul Laporan Penjualan}}{288}{lstlisting.Alph0.31}%
-\contentsline {lstlisting}{\numberline {L.32}{\ignorespaces Logika Penolakan Akses Laporan Stok untuk Aktor Kasir}}{288}{lstlisting.Alph0.32}%
-\contentsline {lstlisting}{\numberline {L.33}{\ignorespaces Prosedur Penghentian Sesi (Logout) untuk Aktor Kasir}}{289}{lstlisting.Alph0.33}%
-\contentsline {lstlisting}{\numberline {L.34}{\ignorespaces Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang pada Modul Login}}{289}{lstlisting.Alph0.34}%
-\contentsline {lstlisting}{\numberline {L.35}{\ignorespaces Implementasi Isolasi Hak Akses Tingkat Gudang pada Dashboard}}{290}{lstlisting.Alph0.35}%
-\contentsline {lstlisting}{\numberline {L.36}{\ignorespaces Inisialisasi Token CSRF dan Manajemen Hak Akses pada Modul Data Barang}}{291}{lstlisting.Alph0.36}%
-\contentsline {lstlisting}{\numberline {L.37}{\ignorespaces Logika Validasi Formulir dan Sanitasi Data pada Halaman Tambah Barang}}{291}{lstlisting.Alph0.37}%
-\contentsline {lstlisting}{\numberline {L.38}{\ignorespaces Logika Kueri Agregasi Metrik Valuasi pada Laporan Stok}}{293}{lstlisting.Alph0.38}%
-\contentsline {lstlisting}{\numberline {L.39}{\ignorespaces Logika Validasi Penyesuaian Stok Terintegrasi AJAX}}{293}{lstlisting.Alph0.39}%
-\contentsline {lstlisting}{\numberline {L.40}{\ignorespaces Implementasi Manajemen Data dan Agregasi Pemilik Titipan (Modul Gudang)}}{294}{lstlisting.Alph0.40}%
-\contentsline {lstlisting}{\numberline {L.41}{\ignorespaces Implementasi Filter Dinamis dan Kalkulasi Barang Titipan (Modul Gudang)}}{295}{lstlisting.Alph0.41}%
-\contentsline {lstlisting}{\numberline {L.42}{\ignorespaces Implementasi Subkueri Agregasi Saldo Hutang Titipan (Modul Gudang)}}{297}{lstlisting.Alph0.42}%
-\contentsline {lstlisting}{\numberline {L.43}{\ignorespaces Implementasi Validasi dan Pencatatan Pembayaran Titipan (Modul Gudang)}}{297}{lstlisting.Alph0.43}%
-\contentsline {lstlisting}{\numberline {L.44}{\ignorespaces Implementasi Filter Periode dan Relasi Riwayat Pembayaran (Modul Gudang)}}{298}{lstlisting.Alph0.44}%
-\contentsline {lstlisting}{\numberline {L.45}{\ignorespaces Prosedur Penghentian Sesi (Logout) untuk Aktor Gudang}}{299}{lstlisting.Alph0.45}%
-\contentsline {lstlisting}{\numberline {L.46}{\ignorespaces Formulir Autentikasi dan CSS Responsif Login Mobile}}{300}{lstlisting.Alph0.46}%
-\contentsline {lstlisting}{\numberline {L.47}{\ignorespaces Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile}}{300}{lstlisting.Alph0.47}%
-\contentsline {lstlisting}{\numberline {L.48}{\ignorespaces Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}}{301}{lstlisting.Alph0.48}%
-\contentsline {lstlisting}{\numberline {L.49}{\ignorespaces Implementasi Modal Pemindai Barcode Kamera Ponsel}}{301}{lstlisting.Alph0.49}%
-\contentsline {lstlisting}{\numberline {L.50}{\ignorespaces Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}}{302}{lstlisting.Alph0.50}%
-\contentsline {lstlisting}{\numberline {L.51}{\ignorespaces Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}}{303}{lstlisting.Alph0.51}%
-\contentsline {lstlisting}{\numberline {L.52}{\ignorespaces Konfigurasi Web App Manifest (manifest.json)}}{303}{lstlisting.Alph0.52}%
-\contentsline {lstlisting}{\numberline {L.53}{\ignorespaces Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}}{304}{lstlisting.Alph0.53}%
-\contentsline {lstlisting}{\numberline {L.54}{\ignorespaces Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}}{306}{lstlisting.Alph0.54}%
-\contentsline {lstlisting}{\numberline {L.55}{\ignorespaces Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}}{308}{lstlisting.Alph0.55}%
-\contentsline {lstlisting}{\numberline {L.56}{\ignorespaces Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}}{310}{lstlisting.Alph0.56}%
+\contentsline {lstlisting}{\numberline {4.1}{\ignorespaces Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login}}{150}{lstlisting.4.1}%
+\contentsline {lstlisting}{\numberline {4.2}{\ignorespaces Implementasi Agregasi Data Penjualan dan Stok pada Dashboard Admin}}{152}{lstlisting.4.2}%
+\contentsline {lstlisting}{\numberline {4.3}{\ignorespaces Implementasi Validasi Akses dan Inisialisasi Data pada Halaman Kasir}}{154}{lstlisting.4.3}%
+\contentsline {lstlisting}{\numberline {4.4}{\ignorespaces Implementasi Hak Akses Void dan Pemulihan Stok oleh Administrator}}{155}{lstlisting.4.4}%
+\contentsline {lstlisting}{\numberline {4.5}{\ignorespaces Implementasi Filter Pencarian dan Pengambilan Data Barang}}{156}{lstlisting.4.5}%
+\contentsline {lstlisting}{\numberline {4.6}{\ignorespaces Implementasi Penyimpanan dan Validasi Tambah Barang}}{158}{lstlisting.4.6}%
+\contentsline {lstlisting}{\numberline {4.7}{\ignorespaces Implementasi Transaksi Pembaruan Stok Barang}}{160}{lstlisting.4.7}%
+\contentsline {lstlisting}{\numberline {4.8}{\ignorespaces Implementasi Manajemen Data dan Agregasi Pemilik Titipan}}{161}{lstlisting.4.8}%
+\contentsline {lstlisting}{\numberline {4.9}{\ignorespaces Implementasi Filter Dinamis dan Kalkulasi Barang Titipan}}{163}{lstlisting.4.9}%
+\contentsline {lstlisting}{\numberline {4.10}{\ignorespaces Implementasi Subkueri Agregasi Saldo Hutang Titipan}}{164}{lstlisting.4.10}%
+\contentsline {lstlisting}{\numberline {4.11}{\ignorespaces Implementasi Validasi dan Pencatatan Pembayaran Titipan}}{166}{lstlisting.4.11}%
+\contentsline {lstlisting}{\numberline {4.12}{\ignorespaces Implementasi Filter Periode dan Relasi Riwayat Pembayaran}}{167}{lstlisting.4.12}%
+\contentsline {lstlisting}{\numberline {4.13}{\ignorespaces Implementasi Filter Agregasi dan Relasi Data Pengeluaran}}{168}{lstlisting.4.13}%
+\contentsline {lstlisting}{\numberline {4.14}{\ignorespaces Implementasi Form Input dan Sanitasi Tambah Pengeluaran}}{169}{lstlisting.4.14}%
+\contentsline {lstlisting}{\numberline {4.15}{\ignorespaces Implementasi Deteksi Duplikasi dan Modifikasi Metode Bayar}}{171}{lstlisting.4.15}%
+\contentsline {lstlisting}{\numberline {4.16}{\ignorespaces Implementasi Filter Dinamis dan Pengelompokan Tren Penjualan}}{172}{lstlisting.4.16}%
+\contentsline {lstlisting}{\numberline {4.17}{\ignorespaces Implementasi Kondisional Kueri Agregasi dan Valuasi Stok}}{174}{lstlisting.4.17}%
+\contentsline {lstlisting}{\numberline {4.18}{\ignorespaces Implementasi Sinkronisasi dan Penggabungan Memori Laporan Kas}}{175}{lstlisting.4.18}%
+\contentsline {lstlisting}{\numberline {4.19}{\ignorespaces Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba}}{176}{lstlisting.4.19}%
+\contentsline {lstlisting}{\numberline {4.20}{\ignorespaces Implementasi Isolasi Kueri HPP dan Kalkulasi Neraca Laba Rugi}}{178}{lstlisting.4.20}%
+\contentsline {lstlisting}{\numberline {4.21}{\ignorespaces Implementasi Sub-Kueri Perhitungan Kinerja dan Keterlibatan Pengguna}}{180}{lstlisting.4.21}%
+\contentsline {lstlisting}{\numberline {4.22}{\ignorespaces Implementasi Optimasi Paginasi dan Limitasi Kueri Tabel Pengguna}}{181}{lstlisting.4.22}%
+\contentsline {lstlisting}{\numberline {4.23}{\ignorespaces Implementasi Transaksi Atomik dan Fungsi Enkripsi Profil Pengguna Baru}}{183}{lstlisting.4.23}%
+\contentsline {lstlisting}{\numberline {4.24}{\ignorespaces Implementasi Filter Kueri Forensik Login dan Konversi Manipulasi Waktu}}{185}{lstlisting.4.24}%
+\contentsline {lstlisting}{\numberline {4.25}{\ignorespaces Implementasi Moduler Pemeringkatan Top User dan Agregasi Dasbor Log}}{186}{lstlisting.4.25}%
+\contentsline {lstlisting}{\numberline {4.26}{\ignorespaces Implementasi Pencatatan Sesi Keluar dan Penghancuran Memori}}{188}{lstlisting.4.26}%
+\contentsline {lstlisting}{\numberline {4.27}{\ignorespaces Implementasi Keamanan Sesi dan Logika Kutipan Acak pada Dashboard Kasir}}{190}{lstlisting.4.27}%
+\contentsline {lstlisting}{\numberline {4.28}{\ignorespaces Implementasi Validasi dan Referensi Data pada Halaman Kasir}}{191}{lstlisting.4.28}%
+\contentsline {lstlisting}{\numberline {4.29}{\ignorespaces Logika Pembatasan Filter Riwayat Transaksi Khusus Kasir}}{192}{lstlisting.4.29}%
+\contentsline {lstlisting}{\numberline {4.30}{\ignorespaces Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang}}{192}{lstlisting.4.30}%
+\contentsline {lstlisting}{\numberline {4.31}{\ignorespaces Logika Otorisasi Lintas Aktor pada Modul Laporan Penjualan}}{194}{lstlisting.4.31}%
+\contentsline {lstlisting}{\numberline {4.32}{\ignorespaces Logika Penolakan Akses Laporan Stok untuk Aktor Kasir}}{195}{lstlisting.4.32}%
+\contentsline {lstlisting}{\numberline {4.33}{\ignorespaces Prosedur Penghentian Sesi (Logout) untuk Aktor Kasir}}{196}{lstlisting.4.33}%
+\contentsline {lstlisting}{\numberline {4.34}{\ignorespaces Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang pada Modul Login}}{197}{lstlisting.4.34}%
+\contentsline {lstlisting}{\numberline {4.35}{\ignorespaces Implementasi Isolasi Hak Akses Tingkat Gudang pada Dashboard}}{198}{lstlisting.4.35}%
+\contentsline {lstlisting}{\numberline {4.36}{\ignorespaces Inisialisasi Token CSRF dan Manajemen Hak Akses pada Modul Data Barang}}{199}{lstlisting.4.36}%
+\contentsline {lstlisting}{\numberline {4.37}{\ignorespaces Logika Validasi Formulir dan Sanitasi Data pada Halaman Tambah Barang}}{200}{lstlisting.4.37}%
+\contentsline {lstlisting}{\numberline {4.38}{\ignorespaces Logika Kueri Agregasi Metrik Valuasi pada Laporan Stok}}{202}{lstlisting.4.38}%
+\contentsline {lstlisting}{\numberline {4.39}{\ignorespaces Logika Validasi Penyesuaian Stok Terintegrasi AJAX}}{203}{lstlisting.4.39}%
+\contentsline {lstlisting}{\numberline {4.40}{\ignorespaces Implementasi Manajemen Data dan Agregasi Pemilik Titipan (Modul Gudang)}}{205}{lstlisting.4.40}%
+\contentsline {lstlisting}{\numberline {4.41}{\ignorespaces Implementasi Filter Dinamis dan Kalkulasi Barang Titipan (Modul Gudang)}}{206}{lstlisting.4.41}%
+\contentsline {lstlisting}{\numberline {4.42}{\ignorespaces Implementasi Subkueri Agregasi Saldo Hutang Titipan (Modul Gudang)}}{207}{lstlisting.4.42}%
+\contentsline {lstlisting}{\numberline {4.43}{\ignorespaces Implementasi Validasi dan Pencatatan Pembayaran Titipan (Modul Gudang)}}{208}{lstlisting.4.43}%
+\contentsline {lstlisting}{\numberline {4.44}{\ignorespaces Implementasi Filter Periode dan Relasi Riwayat Pembayaran (Modul Gudang)}}{210}{lstlisting.4.44}%
+\contentsline {lstlisting}{\numberline {4.45}{\ignorespaces Prosedur Penghentian Sesi (Logout) untuk Aktor Gudang}}{211}{lstlisting.4.45}%
+\contentsline {lstlisting}{\numberline {4.46}{\ignorespaces Formulir Autentikasi dan CSS Responsif Login Mobile}}{212}{lstlisting.4.46}%
+\contentsline {lstlisting}{\numberline {4.47}{\ignorespaces Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile}}{213}{lstlisting.4.47}%
+\contentsline {lstlisting}{\numberline {4.48}{\ignorespaces Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}}{215}{lstlisting.4.48}%
+\contentsline {lstlisting}{\numberline {4.49}{\ignorespaces Implementasi Modal Pemindai Barcode Kamera Ponsel}}{216}{lstlisting.4.49}%
+\contentsline {lstlisting}{\numberline {4.50}{\ignorespaces Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}}{217}{lstlisting.4.50}%
+\contentsline {lstlisting}{\numberline {4.51}{\ignorespaces Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}}{218}{lstlisting.4.51}%
+\contentsline {lstlisting}{\numberline {4.52}{\ignorespaces Konfigurasi Web App Manifest (manifest.json)}}{219}{lstlisting.4.52}%
+\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}}{220}{lstlisting.4.53}%
+\contentsline {lstlisting}{\numberline {4.54}{\ignorespaces Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}}{223}{lstlisting.4.54}%
+\contentsline {lstlisting}{\numberline {4.55}{\ignorespaces Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}}{225}{lstlisting.4.55}%
+\contentsline {lstlisting}{\numberline {4.56}{\ignorespaces Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}}{227}{lstlisting.4.56}%

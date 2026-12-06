@@ -793,3 +793,87 @@ Dokumen dikompilasi ulang secara berantai dengan `pdflatex` sehingga seluruh sit
    - Dokumen bebas sepenuhnya dari *white space* kosong atau halaman terbuang.
 4. **Hasil Kompilasi:**
    - Dokumen `thesis.pdf` terkompilasi bersih (*Exit Code 0*, total 427 halaman).
+
+### [2026-12-04 10:27] Revisi Menyeluruh Naskah: Portabilitas PWA, Penguatan Bab II, Klarifikasi Pengujian & Rujukan, serta Pembersihan Gaya Penulisan
+**Prompt User:** Permintaan revisi lengkap tanpa merusak berkas asli mencakup: (1) konsultasi teknis penghapusan IndexedDB menjadi *pure NoSQL* (integritas, kecepatan, kelayakan), (2) klarifikasi jumlah uji *Black Box* beserta klarifikasi rujukan "13 user lapangan" dan rinciannya, (3) klarifikasi jumlah responden UAT dan rujukannya, (4) verifikasi rujukan mekanisme iterasi RAD, (5) pengalihan urgensi utama PWA ke portabilitas lintas platform, (6) penghapusan tanda kurung terjemahan/singkatan berulang (*cross-platform*, dll.), (7) penghapusan menyeluruh AI *slop* (`waktu nyata` / `real-time` dan penebalan prosais), serta (8) penguatan analisis Bab II.
+**Summary AI:**
+1. **Pelestarian Cadangan Asli:**
+   - Disimpan salinan utuh sebelum revisi pada `thesis_ASLI_BACKUP.pdf` (16.562.107 byte, SHA256 `8738AAD056D6BE8E71F8D7467BB409D158684669CC4F6BA105E993A4A0D37317`) dan direktori `Latex-TA-IF-ITERA-main_BACKUP_ASLI/`.
+2. **Keputusan Arsitektur IndexedDB -> Pure NoSQL (Ditunda Menunggu Konfirmasi User):**
+   - Dipertahankan terlebih dahulu karena di sistem riil (`appendix.tex`, `analisisdatabasecpanel.png`, `UAT (Responses).xlsx`) sisi peladen memakai MySQL (SQL/ACID) dan penyangga sisi peramban memakai `IndexedDB` (yang sejatinya sudah berarsitektur NoSQL berbasis *object store*). Disiapkan analisis teknis lengkap serta saran konfirmasi sebelum mengubah kode/skema.
+3. **Klarifikasi & Penguatan Data Pengujian Serta Rujukan Ilmiah:**
+   - **Black Box Testing (Total 69 kasus uji):** Terdiri atas 36 skenario teknis otomatis pada 8 domain modul dan 33 kasus uji operasional lapangan (`F01.1`–`F13.2`) yang diturunkan dari **13 kebutuhan fungsional/fitur wawancara (F01–F13)** (bukan 13 orang responden), diuji oleh 3 staf koperasi dalam 4 sesi peran hak akses. Ditambahkan tabel profil responden (Tabel 4.5).
+   - **UAT (N = 4 sesi peran dari 3 individu inti):** Menjelaskan mekanisme *purposive sampling* atas seluruh staf operasional Koperasi SMAN 2 Bandar Lampung (Erma Rodiya sebagai Kasir; Lestari Ciptawati merangkap Pengelola Gudang dan Admin; Septiana Jumnara, S.E. sebagai Pengelola Gudang), didukung rujukan ISO/IEC 25010 dan UAT (`Lami2022ISO25010Quality` [55], `ElFhel2022MobileGISISO` [56], `Pribadi2024UAT` [54], `Fitriastuti2024UAT` [8]).
+   - **Mekanisme Iterasi RAD & AJAX:** Memperkuat sitasi siklus *Prototype–Test–Refine* RAD (`Hermanto2021RAD` [40], `Pressman2020SE` [41], `Meyliana2024RADWood` [42], `Riadi2024RADImpact` [43], `Handayani2023RADLibrary` [44], `Ramadan2025RADPAUDQU` [45], `Faatihah2025POSRAD` [46]) dan menambahkan entri baru `Rudnikova2025AJAX` [33] di `references.bib`.
+4. **Penguatan Analisis Bab II, Portabilitas PWA, dan Pembersihan Teks:**
+   - Urgensi utama PWA di `abstract-id.tex`, `abstract-en.tex`, `summary.tex`, `chapter-1.tex`–`chapter-5.tex`, dan `appendix.tex` difokuskan pada portabilitas lintas platform dan pemuatan cepat *App Shell* dari satu basis kode; ketahanan luring diposisikan sebagai pengaman cadangan sekunder.
+   - Menghilangkan duplikasi 2.1 vs 2.3 di `chapter-2.tex`, memperdalam analisis komparatif tumpukan teknologi (PHP Native, SQL ACID vs NoSQL BASE [34]–[36], RAD vs metode lain), memperbaiki `Dalam ERD` -> `Dalam PDM`, serta memperluas Tabel 2.7 dari 5 menjadi 7 studi (tampil utuh 1 halaman pada PDF hlm. 75).
+   - Menghapus seluruh frasa `waktu nyata` / `real-time` dan tanda kurung terjemahan/singkatan berulang (`cross-platform`, `human error`, dll.), memperbaiki 5 *typo* keterangan gambar Iterasi 2 (`Iterasi 1 Titipan` -> `Iterasi 2 Titipan`), menata ulang Tabel 4.2 dan Tabel 4.5 agar utuh rapi, serta menutup 3 grup kurung kurawal tak tertutup pada `chapter-4.tex`.
+5. **Hasil Kompilasi Akhir:**
+   - Siklus `pdflatex` -> `bibtex thesis` -> `pdflatex` -> `pdflatex` selesai dengan *Exit Code 0* menghasilkan `thesis.pdf` sebanyak **326 halaman** (16.538.323 byte), seluruh 57 sitasi `[1]`–`[57]` terpetakan lengkap tanpa `??` pada isi tesis dan bebas frasa `waktu nyata` / `real-time`.
+
+### [2026-12-04 10:40] Penetapan Opsi A (*Cutover* Menuju Arsitektur Final *Pure SQL + App Shell*)
+**Prompt User:** Memilih Opsi A (menghapus ketergantungan antrean *IndexedDB* menuju *Pure SQL* + PWA *App Shell*) agar integritas transaksi terjaga, melalui mekanisme *Cutover* tahap akhir Bab IV dan Bab V sambil menjaga kejujuran historis data kuesioner `UAT (Responses).xlsx` (`NF04`, `NF06`, `F12`), diagram `figure/pwa4.pdf`, serta Lampiran kode purwarupa (`lst:kode_52`–`lst:kode_56`).
+**Summary AI:**
+1. **Penyelarasan Abstrak, Ringkasan, Bab I, dan Bab II (`abstract-id.tex`, `abstract-en.tex`, `summary.tex`, `chapter-1.tex`, `chapter-2.tex`):**
+   - Menegaskan bahwa penyangga lokal *IndexedDB* sempat diujicobakan selama fase purwarupa, lalu disederhanakan pada tahap *Cutover* menjadi arsitektur **Pure SQL** pada peladen MySQL (11 tabel ACID + *trigger*) dipadukan dengan PWA *App Shell caching* demi integritas keuangan tunggal.
+   - Memadatkan `ABSTRAK` dan `ABSTRACT` agar masing-masing tampil pas dalam satu halaman tunggal (`vii` dan `viii`).
+2. **Penyelarasan Bab III, Keputusan *Cutover* Bab IV, dan Bab V (`chapter-3.tex`, `chapter-4.tex`, `chapter-5.tex`):**
+   - Bab III membingkai desain `kasir-offline-db` dan diagram `pwa4.pdf` secara jelas sebagai rancangan fase purwarupa untuk dievaluasi pada pengujian lapangan.
+   - Bab IV menambahkan subbab baru **`4.3.6 Penetapan Arsitektur Final Tahap Cutover`** serta memperbarui `Tabel 4.10` untuk mendokumentasikan alasan ilmiah penonaktifan *IndexedDB* (temuan empiris keraguan kasir skor 3 pada butir UAT `NF04 = 90,0%` dan analisis komparatif ACID SQL vs BASE NoSQL `[34]`–`[36]`) tanpa mengubah data riil UAT, `F12`, atau lampiran kode purwarupa.
+   - Bab V memperbarui **5.1 Kesimpulan** (menegaskan arsitektur final *Pure SQL + App Shell*) dan menambahkan poin saran ke-4 pada **5.2 Saran** terkait peladen lokal LAN berbasis replikasi SQL jika diperlukan ketahanan jaringan penuh di lingkungan ekstrem.
+3. **Hasil Kompilasi Akhir:**
+   - Siklus `pdflatex` -> `bibtex thesis` -> `pdflatex` -> `pdflatex` keluar dengan *Exit Code 0*, menghasilkan `thesis.pdf` sebanyak **325 halaman** (`16.542.985` byte), **0** `waktu nyata` / `real-time`, **0** `??` di isi tesis, serta **57/57** rujukan terpetakan utuh.
+
+### [2026-12-04 10:51] Pembuatan Website Versi *Cutover Pure SQL* (`C:\xampp\htdocs\warung no offline`)
+**Prompt User:** Menyetujui penyesuaian kode website dengan menyalin folder `warung` ke `warung no offline` (membiarkan folder `warung` asli utuh).
+**Summary AI:**
+1. **Duplikasi Aman:** Menyalin seluruh `C:\xampp\htdocs\warung` ke `C:\xampp\htdocs\warung no offline` tanpa menyentuh `warung` asli.
+2. **Portabilitas Global PWA (*App Shell*) & Penghapusan *IndexedDB*:**
+   - Membuat root `manifest.json` (`start_url: ./index.php`, 8 ikon PNG) dan root `sw.js` (*Stale-While-Revalidate* khusus aset statis; *Network-Only* penuh pada seluruh berkas `.php` dan `POST` agar tidak ada data stok/kas kadaluwarsa).
+   - Menautkan manifest serta registrasi global `sw.js` di `templates/header.php`, `templates/footer.php`, `modules/auth/login.php`, dan `modules/penjualan/kasir.php`, plus pembersihan otomatis basis data peramban lama `kasir-offline-db`.
+   - Menghapus `idb-manager.js`, `sync-manager.js`, `sync.php`, serta seluruh logika `isOffline()` pada `kasir.js` dan mengganti `#offline-indicator` menjadi peringatan putus koneksi `#connection-warning` (*fail closed*).
+3. **Penguatan Integritas SQL (`modules/penjualan/ajax_kasir.php`) & Kebersihan:**
+   - Menambahkan otorisasi `LEVEL_KASIR` via `$auth->checkPermission(LEVEL_KASIR)`, validasi `qty <= 0`, penguncian baris `SELECT ... FOR UPDATE`, hitung ulang harga/total dari DB saat bayar, pembangkit faktur unik `Security::generateNoFaktur()`, serta pengecekan `$db->inTransaction()` sebelum `rollBack()`.
+   - Menghapus 23 berkas usang/uji coba (`*_old.php`, `debug_*.php`, `test_*.php`, `sync.php`, skrip 3-byte kosong) dan menyesuaikan encoding spasi `BASE_URL` di `config/constants.php`.
+4. **Verifikasi:** `php -l` pada 53 berkas PHP (0 galat), `node --check` pada `kasir.js` dan `sw.js` (exit 0), validasi JSON `manifest.json`, dan 0 referensi tersisa ke `IDBManager`/`SyncManager`/`sync.php`.
+
+### [2026-12-04 12:32] Penyesuaian Buku Saku Sintaks Koding (`Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.md` & `.pdf`)
+**Prompt User:** Memperkaya Kelompok 01–12 pada Buku Saku Pembelajaran Sintaks Koding dengan 1 baris contoh nyata dari daftar kode Lampiran & pembaruan `warung no offline`, disertai penjelasan fungsi jadinya di aplikasi serta catatan perubahan.
+**Summary AI:**
+1. **Cadangan Utuh:** Menyalin versi asli ke `Buku_Saku_Pembelajaran_Sintaks_Koding_Warung_ASLI_BACKUP.md` dan `Buku_Saku_Pembelajaran_Sintaks_Koding_Warung_ASLI_BACKUP.pdf`.
+2. **Pembaruan Kelompok 01–12 (71 Entri Simbol):**
+   - Menambahkan di bawah setiap simbol sintaks (Kelompok 01–12): baris `Contoh Nyata` autentik dari `Kode L.1`–`Kode L.56` (`appendix.tex`) dan berkas final `warung no offline`, plus baris `Menjadi Fungsi Apa` yang menjelaskan peran fungsionalnya di aplikasi SMANDAMART.
+   - Menambahkan `$db->inTransaction()` dan `SELECT ... FOR UPDATE` pada **Kelompok 07**, menyelaraskan **Kelompok 11** & **Bagian 2 Modul 7 (`[38]`–`[43]`)** ke arsitektur *Cutover Pure SQL + App Shell*, serta membetulkan nama/NIM penyusun sesuai `thesis.tex` (`Muhammad Daffa Rafif Wibowo / 122140036`).
+3. **Pembangunan Ulang PDF (`Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.pdf`):**
+   - Dibangun ulang via ReportLab menghasilkan **34 halaman** (`142.404` byte), **12 kelompok** (`71` baris sintaks lengkap), **9 modul Bagian 2** (`54` kartu bedah kode), serta **0** *orphan heading* setelah verifikasi visual halaman.
+
+### [2026-12-04 23:18] Perbaikan Penomoran Lampiran `Tabel L.1` / `Gambar L.1–L.4` & Ekspansi Penuh 56 Lampiran (`Kode L.1`–`L.56`) pada Buku Saku
+**Prompt User:** Mengubah penomoran tabel dan gambar pada Lampiran agar bernomor awalan `L.` (`Tabel L.1`, `Gambar L.1` dst., bukan `0.1`), serta memasukkan contoh 1 baris kode beserta penjelasan detailnya untuk seluruh **56 lampiran kode (`Kode L.1`–`Kode L.56`)** di bawah setiap simbol sintaks pada `Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.pdf`.
+**Summary AI:**
+1. **Perbaikan Penomoran Lampiran Tesis (`Latex-TA-IF-ITERA-main\thesis.tex` & `thesis.pdf`):**
+   - Menambahkan reset pencacah serta pemformatan `\thefigure` (`L.\arabic{figure}`), `\thetable` (`L.\arabic{table}`), `\thelstlisting` (`L.\arabic{lstlisting}`), dan jangkar `hyperref` (`\theHfigure`, `\theHtable`, `\theHlstlisting`) pada blok Lampiran (`thesis.tex:174-189`) karena `\chapter*{Lampiran}` meninggalkan nilai counter chapter `0`.
+   - Hasil kompilasi ulang (`pdflatex -> bibtex -> pdflatex -> pdflatex`, **325 halaman**, `16.533.478` byte): **0** kemunculan `Tabel 0.x` atau `Gambar 0.x`, berganti konsisten menjadi **`Tabel L.1`** (Daftar Tabel hal. 17 PDF & Lampiran hal. 269–271 PDF) dan **`Gambar L.1`–`Gambar L.4`** (Daftar Gambar hal. 23 PDF & Lampiran hal. 265–268 PDF).
+2. **Ekspansi Penuh 56/56 Lampiran Kode di Buku Saku (`Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.md` & `.pdf`):**
+   - Memperbarui **Kelompok 01–12** agar mendukung beberapa pasangan *Contoh Nyata* + *Menjadi Fungsi Apa* per simbol (menambahkan `switch ... case` di Kelompok 02 untuk `Kode L.16` & `L.34`, pembaruan `+ dan -` di Kelompok 04 untuk `L.4`, `L.11`, `L.43`, `onclick="..."` di Kelompok 10 untuk `L.49` & `L.51`, `start_url & display (manifest.json)` di Kelompok 11 untuk `L.52`, serta `function` di Kelompok 12 untuk `L.25`), dan menyertakan pembaruan *Cutover* (`warung no offline`).
+   - Menambahkan tabel **`Indeks Pelacakan Lengkap 56 Lampiran Kode (L.1 - L.56)`** di akhir Bagian 1 sebagai daftar rujuk silang cepat saat sidang skripsi.
+   - Memperbarui skrip generator ReportLab (`build_buku_saku.py`) dan membangun ulang PDF menjadi **42 halaman** (`174.568` byte) dengan hasil audit **56/56** (`Kode L.1`–`L.56`) tercakup di Bagian 1 maupun Indeks, **0** ketidakcocokan cuplikan verbatim, dan verifikasi visual halaman beres.
+
+### [2026-12-04 23:32] Pengembalian 56 Daftar Kode ke Bab IV Implementasi, Penyederhanaan Gambar Inti, & Sinkronisasi Buku Saku (`Kode 4.1`–`4.56`)
+**Prompt User:** Memasukkan kembali seluruh **56 daftar kode program** dari Lampiran ke **Bab IV Implementasi Sistem** (bukan di Lampiran), serta meringkas tangkapan layar di Bab IV Implementasi menjadi gambar-gambar inti saja sementara seluruh 56 kode program tetap disajikan lengkap.
+**Summary AI:**
+1. **Pemindahan 56 Blok Kode ke Bab IV (`Latex-TA-IF-ITERA-main\chapters\chapter-4.tex` & `chapters\appendix.tex` & `thesis.tex`):**
+   - Memindahkan seluruh **56 blok `\begin{lstlisting}`** (`lst:kode_01`–`lst:kode_56`) tepat di bawah paragraf penjelasannya masing-masing pada subbab **4.1.4 Implementasi Sistem** (`chapter-4.tex`), sehingga otomatis bernomor **`Kode 4.1` hingga `Kode 4.56`** di **Daftar Kode** (`xxii`) dan di badan Bab IV (hal. 150–254 PDF), termasuk tetap mempertahankan narasi mutakhir *Cutover Pure SQL* untuk modul PWA (`Kode 4.52`–`Kode 4.56`).
+   - Menghapus `\section{Kode Program Sistem}` beserta ke-56 blok kode dari `appendix.tex` sehingga Lampiran hanya memuat dokumen administratif (`Gambar L.1`–`L.4`) dan `Tabel L.1 Matriks Kesesuaian Pengujian Fungsional Sistem`, serta membersihkan *override* `\thelstlisting` (`L.`) di `thesis.tex`.
+2. **Penyederhanaan Gambar Antarmuka Implementasi menjadi 17 Gambar Inti (`chapter-4.tex`):**
+   - Memangkas **35 gambar berulang** (dari 52 gambar sebelumnya) menjadi **17 tangkapan layar inti** yang mewakili keempat segmen implementasi: **Admin (10)** (`Halaman Login`, `Dashboard Admin`, `Mode Kasir`, `Daftar Barang`, `Tambah Barang`, `Riwayat Stok`, `Saldo Hutang Titipan`, `Laporan Penjualan`, `Laporan Kas`, `Tambah User`), **Kasir Desktop (2)** (`Dashboard Kasir`, `Penolakan Akses Laporan Stok`), **Gudang (2)** (`Dashboard Gudang`, `Update Stok Gudang`), dan **Kasir Mobile (3)** (`Dashboard Kasir Mobile`, `Transaksi Kasir Mobile`, `Modal Scanner Barcode Mobile`), sekaligus memastikan **12/12** gambar yang dirujuk `Tabel L.1` di Lampiran tetap utuh.
+3. **Verifikasi Kompilasi Tesis (`thesis.pdf`):**
+   - Siklus `pdflatex -> bibtex -> pdflatex -> pdflatex` selesai dengan *Exit Code 0*, menghasilkan `thesis.pdf` sebanyak **309 halaman** (`14.263.866` byte), **56/56** `Kode 4.1`–`Kode 4.56` tampil di Daftar Kode dan Bab IV, **0** rujukan `Kode L.` tersisa, **0** gambar/tabel bernomor `0.x`, **0** peringatan *Citation* atau *Reference undefined* spesifik di `thesis.log`, serta **0** `??` di isi tesis.
+4. **Sinkronisasi Buku Saku (`Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.md` & `.pdf`):**
+   - Menyelaraskan seluruh **56** label rujukan `Kode L.1`–`L.56` menjadi **`Kode 4.1`–`Kode 4.56`** di Bagian 1, **Indeks Pelacakan 56 Daftar Kode Bab IV**, Bagian 2, dan skrip `build_buku_saku.py`, kemudian membangun ulang `Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.pdf` (**42 halaman**, `174.546` byte, **56/56** `Kode 4.x` terverifikasi).
+
+
+
+
+
+

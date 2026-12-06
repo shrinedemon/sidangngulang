@@ -176,6 +176,16 @@
     \addcontentsline{toc}{chapter}{LAMPIRAN}
     \chapter*{Lampiran}
     \renewcommand\thesection{\Alph{section}}
+    \setcounter{figure}{0}
+    \setcounter{table}{0}
+    \renewcommand{\thefigure}{L.\arabic{figure}}
+    \renewcommand{\thetable}{L.\arabic{table}}
+    \ifdefined\theHfigure
+        \renewcommand{\theHfigure}{L.\arabic{figure}}
+    \fi
+    \ifdefined\theHtable
+        \renewcommand{\theHtable}{L.\arabic{table}}
+    \fi
     \input{chapters/appendix}
     %----------------------------------------------------------------%
 \end{document}

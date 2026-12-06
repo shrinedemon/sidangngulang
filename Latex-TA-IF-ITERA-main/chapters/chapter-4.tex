@@ -5,7 +5,7 @@
 Bab ini memaparkan hasil rancang bangun sistem \textit{Point of Sales} (POS) berbasis \textit{Progressive Web App} (PWA) dengan metodologi \textit{Rapid Application Development} (RAD) untuk mendigitalisasi penjualan, stok, dan laporan keuangan pada Koperasi SMAN 2 Bandar Lampung.
 
 \subsection{Gambaran Umum Sistem}
-Sistem Informasi POS berbasis PWA ini menggantikan pencatatan manual di Koperasi Siswa SMAN 2 Bandar Lampung yang sebelumnya rawan antrean panjang pada jam istirahat, kesalahan hitung, selisih stok, dan lamanya rekap harian. Untuk mendukung operasional pada berbagai perangkat kerja staf tanpa membangun aplikasi \textit{native} terpisah, sistem menerapkan arsitektur PWA yang berfokus pada portabilitas lintas platform dengan \textit{Web App Manifest} dan \textit{Service Worker} (\texttt{sw.js}) sebagai penyimpan aset statis \textit{App Shell} pada \textit{Cache Storage}. Demi menjaga keamanan transaksi keuangan, pencatatan pembayaran dan pemotongan stok tetap diproses langsung secara daring pada peladen MySQL dengan transaksi atomik PDO, sedangkan basis data lokal IndexedDB (\texttt{kasir-offline-db}) dibatasi sebagai penyangga katalog produk non-finansial, keranjang sementara, serta cadangan pemulihan darurat saat koneksi terputus sesaat melalui \texttt{SyncManager} menuju \texttt{sync.php}.
+Sistem Informasi POS berbasis PWA ini menggantikan pencatatan manual di Koperasi Siswa SMAN 2 Bandar Lampung yang sebelumnya rawan antrean panjang pada jam istirahat, kesalahan hitung, selisih stok, dan lamanya rekap harian. Untuk mendukung operasional pada berbagai perangkat kerja staf tanpa membangun aplikasi \textit{native} terpisah, sistem menerapkan arsitektur PWA yang berfokus pada portabilitas lintas platform dengan \textit{Web App Manifest} dan \textit{Service Worker} \texttt{sw.js} sebagai penyimpan aset statis \textit{App Shell} pada \textit{Cache Storage}. Pada tahap purwarupa Iterasi 3 hingga pengujian lapangan, sistem mengujicobakan basis data lokal IndexedDB melalui \texttt{kasir-offline-db} untuk penyangga katalog serta mekanisme pemulihan \texttt{SyncManager} menuju \texttt{sync.php}. Selanjutnya, berdasarkan hasil evaluasi keandalan UAT dan analisis integritas ACID, arsitektur operasional akhir pada tahap \textit{Cutover} memusatkan seluruh pencatatan keuangan dalam skema \textit{Pure SQL} di peladen MySQL tanpa antrean transaksi peramban, sambil tetap mempertahankan portabilitas dan pemuatan cepat \textit{App Shell} PWA.
 
 Sistem membagi hak akses berbasis peran menjadi tiga aktor, yaitu admin sebagai pengendali master data, pengguna, biaya, dan laporan analitik berbasis \textit{Chart.js}; kasir sebagai operator transaksi depan dengan pemindai kode batang HTML5-QRCode; serta pengelola gudang untuk manajemen stok dan \textit{restock}. Selain transaksi reguler, sistem memisahkan secara logis barang milik koperasi dari barang titipan konsinyasi milik guru atau staf melalui penanda khusus di basis data sehingga nilai harga pokok penjualan otomatis terakumulasi sebagai kewajiban utang koperasi kepada mitra penitip. Pengembangan sistem diselesaikan melalui tiga iterasi purwarupa RAD berikut.
 
@@ -16,10 +16,10 @@ Iterasi pertama membangun fondasi basis data serta modul inti pengelolaan barang
 Iterasi kedua merancang ulang struktur basis data untuk mengikat barang dengan identitas pemilik konsinyasi, menambahkan modul data pemilik, saldo utang otomatis saat barang titipan terjual, serta riwayat pembayaran bagi hasil. Hasil uji menunjukkan transparansi pembukuan konsinyasi teratasi, namun masih dibutuhkan kemudahan akses lintas perangkat dan pemindaian cepat saat jam istirahat.
 
 \subsubsection{Iterasi Ketiga: Implementasi \textit{Progressive Web App} dan Pemindai Kode Batang}
-Iterasi ketiga menyempurnakan sistem melalui peningkatan portabilitas PWA agar aplikasi dapat dipasang dan dijalankan seragam di perangkat desktop maupun ponsel, disertai \textit{Service Worker} (\texttt{sw.js}) untuk pemuatan \textit{App Shell} cepat, penyangga IndexedDB terbatas dengan indikator status koneksi, serta pemindai kode batang kamera gawai menggunakan pustaka HTML5-QRCode. Purwarupa akhir ini memenuhi seluruh kebutuhan operasional koperasi.
+Iterasi ketiga menyempurnakan sistem melalui peningkatan portabilitas PWA agar aplikasi dapat dipasang dan dijalankan seragam di perangkat desktop maupun ponsel, disertai \textit{Service Worker} \texttt{sw.js} untuk pemuatan \textit{App Shell} cepat, modul uji coba penyangga IndexedDB pada tahap purwarupa, serta pemindai kode batang kamera gawai menggunakan pustaka HTML5-QRCode. Purwarupa akhir ini memenuhi seluruh kebutuhan operasional koperasi sebelum dilakukan penyederhanaan menuju arsitektur produksi \textit{Pure SQL} pada tahap \textit{Cutover}.
 
 \subsection{Desain Sistem}
-Rancangan \textit{low-fidelity} dari Bab III ditransformasikan menjadi desain \textit{high-fidelity} secara iteratif sesuai siklus purwarupa RAD (\textit{Prototype}, \textit{Test}, \textit{Refine}) bersama admin, kasir, dan pengelola gudang hingga seluruh fitur dinyatakan sesuai.
+Rancangan \textit{low-fidelity} dari Bab III ditransformasikan menjadi desain \textit{high-fidelity} secara iteratif mengikuti siklus purwarupa RAD yakni pembuatan purwarupa, pengujian, dan penyempurnaan bersama admin, kasir, dan pengelola gudang hingga seluruh fitur dinyatakan sesuai \cite{Hermanto2021RAD, Pressman2020SE, Meyliana2024RADWood, Ramadan2025RADPAUDQU}.
 
 \subsubsection{Iterasi 1}
 Iterasi 1 mengubah kerangka awal menjadi antarmuka \textit{high-fidelity} responsif untuk modul operasional utama koperasi sebagai berikut.
@@ -39,7 +39,7 @@ Halaman \textit{login} menggunakan kartu terpusat berlatar gradien yang memuat i
 
 \noindent 2. Halaman \textit{Dashboard Admin}
 
-Halaman \textit{dashboard} admin menyajikan empat kartu metrik waktu nyata yakni Penjualan Hari Ini, Penjualan Bulan Ini, Nilai Inventori, dan Peringatan Stok, dilengkapi grafik tren 7 hari, transaksi terbaru, serta panel \textit{Quick Actions}, sebagaimana terlihat pada Gambar~\ref{fig:dashboard_admin}.
+Halaman \textit{dashboard} admin menyajikan empat kartu metrik terkini yakni Penjualan Hari Ini, Penjualan Bulan Ini, Nilai Inventori, dan Peringatan Stok, dilengkapi grafik tren 7 hari, transaksi terbaru, serta panel \textit{Quick Actions}, sebagaimana terlihat pada Gambar~\ref{fig:dashboard_admin}.
 
 \begin{figure}[htbp]
     \centering
@@ -61,7 +61,7 @@ Halaman Riwayat Penjualan pada Gambar~\ref{fig:halaman_penjualan} menyediakan pi
 
 \noindent 4. Penjualan - Mode Kasir
 
-Halaman mode kasir pada Gambar~\ref{fig:halaman_kasir} menerapkan tata letak dua panel: panel kiri untuk pencarian nama atau kode batang beserta harga dan stok waktu nyata, sedangkan panel kanan untuk keranjang belanja dengan ringkasan transaksi harian di bagian atas.
+Halaman mode kasir pada Gambar~\ref{fig:halaman_kasir} menerapkan tata letak dua panel: panel kiri untuk pencarian nama atau kode batang beserta informasi harga dan sisa stok langsung dari basis data, sedangkan panel kanan untuk keranjang belanja dengan ringkasan transaksi harian di bagian atas.
 
 \begin{figure}[htbp]
     \centering
@@ -323,7 +323,7 @@ Pengujian purwarupa iterasi 1 oleh admin, kasir, dan pengelola gudang menghasilk
     \hline 
     6 & \textit{Navbar Dashboard} & Pembaruan skema warna \textit{navbar} atas menjadi biru. & Mempertegas hierarki navigasi dan memberi kesan visual yang profesional. \\
     \hline
-    7 & Antarmuka Sistem (Keseluruhan) & Optimalisasi tata letak antarmuka agar lebih rapi, terstruktur, dan presisi. & Meningkatkan kenyamanan visual dan pengalaman pengguna (\textit{user experience}). \\
+    7 & Antarmuka Sistem secara Keseluruhan & Optimalisasi tata letak antarmuka agar lebih rapi, terstruktur, dan presisi. & Meningkatkan kenyamanan visual dan pengalaman pengguna. \\
     \hline 
 \end{longtable}
 \endgroup
@@ -344,7 +344,7 @@ Halaman Data Pemilik pada Gambar~\ref{fig:halaman_titipan} menyajikan empat kart
 \begin{figure}[htbp]
     \centering
     \fbox{\includegraphics[width=0.95\textwidth]{figure/titipanfix.png}}
-    \caption{Iterasi 1 Titipan - Data Pemilik}
+    \caption{Iterasi 2 Titipan - Data Pemilik}
     \label{fig:halaman_titipan}
 \end{figure}
 
@@ -355,7 +355,7 @@ Halaman Barang Titipan pada Gambar~\ref{fig:halaman_titipan_2} menampilkan empat
 \begin{figure}[htbp]
     \centering
     \fbox{\includegraphics[width=0.95\textwidth]{figure/barangtitipanfix.png}}
-    \caption{Iterasi 1 Titipan - Barang Titipan}
+    \caption{Iterasi 2 Titipan - Barang Titipan}
     \label{fig:halaman_titipan_2}
 \end{figure}
 
@@ -366,7 +366,7 @@ Halaman Saldo Hutang pada Gambar~\ref{fig:halaman_titipan_3} menampilkan kartu T
 \begin{figure}[htbp]
     \centering
     \fbox{\includegraphics[width=0.95\textwidth]{figure/saldohutangfix.png}}
-    \caption{Iterasi 1 Titipan - Saldo Hutang}
+    \caption{Iterasi 2 Titipan - Saldo Hutang}
     \label{fig:halaman_titipan_3}
 \end{figure}
 
@@ -377,7 +377,7 @@ Formulir Bayar Pemilik pada Gambar~\ref{fig:halaman_titipan_4} menyediakan pilih
 \begin{figure}[htbp]
     \centering
     \fbox{\includegraphics[width=0.95\textwidth]{figure/bayarpemilikfix.png}}
-    \caption{Iterasi 1 Titipan - Bayar Pemilik}
+    \caption{Iterasi 2 Titipan - Bayar Pemilik}
     \label{fig:halaman_titipan_4}
 \end{figure}
 
@@ -388,20 +388,22 @@ Halaman Riwayat Pembayaran pada Gambar~\ref{fig:halaman_titipan_5} mendokumentas
 \begin{figure}[htbp]
     \centering
     \fbox{\includegraphics[width=0.82\textwidth]{figure/historypembahyaranfix.png}}
-    \caption{Iterasi 1 Titipan - History pembayaran}
+    \caption{Iterasi 2 Titipan - History Pembayaran}
     \label{fig:halaman_titipan_5}
 \end{figure}
 
 \noindent{B. \textit{Test}}
 
-Pengujian iterasi 2 oleh admin dan pengelola gudang mengonfirmasi kelancaran alur konsinyasi, namun memunculkan dua kebutuhan kritis terkait kestabilan sinyal internet dan sinkronisasi transaksi luring yang dirangkum pada Tabel~\ref{table:pengujian_iterasi2}.
+Pengujian iterasi 2 oleh admin dan pengelola gudang mengonfirmasi kelancaran alur konsinyasi, namun memunculkan dua kebutuhan krusial terkait portabilitas akses antarmuka di berbagai perangkat kerja serta pengamanan cadangan sementara saat gangguan koneksi sesaat, sebagaimana dirangkum pada Tabel~\ref{table:pengujian_iterasi2}.
 
 \setlength\LTpre{5pt} 
 \setlength\LTpost{5pt}
+\begingroup
+\setlength{\tabcolsep}{3pt}
 
-\begin{longtable}{|p{0.05\textwidth}|p{0.15\textwidth}|p{0.30\textwidth}|p{0.30\textwidth}|}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.05\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|>{\raggedright\arraybackslash}p{0.30\textwidth}|>{\raggedright\arraybackslash}p{0.30\textwidth}|}
     
-    \caption{Hasil Pengujian dan Perubahan Sistem Iterasi 2 (PWA)} \label{table:pengujian_iterasi2} \\
+    \caption{Hasil Pengujian dan Perubahan Sistem Iterasi 2} \label{table:pengujian_iterasi2} \\
     \hline
 
     \textbf{No} & \textbf{Halaman} & \textbf{Perubahan} & \textbf{Alasan Perubahan} \\
@@ -421,11 +423,12 @@ Pengujian iterasi 2 oleh admin dan pengelola gudang mengonfirmasi kelancaran alu
     \endlastfoot
 
 % --- ISI DATA TAMPILAN ITERASI 2 ---
-    1 & Seluruh Halaman (Mode \textit{Offline}) & Implementasi \textit{Service Worker} dan \textit{caching} (arsitektur PWA) agar antarmuka sistem tetap dapat diakses dan digunakan secara penuh meskipun tanpa koneksi internet. & Menjawab kendala ketidakstabilan sinyal di area operasi yang kerap menghambat pelayanan, sehingga kasir dapat terus bekerja tanpa henti. \\ 
+    1 & Seluruh Halaman Aplikasi & Penerapan \textit{Web App Manifest} dan \textit{Service Worker App Shell} berbasis PWA agar antarmuka sistem dapat dipasang seragam pada komputer meja, laptop, maupun ponsel Android. & Memenuhi kebutuhan portabilitas lintas perangkat untuk admin, kasir, dan petugas gudang dari satu basis kode tanpa membangun aplikasi \textit{native} terpisah. \\ 
     \hline
-    2 & Modul Kasir (Sinkronisasi Data) & Pembuatan fitur penyimpanan transaksi lokal sementara, yang secara otomatis akan mengirimkan (\textit{sync}) data ke \textit{database} peladen sesaat setelah koneksi internet kembali pulih (\textit{online}). & Memastikan tidak ada data penjualan yang hilang saat transaksi terjadi secara luring, dan membebaskan kasir dari keharusan mencatat/menginput ulang secara manual. \\ 
+    2 & Modul Kasir \& Pemindai & Integrasi pemindai kode batang kamera gawai serta penyangga katalog \textit{IndexedDB} terbatas dengan mekanisme cadangan sinkronisasi ke peladen MySQL. & Mempercepat pelayanan antrean jam istirahat melalui kamera ponsel sekaligus menjaga konsistensi pencatatan transaksi di peladen saat sinyal terputus sesaat. \\ 
     \hline
 \end{longtable}
+\endgroup
 
 \noindent{C. \textit{Refine}}
 
@@ -455,7 +458,7 @@ Pengujian akhir oleh pengguna menyatakan portabilitas antarmuka PWA lintas peran
 Sistem informasi POS Koperasi SMAN 2 Bandar Lampung dibangun menggunakan PHP 8.4 \textit{Native} tanpa \textit{framework}, basis data MySQL pada peladen XAMPP/cPanel, serta antarmuka HTML, CSS, JavaScript, Bootstrap 5, dan Chart.js. Hak akses dipisahkan ke dalam tiga peran terisolasi, yakni admin, kasir, dan pengelola gudang, yang dikembangkan melalui tiga iterasi RAD hingga menghasilkan sistem PWA terintegrasi dari modul transaksi hingga pelaporan keuangan.
 
 \subsection{Implementasi Sistem}
-Subbab ini memaparkan hasil implementasi antarmuka dan ringkasan logika program untuk setiap tingkatan hak akses pengguna, mode responsif seluler, dan komponen arsitektur PWA. Seluruh daftar kode sumber lengkap disajikan pada Lampiran (\coderef{lst:kode_01} hingga \coderef{lst:kode_56}).
+Subbab ini memaparkan hasil implementasi antarmuka dan ringkasan logika program untuk setiap tingkatan hak akses pengguna, mode responsif seluler, dan komponen arsitektur PWA. Seluruh daftar kode sumber implementasi beserta penjelasannya disertakan langsung pada setiap komponen fungsional di subbab ini (\coderef{lst:kode_01} hingga \coderef{lst:kode_56}).
 
 \subsubsection{Antarmuka Hak Akses Admin}
 
@@ -472,9 +475,63 @@ Halaman login menjadi gerbang autentikasi responsif bagi admin, kasir, dan penge
 
 Skrip autentikasi dan modul pengawasan \texttt{log\_login} memfilter riwayat berdasarkan tanggal, pengguna, maupun status menggunakan kueri \texttt{LEFT JOIN} berbatas 200 baris serta fitur ekspor CSV. Implementasi programnya dapat dilihat pada \coderef{lst:kode_01}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Query dan Ekspor CSV pada Halaman Log Login}, label={lst:kode_01}]
+// Mengambil parameter filter dari permintaan GET
+$filter_tanggal = $_GET['tanggal'] ?? '';
+$filter_user = $_GET['user'] ?? '';
+$filter_status = $_GET['status'] ?? '';
+
+// Membangun klausa WHERE secara dinamis
+$where_conditions = [];
+$params = [];
+
+if (!empty($filter_tanggal)) {
+    $where_conditions[] = "DATE(ll.login_time) = ?";
+    $params[] = $filter_tanggal;
+}
+
+if (!empty($filter_user)) {
+    $where_conditions[] = "ll.nama_user LIKE ?";
+    $params[] = "%$filter_user%";
+}
+
+if (!empty($filter_status) && $filter_status != 'all') {
+    $where_conditions[] = "ll.status = ?";
+    $params[] = $filter_status;
+}
+
+// Eksekusi kueri penarikan log login
+$query = "SELECT ll.*, u.login as username, u.level 
+          FROM log_login ll 
+          LEFT JOIN user u ON ll.id_user = u.id_user 
+          $where_sql ORDER BY ll.login_time DESC LIMIT 200";
+$stmt = $db->prepare($query);
+$stmt->execute($params);
+$logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// Fitur ekspor rekapitulasi log login ke format CSV
+if (isset($_GET['export']) && $_GET['export'] == 'csv') {
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename=log_login_' . date('Y-m-d') . '.csv');
+    
+    $output = fopen('php://output', 'w');
+    fputcsv($output, ['User', 'Level', 'Login Time', 'Logout Time', 'IP Address', 'Status', 'Keterangan']);
+    
+    foreach ($logs as $log) {
+        fputcsv($output, [
+            $log['nama_user'], $log['level'], $log['login_time'],
+            $log['logout_time'] ?? '', $log['ip_address'], $log['status'], $log['keterangan'] ?? ''
+        ]);
+    }
+    fclose($output);
+    exit;
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{2. Halaman Dashboard Admin}
 
-Dasbor admin menyajikan ringkasan metrik operasional secara waktu nyata melalui empat kartu statistik, grafik tren penjualan 7 hari, metode pembayaran, produk terlaris, transaksi terbaru, serta tautan aksi cepat. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_dashboard_admin}.
+Dasbor admin menyajikan ringkasan metrik operasional terkini melalui empat kartu statistik, grafik tren penjualan 7 hari, metode pembayaran, produk terlaris, transaksi terbaru, serta tautan aksi cepat. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_dashboard_admin}.
 
 \begin{figure}[htbp]
     \centering
@@ -484,6 +541,32 @@ Dasbor admin menyajikan ringkasan metrik operasional secara waktu nyata melalui 
 \end{figure}
 
 Agregasi pendapatan harian, peringatan stok kurang dari 10 unit, stok habis, dan nilai investasi inventaris dieksekusi melalui kueri PDO terparameter. Implementasi programnya dapat dilihat pada \coderef{lst:kode_02}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Agregasi Data Penjualan dan Stok pada Dashboard Admin}, label={lst:kode_02}]
+// Menghitung total penjualan dan transaksi hari ini
+$stmt = $db->prepare("
+    SELECT 
+        COUNT(*) as total_transaksi,
+        COALESCE(SUM(total_harga), 0) as total_penjualan,
+        COALESCE(SUM(total_bayar), 0) as total_bayar
+    FROM penjualan 
+    WHERE DATE(tanggal_penjualan) = ?
+");
+$stmt->execute([$today]);
+$today_sales = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Menghitung ketersediaan stok barang (Peringatan Stok)
+$stmt = $db->query("SELECT COUNT(*) as total FROM barang WHERE stok < 10 AND stok > 0");
+$low_stock = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+
+$stmt = $db->query("SELECT COUNT(*) as total FROM barang WHERE stok = 0");
+$out_of_stock = $stmt->fetch(PDO::FETCH_ASSOC)['total'];
+
+// Menghitung total nilai inventaris barang (Nilai Inventory)
+$stmt = $db->query("SELECT SUM(stok * harga_pokok) as total FROM barang");
+$inventory_value = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{3. Halaman Penjualan - Mode Kasir}
 
@@ -498,18 +581,60 @@ Antarmuka kasir mengoptimalkan kecepatan transaksi dengan pemindai kode batang \
 
 Inisialisasi halaman memvalidasi izin kasir via objek \texttt{Auth}, memuat metode bayar aktif serta barang berstok positif, dan menginisialisasi \texttt{HPBarcodeScanner}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_03}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Validasi Akses dan Inisialisasi Data pada Halaman Kasir}, label={lst:kode_03}]
+// Validasi tingkat akses (Level) pengguna
+$auth = new Auth();
+if (!$auth->checkPermission(LEVEL_KASIR)) {
+    Functions::redirect(BASE_URL . 'index.php', 'Anda tidak memiliki akses ke halaman kasir!', 'error');
+    exit();
+}
+
+// Inisialisasi koneksi basis data
+$database = new Database();
+$conn = $database->getConnection();
+
+// Mengambil data metode bayar aktif
+$metode_bayar_result = $conn->query("SELECT id_metode, nama_metode, kode_metode FROM metode_bayar WHERE is_aktif = 1 ORDER BY id_metode");
+
+// Mengambil data barang yang tersedia (stok > 0)
+$barang_result = $conn->query("SELECT id_barang, kode_barang, nama_barang, harga_jual, stok, is_titipan FROM barang WHERE stok > 0 ORDER BY nama_barang");
+
+// Memuat modul barcode scanner
+require_once __DIR__ . '/../barcode/hpbarcode.php';
+$barcodeScanner = new HPBarcodeScanner();
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{4. Halaman Penjualan - Riwayat Penjualan}
 
-Halaman Riwayat Penjualan memfasilitasi administrator mengawasi seluruh nota transaksi termasuk melakukan pembatalan transaksi atau \textit{void} atas anomali operasional. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_penjualan_riwayat_penjualan}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.82\textwidth]{figure/penjualanriwayatpenjualanimplementasi.png}}
-    \caption{Halaman Penjualan - Riwayat Penjualan}
-    \label{fig:halaman_penjualan_riwayat_penjualan}
-\end{figure}
+Halaman Riwayat Penjualan memfasilitasi administrator mengawasi seluruh nota transaksi termasuk melakukan pembatalan transaksi atau \textit{void} atas anomali operasional.
 
 Pembatalan transaksi hanya diizinkan untuk sesi \texttt{admin} dan dibungkus transaksi PDO atomik untuk menarik rincian item serta memulihkan kuantitas stok barang secara utuh. Implementasi programnya dapat dilihat pada \coderef{lst:kode_04}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Hak Akses Void dan Pemulihan Stok oleh Administrator}, label={lst:kode_04}]
+// Pengecekan Otoritas Administrator untuk Aksi Void
+if (isset($_GET['void'])) {
+    if ($_SESSION['level'] != 'admin') {
+        echo '<script>alert("Akses ditolak! Hanya admin yang membatalkan."); window.location.href="history.php";</script>';
+        exit();
+    }
+    
+    $id_penjualan = (int)$_GET['void'];
+    try {
+        $db->beginTransaction();
+        
+        // 1. Ekstraksi detail transaksi untuk proses restore
+        $stmt = $db->prepare("SELECT d.id_barang, d.qty FROM detail_penjualan d WHERE d.id_penjualan = ?");
+        $stmt->execute([$id_penjualan]);
+        $details = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        
+        // 2. Pemulihan kuantitas stok barang ke pangkalan data
+        foreach ($details as $item) {
+            $stmt = $db->prepare("UPDATE barang SET stok = stok + ? WHERE id_barang = ?");
+            $stmt->execute([$item['qty'], $item['id_barang']]);
+        }
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{5. Halaman Barang - Daftar Barang}
 
@@ -524,6 +649,42 @@ Halaman Daftar Barang menampilkan kartu status stok, tabel inventaris berpaginas
 
 Pencarian langsung AJAX mengembalikan JSON maksimal 10 entri via \texttt{LEFT JOIN} ke tabel pemilik titipan, dilengkapi proteksi token CSRF dan pencatatan \texttt{logActivityManual()}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_05}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Pencarian dan Pengambilan Data Barang}, label={lst:kode_05}]
+// Pencarian data barang dengan Ajax Endpoint
+if (isset($_GET['ajax']) && $_GET['ajax'] === 'autocomplete') {
+    $term = $_GET['term'] ?? '';
+    if (strlen($term) < 2) {
+        echo json_encode([]);
+        exit();
+    }
+    
+    // Query pencarian dengan LIKE
+    $search_term = "%$term%";
+    $query = "SELECT b.nama_barang, b.kode_barang, p.nama_pemilik 
+              FROM barang b 
+              LEFT JOIN pemilik_barang_titipan p ON b.id_pemilik = p.id_pemilik 
+              WHERE b.nama_barang LIKE ? OR b.kode_barang LIKE ? OR p.nama_pemilik LIKE ?
+              LIMIT 10";
+              
+    $stmt = $db->prepare($query);
+    $stmt->execute([$search_term, $search_term, $search_term]);
+    // Hasil diekstrak dan di-encode menjadi JSON...
+}
+
+// Konfigurasi query utama dengan LEFT JOIN dan pencarian
+$where_sql = "";
+$query_params = [];
+$count_params = [];
+
+if (!empty($search)) {
+    $where_sql = "WHERE b.nama_barang LIKE ? OR b.kode_barang LIKE ? OR p.nama_pemilik LIKE ?";
+    $search_term = "%$search%";
+    $query_params = [$search_term, $search_term, $search_term];
+    $count_params = $query_params;
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{6. Halaman Barang - Tambah Barang}
 
 Formulir Tambah Barang menyediakan pemindaian atau pembuatan kode batang otomatis dengan pratinjau cetak \texttt{JsBarcode}, validasi selisih harga jual terhadap harga pokok, serta opsi barang titipan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_barang_tambah_barang}.
@@ -536,6 +697,46 @@ Formulir Tambah Barang menyediakan pemindaian atau pembuatan kode batang otomati
 \end{figure}
 
 Sisi peladen memeriksa keunikan \texttt{kode\_barang}, mewajibkan harga jual lebih tinggi dari harga pokok, menyisipkan data dengan \textit{Prepared Statement}, lalu merekam log aktivitas. Implementasi programnya dapat dilihat pada \coderef{lst:kode_06}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Penyimpanan dan Validasi Tambah Barang}, label={lst:kode_06}]
+// Proses validasi dan eksekusi simpan ke basis data
+if (empty($kode_barang) || empty($nama_barang)) {
+    $error = 'Kode dan nama barang harus diisi!';
+} elseif ($harga_jual <= $harga_pokok) {
+    $error = 'Harga jual harus lebih besar dari harga pokok!';
+} else {
+    try {
+        // Cek duplikasi kode barang
+        $stmt = $db->prepare("SELECT id_barang FROM barang WHERE kode_barang = ?");
+        $stmt->execute([$kode_barang]);
+        
+        if ($stmt->rowCount() > 0) {
+            $error = 'Kode barang sudah digunakan!';
+        } else {
+            // Prepared statement untuk keamanan SQL
+            $stmt = $db->prepare("
+                INSERT INTO barang (
+                    kode_barang, nama_barang, harga_pokok, harga_jual, stok, 
+                    is_titipan, id_pemilik
+                ) VALUES (?, ?, ?, ?, ?, ?, ?)
+            ");
+            
+            $result = $stmt->execute([
+                $kode_barang, $nama_barang, $harga_pokok, $harga_jual, $stok, $is_titipan, $id_pemilik
+            ]);
+            
+            if ($result) {
+                // Catat log aktivitas ke sistem
+                Database::logActivity($db, $_SESSION['user_id'], 'create', 'Menambahkan barang baru: ' . $nama_barang);
+                Functions::redirect(BASE_URL . 'modules/barang/index.php', 'Barang berhasil ditambahkan!', 'success');
+            }
+        }
+    } catch(PDOException $e) {
+        $error = 'Gagal menambah barang: ' . $e->getMessage();
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{7. Halaman Barang - Riwayat Stok}
 
@@ -552,42 +753,126 @@ Penarikan log riwayat menggabungkan tabel riwayat, barang, dan pengguna melalui 
 
 \noindent \textbf{8. Halaman Barang - Update Stok}
 
-Halaman Update Stok menyediakan pencarian AJAX, pilihan jenis penyesuaian seperti \textit{stok opname} atau barang rusak, tombol pintasan perubahan cepat, dan kolom keterangan audit wajib. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_barang_update_stok}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.88\textwidth]{figure/updatestokimplementasi.png}}
-    \caption{Halaman Barang - Update Stok}
-    \label{fig:halaman_barang_update_stok}
-\end{figure}
+Halaman Update Stok menyediakan pencarian AJAX, pilihan jenis penyesuaian seperti \textit{stok opname} atau barang rusak, tombol pintasan perubahan cepat, dan kolom keterangan audit wajib.
 
 Titik akhir \texttt{ajax\_update.php} memvalidasi stok baru tidak boleh negatif serta memperbarui tabel \texttt{barang} sekaligus mencatat \texttt{history\_stok} secara atomik dalam satu transaksi PDO. Implementasi programnya dapat dilihat pada \coderef{lst:kode_07}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Transaksi Pembaruan Stok Barang}, label={lst:kode_07}]
+// Validasi data yang dikirimkan via AJAX
+if ($id_barang == 0) {
+    throw new Exception('Pilih barang terlebih dahulu!');
+}
+if ($stok_baru < 0) {
+    throw new Exception('Stok tidak boleh negatif!');
+}
+if (empty($jenis_penyesuaian) || empty($keterangan)) {
+    throw new Exception('Jenis penyesuaian dan keterangan harus diisi!');
+}
+
+// Menginisialisasi transaksi basis data (Transaction)
+$db->beginTransaction();
+
+// Menarik data stok barang saat ini
+$stmt = $db->prepare("SELECT stok, nama_barang, kode_barang FROM barang WHERE id_barang = ?");
+$stmt->execute([$id_barang]);
+$barang = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$barang) {
+    throw new Exception('Barang tidak ditemukan!');
+}
+$stok_sebelum = (int)$barang['stok'];
+// Eksekusi pembaruan dan pencatatan history berlanjut...
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{9. Halaman Titipan - Data Pemilik}
 
-Halaman Data Pemilik mengelola profil mitra konsinyasi beserta ringkasan otomatis jumlah barang, total stok, dan estimasi nilai barang titipan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_data_pemilik}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/halamantitipandatapemilikimplementasi.png}}
-    \caption{Halaman Titipan - Data Pemilik}
-    \label{fig:halaman_titipan_data_pemilik}
-\end{figure}
+Halaman Data Pemilik mengelola profil mitra konsinyasi beserta ringkasan otomatis jumlah barang, total stok, dan estimasi nilai barang titipan.
 
 Skrip \texttt{pemilik.php} menangani penambahan mitra dengan pengecekan duplikasi nama serta menampilkan portofolio konsinyasi menggunakan \texttt{LEFT JOIN}, \texttt{COUNT()}, \texttt{SUM()}, dan \texttt{GROUP BY}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_08}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Manajemen Data dan Agregasi Pemilik Titipan}, label={lst:kode_08}]
+// Handle operasi penambahan data pemilik (action = add)
+if ($action === 'add') {
+    $nama_pemilik = Security::sanitize($_POST['nama_pemilik'] ?? '');
+    
+    if (empty($nama_pemilik)) {
+        $error = 'Nama pemilik harus diisi!';
+    } else {
+        // Pengecekan duplikasi nama pemilik menggunakan Prepared Statement
+        $stmt = $db->prepare("SELECT id_pemilik FROM pemilik_barang_titipan WHERE nama_pemilik = ?");
+        $stmt->execute([$nama_pemilik]);
+        
+        if ($stmt->rowCount() > 0) {
+            $error = 'Nama pemilik sudah terdaftar!';
+        } else {
+            // Lanjut ke eksekusi query INSERT INTO pemilik_barang_titipan...
+        }
+    }
+}
+
+// Kueri agregasi SQL untuk menampilkan data pemilik beserta statistik konsinyasi
+$stmt = $db->prepare("
+    SELECT 
+        p.*,
+        COUNT(b.id_barang) as total_barang,
+        COALESCE(SUM(b.stok), 0) as total_stok,
+        COALESCE(SUM(b.harga_jual * b.stok), 0) as total_nilai_barang
+    FROM pemilik_barang_titipan p
+    LEFT JOIN barang b ON p.id_pemilik = b.id_pemilik AND b.is_titipan = 1
+    GROUP BY p.id_pemilik
+    ORDER BY p.nama_pemilik ASC
+");
+$stmt->execute();
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{10. Halaman Titipan - Barang Titipan}
 
-Halaman Barang Titipan memisahkan inventaris konsinyasi dengan rincian pemilik, margin laba per item, dan potensi keuntungan serta filter berdasarkan mitra dan status stok. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_barang_titipan}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.88\textwidth]{figure/halamantitipanbarangtitipanimplementasi.png}}
-    \caption{Halaman Titipan - Barang Titipan}
-    \label{fig:halaman_titipan_barang_titipan}
-\end{figure}
+Halaman Barang Titipan memisahkan inventaris konsinyasi dengan rincian pemilik, margin laba per item, dan potensi keuntungan serta filter berdasarkan mitra dan status stok.
 
 Skrip \texttt{barang.php} menyusun klausa \texttt{WHERE} dinamis dari parameter \texttt{GET}, menghitung laba langsung di SQL, dan menerapkan paginasi \texttt{LIMIT} serta \texttt{OFFSET}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_09}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Dinamis dan Kalkulasi Barang Titipan}, label={lst:kode_09}]
+// Membangun kondisi kueri dinamis berdasarkan input filter
+$whereConditions = ["b.is_titipan = 1"];
+$params = [];
+
+if (!empty($id_pemilik)) {
+    $whereConditions[] = "b.id_pemilik = ?";
+    $params[] = $id_pemilik;
+}
+
+if (!empty($status_stok)) {
+    if ($status_stok === 'low') {
+        $whereConditions[] = "b.stok <= 5 AND b.stok > 0";
+    } elseif ($status_stok === 'out') {
+        $whereConditions[] = "b.stok = 0";
+    } elseif ($status_stok === 'available') {
+        $whereConditions[] = "b.stok > 5";
+    }
+}
+
+// Konversi himpunan kondisi menjadi string klausa WHERE
+$whereClause = implode(" AND ", $whereConditions);
+
+// Penarikan relasi data dengan kalkulasi aritmatika profit dan penomoran (Pagination)
+$stmt = $db->prepare("
+    SELECT 
+        b.*,
+        p.nama_pemilik,
+        p.no_telp,
+        (b.harga_jual - b.harga_pokok) as keuntungan_per_item,
+        (b.harga_jual - b.harga_pokok) * b.stok as potensi_keuntungan
+    FROM barang b
+    LEFT JOIN pemilik_barang_titipan p ON b.id_pemilik = p.id_pemilik
+    WHERE $whereClause
+    ORDER BY b.stok ASC, b.nama_barang
+    LIMIT $perPage OFFSET $offset
+");
+$stmt->execute($params);
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{11. Halaman Titipan - Saldo Hutang}
 
@@ -602,70 +887,228 @@ Halaman Saldo Hutang menyajikan buku besar kewajiban koperasi kepada mitra penit
 
 Skrip \texttt{saldo\_titipan.php} memakai subkueri SQL bersarang dan \texttt{COALESCE()} untuk mengakumulasi nilai HPP barang terjual berstatus \texttt{selesai} dikurangi total pembayaran. Implementasi programnya dapat dilihat pada \coderef{lst:kode_10}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Subkueri Agregasi Saldo Hutang Titipan}, label={lst:kode_10}]
+// Penarikan agregasi saldo hutang menggunakan Subkueri SQL (Nested Query)
+$stmt = $db->prepare("
+    SELECT 
+        p.*,
+        -- Subkueri untuk menghitung total nominal barang yang sudah terjual
+        COALESCE((
+            SELECT SUM(b.harga_pokok * dp.qty) 
+            FROM penjualan pj 
+            JOIN detail_penjualan dp ON pj.id_penjualan = dp.id_penjualan 
+            JOIN barang b ON dp.id_barang = b.id_barang 
+            WHERE b.id_pemilik = p.id_pemilik AND pj.status = 'selesai'
+        ), 0) as total_penjualan_all,
+        
+        -- Subkueri untuk menghitung total nominal yang sudah dilunasi koperasi
+        COALESCE((
+            SELECT SUM(pt.total_dibayar) 
+            FROM pembayaran_titipan pt 
+            WHERE pt.id_pemilik = p.id_pemilik
+        ), 0) as total_dibayar_all
+        
+        -- (Beberapa subkueri filter periode waktu tidak ditampilkan untuk ringkasan)
+    FROM pemilik_barang_titipan p 
+    WHERE p.is_aktif = 1
+    ORDER BY (total_penjualan_all - total_dibayar_all) DESC, p.nama_pemilik
+");
+$stmt->execute();
+$saldo_data = $stmt->fetchAll(PDO::FETCH_ASSOC);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{12. Halaman Titipan - Bayar ke Pemilik}
 
-Formulir Bayar ke Pemilik menampilkan daftar mitra beserta sisa hutangnya, pemilih tanggal, format nominal Rupiah otomatis, serta kolom keterangan pelunasan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_bayar_ke_pemilik}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/bayarkepemilikimplementasi.png}}
-    \caption{Halaman Titipan - Bayar ke Pemilik}
-    \label{fig:halaman_titipan_bayar_ke_pemilik}
-\end{figure}
+Formulir Bayar ke Pemilik menampilkan daftar mitra beserta sisa hutangnya, pemilih tanggal, format nominal Rupiah otomatis, serta kolom keterangan pelunasan.
 
 Skrip \texttt{bayar\_titipan.php} membersihkan karakter non-numerik menjadi tipe \textit{float}, menolak nominal yang melebihi sisa hutang aktual, lalu merekam pembayaran beserta \texttt{id\_user}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_11}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Validasi dan Pencatatan Pembayaran Titipan}, label={lst:kode_11}]
+// Mengonversi format string Rupiah ke tipe data float numerik
+$total_dibayar = (float)str_replace(['Rp', '.', ' ', ','], '', $_POST['total_dibayar']);
+
+// Menghitung ulang saldo hutang saat ini sebagai validasi limit
+$saldo_hutang = $pemilik['total_penjualan'] - $pemilik['total_dibayar'];
+
+if ($total_dibayar > $saldo_hutang) {
+    // Menolak transaksi jika nominal bayar melebihi sisa hutang aktual
+    $error = "Jumlah pembayaran melebihi saldo hutang (Rp " . number_format($saldo_hutang, 0, ',', '.') . ")";
+} else {
+    // Eksekusi pencatatan data pembayaran (INSERT) menggunakan Prepared Statement
+    $stmt = $db->prepare("
+        INSERT INTO pembayaran_titipan (
+            id_pemilik, total_dibayar, tanggal_pembayaran, keterangan, id_user
+        ) VALUES (?, ?, ?, ?, ?)
+    ");
+    
+    $result = $stmt->execute([
+        $id_pemilik,
+        $total_dibayar,
+        $tanggal_pembayaran,
+        $keterangan,
+        $_SESSION['user_id'] // Rekam jejak user yang bertugas
+    ]);
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{13. Halaman Titipan - History Pembayaran}
 
-Halaman History Pembayaran mencatat seluruh transaksi pencairan dana kepada mitra konsinyasi lengkap dengan ringkasan periode dan filter rentang tanggal maupun nama mitra. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_history_pembayaran}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.74\textwidth]{figure/halamantitipanhistorypembayaranimplementasi.png}}
-    \caption{Halaman Titipan - History Pembayaran}
-    \label{fig:halaman_titipan_history_pembayaran}
-\end{figure}
+Halaman History Pembayaran mencatat seluruh transaksi pencairan dana kepada mitra konsinyasi lengkap dengan ringkasan periode dan filter rentang tanggal maupun nama mitra.
 
 Skrip \texttt{history\_bayar\_titipan.php} menerapkan filter tanggal \texttt{BETWEEN}, dua \texttt{LEFT JOIN} ke tabel pemilik dan pengguna, pengurutan kronologis menurun, serta paginasi. Implementasi programnya dapat dilihat pada \coderef{lst:kode_12}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Periode dan Relasi Riwayat Pembayaran}, label={lst:kode_12}]
+// Membangun kondisi kueri dinamis berdasarkan rentang penanggalan
+$whereConditions = ["pt.tanggal_pembayaran BETWEEN ? AND ?"];
+$params = [$start_date, $end_date];
+
+// Menambahkan filter spesifik jika pemilik konsinyasi dipilih
+if (!empty($id_pemilik)) {
+    $whereConditions[] = "pt.id_pemilik = ?";
+    $params[] = $id_pemilik;
+}
+$whereClause = implode(" AND ", $whereConditions);
+
+// Penarikan data riwayat dengan Multi-Table JOIN dan pengurutan kronologis menurun
+$stmt = $db->prepare("
+    SELECT 
+        pt.*,
+        p.nama_pemilik,
+        p.no_telp,
+        u.nama_user
+    FROM pembayaran_titipan pt
+    LEFT JOIN pemilik_barang_titipan p ON pt.id_pemilik = p.id_pemilik
+    LEFT JOIN user u ON pt.id_user = u.id_user
+    WHERE $whereClause
+    ORDER BY pt.tanggal_pembayaran DESC, pt.created_at DESC
+    LIMIT $perPage OFFSET $offset
+");
+$stmt->execute($params);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{14. Halaman Keuangan - Pengeluaran}
 
-Halaman Pengeluaran mendokumentasikan beban operasional harian di luar pembelian barang dengan kartu total catatan dan total nominal, filter tanggal, serta klasifikasi jenis beban. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_keuangan_pengeluaran}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.76\textwidth]{figure/keuanganpengeluaranimplementasi.png}}
-    \caption{Halaman Keuangan - Pengeluaran}
-    \label{fig:halaman_keuangan_pengeluaran}
-\end{figure}
+Halaman Pengeluaran mendokumentasikan beban operasional harian di luar pembelian barang dengan kartu total catatan dan total nominal, filter tanggal, serta klasifikasi jenis beban.
 
 Skrip \texttt{index.php} pada modul pengeluaran mengagregasi \texttt{COUNT(*)} dan \texttt{COALESCE(SUM(p.jumlah), 0)} serta menarik daftar rinci via \texttt{LEFT JOIN} ke tabel \texttt{user}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_13}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Agregasi dan Relasi Data Pengeluaran}, label={lst:kode_13}]
+// Merangkai parameter kueri klausa WHERE secara bertahap (Dinamis)
+$whereConditions = ["p.tanggal BETWEEN ? AND ?"];
+$params = [$start_date, $end_date];
+
+// Menyematkan filter spesifik tipe/jenis beban jika ada pilihan input
+if (!empty($jenis)) {
+    $whereConditions[] = "p.jenis = ?";
+    $params[] = $jenis;
+}
+$whereClause = implode(" AND ", $whereConditions);
+
+// Mengeksekusi kueri perhitungan agregasi (Metrik Kartu Ringkasan)
+$countStmt = $db->prepare("
+    SELECT COUNT(*) as total, COALESCE(SUM(p.jumlah), 0) as total_jumlah 
+    FROM pengeluaran p
+    WHERE $whereClause
+");
+$countStmt->execute($params);
+
+// Menarik baris data riwayat kas dengan relasi LEFT JOIN dan sistem Pagination
+$stmt = $db->prepare("
+    SELECT 
+        p.*,
+        u.nama_user
+    FROM pengeluaran p
+    LEFT JOIN user u ON p.id_user = u.id_user
+    WHERE $whereClause
+    ORDER BY p.tanggal DESC, p.created_at DESC
+    LIMIT $perPage OFFSET $offset
+");
+$stmt->execute($params);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{15. Halaman Keuangan - Tambah Pengeluaran}
 
-Formulir Tambah Pengeluaran memfasilitasi pencatatan beban gaji, sewa, listrik, dan lainnya dengan format ribuan otomatis serta validasi isian wajib. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_keuangan_tambah_pengeluaran}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.76\textwidth]{figure/keuangantambahpengeluaranimplementasi.png}}
-    \caption{Halaman Keuangan - Tambah Pengeluaran}
-    \label{fig:halaman_keuangan_tambah_pengeluaran}
-\end{figure}
+Formulir Tambah Pengeluaran memfasilitasi pencatatan beban gaji, sewa, listrik, dan lainnya dengan format ribuan otomatis serta validasi isian wajib.
 
 Skrip \texttt{tambah.php} membatasi akses hanya untuk admin, menyaring karakter mata uang ke tipe \textit{float}, lalu menyisipkan data ke tabel \texttt{pengeluaran} beserta \texttt{id\_user}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_14}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Form Input dan Sanitasi Tambah Pengeluaran}, label={lst:kode_14}]
+// Mengeksekusi penanganan formulir metode POST
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $jenis = Security::sanitize($_POST['jenis'] ?? '');
+    $keterangan = Security::sanitize($_POST['keterangan'] ?? '');
+    $jumlah = $_POST['jumlah'] ?? '0';
+    $tanggal = $_POST['tanggal'] ?? date('Y-m-d');
+    
+    // Konversi string format Rupiah dari UI ke tipe numerik float
+    $jumlah = str_replace(['Rp', '.', ' ', ','], '', $jumlah);
+    $jumlah = (float)$jumlah;
+    
+    // ... (Validasi parameter kosong tidak ditampilkan) ...
+
+    // Eksekusi perekaman data pengeluaran dengan perlindungan Prepared Statement
+    $stmt = $db->prepare("
+        INSERT INTO pengeluaran (
+            jenis, keterangan, jumlah, tanggal, id_user
+        ) VALUES (?, ?, ?, ?, ?)
+    ");
+    
+    $result = $stmt->execute([
+        $jenis,
+        $keterangan,
+        $jumlah,
+        $tanggal,
+        $_SESSION['user_id'] // Perekaman jejak pengelola yang menyimpan
+    ]);
+    
+    if ($result) {
+        Functions::redirect('index.php', 'Pengeluaran berhasil ditambahkan!', 'success');
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{16. Halaman Keuangan - Metode Bayar}
 
-Halaman Metode Bayar mengatur kanal pembayaran seperti Tunai, Transfer, maupun QRIS beserta biaya tambahan persentase atau nominal tetap dan status aktifnya. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_keuangan_metode_bayar}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/keuanganmetodebayarimplementasi.png}}
-    \caption{Halaman Keuangan - Metode Bayar}
-    \label{fig:halaman_keuangan_metode_bayar}
-\end{figure}
+Halaman Metode Bayar mengatur kanal pembayaran seperti Tunai, Transfer, maupun QRIS beserta biaya tambahan persentase atau nominal tetap dan status aktifnya.
 
 Skrip \texttt{metode\_bayar.php} melayani aksi tambah, ubah, dan sakelar status dengan sanitasi input serta validasi keunikan \texttt{kode\_metode} sebelum eksekusi \texttt{INSERT}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_15}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Deteksi Duplikasi dan Modifikasi Metode Bayar}, label={lst:kode_15}]
+// Mengeksekusi penanganan formulir multi-aksi berdasarkan metode POST
+$action = $_POST['action'] ?? '';
+
+if ($action === 'add') {
+    // Sanitasi keamanan data input formulir metode pembayaran
+    $nama_metode = Security::sanitize($_POST['nama_metode'] ?? '');
+    $kode_metode = Security::sanitize($_POST['kode_metode'] ?? '');
+    $charge_persen = (float)($_POST['charge_persen'] ?? 0);
+    $charge_flat = (float)($_POST['charge_flat'] ?? 0);
+    $is_aktif = isset($_POST['is_aktif']) ? 1 : 0;
+    
+    // Validasi Keunikan: Memeriksa apakah kode_metode sudah dipakai
+    $stmt = $db->prepare("SELECT id_metode FROM metode_bayar WHERE kode_metode = ?");
+    $stmt->execute([$kode_metode]);
+    
+    if ($stmt->rowCount() > 0) {
+        // Menolak dan menggagalkan input jika terdapat duplikasi kode
+        $error = 'Kode metode sudah digunakan!';
+    } else {
+        // Mengeksekusi penambahan data metode baru (INSERT)
+        $stmt = $db->prepare("
+            INSERT INTO metode_bayar (
+                nama_metode, kode_metode, charge_persen, charge_flat, is_aktif
+            ) VALUES (?, ?, ?, ?, ?)
+        ");
+        $stmt->execute([$nama_metode, $kode_metode, $charge_persen, $charge_flat, $is_aktif]);
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{17. Halaman Laporan - Laporan Penjualan}
 
@@ -680,18 +1123,66 @@ Dasbor Laporan Penjualan merangkum metrik omzet, grafik tren, distribusi metode 
 
 Skrip \texttt{penjualan.php} memakai percabangan \texttt{switch} untuk pengelompokan tren harian, mingguan, maupun bulanan via \texttt{DATE\_FORMAT()} langsung pada tingkat basis data. Implementasi programnya dapat dilihat pada \coderef{lst:kode_16}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Dinamis dan Pengelompokan Tren Penjualan}, label={lst:kode_16}]
+// Logika kondisional pembentuk format grouping SQL (Harian/Mingguan/Bulanan)
+$groupByFormat = ''; $groupByLabel = '';
+switch($group_by) {
+    case 'week':
+        $groupByFormat = "DATE_FORMAT(p.tanggal_penjualan, '%Y-%u')";
+        $groupByLabel  = "CONCAT('Minggu ', DATE_FORMAT(p.tanggal_penjualan, '%u'))";
+        break;
+    case 'month':
+        $groupByFormat = "DATE_FORMAT(p.tanggal_penjualan, '%Y-%m')";
+        $groupByLabel  = "DATE_FORMAT(p.tanggal_penjualan, '%M %Y')";
+        break;
+    default: // day (Harian)
+        $groupByFormat = "DATE(p.tanggal_penjualan)";
+        $groupByLabel  = "DATE_FORMAT(p.tanggal_penjualan, '%d %M %Y')";
+}
+
+// Menjalankan kueri analitik agregasi tren penjualan
+$trendStmt = $db->prepare("
+    SELECT $groupByFormat as period, $groupByLabel as label,
+           COUNT(*) as total_transaksi, COALESCE(SUM(p.total_harga), 0) as total_penjualan
+    FROM penjualan p WHERE $whereClause
+    GROUP BY $groupByFormat ORDER BY period ASC
+");
+$trendStmt->execute($params);
+$sales_trend = $trendStmt->fetchAll(PDO::FETCH_ASSOC);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{18. Halaman Laporan - Laporan Stok}
 
-Halaman Laporan Stok mengevaluasi kesehatan persediaan melalui kartu total barang, stok fisik, nilai modal pokok, potensi omzet, filter stok kritis, dan ekspor Excel. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_laporan_laporan_stok}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.78\textwidth]{figure/laporanstokimplementasi.png}}
-    \caption{Halaman Laporan - Laporan Stok}
-    \label{fig:halaman_laporan_laporan_stok}
-\end{figure}
+Halaman Laporan Stok mengevaluasi kesehatan persediaan melalui kartu total barang, stok fisik, nilai modal pokok, potensi omzet, filter stok kritis, dan ekspor Excel.
 
 Skrip \texttt{stok.php} menghitung jumlah barang habis, menipis di bawah atau sama dengan 5 unit, dan tersedia dalam satu pemindaian tabel menggunakan ekspresi SQL \texttt{CASE WHEN}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_17}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Kondisional Kueri Agregasi dan Valuasi Stok}, label={lst:kode_17}]
+// Menjalankan kueri agregasi panel ringkasan dengan ekspresi SQL CASE WHEN
+$summaryStmt = $db->prepare("
+    SELECT 
+        COUNT(*) as total_barang,
+        COALESCE(SUM(b.stok), 0) as total_stok,
+        COALESCE(SUM(b.stok * b.harga_pokok), 0) as total_nilai_pokok,
+        COALESCE(SUM(b.stok * b.harga_jual), 0) as total_nilai_jual,
+        COALESCE(SUM(CASE WHEN b.stok = 0 THEN 1 ELSE 0 END), 0) as barang_habis,
+        COALESCE(SUM(CASE WHEN b.stok <= 5 AND b.stok > 0 THEN 1 ELSE 0 END), 0) as barang_menipis,
+        COALESCE(SUM(CASE WHEN b.stok > 5 THEN 1 ELSE 0 END), 0) as barang_tersedia
+    FROM barang b WHERE $whereClause
+");
+$summaryStmt->execute($params);
+$summary = $summaryStmt->fetch(PDO::FETCH_ASSOC);
+
+// Menjalankan kueri rincian inventaris beserta valuasi relasional
+$stockStmt = $db->prepare("
+    SELECT b.*, p.nama_pemilik, (b.stok * b.harga_pokok) as nilai_investasi
+    FROM barang b LEFT JOIN pemilik_barang_titipan p ON b.id_pemilik = p.id_pemilik
+    WHERE $whereClause ORDER BY $orderBy
+");
+$stockStmt->execute($params);
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{19. Halaman Laporan - Laporan Kas}
 
@@ -706,57 +1197,213 @@ Halaman Laporan Kas mempertemukan arus pemasukan penjualan dan pengeluaran opera
 
 Skrip \texttt{kas.php} menarik agregat pemasukan dan pengeluaran secara terpisah lalu menggabungkannya di memori PHP untuk menghitung saldo kumulatif berjalan per periode. Implementasi programnya dapat dilihat pada \coderef{lst:kode_18}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Sinkronisasi dan Penggabungan Memori Laporan Kas}, label={lst:kode_18}]
+$kas_data = [];
+$total_pemasukan = 0; $total_pengeluaran = 0;
+
+// Memproses dan agregasi baris Pemasukan (Penjualan) ke Array Utama
+foreach ($penjualan_data as $row) {
+    $p = $row['period'];
+    if (!isset($kas_data[$p])) {
+        $kas_data[$p] = ['period' => $p, 'tanggal' => $row['tanggal'], 'pemasukan' => 0, 'pengeluaran' => 0, 'saldo' => 0];
+    }
+    $kas_data[$p]['pemasukan'] += $row['total_penjualan'];
+    $total_pemasukan += $row['total_penjualan'];
+}
+
+// Memproses dan agregasi baris Pengeluaran ke Array Utama yang sama
+foreach ($pengeluaran_data as $row) {
+    $p = $row['period'];
+    if (!isset($kas_data[$p])) {
+        $kas_data[$p] = ['period' => $p, 'tanggal' => $row['tanggal'], 'pemasukan' => 0, 'pengeluaran' => 0, 'saldo' => 0];
+    }
+    $kas_data[$p]['pengeluaran'] += $row['total_pengeluaran'];
+    $total_pengeluaran += $row['total_pengeluaran'];
+}
+
+// Menghitung Saldo Berjalan (Running Balance) kumulatif
+$running_balance = 0;
+foreach ($kas_data as &$row) {
+    $row['saldo'] = $row['pemasukan'] - $row['pengeluaran'];
+    $running_balance += $row['saldo'];
+    $row['running_balance'] = $running_balance;
+}
+unset($row);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{20. Halaman Laporan - Laporan Keuntungan}
 
-Halaman Laporan Keuntungan menyajikan ringkasan total penjualan, laba kotor, pengeluaran, laba bersih, persentase margin, grafik tren, dan ekspor Excel. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_laporan_laporan_keuntungan}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/laporankeuntunganimplementasi.png}}
-    \caption{Halaman Laporan - Laporan Keuntungan}
-    \label{fig:halaman_laporan_laporan_keuntungan}
-\end{figure}
+Halaman Laporan Keuntungan menyajikan ringkasan total penjualan, laba kotor, pengeluaran, laba bersih, persentase margin, grafik tren, dan ekspor Excel.
 
 Skrip \texttt{keuntungan.php} menggabungkan \texttt{penjualan} dan \texttt{detail\_penjualan} untuk menghitung laba kotor berbasis HPP lalu mengurangkannya dengan beban pengeluaran pada tingkat aplikasi. Implementasi programnya dapat dilihat pada \coderef{lst:kode_19}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba}, label={lst:kode_19}]
+// 1. Eksekusi Kueri Keuntungan Kotor (Gross Profit) dari tabel Detail Penjualan
+$profit_stmt = $db->prepare("
+    SELECT 
+        {$date_format_penjualan} as period,
+        DATE(p.tanggal_penjualan) as tanggal,
+        SUM(dp.subtotal) as total_penjualan,
+        SUM(dp.harga_pokok * dp.qty) as total_harga_pokok,
+        -- Menghitung Laba Kotor: Subtotal Harga Jual - (Harga Pokok x Kuantitas)
+        SUM(dp.subtotal - (dp.harga_pokok * dp.qty)) as total_keuntungan,
+        COUNT(DISTINCT p.id_penjualan) as total_transaksi,
+        SUM(dp.qty) as total_item_terjual
+    FROM penjualan p
+    JOIN detail_penjualan dp ON p.id_penjualan = dp.id_penjualan
+    WHERE p.tanggal_penjualan BETWEEN ? AND ? 
+        AND p.status = 'selesai'
+    GROUP BY {$group_sql_penjualan}
+");
+$profit_stmt->execute([$start_date . ' 00:00:00', $end_date . ' 23:59:59']);
+$profit_data = $profit_stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// ... (Kueri tabel pengeluaran dan iterasi penggabungan array ditiadakan) ...
+
+// 2. Tahapan Kalkulasi Laba Bersih (Net Profit) pada Level Array Aplikasi
+foreach ($keuntungan_data as &$row) {
+    // Keuntungan Bersih = Laba Kotor Penjualan - Beban Pengeluaran Operasional
+    $row['keuntungan_bersih'] = $row['keuntungan_kotor'] - $row['pengeluaran'];
+}
+unset($row);
+
+// 3. Tahapan Kalkulasi Parameter Persentase Margin
+// Margin Kotor = (Keuntungan Kotor / Total Penjualan) * 100%
+$margin_kotor = $total_penjualan > 0 ? ($total_keuntungan_kotor / $total_penjualan) * 100 : 0;
+// Margin Bersih = (Keuntungan Bersih / Total Penjualan) * 100%
+$margin_bersih = $total_penjualan > 0 ? ($total_keuntungan_bersih / $total_penjualan) * 100 : 0;
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{21. Halaman Laporan - Laba Rugi}
 
-Halaman Laba Rugi menyusun ikhtisar laporan laba rugi akuntansi lengkap dengan rasio pertumbuhan omzet terhadap bulan sebelumnya dan ekspor dokumen Excel. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_laporan_laba_rugi}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/laporanrugiimplementasi.png}}
-    \caption{Halaman Laporan - Laba Rugi}
-    \label{fig:halaman_laporan_laba_rugi}
-\end{figure}
+Halaman Laba Rugi menyusun ikhtisar laporan laba rugi akuntansi lengkap dengan rasio pertumbuhan omzet terhadap bulan sebelumnya dan ekspor dokumen Excel.
 
 Skrip \texttt{laba\_rugi.php} memisahkan kueri omzet, HPP, dan pengeluaran sebelum menghitung selisih laba kotor, laba bersih, serta persentase pertumbuhan periode berjalan. Implementasi programnya dapat dilihat pada \coderef{lst:kode_20}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Isolasi Kueri HPP dan Kalkulasi Neraca Laba Rugi}, label={lst:kode_20}]
+// 1. Kueri Terpisah: Menghitung Omzet Pemasukan Penjualan Kotor
+$revenueStmt = $db->prepare("
+    SELECT COALESCE(SUM(total_harga), 0) as total_penjualan
+    FROM penjualan 
+    WHERE status = 'selesai' AND DATE(tanggal_penjualan) BETWEEN ? AND ?
+");
+$revenueStmt->execute([$start_date, $end_date]);
+$revenueData = $revenueStmt->fetch(PDO::FETCH_ASSOC);
+$total_penjualan = $revenueData['total_penjualan'] ?? 0;
+
+// 2. Kueri Terpisah: Menghitung total Harga Pokok Penjualan (HPP)
+$hppStmt = $db->prepare("
+    SELECT COALESCE(SUM(dp.qty * b.harga_pokok), 0) as hpp
+    FROM penjualan p
+    JOIN detail_penjualan dp ON p.id_penjualan = dp.id_penjualan
+    JOIN barang b ON dp.id_barang = b.id_barang
+    WHERE p.status = 'selesai' AND DATE(p.tanggal_penjualan) BETWEEN ? AND ?
+");
+$hppStmt->execute([$start_date, $end_date]);
+$hppData = $hppStmt->fetch(PDO::FETCH_ASSOC);
+$hpp = $hppData['hpp'] ?? 0;
+
+// ... (Kueri agregasi pengeluaran bulanan ditiadakan pada rangkuman ini) ...
+
+// 3. Tahapan Kalkulasi Rumus Laba Rugi pada Level Variabel Memori Aplikasi
+$laba_kotor = $total_penjualan - $hpp;
+$laba_bersih = $laba_kotor - $total_pengeluaran;
+
+// 4. Kalkulasi Rasio Pertumbuhan Kinerja Omzet (Growth Ratio)
+if ($prev_revenue > 0) {
+    // (Bulan Sekarang - Bulan Kemarin) dibagi Bulan Kemarin dikali 100%
+    $growth = (($total_penjualan - $prev_revenue) / $prev_revenue) * 100;
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{22. Halaman Laporan - Laporan User}
 
-Halaman Laporan User memantau populasi akun per peran, performa penjualan 30 hari per staf, jumlah transaksi harian, rekam aktivitas CRUD, serta jam masuk tersibuk. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_laporan_laporan_user}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/laporanuserimplementasi.png}}
-    \caption{Halaman Laporan - Laporan User}
-    \label{fig:halaman_laporan_laporan_user}
-\end{figure}
+Halaman Laporan User memantau populasi akun per peran, performa penjualan 30 hari per staf, jumlah transaksi harian, rekam aktivitas CRUD, serta jam masuk tersibuk.
 
 Skrip \texttt{user.php} memanfaatkan subkueri bersarang di dalam klausa \texttt{SELECT} dengan \texttt{COALESCE()} agar metrik kinerja setiap staf terhitung tanpa nilai kosong. Implementasi programnya dapat dilihat pada \coderef{lst:kode_21}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Sub-Kueri Perhitungan Kinerja dan Keterlibatan Pengguna}, label={lst:kode_21}]
+// Menjalankan kueri pengangkatan data profil pengguna berserta injeksi Subquery riwayat kinerja
+$userStmt = $db->prepare("
+    SELECT 
+        u.*,
+        
+        -- Subquery: Menghitung jumlah perlayanan struk transaksi kasir khusus hari ini
+        COALESCE((
+            SELECT COUNT(*) FROM penjualan p 
+            WHERE p.id_user = u.id_user AND DATE(p.tanggal_penjualan) = CURDATE()
+        ), 0) as transaksi_hari_ini,
+        
+        -- Subquery: Menghitung kumulatif total omzet yang dihasilkan kasir 30 hari terakhir
+        COALESCE((
+            SELECT SUM(p.total_harga) FROM penjualan p 
+            WHERE p.id_user = u.id_user AND p.tanggal_penjualan >= DATE_SUB(NOW(), INTERVAL 30 DAY)
+        ), 0) as total_penjualan_30_hari,
+        
+        -- Subquery: Mengambil cap waktu presensi kehadiran (waktu Login) yang terakhir kali berhasil
+        COALESCE((
+            SELECT MAX(ll.login_time) FROM log_login ll 
+            WHERE ll.id_user = u.id_user AND ll.status = 'success'
+        ), u.created_at) as last_login_time
+        
+    FROM user u
+    WHERE $whereClause
+    ORDER BY $orderBy
+");
+$userStmt->execute($params);
+$user_data = $userStmt->fetchAll(PDO::FETCH_ASSOC);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{23. Halaman User dan Sistem - Daftar User}
 
-Halaman Daftar User menyediakan manajemen akun CRUD karyawan beserta kartu statistik peran, blokir atau reset sandi, tautan log, serta tabel berpaginasi. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_user_dan_sistem_daftar_user}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/halamanuserdansistemawalimplementasi.png}}
-    \caption{Halaman User dan Sistem - Daftar User}
-    \label{fig:halaman_user_dan_sistem_daftar_user}
-\end{figure}
+Halaman Daftar User menyediakan manajemen akun CRUD karyawan beserta kartu statistik peran, blokir atau reset sandi, tautan log, serta tabel berpaginasi.
 
 Skrip \texttt{modules/user/index.php} menjalankan kueri hitung awal untuk paginasi lalu menarik profil staf dan kinerja 7 hari terakhir dengan pembatas \texttt{LIMIT} dan \texttt{OFFSET}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_22}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Optimasi Paginasi dan Limitasi Kueri Tabel Pengguna}, label={lst:kode_22}]
+// 1. Kueri Prasyarat: Menghitung total entri dari keseluruhan data karyawan (tanpa meload kolom)
+$countStmt = $db->prepare("
+    SELECT COUNT(*) as total 
+    FROM user u 
+    WHERE $whereClause
+");
+$countStmt->execute($params);
+// Mengambil angka pembatas dan merumuskan pecahan batas lembar halamannya
+$total_users = $countStmt->fetch(PDO::FETCH_ASSOC)['total'];
+$total_pages = ceil($total_users / $limit);
+
+// 2. Kueri Utama: Mengambil detail profil riwayat pengguna
+// Menggunakan batasan LIMIT OFFSET sehingga hanya muat data spesifik pada lembar aktif
+$userStmt = $db->prepare("
+    SELECT 
+        u.*,
+        
+        -- Subquery: Menghitung kinerja kuantitas pelayanan per kasir dalam rentang sepekan
+        COALESCE((
+            SELECT COUNT(*) FROM penjualan p 
+            WHERE p.id_user = u.id_user AND p.tanggal_penjualan >= DATE_SUB(NOW(), INTERVAL 7 DAY)
+        ), 0) as transaksi_7_hari,
+        
+        -- Mengambil rekaman persis kapan waktu kedatangan login kasir ini yang paling baru
+        COALESCE((
+            SELECT MAX(ll.login_time) FROM log_login ll 
+            WHERE ll.id_user = u.id_user AND ll.status = 'success'
+        ), u.created_at) as last_login_time
+        
+    FROM user u
+    WHERE $whereClause
+    ORDER BY $orderBy
+    -- IMPLEMENTASI PAGINASI: Mencegah luapan Memory PHP dengan Limitasi SQL
+    LIMIT $limit OFFSET $offset
+");
+$userStmt->execute($params);
+$users = $userStmt->fetchAll(PDO::FETCH_ASSOC);
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{24. Halaman User dan Sistem - Tambah User}
 
@@ -771,57 +1418,182 @@ Halaman Tambah User membagi formulir menjadi segmen Informasi Login serta Keaman
 
 Skrip \texttt{tambah.php} mengenkripsi sandi dengan algoritma Bcrypt via \texttt{password\_hash()} dan membungkus penyisipan pengguna beserta \texttt{log\_activity} dalam transaksi PDO atomik. Implementasi programnya dapat dilihat pada \coderef{lst:kode_23}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Transaksi Atomik dan Fungsi Enkripsi Profil Pengguna Baru}, label={lst:kode_23}]
+// 1. Algoritma Kriptografi: Mengacak sandi teks murni menjadi teks hash perlindungan Bcrypt
+$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+
+// Memulai Perlindungan Transaksi Eksekusi Database (Database Transaction)
+$db->beginTransaction();
+
+try {
+    // 2. Kueri Transaksi Utama: Menambahkan baris identitas Kasir/Admin ke tabel profil pengguna
+    $insertStmt = $db->prepare("
+        INSERT INTO user (login, nama_user, password, level, is_aktif, created_at, updated_at) 
+        VALUES (?, ?, ?, ?, ?, NOW(), NOW())
+    ");
+    $insertStmt->execute([
+        $form_data['login'], $form_data['nama_user'], $hashed_password,
+        $form_data['level'], $form_data['is_aktif']
+    ]);
+    
+    // Menangkap ID (Primary Key) kasir yang baru saja lolos masuk dari eksekusi di atas
+    $new_user_id = $db->lastInsertId();
+
+    // 3. Kueri Transaksi Pengiring: Merekam log administrasi bahwa karyawan ini resmi ditambahkan
+    $logStmt = $db->prepare("
+        INSERT INTO log_activity (id_user, activity_type, description, ip_address, user_agent) 
+        VALUES (?, 'create', ?, ?, ?)
+    ");
+    $logStmt->execute([
+        $_SESSION['user_id'], 
+        "Menambah user baru: {$form_data['nama_user']} ({$form_data['login']})",
+        $_SERVER['REMOTE_ADDR'], $_SERVER['HTTP_USER_AGENT']
+    ]);
+
+    // 4. Komitmen Transaksional: Simpan serempak seluruh baris manipulasi tabel di atas!
+    $db->commit();
+    $success = "User berhasil ditambahkan secara permanen ke Database!";
+
+} catch(PDOException $e) {
+    // Pembatalan Transaksional: Gugurkan semuanya bilamana ada eksekusi SQL yang anomali/gagal
+    $db->rollBack();
+    $errors[] = 'Error menambah user: ' . $e->getMessage();
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{25. Halaman User dan Sistem - Log Login}
 
-Halaman Log Login merekam jejak autentikasi pengguna mencakup alamat IP, waktu masuk, waktu keluar, durasi sesi, status login, filter, serta ekspor CSV. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_user_dan_sistem_log_login}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/logloginimplementasi.png}}
-    \caption{Halaman User dan Sistem - Log Login}
-    \label{fig:halaman_user_dan_sistem_log_login}
-\end{figure}
+Halaman Log Login merekam jejak autentikasi pengguna mencakup alamat IP, waktu masuk, waktu keluar, durasi sesi, status login, filter, serta ekspor CSV.
 
 Skrip \texttt{log\_login.php} membatasi penarikan maksimal 200 baris terbaru via \texttt{LEFT JOIN} dan menghitung selisih durasi sesi menggunakan objek \texttt{DateTime->diff()} di PHP. Implementasi programnya dapat dilihat pada \coderef{lst:kode_24}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Kueri Forensik Login dan Konversi Manipulasi Waktu}, label={lst:kode_24}]
+// 1. Kueri Forensik Keamanan: Menyandingkan rekam riwayat siber dengan induk profil penggunanya
+$query = "SELECT ll.*, u.login as username, u.level 
+          FROM log_login ll 
+          LEFT JOIN user u ON ll.id_user = u.id_user 
+          $where_sql
+          ORDER BY ll.login_time DESC 
+          -- Pembatasan paksa 200 entri teratas agar terhindar dari Memory Exhaustion
+          LIMIT 200"; 
+$stmt = $db->prepare($query);
+$stmt->execute($params);
+$logs = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// ... (Proses perakitan elemen UI antarmuka ditiadakan) ...
+
+// 2. Teknik Manipulasi Penghitungan Durasi Sesi (Pada Loop Forensik View)
+foreach ($logs as $index => $log) {
+    if ($log['logout_time']) {
+        // Melakukan instansiasi cetak biru manipulasi kalender Object-Oriented bawaan PHP
+        $login = new DateTime($log['login_time']);
+        $logout = new DateTime($log['logout_time']);
+        
+        // Mengalkulasikan interval diferensiasi gap selisih Waktu Keluar vs Waktu Masuk 
+        $diff = $logout->diff($login);
+        
+        // Menyajikan jam operasi (h) dan sisa menit berjalan (i) secara dinamis
+        echo $diff->h . 'j ' . $diff->i . 'm';
+    } else {
+        // Deteksi pendaratan status aktif siber (Bila karyawan urung mengklik Logout)
+        echo '<span class="badge bg-warning">Masih Login</span>';
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{26. Halaman User dan Sistem - Log Aktivitas}
 
-Halaman Log Aktivitas memetakan rekam jejak operasi CRUD pengguna lengkap dengan kartu ringkasan, lencana warna kategori aksi, serta filter kata kunci. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_user_dan_sistem_log_aktivitas}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/logaktivitasimplementasi.png}}
-    \caption{Halaman User dan Sistem - Log Aktivitas}
-    \label{fig:halaman_user_dan_sistem_log_aktivitas}
-\end{figure}
+Halaman Log Aktivitas memetakan rekam jejak operasi CRUD pengguna lengkap dengan kartu ringkasan, lencana warna kategori aksi, serta filter kata kunci.
 
 Skrip \texttt{log\_activity.php} memodularisasi fungsi \texttt{getActivityStats()} memakai agregasi boolean MySQL serta \texttt{getTopUsers()} untuk peringkat lima pengguna paling aktif. Implementasi programnya dapat dilihat pada \coderef{lst:kode_25}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Moduler Pemeringkatan Top User dan Agregasi Dasbor Log}, label={lst:kode_25}]
+// 1. Blok Fungsi Terpisah (Modular): Menghitung matriks jenis aktivitas ke dalam Kartu Dasbor
+function getActivityStats($db, $filters) {
+    $params = [$filters['start_date'], $filters['end_date']];
+    // Memakai rumusan kondisional boolean (SUM condition) di ranah eksekusi MySQL
+    $stmt = $db->prepare("
+        SELECT 
+            COUNT(*) as total,
+            COUNT(DISTINCT id_user) as unique_users,
+            SUM(activity_type = 'login') as logins,
+            SUM(activity_type = 'create') as creates,
+            SUM(activity_type = 'update') as updates,
+            SUM(activity_type = 'delete') as deletes,
+            SUM(DATE(created_at) = CURDATE()) as today
+        FROM log_activity 
+        WHERE DATE(created_at) BETWEEN ? AND ?
+    ");
+    $stmt->execute($params);
+    return $stmt->fetch();
+}
+
+// 2. Blok Fungsi Terpisah (Modular): Mencari peringkat '5 Besar Karyawan Tersibuk' di aplikasi
+function getTopUsers($db, $filters) {
+    $params = [$filters['start_date'], $filters['end_date']];
+    $stmt = $db->prepare("
+        SELECT u.nama_user, u.login, u.level, COUNT(*) as activity_count
+        FROM log_activity la
+        JOIN user u ON la.id_user = u.id_user
+        WHERE DATE(la.created_at) BETWEEN ? AND ?
+        GROUP BY la.id_user
+        -- Klausa pengurutan peringkat tertinggi dengan batas jumlah yang ditarik 5 user saja
+        ORDER BY activity_count DESC
+        LIMIT 5
+    ");
+    $stmt->execute($params);
+    return $stmt->fetchAll();
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{27. Halaman Logout}
 
-Halaman Logout melindungi akun admin dari keluarnya sesi secara tidak sengaja melalui jendela konfirmasi sebelum memutus akses dan mengarahkan ke halaman login. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_logout_admin}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.90\textwidth]{figure/logoutimplementasi.png}}
-    \caption{Halaman Logout}
-    \label{fig:halaman_logout_admin}
-\end{figure}
+Halaman Logout melindungi akun admin dari keluarnya sesi secara tidak sengaja melalui jendela konfirmasi sebelum memutus akses dan mengarahkan ke halaman login.
 
 Skrip \texttt{logout.php} dan metode \texttt{Auth::logout()} mencatat aktivitas keluar, memperbarui \texttt{logout\_time} pada \texttt{log\_login}, lalu menghapus sesi dengan \texttt{session\_unset()} dan \texttt{session\_destroy()}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_26}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Pencatatan Sesi Keluar dan Penghancuran Memori}, label={lst:kode_26}]
+// File: modules/auth/logout.php
+// 1. Rekam Tindakan: Menjejakkan aktivitas terakhir sebelum memori terhapus
+if (isset($_SESSION['nama_user'])) {
+    Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+}
+
+// 2. Eksekusi Pencabutan Otoritas: Menjalankan Kelas Pemutus Akses Auth
+$auth = new Auth();
+$auth->logout();
+
+// 3. Pengusiran: Menendang peramban kembali ke halaman Login awal
+Functions::redirect(BASE_URL . 'modules/auth/login.php');
+exit();
+
+// ----------------------------------------------------------------------
+// File: includes/auth.php (Fungsi Khusus Logout di dalam Kelas Auth)
+public function logout() {
+    // A. Menyegel pencatatan kepulangan ke Database Audit Log Login
+    if (isset($_SESSION['user_id'])) {
+        $this->logLogout($_SESSION['user_id']); 
+        // -> Mengeksekusi Query: UPDATE log_login SET logout_time = NOW() 
+        //                        WHERE id_user = :user_id AND logout_time IS NULL
+    }
+    
+    // B. Pembunuhan Memori: Menghapus semua variabel $_SESSION secara total
+    session_unset();
+    
+    // C. Pembunuhan ID Sesi: Menghancurkan ID Cookie sesi dari jaring peramban klien
+    session_destroy();
+}
+\end{lstlisting}
+\vspace{0.5em}
 
 \subsubsection{Antarmuka Hak Akses Kasir}
 
 \noindent \textbf{1. Halaman Login Kasir}
 
-Halaman Login Kasir menampilkan kartu autentikasi Bootstrap 5 berlatar gradien dengan pengalih visibilitas kata sandi, fokus otomatis, dan pintasan tombol \textit{Enter} menuju \texttt{kasir\_dashboard.php}. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_login_kasir}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/kasirimplementasi}}
-    \caption{Halaman Login Kasir}
-    \label{fig:halaman_login_kasir}
-\end{figure}
+Halaman Login Kasir menampilkan kartu autentikasi Bootstrap 5 berlatar gradien dengan pengalih visibilitas kata sandi, fokus otomatis, dan pintasan tombol \textit{Enter} menuju \texttt{kasir\_dashboard.php}.
 
 Setelah kredensial terverifikasi dengan level \texttt{kasir}, sistem menginisialisasi sesi dan mengarahkan pengguna langsung ke ruang kerja kasir.
 
@@ -838,44 +1610,143 @@ Dasbor kasir menyajikan sapaan personal dengan kutipan motivasi harian acak sert
 
 Skrip \texttt{kasir\_dashboard.php} membatasi akses hanya untuk peran \texttt{kasir} atau \texttt{admin} dan memilih kutipan secara acak memakai fungsi \texttt{array\_rand()}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_27}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Keamanan Sesi dan Logika Kutipan Acak pada Dashboard Kasir}, label={lst:kode_27}]
+// 1. Validasi Keamanan: Mengunci Akses Halaman
+if (!$auth->checkAuth()) {
+    Functions::redirect('../../modules/auth/login.php');
+    exit();
+}
+
+// Hanya entitas kasir dan admin yang memiliki otoritas untuk memuat
+if (!in_array($_SESSION['level'], ['kasir', 'admin'])) {
+    Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+}
+
+// 2. Personalisasi UI: Kumpulan Kutipan Motivasi Harian (Array)
+$quotes = [
+    "Ketelitian dan senyuman ramah Anda sangat berarti bagi seluruh warga sekolah...",
+    "Terima kasih atas kesabaran dan keramahan yang selalu Anda tunjukkan...",
+    "Ketelitian Anda dalam bertransaksi adalah fondasi kepercayaan..."
+];
+
+// Menarik satu kutipan secara acak untuk dirender ke antarmuka
+$randomQuote = $quotes[array_rand($quotes)];
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{3. Halaman Penjualan - Mode Kasir}
 
-Antarmuka mode kasir menyediakan pemindai kode batang kamera \texttt{html5-qrcode}, indikator koneksi luring PWA, serta pemrosesan keranjang belanja responsif untuk layar desktop maupun tablet. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_penjualan_mode_kasir_kasir}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/modekasirimplementasi.png}}
-    \caption{Halaman Penjualan - Mode Kasir}
-    \label{fig:halaman_penjualan_mode_kasir_kasir}
-\end{figure}
+Antarmuka mode kasir menyediakan pemindai kode batang kamera \texttt{html5-qrcode}, indikator koneksi luring PWA, serta pemrosesan keranjang belanja responsif untuk layar desktop maupun tablet.
 
 Halaman memeriksa otorisasi \texttt{LEVEL\_KASIR}, memuat daftar metode bayar aktif serta barang berstok tersedia, dan mengaktifkan modul \texttt{HPBarcodeScanner}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_28}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Validasi dan Referensi Data pada Halaman Kasir}, label={lst:kode_28}]
+// Validasi tingkat akses (Level) pengguna khusus kasir
+$auth = new Auth();
+if (!$auth->checkPermission(LEVEL_KASIR)) {
+    Functions::redirect(BASE_URL . 'index.php', 'Akses ditolak!', 'error');
+    exit();
+}
+
+$database = new Database();
+$conn = $database->getConnection();
+
+// Mengambil referensi data metode bayar dan barang dengan stok tersedia
+$metode_bayar_result = $conn->query("SELECT id_metode, nama_metode FROM metode_bayar WHERE is_aktif = 1");
+$barang_result = $conn->query("SELECT id_barang, kode_barang, nama_barang, harga_jual, stok FROM barang WHERE stok > 0");
+
+// Inisialisasi pustaka pemindai barcode kamera
+require_once __DIR__ . '/../barcode/hpbarcode.php';
+$barcodeScanner = new HPBarcodeScanner();
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{4. Halaman Penjualan - Riwayat Penjualan}
 
-Halaman Riwayat Penjualan versi kasir dikunci untuk menampilkan transaksi hari berjalan milik kasir bersangkutan guna mempermudah cetak ulang struk tanpa membuka histori hari lain atau kasir lain. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_penjualan_riwayat_penjualan_kasir}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/riwayatpenjualankasirimplementasi}}
-    \caption{Halaman Penjualan - Riwayat Penjualan (Aktor Kasir)}
-    \label{fig:halaman_penjualan_riwayat_penjualan_kasir}
-\end{figure}
+Halaman Riwayat Penjualan versi kasir dikunci untuk menampilkan transaksi hari berjalan milik kasir bersangkutan guna mempermudah cetak ulang struk tanpa membuka histori hari lain atau kasir lain.
 
 Skrip \texttt{history.php} menonaktifkan kontrol filter tanggal dan kasir ketika level sesi adalah \texttt{kasir} (\coderef{lst:kode_29}), sedangkan aksi pembatalan transaksi dan pemulihan stok hanya dapat dijalankan oleh \texttt{admin}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_30}.
 
+\begin{lstlisting}[language=PHP, caption={Logika Pembatasan Filter Riwayat Transaksi Khusus Kasir}, label={lst:kode_29}]
+// Mengambil parameter filter awal
+$today = date('Y-m-d');
+$start_date = $_GET['start_date'] ?? $today;
+$end_date = $_GET['end_date'] ?? $today;
+$status = $_GET['status'] ?? 'all';
+$kasir_filter = $_GET['kasir'] ?? 'all';
+
+// KASIR: Memaksa tanggal ke hari ini dan menonaktifkan kontrol filter di antarmuka
+if ($user_level == 'kasir') {
+    $start_date = $today;
+    $end_date = $today;
+    $disable_date_filter = true;
+    $disable_kasir_filter = true;
+} else {
+    // Admin mendapatkan akses penuh untuk filter
+    $disable_date_filter = false;
+    $disable_kasir_filter = false;
+}
+\end{lstlisting}
+\vspace{0.5em}
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang}, label={lst:kode_30}]
+// Menangani aksi pembatalan transaksi (VOID) HANYA UNTUK ADMIN
+if (isset($_GET['void'])) {
+    if ($_SESSION['level'] != 'admin') {
+        echo '<script>alert("Akses ditolak!"); window.location.href="history.php";</script>';
+        exit();
+    }
+    
+    $id_penjualan = (int)$_GET['void'];
+    try {
+        $db->beginTransaction();
+        
+        // 1. Menarik detail transaksi untuk pemulihan stok
+        $stmt = $db->prepare("
+            SELECT d.id_barang, d.qty, b.nama_barang 
+            FROM detail_penjualan d 
+            JOIN barang b ON d.id_barang = b.id_barang
+            WHERE d.id_penjualan = ?
+        ");
+        $stmt->execute([$id_penjualan]);
+        $details = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        
+        // 2. Mengeksekusi pengembalian stok barang secara iteratif
+        foreach ($details as $item) {
+            $stmt = $db->prepare("UPDATE barang SET stok = stok + ? WHERE id_barang = ?");
+            $stmt->execute([$item['qty'], $item['id_barang']]);
+        }
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{5. Halaman Laporan - Laporan Penjualan}
 
-Modul Laporan Penjualan dapat diakses oleh admin maupun kasir guna memudahkan kasir menyusun rekapitulasi total saat pergantian tugas sif jaga. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_laporan_laporan_penjualan_kasir}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/laporanpenjualankasirimplementasi}}
-    \caption{Halaman Laporan - Laporan Penjualan (Aktor Kasir)}
-    \label{fig:halaman_laporan_laporan_penjualan_kasir}
-\end{figure}
+Modul Laporan Penjualan dapat diakses oleh admin maupun kasir guna memudahkan kasir menyusun rekapitulasi total saat pergantian tugas sif jaga.
 
 Skrip \texttt{laporan/penjualan.php} memvalidasi level sesi terhadap himpunan \texttt{['admin', 'kasir']} sebelum membuka koneksi basis data dan memproses filter laporan. Implementasi programnya dapat dilihat pada \coderef{lst:kode_31}.
+
+\begin{lstlisting}[language=PHP, caption={Logika Otorisasi Lintas Aktor pada Modul Laporan Penjualan}, label={lst:kode_31}]
+// 1. Validasi Keamanan: Memeriksa eksistensi sesi pengguna
+if (!$auth->checkAuth()) {
+    Functions::redirect('../../modules/auth/login.php');
+    exit();
+}
+
+// Hanya entitas admin dan kasir yang diberikan izin otorisasi untuk memuat dasbor laporan
+if (!in_array($_SESSION['level'], ['admin', 'kasir'])) {
+    Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+}
+
+// 2. Eksekusi inisialisasi koneksi basis data (hanya jika lolos tahap validasi di atas)
+$db = (new Database())->getConnection();
+
+// Menampung dan memproses parameter filter laporan (tanggal, kasir, metode pembayaran)
+$id_user = $_GET['id_user'] ?? '';
+$id_metode_bayar = $_GET['id_metode_bayar'] ?? '';
+$start_date = $_GET['start_date'] ?? date('Y-m-01');
+$end_date = $_GET['end_date'] ?? date('Y-m-d');
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{6. Halaman Laporan - Laporan Stok}
 
@@ -890,33 +1761,77 @@ Akses ke halaman Laporan Stok dibatasi khusus bagi admin dan petugas gudang sehi
 
 Skrip \texttt{laporan/stok.php} memblokir seluruh level di luar \texttt{['admin', 'gudang']} melalui pemeriksaan sesi dan fungsi pengalihan \texttt{Functions::redirect()}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_32}.
 
+\begin{lstlisting}[language=PHP, caption={Logika Penolakan Akses Laporan Stok untuk Aktor Kasir}, label={lst:kode_32}]
+// Memverifikasi status login dan integritas sesi pengguna
+if (!$auth->checkAuth()) {
+    Functions::redirect('../../modules/auth/login.php');
+    exit();
+}
+
+// RESTRIKSI: Hanya admin dan petugas gudang yang diizinkan memuat modul laporan stok
+if (!in_array($_SESSION['level'], ['admin', 'gudang'])) {
+    // Jika yang mengakses adalah kasir, tendang kembali ke beranda dengan peringatan galat
+    Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{7. Halaman Logout Kasir}
 
-Prosedur keluar akun kasir menampilkan kotak dialog konfirmasi sebelum mencabut hak akses guna mencegah penyalahgunaan sesi oleh operator sif berikutnya. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_logout_kasir}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/logoutkasirimplementasi}}
-    \caption{Halaman Logout Kasir}
-    \label{fig:halaman_logout_kasir}
-\end{figure}
+Prosedur keluar akun kasir menampilkan kotak dialog konfirmasi sebelum mencabut hak akses guna mencegah penyalahgunaan sesi oleh operator sif berikutnya.
 
 Skrip \texttt{logout.php} memastikan sesi aktif, mencatat jejak logout ke audit log, memanggil \texttt{\$auth->logout()}, lalu mengarahkan peramban ke halaman login. Implementasi programnya dapat dilihat pada \coderef{lst:kode_33}.
+
+\begin{lstlisting}[language=PHP, caption={Prosedur Penghentian Sesi (Logout) untuk Aktor Kasir}, label={lst:kode_33}]
+// Memastikan pemanggilan fungsi sesi sebelum dieksekusi
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// 1. Merekam aktivitas logout sebelum identitas pada memori sistem dibersihkan
+if (isset($_SESSION['nama_user'])) {
+    Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+}
+
+// 2. Pemutusan Akses: Mengeksekusi fungsi penghancur sesi (mematikan session)
+$auth = new Auth();
+$auth->logout();
+
+// 3. Pengalihan Rute: Menendang peramban kasir kembali ke layar Login
+Functions::redirect(BASE_URL . 'modules/auth/login.php');
+exit();
+\end{lstlisting}
+\vspace{0.5em}
 
 \subsubsection{Antarmuka Hak Akses Gudang}
 
 \noindent \textbf{1. Halaman Login Gudang}
 
-Halaman Login Gudang memiliki tampilan kartu autentikasi serupa, namun logika perutean peladen otomatis mengarahkan akun berlevel \texttt{GUDANG} menuju \texttt{gudang\_dashboard.php}. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_login_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/gudangloginimplementasi}}
-    \caption{Halaman Login Gudang}
-    \label{fig:halaman_login_gudang}
-\end{figure}
+Halaman Login Gudang memiliki tampilan kartu autentikasi serupa, namun logika perutean peladen otomatis mengarahkan akun berlevel \texttt{GUDANG} menuju \texttt{gudang\_dashboard.php}.
 
 Fungsi pembantu \texttt{getDashboardFileByLevel()} mengevaluasi level pengguna via \texttt{switch-case} untuk mencegah akses lintas peran. Implementasi programnya dapat dilihat pada \coderef{lst:kode_34}.
+
+\begin{lstlisting}[language=PHP, caption={Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang pada Modul Login}, label={lst:kode_34}]
+/**
+ * Helper function: Menentukan berkas target dasbor 
+ * berdasarkan identitas level akses (\textit{role}) pengguna.
+ */
+function getDashboardFileByLevel($level) {
+    // Mengevaluasi string level akses (mengabaikan kapitalisasi huruf)
+    switch(strtolower($level)) {
+        case LEVEL_ADMIN:
+            return 'admin_dashboard.php';
+        case LEVEL_KASIR:
+            return 'kasir_dashboard.php';
+        case LEVEL_GUDANG:
+            return 'gudang_dashboard.php'; // Titik perutean khusus untuk staf gudang
+        default:
+            // Rute cadangan (fallback) jika level otorisasi tidak valid
+            return 'index.php';
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{2. Halaman Dashboard Gudang}
 
@@ -931,44 +1846,128 @@ Dasbor gudang menata tombol utama Kelola Barang dan panel pintasan Data Barang, 
 
 Berkas \texttt{gudang\_dashboard.php} mengunci otorisasi halaman agar hanya dapat diakses oleh peran \texttt{gudang} atau \texttt{admin}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_35}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Isolasi Hak Akses Tingkat Gudang pada Dashboard}, label={lst:kode_35}]
+// 1. Memeriksa status login dan validitas kredensial saat ini
+if (!$auth->checkAuth()) {
+    Functions::redirect('../../modules/auth/login.php');
+    exit();
+}
+
+// 2. RESTRIKSI MULTI-AKTOR: Mengunci akses halaman dasbor
+// Hanya otoritas gudang dan pengawas (admin) yang diizinkan melintas
+if (!in_array($_SESSION['level'], ['gudang', 'admin'])) {
+    // Apabila kasir menembus masuk, alihkan rute perambannya dengan membawa peringatan galat
+    Functions::redirect('../../index.php', 'Akses ditolak!', 'error');
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{3. Halaman Data Barang}
 
-Halaman Data Barang memfasilitasi staf gudang mengelola katalog produk, kode batang, harga, dan stok dengan perlindungan sesi serta pencegahan serangan lintas situs. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_data_barang_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/databarangimplementasi}}
-    \caption{Halaman Data Barang}
-    \label{fig:halaman_data_barang_gudang}
-\end{figure}
+Halaman Data Barang memfasilitasi staf gudang mengelola katalog produk, kode batang, harga, dan stok dengan perlindungan sesi serta pencegahan serangan lintas situs.
 
 Skrip \texttt{modules/barang/index.php} membangkitkan token CSRF 32-byte via \texttt{random\_bytes(32)}, membatasi peran pada \texttt{['admin', 'gudang']}, dan memverifikasi token saat penghapusan data. Implementasi programnya dapat dilihat pada \coderef{lst:kode_36}.
 
+\begin{lstlisting}[language=PHP, caption={Inisialisasi Token CSRF dan Manajemen Hak Akses pada Modul Data Barang}, label={lst:kode_36}]
+// 1. Membangkitkan (generate) Token Keamanan CSRF 
+// jika entitas sesi pada klien belum memilikinya
+if (empty($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+
+// 2. Membatasi wewenang: HANYA level Admin dan Gudang yang diizinkan mengakses
+if (!in_array($_SESSION['level'], ['admin', 'gudang'])) {
+    $_SESSION['flash_message'] = 'Akses ditolak!';
+    $_SESSION['flash_type'] = 'error';
+    header("Location: ../../index.php");
+    exit();
+}
+
+// 3. Memvalidasi permintaan modifikasi destruktif (contoh: menghapus entri)
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete'])) {
+    // Memeriksa keabsahan Token CSRF dari dalam payload POST
+    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== ($_SESSION['csrf_token'] ?? '')) {
+        $_SESSION['flash_message'] = 'Token CSRF tidak valid!';
+        $_SESSION['flash_type'] = 'error';
+        header("Location: index.php"); // Batalkan perintah hapus
+        exit();
+    }
+    
+    // Jika valid, lanjutkan dengan perintah pangkalan data...
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{4. Halaman Tambah Barang}
 
-Halaman Tambah Barang memungkinkan petugas gudang mendaftarkan komoditas reguler maupun titipan dengan pembersihan format Rupiah otomatis dan validasi kelengkapan mitra pemilik. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_tambah_barang_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/barangtambahabrangimplementasi}}
-    \caption{Halaman Tambah Barang}
-    \label{fig:halaman_tambah_barang_gudang}
-\end{figure}
+Halaman Tambah Barang memungkinkan petugas gudang mendaftarkan komoditas reguler maupun titipan dengan pembersihan format Rupiah otomatis dan validasi kelengkapan mitra pemilik.
 
 Skrip \texttt{modules/barang/tambah.php} menormalisasi input harga ke tipe \textit{float}, menolak harga jual kurang dari atau sama dengan harga pokok, serta mengecek keunikan kode barang. Implementasi programnya dapat dilihat pada \coderef{lst:kode_37}.
 
+\begin{lstlisting}[language=PHP, caption={Logika Validasi Formulir dan Sanitasi Data pada Halaman Tambah Barang}, label={lst:kode_37}]
+// 1. Sanitasi Input: Membersihkan format visual (Rp, titik, koma) menjadi tipe Float
+$harga_pokok = str_replace(['Rp', '.', ' ', ','], '', $_POST['harga_pokok'] ?? 'Rp 0');
+$harga_jual = str_replace(['Rp', '.', ' ', ','], '', $_POST['harga_jual'] ?? 'Rp 0');
+$harga_pokok = (float)$harga_pokok;
+$harga_jual = (float)$harga_jual;
+
+// 2. Menangkap parameter penanda barang titipan dan referensi pemilik
+$is_titipan = isset($_POST['is_titipan']) ? 1 : 0;
+$id_pemilik = $is_titipan ? (int)($_POST['id_pemilik'] ?? 0) : null;
+
+// 3. Rantai Validasi Bisnis (Business Rule Validation)
+if (empty($kode_barang) || empty($nama_barang)) {
+    $error = 'Kode dan nama barang harus diisi!';
+} elseif ($harga_jual <= 0) {
+    $error = 'Harga jual harus lebih dari 0!';
+} elseif ($harga_jual <= $harga_pokok) { // Proteksi anti-kerugian
+    $error = 'Harga jual harus lebih besar dari harga pokok!';
+} elseif ($is_titipan && empty($id_pemilik)) { // Proteksi referensi pemilik
+    $error = 'Pemilik harus dipilih untuk barang titipan!';
+} else {
+    // 4. Memastikan kode barang bersifat unik (Unique Constraint Validation)
+    $stmt = $db->prepare("SELECT id_barang FROM barang WHERE kode_barang = ?");
+    $stmt->execute([$kode_barang]);
+    
+    if ($stmt->rowCount() > 0) {
+        $error = 'Kode barang sudah digunakan!';
+    } else {
+        // Mengeksekusi penambahan (INSERT) ke tabel basis data...
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{5. Halaman Laporan Stok}
 
-Halaman Laporan Stok bagi petugas gudang memantau barang berstatus aman, menipis (1--5 unit), dan habis beserta filter kepemilikan reguler maupun titipan serta valuasi aset. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_laporan_stok_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/riwayatstokimplementasigudang}}
-    \caption{Halaman Laporan Stok}
-    \label{fig:halaman_laporan_stok_gudang}
-\end{figure}
+Halaman Laporan Stok bagi petugas gudang memantau barang berstatus aman, menipis (1--5 unit), dan habis beserta filter kepemilikan reguler maupun titipan serta valuasi aset.
 
 Skrip \texttt{stok.php} mengagregasi nilai investasi pokok, proyeksi jual, dan jumlah barang per kategori status dalam satu kueri \texttt{CASE WHEN}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_38}.
+
+\begin{lstlisting}[language=PHP, caption={Logika Kueri Agregasi Metrik Valuasi pada Laporan Stok}, label={lst:kode_38}]
+// Mengeksekusi penarikan ringkasan (summary) data stok melalui agregasi SQL
+$summaryStmt = $db->prepare("
+    SELECT 
+        COUNT(*) as total_barang,
+        COALESCE(SUM(b.stok), 0) as total_stok,
+        -- Kalkulasi valuasi aset (akumulasi stok fisik dikalikan harga beli dasar)
+        COALESCE(SUM(b.stok * b.harga_pokok), 0) as total_nilai_pokok,
+        -- Kalkulasi estimasi kotor (akumulasi stok fisik dikalikan harga jual eceran)
+        COALESCE(SUM(b.stok * b.harga_jual), 0) as total_nilai_jual,
+        -- Evaluasi indikator status ketersediaan komoditas secara logika bersarang
+        COALESCE(SUM(CASE WHEN b.stok = 0 THEN 1 ELSE 0 END), 0) as barang_habis,
+        COALESCE(SUM(CASE WHEN b.stok <= 5 AND b.stok > 0 THEN 1 ELSE 0 END), 0) 
+            as barang_menipis,
+        COALESCE(SUM(CASE WHEN b.stok > 5 THEN 1 ELSE 0 END), 0) as barang_tersedia
+    FROM barang b
+    WHERE $whereClause
+");
+
+// Melemparkan instruksi eksekusi bersama parameter filter ($whereClause) dinamis
+$summaryStmt->execute($params);
+$summary = $summaryStmt->fetch(PDO::FETCH_ASSOC);
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{6. Halaman Update Stok Gudang}
 
@@ -983,99 +1982,281 @@ Halaman Update Stok Gudang mendukung proses \textit{stock opname} secara asinkro
 
 Endpoint \texttt{ajax\_update.php} menolak nilai stok negatif, mewajibkan jenis penyesuaian serta keterangan audit, lalu memulai transaksi PDO atomik. Implementasi programnya dapat dilihat pada \coderef{lst:kode_39}.
 
+\begin{lstlisting}[language=PHP, caption={Logika Validasi Penyesuaian Stok Terintegrasi AJAX}, label={lst:kode_39}]
+// Penanganan alur (case) Pemutakhiran Stok melalui HTTP POST Request
+case 'update_stok':
+    // Ekstraksi dan sanitasi payload variabel dari antarmuka
+    $id_barang = (int)($_POST['id_barang'] ?? 0);
+    $stok_baru = (int)($_POST['stok_baru'] ?? 0);
+    $jenis_penyesuaian = Security::sanitize($_POST['jenis_penyesuaian'] ?? '');
+    $keterangan = Security::sanitize($_POST['keterangan'] ?? '');
+    
+    // Eksekusi Rantai Validasi Aturan Bisnis (Business Logic Validation)
+    if ($id_barang == 0) {
+        throw new Exception('Pilih referensi barang terlebih dahulu!');
+    }
+    // Proteksi integritas matematika: menolak komputasi angka minus
+    if ($stok_baru < 0) {
+        throw new Exception('Stok operasional tidak boleh bernilai negatif!');
+    }
+    // Validasi kelengkapan argumen demi transparansi log rekam jejak
+    if (empty($jenis_penyesuaian)) {
+        throw new Exception('Jenis penyesuaian (contoh: retur/rusak) harus dipilih!');
+    }
+    if (empty($keterangan)) {
+        throw new Exception('Keterangan logistik wajib dilampirkan!');
+    }
+    
+    // Inisiasi fitur Database Transaction untuk memulai perubahan terkendali
+    $db->beginTransaction();
+    // ... [Dilanjutkan dengan kueri perombakan tabel basis data]
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{7. Halaman Titipan - Data Pemilik}
 
-Halaman Data Pemilik pada akses gudang menampilkan daftar mitra penitip beserta statistik jumlah barang, stok, dan nilai barang serta tombol kelola mitra. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_data_pemilik_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/halamantitipandatapemilikimplementasi}}
-    \caption{Halaman Titipan - Data Pemilik (Akses Gudang)}
-    \label{fig:halaman_titipan_data_pemilik_gudang}
-\end{figure}
+Halaman Data Pemilik pada akses gudang menampilkan daftar mitra penitip beserta statistik jumlah barang, stok, dan nilai barang serta tombol kelola mitra.
 
 Skrip \texttt{pemilik.php} memvalidasi duplikasi nama pemilik dan mengagregasi portofolio tiap mitra dengan \texttt{LEFT JOIN} dan \texttt{GROUP BY}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_40}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Manajemen Data dan Agregasi Pemilik Titipan (Modul Gudang)}, label={lst:kode_40}]
+// Handle operasi penambahan data pemilik (action = add)
+if ($action === 'add') {
+    $nama_pemilik = Security::sanitize($_POST['nama_pemilik'] ?? '');
+    
+    if (empty($nama_pemilik)) {
+        $error = 'Nama pemilik harus diisi!';
+    } else {
+        // Pengecekan duplikasi nama pemilik menggunakan Prepared Statement
+        $stmt = $db->prepare("SELECT id_pemilik FROM pemilik_barang_titipan WHERE nama_pemilik = ?");
+        $stmt->execute([$nama_pemilik]);
+        
+        if ($stmt->rowCount() > 0) {
+            $error = 'Nama pemilik sudah terdaftar!';
+        } else {
+            // Lanjut ke eksekusi query INSERT INTO pemilik_barang_titipan...
+        }
+    }
+}
+
+// Kueri agregasi SQL untuk menampilkan data pemilik beserta statistik konsinyasi
+$stmt = $db->prepare("
+    SELECT 
+        p.*,
+        COUNT(b.id_barang) as total_barang,
+        COALESCE(SUM(b.stok), 0) as total_stok,
+        COALESCE(SUM(b.harga_jual * b.stok), 0) as total_nilai_barang
+    FROM pemilik_barang_titipan p
+    LEFT JOIN barang b ON p.id_pemilik = b.id_pemilik AND b.is_titipan = 1
+    GROUP BY p.id_pemilik
+    ORDER BY p.nama_pemilik ASC
+");
+$stmt->execute();
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{8. Halaman Titipan - Barang Titipan}
 
-Halaman Barang Titipan memisahkan katalog konsinyasi dengan klasifikasi stok habis, menipis, dan tersedia serta kalkulasi margin laba per unit. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_barang_titipan_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/halamantitipanbarangtitipanimplementasi}}
-    \caption{Halaman Titipan - Barang Titipan (Akses Gudang)}
-    \label{fig:halaman_titipan_barang_titipan_gudang}
-\end{figure}
+Halaman Barang Titipan memisahkan katalog konsinyasi dengan klasifikasi stok habis, menipis, dan tersedia serta kalkulasi margin laba per unit.
 
 Skrip \texttt{barang.php} menyusun kondisi \texttt{WHERE} dinamis berbasis parameter filter \texttt{GET} dan menghitung estimasi keuntungan langsung pada kueri SQL. Implementasi programnya dapat dilihat pada \coderef{lst:kode_41}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Dinamis dan Kalkulasi Barang Titipan (Modul Gudang)}, label={lst:kode_41}]
+// Membangun kondisi kueri dinamis berdasarkan input filter
+$whereConditions = ["b.is_titipan = 1"];
+$params = [];
+
+if (!empty($id_pemilik)) {
+    $whereConditions[] = "b.id_pemilik = ?";
+    $params[] = $id_pemilik;
+}
+
+if (!empty($status_stok)) {
+    if ($status_stok === 'low') {
+        $whereConditions[] = "b.stok <= 5 AND b.stok > 0";
+    } elseif ($status_stok === 'out') {
+        $whereConditions[] = "b.stok = 0";
+    } elseif ($status_stok === 'available') {
+        $whereConditions[] = "b.stok > 5";
+    }
+}
+
+// Konversi himpunan kondisi menjadi string klausa WHERE
+$whereClause = implode(" AND ", $whereConditions);
+
+// Penarikan relasi data dengan kalkulasi aritmatika profit dan penomoran (Pagination)
+$stmt = $db->prepare("
+    SELECT 
+        b.*,
+        p.nama_pemilik,
+        p.no_telp,
+        (b.harga_jual - b.harga_pokok) as keuntungan_per_item,
+        (b.harga_jual - b.harga_pokok) * b.stok as potensi_keuntungan
+    FROM barang b
+    LEFT JOIN pemilik_barang_titipan p ON b.id_pemilik = p.id_pemilik
+    WHERE $whereClause
+    ORDER BY b.stok ASC, b.nama_barang
+    LIMIT $perPage OFFSET $offset
+");
+$stmt->execute($params);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{9. Halaman Titipan - Saldo Hutang}
 
-Halaman Saldo Hutang menyajikan ringkasan total penjualan konsinyasi, total dibayar, dan sisa kewajiban per mitra beserta tombol pelunasan dan ekspor Excel. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_saldo_hutang_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/halamantitipansaldohutangimplementasi}}
-    \caption{Halaman Titipan - Saldo Hutang (Akses Gudang)}
-    \label{fig:halaman_titipan_saldo_hutang_gudang}
-\end{figure}
+Halaman Saldo Hutang menyajikan ringkasan total penjualan konsinyasi, total dibayar, dan sisa kewajiban per mitra beserta tombol pelunasan dan ekspor Excel.
 
 Skrip \texttt{saldo\_titipan.php} memakai subkueri SQL bersarang untuk menghitung akumulasi HPP penjualan selesai dikurangi pembayaran pada tabel \texttt{pembayaran\_titipan}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_42}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Subkueri Agregasi Saldo Hutang Titipan (Modul Gudang)}, label={lst:kode_42}]
+// Penarikan agregasi saldo hutang menggunakan Subkueri SQL (Nested Query)
+$stmt = $db->prepare("
+    SELECT 
+        p.*,
+        -- Subkueri menghitung total nominal barang terjual
+        COALESCE((
+            SELECT SUM(b.harga_pokok * dp.qty) 
+            FROM penjualan pj 
+            JOIN detail_penjualan dp ON pj.id_penjualan = dp.id_penjualan 
+            JOIN barang b ON dp.id_barang = b.id_barang 
+            WHERE b.id_pemilik = p.id_pemilik AND pj.status = 'selesai'
+        ), 0) as total_penjualan_all,
+        
+        -- Subkueri menghitung total pelunasan berjalan
+        COALESCE((
+            SELECT SUM(pt.total_dibayar) 
+            FROM pembayaran_titipan pt 
+            WHERE pt.id_pemilik = p.id_pemilik
+        ), 0) as total_dibayar_all
+    FROM pemilik_barang_titipan p 
+    WHERE p.is_aktif = 1
+    ORDER BY (total_penjualan_all - total_dibayar_all) DESC, p.nama_pemilik
+");
+$stmt->execute();
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{10. Halaman Titipan - Bayar ke Pemilik}
 
-Halaman Bayar ke Pemilik menyediakan pilihan mitra dengan tampilan sisa hutang, tanggal bayar, nominal Rupiah, dan keterangan pelunasan untuk memotong saldo hutang. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_bayar_ke_pemilik_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/bayarkepemilikimplementasi}}
-    \caption{Halaman Titipan - Bayar ke Pemilik (Akses Gudang)}
-    \label{fig:halaman_titipan_bayar_ke_pemilik_gudang}
-\end{figure}
+Halaman Bayar ke Pemilik menyediakan pilihan mitra dengan tampilan sisa hutang, tanggal bayar, nominal Rupiah, dan keterangan pelunasan untuk memotong saldo hutang.
 
 Skrip \texttt{bayar\_titipan.php} membersihkan format Rupiah menjadi \textit{float}, memblokir pembayaran di atas saldo hutang riil, lalu merekam pelunasan beserta identitas petugas gudang. Implementasi programnya dapat dilihat pada \coderef{lst:kode_43}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Validasi dan Pencatatan Pembayaran Titipan (Modul Gudang)}, label={lst:kode_43}]
+// Konversi format string Rupiah antarmuka ke tipe float numerik
+$total_dibayar = str_replace(['Rp', '.', ' ', ','], '', $_POST['total_dibayar']);
+$total_dibayar = (float)$total_dibayar;
+
+// Menghitung ulang saldo hutang saat ini (Validasi Limit Pembayaran)
+$saldo_hutang = $pemilik['total_penjualan'] - $pemilik['total_dibayar'];
+
+if ($total_dibayar > $saldo_hutang) {
+    // Memblokir pembayaran jika melebihi plafon sisa hutang
+    $error = "Jumlah pembayaran melebihi saldo hutang (Rp " . number_format($saldo_hutang, 0, ',', '.') . ")";
+} else {
+    // Eksekusi pencatatan dengan jejak ID User
+    $stmt = $db->prepare("
+        INSERT INTO pembayaran_titipan (
+            id_pemilik, total_dibayar, tanggal_pembayaran, keterangan, id_user
+        ) VALUES (?, ?, ?, ?, ?)
+    ");
+    
+    $result = $stmt->execute([
+        $id_pemilik, $total_dibayar, $tanggal_pembayaran,
+        $keterangan, $_SESSION['user_id']
+    ]);
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{11. Halaman Titipan - History Pembayaran}
 
-Halaman History Pembayaran mencatat jejak pelunasan kepada mitra konsinyasi beserta filter rentang tanggal dan pemilik untuk keperluan audit gudang maupun keuangan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_titipan_history_pembayaran_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/halamantitipanhistorypembayaranimplementasi}}
-    \caption{Halaman Titipan - History Pembayaran (Akses Gudang)}
-    \label{fig:halaman_titipan_history_pembayaran_gudang}
-\end{figure}
+Halaman History Pembayaran mencatat jejak pelunasan kepada mitra konsinyasi beserta filter rentang tanggal dan pemilik untuk keperluan audit gudang maupun keuangan.
 
 Skrip \texttt{history\_bayar\_titipan.php} memadukan filter \texttt{BETWEEN} dengan \texttt{LEFT JOIN} multi-tabel dan paginasi kronologis menurun. Implementasi programnya dapat dilihat pada \coderef{lst:kode_44}.
 
+\begin{lstlisting}[language=PHP, caption={Implementasi Filter Periode dan Relasi Riwayat Pembayaran (Modul Gudang)}, label={lst:kode_44}]
+// Membangun kondisi kueri dinamis filter tanggal pembayaran
+$whereConditions = ["pt.tanggal_pembayaran BETWEEN ? AND ?"];
+$params = [$start_date, $end_date];
+
+// Ekstraksi filter spesifik jika entitas mitra konsinyasi ditentukan
+if (!empty($id_pemilik)) {
+    $whereConditions[] = "pt.id_pemilik = ?";
+    $params[] = $id_pemilik;
+}
+$whereClause = implode(" AND ", $whereConditions);
+
+// Penarikan data (LEFT JOIN multi-tabel) terurut kronologis menurun (DESC)
+$stmt = $db->prepare("
+    SELECT 
+        pt.*,
+        p.nama_pemilik,
+        p.no_telp,
+        u.nama_user
+    FROM pembayaran_titipan pt
+    LEFT JOIN pemilik_barang_titipan p ON pt.id_pemilik = p.id_pemilik
+    LEFT JOIN user u ON pt.id_user = u.id_user
+    WHERE $whereClause
+    ORDER BY pt.tanggal_pembayaran DESC, pt.id_pembayaran DESC
+    LIMIT $perPage OFFSET $offset
+");
+$stmt->execute($params);
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{12. Halaman Logout Gudang}
 
-Halaman Logout Gudang menampilkan dialog konfirmasi sebelum mengakhiri sesi kerja petugas inventaris demi menjaga keamanan data stok. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_logout_gudang}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[width=0.95\textwidth]{figure/logoutgudangimplementasi}}
-    \caption{Halaman Logout Gudang}
-    \label{fig:halaman_logout_gudang}
-\end{figure}
+Halaman Logout Gudang menampilkan dialog konfirmasi sebelum mengakhiri sesi kerja petugas inventaris demi menjaga keamanan data stok.
 
 Skrip \texttt{logout.php} merekam aktivitas keluar ke tabel audit dan menghancurkan variabel serta cookie sesi melalui \texttt{Auth::logout()}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_45}.
+
+\begin{lstlisting}[language=PHP, caption={Prosedur Penghentian Sesi (Logout) untuk Aktor Gudang}, label={lst:kode_45}]
+// Memastikan sesi menyala sebelum dieksekusi pemutusannya
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+// 1. Audit Trail: Merekam aktivitas keluarnya pengguna
+if (isset($_SESSION['nama_user'])) {
+    Functions::logActivity('Logout dari sistem (Gudang)', 'logout', 'auth');
+}
+
+// 2. Pemutusan Akses: Mengeksekusi kelas penghancur memori sesi
+$auth = new Auth();
+$auth->logout();
+
+// 3. Redirect: Menendang sesi peramban kembali ke halaman Login
+Functions::redirect(BASE_URL . 'modules/auth/login.php');
+exit();
+\end{lstlisting}
+\vspace{0.5em}
 
 \subsubsection{Antarmuka Kasir Mode Mobile (Responsif Smartphone)}
 Selain perangkat desktop, antarmuka kasir dioptimalkan untuk ponsel agar mendukung mobilitas pelayanan pada jam istirahat dengan target sentuh minimal 48 piksel, tata letak potret responsif, dan bilah navigasi bawah tetap (\textit{Fixed Mobile Bottom Navigation}).
 
 \noindent \textbf{1. Halaman Login Kasir (Tampilan Mobile)}
 
-Tampilan login ponsel menggunakan kartu adaptif ramah sentuhan dengan tombol masuk selebar layar serta tombol pengalih visibilitas sandi. Tampilan antarmuka disajikan pada Gambar~\ref{fig:kasir_hp_login}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[height=7.5cm, keepaspectratio]{figure/sshp1.jpeg}}
-    \caption{Halaman Login Kasir (Tampilan Mobile)}
-    \label{fig:kasir_hp_login}
-\end{figure}
+Tampilan login ponsel menggunakan kartu adaptif ramah sentuhan dengan tombol masuk selebar layar serta tombol pengalih visibilitas sandi.
 
 Berkas \texttt{modules/auth/login.php} menetapkan \texttt{font-size: 16px !important} untuk mencegah pembesaran otomatis peramban ponsel dan menyematkan token CSRF. Implementasi programnya dapat dilihat pada \coderef{lst:kode_46}.
+
+\begin{lstlisting}[language=HTML, caption={Formulir Autentikasi dan CSS Responsif Login Mobile}, label={lst:kode_46}]
+<!-- File: modules/auth/login.php - Responsif CSS & Form Login Mobile -->
+<style>.form-control-lg { padding-right: 45px; font-size: 16px !important; }</style>
+<form method="POST" action="" id="loginForm">
+    <input type="hidden" name="csrf_token" value="<?= Security::generateCSRFToken() ?>">
+    <div class="mb-3">
+        <input type="text" class="form-control form-control-lg" name="username" placeholder="Username" required autofocus>
+    </div>
+    <div class="mb-3 position-relative">
+        <input type="password" class="form-control form-control-lg" id="password" name="password" placeholder="Password" required>
+        <button type="button" class="password-toggle" id="togglePassword"><i class="bi bi-eye"></i></button>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg w-100 py-2">Login</button>
+</form>
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{2. Halaman Dashboard Kasir (Tampilan Mobile)}
 
@@ -1090,6 +2271,23 @@ Dasbor kasir ponsel menerapkan tata letak satu kolom bebas geser horizontal yang
 
 Berkas \texttt{kasir\_dashboard.php} mengacak kutipan via \texttt{array\_rand()} dan menata grid tombol menggunakan kelas Bootstrap yang proporsional bagi satu tangan. Implementasi programnya dapat dilihat pada \coderef{lst:kode_47}.
 
+\begin{lstlisting}[language=PHP, caption={Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile}, label={lst:kode_47}]
+// File: modules/dashboard/kasir_dashboard.php - Quote & Grid Aksi Mobile
+$quotes = ["Ketelitian Anda bertransaksi adalah fondasi kepercayaan warga sekolah."];
+$randomQuote = $quotes[array_rand($quotes)];
+?>
+<div class="container-fluid py-3 mb-5 mb-lg-0 text-center">
+    <h3 class="sparkle-text">Hai, <?= $_SESSION['nama_user'] ?>!</h3>
+    <p class="welcome-message"><?= $randomQuote ?></p>
+    <div class="row g-3 justify-content-center">
+        <div class="col-8"><a href="../../index.php" class="quick-action-btn"><i class="bi bi-cart-plus"></i> Beranda</a></div>
+        <div class="col-6"><a href="../penjualan/history.php" class="quick-action-btn"><i class="bi bi-clock-history"></i> Riwayat</a></div>
+        <div class="col-6"><a href="../penjualan/kasir.php" class="quick-action-btn"><i class="bi bi-house"></i> Transaksi Baru</a></div>
+    </div>
+</div>
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{3. Halaman Transaksi Penjualan - Mode Kasir (Tampilan Mobile)}
 
 Antarmuka transaksi seluler pada Gambar~\ref{fig:kasir_hp_transaksi} menyajikan bilah status lekat atas berisi ringkasan transaksi dan omzet harian, lencana keranjang, serta kolom pencarian terintegrasi pemindai kamera. Tampilan antarmuka disajikan pada Gambar~\ref{fig:kasir_hp_transaksi}.
@@ -1103,9 +2301,23 @@ Antarmuka transaksi seluler pada Gambar~\ref{fig:kasir_hp_transaksi} menyajikan 
 
 Berkas \texttt{modules/penjualan/kasir.php} memperbarui indikator omzet secara asinkron dan menyematkan pemicu kamera via metode \texttt{HPBarcodeScanner::renderScanButton()}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_48}.
 
+\begin{lstlisting}[language=HTML, caption={Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}, label={lst:kode_48}]
+<!-- File: modules/penjualan/kasir.php - Bilah Status & Input Scanner Kamera -->
+<div class="d-flex justify-content-between align-items-center bg-primary text-white p-2 sticky-top">
+    <span class="fw-bold">Kasir <?= SITE_NAME ?></span>
+    <div><span class="badge bg-success"><span id="totalTransaksiHariIni">0</span> Transaksi</span> <span class="fw-bold ms-1">Rp <span id="totalPenjualanHariIni">0</span></span></div>
+    <div class="position-relative"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadge">0</span></div>
+</div>
+<div class="input-group my-2">
+    <?php $barcodeScanner->renderScanButton('searchBarang', 'scanCompleteTrigger', 'btn-outline-primary'); ?>
+    <input type="text" class="form-control" id="searchBarang" placeholder="Scan barcode atau ketik barang...">
+</div>
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{4. Modal Pemindai Barcode Kamera Ponsel (Tampilan Mobile)}
 
-Modal pemindai mengubah kamera belakang ponsel menjadi pemindai kode batang waktu nyata lengkap dengan kotak pandu fokus, tombol ganti kamera, mulai ulang, serta masukan manual cadangan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:kasir_hp_scanner}.
+Modal pemindai mengubah kamera belakang ponsel menjadi pemindai kode batang seketika lengkap dengan kotak pandu fokus, tombol ganti kamera, mulai ulang, serta masukan manual cadangan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:kasir_hp_scanner}.
 
 \begin{figure}[htbp]
     \centering
@@ -1116,31 +2328,64 @@ Modal pemindai mengubah kamera belakang ponsel menjadi pemindai kode batang wakt
 
 Kelas \texttt{HPBarcodeScanner} pada \texttt{modules/barcode/hpbarcode.php} merender modal Bootstrap yang menginisialisasi pustaka \texttt{Html5Qrcode} berbasis HTML5 dan WebRTC. Implementasi programnya dapat dilihat pada \coderef{lst:kode_49}.
 
+\begin{lstlisting}[language=HTML, caption={Implementasi Modal Pemindai Barcode Kamera Ponsel}, label={lst:kode_49}]
+<!-- File: modules/barcode/hpbarcode.php - Modal Scanner Barcode Kamera -->
+<div class="modal fade" id="scanModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content p-3 text-center">
+        <h5 class="modal-title mb-2"><i class="bi bi-upc-scan"></i> Scan Barcode Produk</h5>
+        <div id="reader-container"><div id="reader"></div><div id="scan-frame"></div></div>
+        <div class="btn-group w-100 my-2">
+            <button class="btn btn-outline-primary btn-sm" onclick="switchCamera()">Ganti Kamera</button>
+            <button class="btn btn-outline-warning btn-sm" onclick="resetScanner()">Mulai Ulang</button>
+        </div>
+        <div class="input-group"><input type="text" id="manualBarcode" class="form-control" placeholder="Barcode manual"><button class="btn btn-primary" onclick="processManualBarcode()">Input</button></div>
+    </div></div></div>
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{5. Halaman Riwayat Penjualan Kasir - History Hari Ini (Tampilan Mobile)}
 
-Halaman riwayat versi ponsel menyajikan daftar nota penjualan dalam format kartu ringkas dan membatasi tampilan hanya pada transaksi hari berjalan milik kasir bersangkutan. Tampilan antarmuka disajikan pada Gambar~\ref{fig:kasir_hp_history}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[height=6.5cm, keepaspectratio]{figure/sshp5.jpeg}}
-    \caption{Halaman History Transaksi - Hari Ini (Tampilan Mobile)}
-    \label{fig:kasir_hp_history}
-\end{figure}
+Halaman riwayat versi ponsel menyajikan daftar nota penjualan dalam format kartu ringkas dan membatasi tampilan hanya pada transaksi hari berjalan milik kasir bersangkutan.
 
 Berkas \texttt{modules/penjualan/history.php} mengunci tanggal ke hari ini serta menambahkan syarat \texttt{p.id\_user = ?} pada kueri PDO ketika pengguna berlevel kasir. Implementasi programnya dapat dilihat pada \coderef{lst:kode_50}.
 
+\begin{lstlisting}[language=PHP, caption={Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}, label={lst:kode_50}]
+// File: modules/penjualan/history.php - Isolasi Hak Akses Kasir & Kueri SQL
+$today = date('Y-m-d');
+if ($_SESSION['level'] == 'kasir') { $start_date = $today; $end_date = $today; }
+
+$query = "SELECT p.*, u.nama_user, m.nama_metode FROM penjualan p 
+          LEFT JOIN user u ON p.id_user = u.id_user 
+          LEFT JOIN metode_bayar m ON p.id_metode_bayar = m.id_metode 
+          WHERE DATE(p.tanggal_penjualan) BETWEEN ? AND ?";
+$params = [$start_date, $end_date];
+if ($_SESSION['level'] == 'kasir') {
+    $query .= " AND p.id_user = ?"; $params[] = $_SESSION['user_id'];
+}
+$query .= " ORDER BY p.tanggal_penjualan DESC";
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{6. Dialog Konfirmasi Logout Kasir (Tampilan Mobile)}
 
-Sentuhan tombol \textit{Logout} pada bilah navigasi bawah ponsel memunculkan dialog konfirmasi peramban agar kasir tidak keluar dari sesi akibat salah sentuh. Tampilan antarmuka disajikan pada Gambar~\ref{fig:kasir_hp_logout}.
-
-\begin{figure}[htbp]
-    \centering
-    \fbox{\includegraphics[height=7.5cm, keepaspectratio]{figure/sshp6.jpeg}}
-    \caption{Dialog Konfirmasi Logout Kasir (Tampilan Mobile)}
-    \label{fig:kasir_hp_logout}
-\end{figure}
+Sentuhan tombol \textit{Logout} pada bilah navigasi bawah ponsel memunculkan dialog konfirmasi peramban agar kasir tidak keluar dari sesi akibat salah sentuh.
 
 Atribut \texttt{onclick="return confirm(...)"} pada \texttt{templates/header.php} menahan navigasi ke \texttt{logout.php} hingga pengguna menyetujui konfirmasi keluar. Implementasi programnya dapat dilihat pada \coderef{lst:kode_51}.
+
+\begin{lstlisting}[language=HTML, caption={Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}, label={lst:kode_51}]
+<!-- File: templates/header.php & modules/auth/logout.php - Konfirmasi & Logout -->
+<nav class="navbar navbar-dark bg-primary fixed-bottom d-lg-none mobile-nav">
+    <div class="container-fluid d-flex justify-content-around">
+        <a class="nav-link" href="kasir.php"><i class="bi bi-cart"></i> Kasir</a>
+        <a class="nav-link" href="history.php"><i class="bi bi-clock"></i> Riwayat</a>
+        <a class="nav-link" href="logout.php" onclick="return confirm('Yakin ingin keluar?');"><i class="bi bi-power"></i> Logout</a>
+    </div>
+</nav>
+<?php
+Functions::logActivity('Logout dari sistem', 'logout', 'auth');
+(new Auth())->logout(); Functions::redirect(BASE_URL . 'modules/auth/login.php'); exit(); ?>
+\end{lstlisting}
+\vspace{0.5em}
 
 \subsubsection{Implementasi Arsitektur Progressive Web App (PWA)}
 
@@ -1148,30 +2393,286 @@ Atribut \texttt{onclick="return confirm(...)"} pada \texttt{templates/header.php
 
 Berkas \texttt{manifest.json} ditautkan pada elemen \texttt{<head>} kasir sebagai fondasi portabilitas agar satu basis kode web dapat dipasang ke layar utama perangkat desktop maupun seluler dengan tampilan layar penuh (\texttt{"display": "standalone"}), warna tema \texttt{\#0d6efd}, serta ikon resolusi 192x192 dan 512x512 piksel, sebagaimana tercantum pada \coderef{lst:kode_52}.
 
+\begin{lstlisting}[language=HTML, caption={Konfigurasi Web App Manifest (manifest.json)}, label={lst:kode_52}]
+{
+    "name": "PWA Kasir",
+    "short_name": "Kasir",
+    "start_url": "./kasir.php",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#0d6efd",
+    "icons": [
+        {
+            "src": "../../assets/icons/icon-192x192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "../../assets/icons/icon-512x512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \noindent \textbf{2. Registrasi dan Manajemen Cache Service Worker (sw.js)}
 
 \textit{Service Worker} didaftarkan pada \texttt{kasir.php} melalui \texttt{navigator.serviceWorker.register('sw.js')} dengan konstanta \texttt{CACHE\_NAME = 'kasir-cache-v5'} untuk menyimpan aset statis \textit{App Shell} seperti \texttt{kasir.css}, \texttt{kasir.js}, \texttt{idb-manager.js}, \texttt{sync-manager.js}, \texttt{scan.mp3}, Bootstrap 5, FontAwesome, jQuery, dan \texttt{html5-qrcode} sehingga antarmuka terbuka cepat di berbagai perangkat. Siklus hidupnya menangani tiga \textit{event} utama: \textit{install} untuk menyimpan aset antarmuka ke \textit{Cache Storage} dengan \texttt{self.skipWaiting()}; \textit{activate} untuk menghapus cache lama dan memanggil \texttt{self.clients.claim()}; serta \textit{fetch} yang menerapkan \textit{Network-First} untuk navigasi HTML, \textit{Stale-While-Revalidate} untuk aset statis UI, dan \textit{Network-Only} pada titik akhir transaksi keuangan \texttt{ajax\_kasir.php} serta \texttt{sync.php} agar proses finansial tidak di-\textit{cache} dan tetap menuju peladen SQL, sebagaimana disajikan pada \coderef{lst:kode_53}.
 
-\noindent \textbf{3. Manajemen Penyimpanan Sisi Klien IndexedDB (idb-manager.js)}
+\begin{lstlisting}[language=PHP, caption={Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}, label={lst:kode_53}]
+const CACHE_NAME = 'kasir-cache-v5';
+const STATIC_ASSETS = [
+    'kasir.css', 'kasir.js',
+    'includes/idb-manager.js', 'includes/sync-manager.js',
+    '../../assets/sound/scan.mp3',
+    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
+    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css',
+    'https://code.jquery.com/jquery-3.6.0.min.js',
+    'https://unpkg.com/html5-qrcode'
+];
 
-Modul \texttt{IDBManager} pada \texttt{idb-manager.js} menginisialisasi basis data lokal \texttt{kasir-offline-db} versi 2 dengan tiga \textit{object store}: \texttt{barang} untuk salinan baca-saja katalog produk non-finansial beserta indeks kode dan nama guna mempercepat pencarian lintas perangkat, \texttt{cart} untuk menjaga isi keranjang belanja saat halaman dimuat ulang, serta \texttt{sync\_queue} sebagai penyangga cadangan darurat sementara apabila koneksi jaringan sesaat terputus sebelum diteruskan ke peladen, sebagaimana disajikan pada \coderef{lst:kode_54}.
+// 1. Install Event: Menyimpan Aset App Shell ke Cache Storage
+self.addEventListener('install', (event) => {
+    event.waitUntil(
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    );
+    self.skipWaiting();
+});
 
-\noindent \textbf{4. Deteksi Konektivitas dan Mesin Sinkronisasi Latar Belakang (sync-manager.js)}
+// 2. Activate Event: Pembersihan Cache Versi Terdahulu
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) => Promise.all(
+            keys.map((key) => {
+                if (key !== CACHE_NAME) return caches.delete(key);
+            })
+        ))
+    );
+    return self.clients.claim();
+});
 
-Modul \texttt{SyncManager} memantau status sambungan ke peladen melalui \textit{event} \texttt{online} dan \texttt{offline}, pembaruan lencana visual \texttt{\#connectionBadge} serta spanduk \texttt{\#offline-indicator}, dan pengecekan berkala setiap 60 detik via \texttt{setInterval()}. Saat sambungan daring aktif, metode \texttt{syncData()} meneruskan item cadangan pada \texttt{sync\_queue} secara berurutan ke \texttt{sync.php} melalui \texttt{fetch()} POST dan menghapus entri lokal setelah peladen SQL mengonfirmasi penyimpanan resmi, sebagaimana disajikan pada \coderef{lst:kode_55}.
+// 3. Fetch Event: Strategi Network-First untuk Navigasi HTML & Stale-While-Revalidate untuk Aset Statis
+self.addEventListener('fetch', (event) => {
+    if (!event.request.url.startsWith('http')) return;
+    if (event.request.method !== 'GET') return;
+    const url = new URL(event.request.url);
+
+    // Endpoint API transaksi diabaikan oleh cache (ditangani JS offline)
+    if (url.pathname.includes('ajax_kasir.php') || url.pathname.includes('sync.php')) return;
+
+    // Navigasi HTML Kasir: Network First dengan Fallback Cache
+    if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
+        event.respondWith(
+            fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                    const responseClone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((c) => c.put(event.request, responseClone));
+                }
+                return networkResponse;
+            }).catch(() => caches.match(event.request))
+        );
+        return;
+    }
+
+    // Aset Statis: Stale-While-Revalidate
+    event.respondWith(
+        caches.match(event.request).then((cached) => {
+            const fetchPromise = fetch(event.request).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200) {
+                    const responseClone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((c) => c.put(event.request, responseClone));
+                }
+                return networkResponse;
+            });
+            return cached || fetchPromise;
+        })
+    );
+});
+\end{lstlisting}
+\vspace{0.5em}
+
+\noindent \textbf{3. Manajemen Penyimpanan Sisi Klien IndexedDB pada Purwarupa (idb-manager.js)}
+
+Modul \texttt{IDBManager} pada \texttt{idb-manager.js} dibangun selama fase purwarupa untuk menguji basis data lokal \texttt{kasir-offline-db} versi 2 dengan tiga \textit{object store}: \texttt{barang}, \texttt{cart}, dan \texttt{sync\_queue} sebagai penyangga sementara sebelum diteruskan ke peladen, sebagaimana tercantum pada \coderef{lst:kode_54}. Setelah evaluasi UAT dan pertimbangan integritas ACID, modul ini dinonaktifkan dari alur produksi pada tahap \textit{Cutover} sehingga sistem beroperasi murni berbasis SQL peladen.
+
+\begin{lstlisting}[language=PHP, caption={Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}, label={lst:kode_54}]
+const DB_NAME = 'kasir-offline-db';
+const DB_VERSION = 2;
+
+const IDBManager = {
+    db: null,
+    init: async function() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            request.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+            request.onerror = (e) => reject(e.target.error);
+            request.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains('barang')) {
+                    const store = db.createObjectStore('barang', { keyPath: 'id' });
+                    store.createIndex('kode', 'kode', { unique: false });
+                    store.createIndex('nama', 'nama', { unique: false });
+                }
+                if (!db.objectStoreNames.contains('sync_queue')) {
+                    const sync = db.createObjectStore('sync_queue', { keyPath: 'id', autoIncrement: true });
+                    sync.createIndex('created_at', 'created_at', { unique: false });
+                }
+                if (!db.objectStoreNames.contains('cart')) {
+                    db.createObjectStore('cart', { keyPath: 'id_barang' });
+                }
+            };
+        });
+    },
+
+    // Menyimpan transaksi penjualan saat mode luring ke antrean sync_queue
+    saveOfflineTransaction: async function(transactionData) {
+        return new Promise((resolve, reject) => {
+            const tx = this.db.transaction(['sync_queue'], 'readwrite');
+            const store = tx.objectStore('sync_queue');
+            transactionData.created_at = new Date().toISOString();
+            const request = store.add(transactionData);
+            request.onsuccess = () => resolve(request.result);
+            request.onerror = (e) => reject(e.target.error);
+        });
+    }
+};
+\end{lstlisting}
+\vspace{0.5em}
+
+\noindent \textbf{4. Deteksi Konektivitas dan Sinkronisasi Purwarupa (sync-manager.js)}
+
+Modul \texttt{SyncManager} memantau status sambungan ke peladen melalui \textit{event} \texttt{online} dan \texttt{offline} dengan pembaruan lencana visual \texttt{\#connectionBadge} serta spanduk \texttt{\#offline-indicator}. Pada pengujian purwarupa, metode \texttt{syncData()} meneruskan item pada \texttt{sync\_queue} ke \texttt{sync.php} melalui \texttt{fetch()} POST sebelum modul antrean lokal ini dipensiunkan pada arsitektur final \textit{Pure SQL}, sebagaimana disajikan pada \coderef{lst:kode_55}.
+
+\begin{lstlisting}[language=PHP, caption={Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}, label={lst:kode_55}]
+const SyncManager = {
+    isOnline: navigator.onLine,
+    isSyncing: false,
+
+    init: function() {
+        window.addEventListener('online', () => {
+            this.isOnline = true;
+            this.updateOnlineStatus(true);
+            this.syncData(); // Eksekusi sinkronisasi otomatis saat online
+        });
+        window.addEventListener('offline', () => {
+            this.isOnline = false;
+            this.updateOnlineStatus(false);
+        });
+        this.updateOnlineStatus(this.isOnline);
+        
+        // Pengecekan berkala setiap 60 detik
+        setInterval(() => { if (this.isOnline && !this.isSyncing) this.syncData(); }, 60000);
+    },
+
+    updateOnlineStatus: function(isOnline) {
+        const badge = document.getElementById('connectionBadge');
+        const offlineBanner = document.getElementById('offline-indicator');
+        if (isOnline) {
+            document.body.classList.remove('is-offline');
+            if (offlineBanner) offlineBanner.style.display = 'none';
+            if (badge) { badge.className = 'badge bg-success'; badge.innerHTML = '<i class="fas fa-wifi"></i> Online'; }
+        } else {
+            document.body.classList.add('is-offline');
+            if (offlineBanner) offlineBanner.style.display = 'block';
+            if (badge) { badge.className = 'badge bg-secondary'; badge.innerHTML = '<i class="fas fa-wifi-slash"></i> Offline'; }
+        }
+    },
+
+    syncData: async function() {
+        if (!this.isOnline || this.isSyncing) return;
+        this.isSyncing = true;
+        const queue = await IDBManager.getSyncQueue();
+        if (!queue || queue.length === 0) { this.isSyncing = false; return; }
+
+        for (const item of queue) {
+            try {
+                const response = await fetch('sync.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ action: 'sync_transaction', data: JSON.stringify(item) })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    await IDBManager.deleteSyncQueueItem(item.id); // Hapus antrean lokal yang sukses
+                }
+            } catch (err) {
+                console.error('[Sync] Gagal mengirim transaksi ID:', item.id, err);
+                break; // Hentikan batch jika terjadi kegagalan jaringan
+            }
+        }
+        this.isSyncing = false;
+    }
+};
+\end{lstlisting}
+\vspace{0.5em}
 
 \noindent \textbf{5. Titik Akhir Peladen Verifikasi Transaksi (sync.php)}
 
 Titik akhir \texttt{sync.php} berfungsi sebagai gerbang peladen yang memvalidasi sesi kasir dan metode HTTP POST, mendekode muatan JSON, membuka transaksi PDO atomik, membangkitkan nomor faktur melalui \texttt{Security::generateNoFaktur()}, menyisipkan data ke tabel \texttt{penjualan} dan \texttt{detail\_penjualan}, serta mengandalkan \textit{database trigger} \texttt{after\_insert\_detail\_penjualan} untuk memotong stok fisik secara konsisten sebelum melakukan \texttt{commit()} atau \texttt{rollBack()} bila terjadi kesalahan, sehingga otoritas penuh atas catatan uang tetap berada pada basis data MySQL peladen, sebagaimana tercantum pada \coderef{lst:kode_56}.
 
+\begin{lstlisting}[language=PHP, caption={Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}, label={lst:kode_56}]
+session_start();
+header('Content-Type: application/json');
+
+$auth = new Auth();
+if (!$auth->checkAuth()) {
+    http_response_code(401);
+    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
+    exit;
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'sync_transaction') {
+    $transaction = json_decode($_POST['data'] ?? '', true);
+    if (!$transaction) {
+        echo json_encode(['success' => false, 'message' => 'Invalid JSON']);
+        exit;
+    }
+
+    $database = new Database();
+    $conn = $database->getConnection();
+
+    try {
+        $conn->beginTransaction();
+        $no_faktur = Security::generateNoFaktur();
+
+        // 1. Perekaman Nota Penjualan ke Tabel Master Transaksi
+        $stmt = $conn->prepare("INSERT INTO penjualan (no_faktur, id_user, total_harga, total_bayar, kembalian, id_metode_bayar) VALUES (?, ?, ?, ?, ?, ?)");
+        $stmt->execute([
+            $no_faktur, $_SESSION['user_id'], $transaction['total_harga'],
+            $transaction['total_bayar'], $transaction['kembalian'], $transaction['id_metode_bayar']
+        ]);
+        $id_penjualan = $conn->lastInsertId();
+
+        // 2. Perekaman Rincian Item (Stok Terpotong Otomatis via Trigger MySQL)
+        $stmt_detail = $conn->prepare("INSERT INTO detail_penjualan (id_penjualan, id_barang, qty, harga_pokok, harga_satuan, subtotal) VALUES (?, ?, ?, ?, ?, ?)");
+        foreach ($transaction['cart_items'] as $item) {
+            $stmt_detail->execute([
+                $id_penjualan, $item['id_barang'], $item['qty'],
+                $item['harga_pokok'], $item['harga_satuan'], $item['subtotal']
+            ]);
+        }
+
+        $conn->commit();
+        echo json_encode(['success' => true, 'no_faktur' => $no_faktur]);
+    } catch (Exception $e) {
+        $conn->rollBack();
+        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+    }
+    exit;
+}
+\end{lstlisting}
+\vspace{0.5em}
+
 \section{Hasil Pengujian} \label{IV.Hasil_Uji}
-Evaluasi sistem dilaksanakan menggunakan dua metode, yakni \textit{Black Box Testing} untuk memvalidasi kesesuaian fungsional masukan-keluaran dan \textit{User Acceptance Testing} (UAT) untuk mengukur penerimaan pengguna terhadap pemenuhan kebutuhan non-fungsional.
+Evaluasi sistem dilaksanakan menggunakan dua metode, yakni \textit{Black Box Testing} untuk memvalidasi kesesuaian fungsional masukan-keluaran dengan total 69 kasus uji \cite{Pressman2020SE, Santi2022BlackBox, Sukamto2022BlackBoxSales, Yusuf2025BlackBox} dan \textit{User Acceptance Testing} (UAT) berbasis ISO/IEC 25010 untuk mengukur penerimaan pengguna terhadap pemenuhan kebutuhan non-fungsional \cite{Lami2022ISO25010Quality, ElFhel2022MobileGISISO, Pribadi2024UAT, Fitriastuti2024UAT}.
 
 \subsection{Pengujian Black Box}
-Validasi fungsionalitas dilakukan melalui dua tahap yang saling melengkapi, yaitu pengujian otomatis berbasis skrip CLI dan pengujian kasus penggunaan langsung di lapangan.
+Validasi fungsionalitas dilakukan melalui dua tahap yang saling melengkapi, yaitu pengujian teknis berbasis skrip CLI sebanyak 36 skenario dan pengujian kasus penggunaan langsung di lapangan sebanyak 33 kasus uji operasional yang diturunkan dari 13 fitur utama hasil wawancara pada Bab III.
 
-\subsubsection{Pengujian Black Box Menggunakan \textit{Tools} (\textit{Testing Tools})}
-Pengujian teknis dijalankan menggunakan skrip CLI PHP (\texttt{blackbox\_test\_suite.php}) terhadap 36 skenario pada 8 domain sistem menggunakan teknik \textit{Equivalence Partitioning} (EP) untuk memisahkan masukan valid dan tidak valid termasuk isolasi RBAC serta penolakan injeksi SQL dan XSS, serta teknik \textit{Boundary Value Analysis} (BVA) untuk menguji batas stok 1 dan 0, keranjang bernilai nol, nominal biaya kurang atau sama dengan nol, hingga penguncian akun pada percobaan login gagal ke-5. Ringkasan hasilnya disajikan pada Tabel~\ref{table:hasil_automated_blackbox}.
+\subsubsection{Pengujian Black Box Menggunakan \textit{Tools}}
+Pengujian teknis dijalankan menggunakan skrip CLI PHP \texttt{blackbox\_test\_suite.php} terhadap 36 skenario pada 8 domain sistem menggunakan teknik \textit{Equivalence Partitioning} (EP) untuk memisahkan masukan valid dan tidak valid termasuk isolasi RBAC serta penolakan injeksi SQL dan XSS, serta teknik \textit{Boundary Value Analysis} (BVA) untuk menguji batas stok 1 dan 0, keranjang bernilai nol, nominal biaya kurang atau sama dengan nol, hingga penguncian akun pada percobaan login gagal ke-5 \cite{Santi2022BlackBox, Sukamto2022BlackBoxSales}. Ringkasan hasilnya disajikan pada Tabel~\ref{table:hasil_automated_blackbox}.
 
 \begingroup
 \setlength{\tabcolsep}{2.5pt}
@@ -1201,7 +2702,7 @@ Pengujian teknis dijalankan menggunakan skrip CLI PHP (\texttt{blackbox\_test\_s
 
 2 & \textit{Role-Based Access Control} (RBAC) & 5 & EP & Penegakan isolasi hak akses: pemblokiran kasir dari manajemen pengguna, biaya operasional, dan master barang; pemblokiran gudang dari transaksi kasir dan \textit{checkout}. & Berhasil \\ \hline
 
-3 & Master Barang \& Stok & 5 & EP \&\newline BVA & Pengujian pencarian langsung (\textit{live search}) AJAX, penolakan kode batang (\textit{barcode}) duplikat, validasi harga jual $\le 0$, penyesuaian stok masuk positif, dan penolakan nilai stok negatif. & Berhasil \\ \hline
+3 & Master Barang \& Stok & 5 & EP \&\newline BVA & Pengujian pencarian langsung AJAX, penolakan kode batang duplikat, validasi harga jual $\le 0$, penyesuaian stok masuk positif, dan penolakan nilai stok negatif. & Berhasil \\ \hline
 
 4 & Konsinyasi (Barang Titipan) & 3 & EP & Verifikasi katalog barang titipan pihak ketiga, pengelolaan mitra pemasok, dan kalkulasi otomatis rekapitulasi riwayat bagi hasil laba. & Berhasil \\ \hline
 
@@ -1219,8 +2720,8 @@ Pengujian teknis dijalankan menggunakan skrip CLI PHP (\texttt{blackbox\_test\_s
 
 Pada eksekusi awal pengujian tools, dua cacat logika kritis terdeteksi dan langsung diperbaiki sebelum uji lapangan: penanganan \textit{rollback exception} ketika keranjang kosong atau total nol yang sempat memicu galat HTTP 500 diselesaikan dengan menambahkan pengecekan \texttt{\$db->inTransaction()}, sedangkan pemotongan stok ganda akibat kueri manual \texttt{UPDATE barang SET stok = stok - ?} yang berjalan bersamaan dengan \textit{trigger} \texttt{after\_insert\_detail\_penjualan} diatasi dengan menghapus kueri manual tersebut. Berdasarkan Rumus~\ref{eq:efektivitas_blackbox}, seluruh 36 skenario teknis berhasil lolos dengan efektivitas $36/36 \times 100\% = 100\%$.
 
-\subsubsection{Pengujian Kasus Penggunaan Pengguna Lapangan (\textit{User Use Case Testing})}
-Pengujian lapangan melibatkan admin, kasir, dan pengelola gudang pada 13 skenario fitur utama yang dipecah menjadi 33 butir kasus uji operasional (mencakup alur valid positif maupun kondisi batas negatif) sebagaimana dirangkum pada Tabel~\ref{table:hasil_blackbox}.
+\subsubsection{Pengujian Kasus Penggunaan Pengguna Lapangan}
+Pengujian lapangan melibatkan 3 staf operasional Koperasi SMAN 2 Bandar Lampung dalam 4 sesi peran hak akses mencakup admin, kasir, dan dua pengelola gudang pada 13 skenario kebutuhan fungsional hasil wawancara kode F01 hingga F13, yang dipecah menjadi 33 butir kasus uji operasional meliputi alur valid positif maupun kondisi batas negatif sebagaimana dirangkum pada Tabel~\ref{table:hasil_blackbox}.
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -1275,7 +2776,7 @@ F04.2 & Validasi Keranjang Kosong & Sistem memblokir proses transaksi dan menamp
 F04.3 & Kelola Item Keranjang & Perubahan kuantitas atau penghapusan item dari keranjang otomatis memperbarui subtotal tagihan. & Item berhasil dihapus/diubah dan total tagihan terkalkulasi ulang secara akurat. & Valid \\ \hline
 
 % F05: Kalkulasi Otomatis
-F05.1 & Pembayaran Uang Lebih & Sistem secara presisi menghitung dan menampilkan nominal uang kembalian tanpa galat (\textit{error}). & Nominal uang kembalian dihitung dengan tepat sesuai selisih uang bayar dan tagihan. & Valid \\ \hline
+F05.1 & Pembayaran Uang Lebih & Sistem secara presisi menghitung dan menampilkan nominal uang kembalian tanpa galat. & Nominal uang kembalian dihitung dengan tepat sesuai selisih uang bayar dan tagihan. & Valid \\ \hline
 
 F05.2 & Pembayaran Uang Pas & Sistem menampilkan nominal kembalian Rp 0 dan tombol proses transaksi tetap aktif. & Kembalian tertera Rp 0 dan proses transaksi dapat dilanjutkan dengan normal. & Valid \\ \hline
 
@@ -1315,19 +2816,19 @@ F11.1 & Pencarian Data Ditemukan & Sistem menyaring data secara langsung (\texti
 
 F11.2 & Pencarian Tidak Ditemukan & Sistem menampilkan keterangan notifikasi bahwa data yang dicari tidak ditemukan. & Tampil pesan informasi \textit{Data tidak ditemukan} pada tabel daftar. & Valid \\ \hline
 
-% F12: Mode Offline PWA
-F12.1 & Transaksi Mode \textit{Offline} & Transaksi berhasil diproses saat jaringan terputus dan data tersimpan di IndexedDB lokal. & Kasir tetap dapat memproses penjualan secara luring dan struk offline berhasil dicatat. & Valid \\ \hline
+% F12: Portabilitas & Pemulihan PWA
+F12.1 & Antarmuka Portabel \& Penyangga Sesaat & Antarmuka \textit{App Shell} PWA termuat instan lintas perangkat dan data sementara tertampung di IndexedDB saat sinyal terputus sesaat. & Aplikasi terpasang mulus di desktop serta ponsel dan penyangga lokal berfungsi aman saat koneksi terputus. & Valid \\ \hline
 
-F12.2 & Sinkronisasi Saat \textit{Online} & Saat internet terhubung, sistem otomatis menyinkronkan data transaksi lokal ke MySQL peladen. & Data transaksi luring terunggah ke basis data utama peladen tanpa data duplikat. & Valid \\ \hline
+F12.2 & Validasi ke Peladen Saat \textit{Online} & Saat internet terhubung kembali, sistem otomatis mengirimkan data sementara ke \texttt{sync.php} untuk diverifikasi MySQL peladen. & Data transaksi terunggah ke basis data MySQL peladen dan tervalidasi tanpa data duplikat. & Valid \\ \hline
 
 % F13: Dashboard Informasi
-F13.1 & Ringkasan Metrik Kasir & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara \textit{real-time}. & Data statistik pendapatan dan jumlah transaksi berhasil dimuat secara dinamis. & Valid \\ \hline
+F13.1 & Ringkasan Metrik Kasir & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara langsung. & Data statistik pendapatan dan jumlah transaksi berhasil dimuat secara dinamis. & Valid \\ \hline
 
 F13.2 & Peringatan Stok Menipis & Sistem menampilkan panel daftar peringatan barang yang stoknya berada di bawah batas minimum. & Daftar barang yang perlu segera di-\textit{restock} tampil pada panel peringatan stok. & Valid \\ \hline
 \end{longtable}
 \endgroup
 
-Seluruh 33 kasus uji pada Tabel~\ref{table:hasil_blackbox} berstatus Valid. Perhitungan tingkat efektivitas menggunakan Rumus~\ref{eq:efektivitas_blackbox} memperoleh capaian absolut 100\% sebagaimana ditunjukkan berikut ini.
+Seluruh 33 kasus uji pada Tabel~\ref{table:hasil_blackbox} berstatus Valid. Perhitungan tingkat efektivitas menggunakan Rumus~\ref{eq:efektivitas_blackbox} memperoleh capaian 100\% sebagaimana ditunjukkan berikut ini.
 
 \vspace{4pt}
 {\refstepcounter{equation}\myequations{Efektivitas \textit{Black Box}}
@@ -1343,10 +2844,42 @@ Seluruh 33 kasus uji pada Tabel~\ref{table:hasil_blackbox} berstatus Valid. Perh
 \begin{center}
 \fbox{$\displaystyle \text{Nilai Efektivitas Lapangan} = \frac{33}{33} \times 100\% = 100\%$}
 \end{center}
-\vspace{4pt}
+\vspace{4pt}}
 
 \subsection{Pengujian UAT}
-Pengujian \textit{User Acceptance Testing} (UAT) mengevaluasi kualitas non-fungsional menggunakan kuesioner Likert 5 skala (SS=5, S=4, R=3, TS=2, STS=1) atas 8 pertanyaan yang merepresentasikan lima variabel ISO/IEC 25010 (\textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability}) kepada 4 responden pengguna koperasi. Perolehan skor disajikan pada Tabel~\ref{table:hasil_uat}.
+Pengujian \textit{User Acceptance Testing} mengevaluasi kualitas non-fungsional menggunakan kuesioner Likert 5 skala atas 8 pertanyaan yang merepresentasikan lima variabel ISO/IEC 25010 yakni \textit{Interaction Capability}, \textit{Performance Efficiency}, \textit{Reliability}, \textit{Compatibility}, dan \textit{Maintainability} \cite{Lami2022ISO25010Quality, ElFhel2022MobileGISISO, Pribadi2024UAT, Fitriastuti2024UAT}. Evaluasi melibatkan seluruh staf operasional aktif Koperasi SMAN 2 Bandar Lampung yang terdiri atas 3 individu unik dalam 4 sesi evaluasi peran karena Ibu Lestari Ciptawati secara faktual merangkap tugas sebagai Pengelola Gudang dan Admin, sehingga menguji dua modul hak akses berbeda secara terpisah sebagaimana tercantum pada Tabel~\ref{table:profil_responden_uat}. Perolehan skor kuesioner disajikan pada Tabel~\ref{table:hasil_uat}.
+
+\setlength\LTpre{5pt}
+\setlength\LTpost{5pt}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\setlength{\parindent}{0pt}
+
+\begin{longtable}{|>{\centering\arraybackslash}m{0.6cm}|>{\raggedright\arraybackslash}m{3.4cm}|>{\centering\arraybackslash}m{2.9cm}|>{\centering\arraybackslash}m{2.8cm}|}
+\caption{Profil Responden Pengujian Lapangan Koperasi SMAN 2 Bandar Lampung} \label{table:profil_responden_uat} \\
+\hline
+\textbf{No} & \textbf{Nama Responden} & \textbf{Peran Sistem} & \textbf{Tanggal Pengujian} \\
+\hline
+\endfirsthead
+
+\hline
+\textbf{No} & \textbf{Nama Responden} & \textbf{Peran Sistem} & \textbf{Tanggal Pengujian} \\
+\hline
+\endhead
+
+\hline
+\endfoot
+
+\hline
+\endlastfoot
+
+1 & Erma Rodiya & Kasir & 13 Oktober 2026 \\ \hline
+2 & Lestari Ciptawati & Pengelola Gudang & 13 Oktober 2026 \\ \hline
+3 & Septiana Jumnara, S.E. & Pengelola Gudang & 13 Oktober 2026 \\ \hline
+4 & Lestari Ciptawati & Admin & 14 Oktober 2026 \\ \hline
+\end{longtable}
+\endgroup
 
 \setlength\LTpre{5pt}
 \setlength\LTpost{5pt}
@@ -1406,7 +2939,7 @@ Total skor jawaban ($Q_n$) dan persentase indeks kelayakan ($P$) untuk $N = 4$ d
 \vspace{6pt}
 \begin{center}
 \textbf{\theequation} Perhitungan Nilai $Q_n$ \label{eq:qn}
-\end{center}
+\end{center}}
 
 {\refstepcounter{equation}\myequations{Perhitungan Persentase Indeks UAT}
 \setlength{\fboxsep}{10pt}
@@ -1417,7 +2950,7 @@ Total skor jawaban ($Q_n$) dan persentase indeks kelayakan ($P$) untuk $N = 4$ d
 \begin{center}
 \textbf{\theequation} Perhitungan Persentase Indeks UAT \label{eq:persentase_uat}
 \end{center}
-\vspace{4pt}
+\vspace{4pt}}
 
 \noindent Keterangan: $Q_n$ adalah nilai total jawaban, $F_i$ frekuensi pemilih opsi ke-$i$, $S_i$ bobot nilai opsi ke-$i$ (SS=5, S=4, R=3, TS=2, STS=1), $N = 4$ responden, dan $P$ persentase indeks kelayakan. Hasil per pertanyaan dijabarkan pada Tabel~\ref{table:interpretasi_per_pertanyaan}, sedangkan pengelompokan per variabel ISO/IEC 25010 disajikan pada Tabel~\ref{table:hasil_uat_per_variabel}.
 
@@ -1511,10 +3044,10 @@ Bagian ini mengevaluasi kesesuaian metode penelitian, implementasi sistem, arsit
 Metodologi RAD melalui empat fase (\textit{Requirements Planning}, \textit{User Design}, \textit{Construction}, dan \textit{Cutover}) efektif menyelaraskan sistem dengan kebutuhan nyata koperasi. Siklus iteratif pada fase \textit{User Design} memungkinkan kebutuhan konsinyasi dan portabilitas lintas perangkat terakomodasi cepat dari umpan balik pengguna, meskipun penjadwalan sesi uji perlu menyesuaikan jam operasional koperasi yang padat.
 
 \subsection{Analisis Implementasi Sistem}
-Implementasi POS berbasis PWA berhasil menggantikan pencatatan manual dengan keunggulan utama pada portabilitas lintas platform: satu basis kode aplikasi dapat dipasang dan dijalankan mulus di komputer kasir, laptop admin, maupun ponsel pintar staf tanpa instalasi \textit{native} yang berat. Pemindai kode batang kamera \texttt{html5-qrcode} mempercepat transaksi jam istirahat, modul konsinyasi memisahkan aset koperasi dari barang titipan secara transparan, serta dasbor \textit{Chart.js} memvisualisasikan performa penjualan dan laba rugi secara waktu nyata. Sementara \textit{Service Worker} (\texttt{sw.js}) menjaga kecepatan muat antarmuka \textit{App Shell}, seluruh proses pembayaran dan pencatatan uang tetap dieksekusi langsung ke basis data MySQL peladen agar keamanan finansial tidak rentan terhadap manipulasi sisi klien; penyimpanan IndexedDB hanya berfungsi sebagai penyangga katalog non-finansial dan mekanisme cadangan pemulihan darurat saat koneksi sesaat terputus.
+Implementasi POS berbasis PWA berhasil menggantikan pencatatan manual dengan keunggulan utama pada portabilitas lintas platform: satu basis kode aplikasi dapat dipasang dan dijalankan mulus di komputer kasir, laptop admin, maupun ponsel pintar staf tanpa instalasi \textit{native} yang berat. Pemindai kode batang kamera \texttt{html5-qrcode} mempercepat transaksi jam istirahat, modul konsinyasi memisahkan aset koperasi dari barang titipan secara transparan, serta dasbor \textit{Chart.js} memvisualisasikan performa penjualan dan laba rugi secara langsung. Sementara \textit{Service Worker} \texttt{sw.js} menjaga kecepatan muat antarmuka \textit{App Shell}, seluruh pencatatan keuangan pada arsitektur final pascaevaluasi dioperasikan murni melalui peladen MySQL agar integritas saldo tidak rentan terhadap konflik penyimpanan lokal peramban.
 
 \subsection{Analisis Implementasi Database}
-Basis data produksi dibangun menggunakan MySQL (\texttt{rajj1525\_warungdb}) di peladen cPanel sebagai sumber otoritas tunggal pencatatan uang serta realisasi fisik ERD dan PDM Bab III (Gambar~\ref{fig:Skema_Relasional}), didampingi IndexedDB (\texttt{kasir-offline-db}) di peramban klien secara terbatas untuk \textit{cache} katalog dan penyangga pemulihan darurat. Visualisasi skema pada \textit{Designer} phpMyAdmin cPanel disajikan pada Gambar~\ref{fig:analisis_database_cpanel}.
+Basis data produksi dibangun menggunakan MySQL (\texttt{rajj1525\_warungdb}) di peladen cPanel sebagai sumber otoritas tunggal pencatatan uang serta realisasi fisik ERD dan PDM Bab III (Gambar~\ref{fig:Skema_Relasional}). Adapun komponen IndexedDB (\texttt{kasir-offline-db}) yang diikutsertakan dalam uji purwarupa Bab III hingga fase UAT diputuskan dinonaktifkan pada arsitektur final \textit{Cutover} agar sistem berjalan secara \textit{Pure SQL}. Visualisasi skema pada \textit{Designer} phpMyAdmin cPanel disajikan pada Gambar~\ref{fig:analisis_database_cpanel}.
 
 \begin{center}
     \fbox{\includegraphics[width=0.95\textwidth]{figure/analisisdatabasecpanel.png}}
@@ -1560,17 +3093,22 @@ Sementara \texttt{detail\_penjualan} menerapkan integritas tingkat aplikasi, tab
 
 Kelengkapan Entitas & 10 entitas relasional terencana. & Seluruh 10 tabel fisik terimplementasi utuh (\texttt{user}, \texttt{barang}, \texttt{penjualan}, \texttt{detail\_}\allowbreak\texttt{penjualan}, \texttt{metode\_bayar}, \texttt{pemilik\_}\allowbreak\texttt{barang\_titipan}, \texttt{pembayaran\_}\allowbreak\texttt{titipan}, \texttt{pengeluaran}, \texttt{log\_stok}, serta audit terpisah \texttt{log\_login} dan \texttt{log\_activity}). \\ \hline
 Presisi Tipe Data Finansial & Menggunakan tipe data numerik moneter. & Seluruh kolom moneter (\texttt{harga\_pokok}, \texttt{harga\_jual}, \texttt{total\_harga}, \texttt{total\_bayar}, \texttt{kembalian}, \texttt{subtotal}, dsb.) dikonfigurasi seragam sebagai \texttt{DECIMAL(15,2)} guna mencegah galat pembulatan nilai pecahan. \\ \hline
-Relasi Tabel Detail Penjualan & Digambarkan berelasi secara logis dengan \texttt{penjualan} (\textit{one-to-many}) dan \texttt{barang} (\textit{many-to-one}). & Ditampilkan \textbf{tanpa garis relasi (\textit{unlinked})} di phpMyAdmin \textit{Designer}; kolom \texttt{id\_penjualan} dan \texttt{id\_barang} ada dan diindeks, namun batasan fisiknya dikelola di tingkat aplikasi (\textit{Application-Level Integrity}). \\ \hline
+Relasi Tabel Detail Penjualan & Digambarkan berelasi secara logis dengan \texttt{penjualan} (\textit{one-to-many}) dan \texttt{barang} (\textit{many-to-one}). & Ditampilkan tanpa garis relasi di phpMyAdmin \textit{Designer}; kolom \texttt{id\_penjualan} dan \texttt{id\_barang} ada dan diindeks, namun batasan fisiknya dikelola di tingkat aplikasi melalui transaksi PDO. \\ \hline
 Penyebab Ketiadaan Garis Relasi di cPanel & Tidak dibahas (tahap pemodelan konseptual/logis). & Batasan fisik (\textit{physical FK constraint}) ditiadakan pada tingkat DDL guna optimalisasi performa penulisan kasir (\textit{write throughput}) dan ketahanan pemulihan transaksi di peladen. \\ \hline
 Relasi Modul Audit \& Log & Terhubung dengan entitas \texttt{user} dan \texttt{barang}. & Ditegakkan menggunakan \textit{Foreign Key} fisik InnoDB (garis relasi terhubung pada phpMyAdmin: garis biru dari \texttt{user} dan garis kuning dari \texttt{barang}). \\ \hline
 Relasi Konsinyasi & Terhubung antara pemilik, barang, dan pembayaran titipan. & Ditegakkan dengan \textit{Foreign Key} fisik berbasis \texttt{id\_pemilik} (garis relasi hijau pada phpMyAdmin). \\ \hline
 Integritas Transaksi & Direncanakan melalui batasan skema relasional. & Ditegakkan melalui blok transaksi ACID (\texttt{BEGIN}, \texttt{COMMIT}, \texttt{ROLLBACK}) dan validasi logika aplikasi backend secara atomik. \\ \hline
-Arsitektur Penyimpanan & Berfokus pada perancangan basis data relasional peladen. & Memusatkan MySQL peladen cPanel sebagai sumber kebenaran tunggal transaksi keuangan (\textit{single source of truth}), sementara IndexedDB klien (\texttt{kasir-offline-db}) dibatasi sebagai \textit{cache} katalog non-finansial dan penyangga darurat sementara. \\
+Arsitektur Penyimpanan & Merencanakan basis data relasional peladen beserta uji purwarupa IndexedDB klien. & Menetapkan MySQL peladen cPanel sebagai arsitektur final \textit{Pure SQL} berintegritas ACID; komponen IndexedDB purwarupa (\texttt{kasir-offline-db}) dinonaktifkan pada tahap \textit{Cutover} pascaevaluasi UAT. \\
 \end{longtable}
 \endgroup
 
 \subsection{Analisis Pengujian Black Box Testing}
-Sinergi teknik \textit{Equivalence Partitioning} (EP), \textit{Boundary Value Analysis} (BVA), dan \textit{Use Case Testing} memvalidasi keandalan fungsional sistem. Pengujian 36 skenario via tools membuktikan pemisahan input valid dan tidak valid, penegakan isolasi RBAC, kekebalan terhadap injeksi SQL serta XSS, dan penuntasan dua cacat batas nilai (validasi \texttt{\$db->inTransaction()} sebelum rollback serta penghapusan pemotongan stok ganda agar ditangani tunggal oleh trigger). Pengujian lapangan pada 13 skenario fitur (33 kasus uji) juga mencapai efektivitas 100\%, memastikan seluruh alur operasional kasir, konsinyasi, serta portabilitas dan pemulihan cadangan PWA berjalan andal.
+Sinergi teknik \textit{Equivalence Partitioning}, \textit{Boundary Value Analysis}, dan \textit{Use Case Testing} memvalidasi keandalan fungsional sistem melalui total 69 kasus uji. Pengujian 36 skenario teknis menggunakan tools membuktikan pemisahan input valid dan tidak valid, penegakan isolasi RBAC, kekebalan terhadap injeksi SQL serta XSS, dan penuntasan dua cacat batas nilai yakni validasi \texttt{\$db->inTransaction()} sebelum rollback serta penghapusan pemotongan stok ganda agar ditangani tunggal oleh \textit{trigger}. Pengujian lapangan pada 13 skenario fitur dengan 33 kasus uji operasional bersama 3 staf koperasi dalam 4 sesi peran juga mencapai efektivitas 100\%, memastikan seluruh alur operasional kasir, konsinyasi, serta portabilitas dan pemulihan cadangan PWA berjalan andal \cite{Santi2022BlackBox, Sukamto2022BlackBoxSales, Yusuf2025BlackBox}.
 
 \subsection{Analisis Pengujian User Acceptance Testing}
-Evaluasi UAT berbasis ISO/IEC 25010 pada 4 responden menunjukkan penerimaan Sangat Layak dengan rata-rata per variabel 98,7\% dan per butir 97,5\%. Skor sempurna 100,0\% pada variabel \textit{Compatibility} mengonfirmasi keberhasilan fokus utama portabilitas PWA untuk berjalan konsisten di komputer kasir, laptop admin, maupun ponsel pintar di berbagai peramban, sejalan dengan skor 100,0\% pada \textit{Interaction Capability}, \textit{Performance Efficiency}, dan \textit{Maintainability}. Adapun variabel \textit{Reliability} meraih 93,3\% dengan nilai terendah 90,0\% pada butir NF04 karena kasir sempat memberi skor 3 (ragu-ragu) terhadap pencatatan saat sinyal terputus; hal ini menegaskan pentingnya menjadikan koneksi daring langsung ke SQL peladen sebagai alur utama transaksi uang demi keamanan finansial, dengan mekanisme penyangga lokal sebatas pemulihan darurat yang tetap diverifikasi ulang oleh peladen pusat.
+Evaluasi UAT berbasis ISO/IEC 25010 pada 4 sesi peran dari 3 staf operasional koperasi menunjukkan penerimaan Sangat Layak dengan rata-rata per variabel 98,7\% dan per butir 97,5\% \cite{Lami2022ISO25010Quality, ElFhel2022MobileGISISO, Pribadi2024UAT, Fitriastuti2024UAT}. Skor sempurna 100,0\% pada variabel \textit{Compatibility} mengonfirmasi keberhasilan fokus utama portabilitas PWA untuk berjalan konsisten di komputer kasir, laptop admin, maupun ponsel pintar di berbagai peramban, sejalan dengan skor 100,0\% pada \textit{Interaction Capability}, \textit{Performance Efficiency}, dan \textit{Maintainability}. Adapun variabel \textit{Reliability} meraih 93,3\% dengan nilai terendah seluruh instrumen sebesar 90,0\% pada butir NF04 karena kasir secara eksplisit memberikan skor 3 atau ragu-ragu terhadap mekanisme pencatatan saat sinyal terputus. Temuan empiris lapangan ini membuktikan bahwa kekhawatiran operator terhadap penyimpanan transaksi sementara di sisi peramban nyata adanya sehingga menuntut penyempurnaan arsitektur sebelum sistem dialihkan ke operasional penuh.
+
+\subsection{Penetapan Arsitektur Final Tahap \textit{Cutover}}
+Menindaklanjuti evaluasi UAT pada butir NF04 dan merujuk kerangka penyelesaian siklus RAD tahap \textit{Cutover} \cite{Hermanto2021RAD, Meyliana2024RADWood}, dilakukan penyesuaian arsitektur akhir sebelum serah terima operasional penuh. Meskipun komponen penyangga \textit{IndexedDB} telah lolos uji fungsional F12 pada tahap purwarupa, analisis komparatif basis data menunjukkan bahwa mempertahankan penyimpanan objek bergaya NoSQL di peramban membawa risiko inheren berupa pembaruan stok tertunda, ketidakselarasan saldo antarperangkat kasir, dan keraguan akuntabilitas operator \cite{Silberschatz2020Database, Ramadhan2025SQLNoSQL, Abdellaoui2025SQLNoSQL}. Oleh karena itu, mekanisme antrean luring \textit{IndexedDB} dinonaktifkan dari alur kasir operasional pada tahap \textit{Cutover} agar sistem berjalan sepenuhnya dalam arsitektur \textit{Pure SQL} terpusat pada basis data relasional MySQL di peladen.
+
+Keputusan penyederhanaan menuju \textit{Pure SQL} yang dipadukan dengan PWA \textit{App Shell caching} tersebut memberikan keseimbangan paling kuat antara keutuhan pembukuan dan kecepatan akses. Seluruh transaksi penjualan, pemotongan stok oleh \textit{database trigger}, dan akumulasi utang konsinyasi mitra langsung dijamin konsisten oleh blok transaksi ACID MySQL dalam hitungan milidetik dengan dukungan pengindeksan B-Tree peladen, sementara berkas HTML, CSS, JavaScript, serta ikon antarmuka tetap dimuat seketika lintas desktop dan seluler dari \textit{Cache Storage Service Worker}. Dengan demikian, catatan pengujian \texttt{F12}, kuesioner \texttt{NF04} dan \texttt{NF06}, diagram purwarupa pada Bab III, serta skrip \texttt{idb-manager.js}, \texttt{sync-manager.js}, dan \texttt{sync.php} pada Lampiran tetap terdokumentasi utuh sebagai rekam jejak evaluasi empiris yang melandasi penetapan arsitektur final \textit{Pure SQL}.
