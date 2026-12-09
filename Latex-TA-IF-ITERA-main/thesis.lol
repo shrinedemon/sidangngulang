@@ -7,7 +7,7 @@
 \contentsline {lstlisting}{\numberline {4.7}{\ignorespaces Implementasi Transaksi Pembaruan Stok Barang}}{160}{lstlisting.4.7}%
 \contentsline {lstlisting}{\numberline {4.8}{\ignorespaces Implementasi Manajemen Data dan Agregasi Pemilik Titipan}}{161}{lstlisting.4.8}%
 \contentsline {lstlisting}{\numberline {4.9}{\ignorespaces Implementasi Filter Dinamis dan Kalkulasi Barang Titipan}}{163}{lstlisting.4.9}%
-\contentsline {lstlisting}{\numberline {4.10}{\ignorespaces Implementasi Subkueri Agregasi Saldo Hutang Titipan}}{164}{lstlisting.4.10}%
+\contentsline {lstlisting}{\numberline {4.10}{\ignorespaces Implementasi Subkueri Agregasi Saldo Hutang Titipan}}{165}{lstlisting.4.10}%
 \contentsline {lstlisting}{\numberline {4.11}{\ignorespaces Implementasi Validasi dan Pencatatan Pembayaran Titipan}}{166}{lstlisting.4.11}%
 \contentsline {lstlisting}{\numberline {4.12}{\ignorespaces Implementasi Filter Periode dan Relasi Riwayat Pembayaran}}{167}{lstlisting.4.12}%
 \contentsline {lstlisting}{\numberline {4.13}{\ignorespaces Implementasi Filter Agregasi dan Relasi Data Pengeluaran}}{168}{lstlisting.4.13}%
@@ -16,7 +16,7 @@
 \contentsline {lstlisting}{\numberline {4.16}{\ignorespaces Implementasi Filter Dinamis dan Pengelompokan Tren Penjualan}}{172}{lstlisting.4.16}%
 \contentsline {lstlisting}{\numberline {4.17}{\ignorespaces Implementasi Kondisional Kueri Agregasi dan Valuasi Stok}}{174}{lstlisting.4.17}%
 \contentsline {lstlisting}{\numberline {4.18}{\ignorespaces Implementasi Sinkronisasi dan Penggabungan Memori Laporan Kas}}{175}{lstlisting.4.18}%
-\contentsline {lstlisting}{\numberline {4.19}{\ignorespaces Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba}}{176}{lstlisting.4.19}%
+\contentsline {lstlisting}{\numberline {4.19}{\ignorespaces Implementasi Integrasi Kueri Detail Penjualan dan Kalkulasi Laba}}{177}{lstlisting.4.19}%
 \contentsline {lstlisting}{\numberline {4.20}{\ignorespaces Implementasi Isolasi Kueri HPP dan Kalkulasi Neraca Laba Rugi}}{178}{lstlisting.4.20}%
 \contentsline {lstlisting}{\numberline {4.21}{\ignorespaces Implementasi Sub-Kueri Perhitungan Kinerja dan Keterlibatan Pengguna}}{180}{lstlisting.4.21}%
 \contentsline {lstlisting}{\numberline {4.22}{\ignorespaces Implementasi Optimasi Paginasi dan Limitasi Kueri Tabel Pengguna}}{181}{lstlisting.4.22}%
@@ -27,7 +27,7 @@
 \contentsline {lstlisting}{\numberline {4.27}{\ignorespaces Implementasi Keamanan Sesi dan Logika Kutipan Acak pada Dashboard Kasir}}{190}{lstlisting.4.27}%
 \contentsline {lstlisting}{\numberline {4.28}{\ignorespaces Implementasi Validasi dan Referensi Data pada Halaman Kasir}}{191}{lstlisting.4.28}%
 \contentsline {lstlisting}{\numberline {4.29}{\ignorespaces Logika Pembatasan Filter Riwayat Transaksi Khusus Kasir}}{192}{lstlisting.4.29}%
-\contentsline {lstlisting}{\numberline {4.30}{\ignorespaces Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang}}{192}{lstlisting.4.30}%
+\contentsline {lstlisting}{\numberline {4.30}{\ignorespaces Implementasi Pembatalan Transaksi dan Pemulihan Stok Barang}}{193}{lstlisting.4.30}%
 \contentsline {lstlisting}{\numberline {4.31}{\ignorespaces Logika Otorisasi Lintas Aktor pada Modul Laporan Penjualan}}{194}{lstlisting.4.31}%
 \contentsline {lstlisting}{\numberline {4.32}{\ignorespaces Logika Penolakan Akses Laporan Stok untuk Aktor Kasir}}{195}{lstlisting.4.32}%
 \contentsline {lstlisting}{\numberline {4.33}{\ignorespaces Prosedur Penghentian Sesi (Logout) untuk Aktor Kasir}}{196}{lstlisting.4.33}%
@@ -49,8 +49,8 @@
 \contentsline {lstlisting}{\numberline {4.49}{\ignorespaces Implementasi Modal Pemindai Barcode Kamera Ponsel}}{216}{lstlisting.4.49}%
 \contentsline {lstlisting}{\numberline {4.50}{\ignorespaces Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}}{217}{lstlisting.4.50}%
 \contentsline {lstlisting}{\numberline {4.51}{\ignorespaces Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}}{218}{lstlisting.4.51}%
-\contentsline {lstlisting}{\numberline {4.52}{\ignorespaces Konfigurasi Web App Manifest (manifest.json)}}{219}{lstlisting.4.52}%
-\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}}{220}{lstlisting.4.53}%
-\contentsline {lstlisting}{\numberline {4.54}{\ignorespaces Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}}{223}{lstlisting.4.54}%
-\contentsline {lstlisting}{\numberline {4.55}{\ignorespaces Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}}{225}{lstlisting.4.55}%
-\contentsline {lstlisting}{\numberline {4.56}{\ignorespaces Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}}{227}{lstlisting.4.56}%
+\contentsline {lstlisting}{\numberline {4.52}{\ignorespaces Konfigurasi Web App Manifest Global (manifest.json)}}{219}{lstlisting.4.52}%
+\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}}{221}{lstlisting.4.53}%
+\contentsline {lstlisting}{\numberline {4.54}{\ignorespaces Penghapusan IndexedDB Purwarupa, Registrasi Service Worker Global, dan Indikator Koneksi (kasir.php)}}{225}{lstlisting.4.54}%
+\contentsline {lstlisting}{\numberline {4.55}{\ignorespaces Pengaman Koneksi Fail-Closed Sisi Klien pada Modul Kasir Pure SQL (kasir.js)}}{227}{lstlisting.4.55}%
+\contentsline {lstlisting}{\numberline {4.56}{\ignorespaces Pemrosesan Transaksi Atomik Pure SQL dengan Penguncian Baris pada Peladen (ajax\_kasir.php)}}{230}{lstlisting.4.56}%

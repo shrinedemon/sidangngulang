@@ -872,6 +872,26 @@ Dokumen dikompilasi ulang secara berantai dengan `pdflatex` sehingga seluruh sit
 4. **Sinkronisasi Buku Saku (`Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.md` & `.pdf`):**
    - Menyelaraskan seluruh **56** label rujukan `Kode L.1`–`L.56` menjadi **`Kode 4.1`–`Kode 4.56`** di Bagian 1, **Indeks Pelacakan 56 Daftar Kode Bab IV**, Bagian 2, dan skrip `build_buku_saku.py`, kemudian membangun ulang `Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.pdf` (**42 halaman**, `174.546` byte, **56/56** `Kode 4.x` terverifikasi).
 
+### [2026-12-07 14:52] Penyelarasan Kode 4.52–Kode 4.56 Bab IV & Buku Saku Terhadap Kode Final `warung no offline` (*No Offline Mode*, Hapus IndexedDB & Tambah Peringatan Koneksi *Pure SQL*)
+**Prompt User:** Memeriksa kecocokan ke-56 daftar kode di Bab IV terhadap berkas website `warung no offline` terbaru, memperbarui kode yang berubah (*no offline mode*, pembersihan IndexedDB, indikator peringatan putus koneksi `#connection-warning`, dan transaksi *Pure SQL* peladen), menyesuaikan Buku Saku PDF, serta memberikan seluruh catatan perubahan.
+**Summary AI:**
+1. **Audit 56 Daftar Kode (`Kode 4.1`–`4.56`) vs `C:\xampp\htdocs\warung no offline\`:**
+   - Dibanding `warung/` asli, terdapat **7 berkas termodifikasi** (`config/constants.php`, `modules/auth/login.php`, `modules/penjualan/ajax_kasir.php`, `modules/penjualan/kasir.js`, `modules/penjualan/kasir.php`, `templates/footer.php`, `templates/header.php`), **2 berkas akar baru** (`manifest.json`, `sw.js`), dan **23 berkas purwarupa/usang terhapus** (`idb-manager.js`, `sync-manager.js`, `sync.php`, `modules/penjualan/sw.js`, `modules/penjualan/manifest.json`, dll.).
+   - `Kode 4.1`–`Kode 4.51` pada modul PHP/SQL tetap relevan, sedangkan **`Kode 4.52`–`Kode 4.56`** masih memuat kode purwarupa lama (*mode offline IndexedDB*, `sync.php`, `kasir-cache-v5`, `#offline-indicator`).
+2. **Pembaruan Daftar Kode & Narasi Bab IV (`Latex-TA-IF-ITERA-main\chapters\chapter-4.tex`):**
+   - **`Kode 4.52` (`manifest.json`):** Diganti dengan isi persis `warung no offline/manifest.json` (`SMANDAMART POS`, `start_url: ./index.php`, `scope: ./`, 8 ikon `72x72`–`512x512`).
+   - **`Kode 4.53` (`sw.js`):** Diganti dengan isi persis `warung no offline/sw.js` (`CACHE_NAME = 'smandamart-appshell-v1'`, aset statis `APP_SHELL_ASSETS` tanpa `idb-manager.js`/`sync-manager.js`, jalur *Network-Only* `.php`/HTML dengan pesan putus koneksi `503 Pure SQL`).
+   - **`Kode 4.54` (`modules/penjualan/kasir.php`):** Menggantikan listing `idb-manager.js` yang dihapus dengan indikator `#connection-warning` (`Koneksi Peladen Terputus (Pure SQL Aktif)`), pencabutan *Service Worker* lama `/modules/penjualan/sw.js`, pendaftaran `sw.js` global, pembersihan `indexedDB.deleteDatabase('kasir-offline-db')`, serta `updateConnectionBanner()` yang menonaktifkan tombol `#prosesBtn` ketika `offline`.
+   - **`Kode 4.55` (`modules/penjualan/kasir.js`):** Menggantikan listing `sync-manager.js` yang dihapus dengan `ajaxRequest()` terpusat dan pengaman *fail-closed* `if (!navigator.onLine)` serta `.fail()` pada `addToCartAndClose()` dan `prosesPembayaran()` tanpa fallback luring.
+   - **`Kode 4.56` (`modules/penjualan/ajax_kasir.php`):** Menggantikan listing `sync.php` yang dihapus dengan pemeriksaan izin `LEVEL_KASIR`, `$db->beginTransaction()`, `SELECT ... FOR UPDATE`, hitung ulang harga/stok/metode bayar di peladen, pembangkit `no_faktur` anti-bentrok, trigger atomik `after_insert_detail_penjualan`, dan guard `$db->inTransaction()` sebelum `rollBack()`.
+   - Memperbarui frasa teks pengantar `Kode 4.3` & `Kode 4.28` (`indikator status luring` -> `indikator peringatan koneksi peladen Pure SQL`) serta penutup Subbab `4.3.6` (`chapter-4.tex`).
+3. **Hasil Kompilasi & Verifikasi `thesis.pdf`:**
+   - Siklus penuh `pdflatex -> bibtex -> pdflatex -> pdflatex` selesai dengan *Exit Code 0* menghasilkan **[thesis.pdf](file:///c:/xampp/htdocs/tagithubril2/thesis.pdf)** sebanyak **314 halaman** (`14.301.605` byte); verifikasi isi `Kode 4.52`–`Kode 4.56` terhadap berkas `warung no offline/` cocok (52/52, 74/74, 40/40, 69/69, 100/101 baris multi-baris `sendResponse`), **0** referensi sisa `idb-manager` / `sync-manager` / `sync.php` / `kasir-cache-v5` di listing Bab IV.
+4. **Penyelarasan Buku Saku PDF (`Buku_Saku_Pembelajaran_Sintaks_Koding_Warung.md` & `.pdf`):**
+   - Menyelaraskan contoh kode & uraian pada Kelompok 01, 03, 06, 07, 10, 11, 12, baris `Indeks Pelacakan Kode 4.52–4.56`, serta Bagian 2 modul `[10]`, `[18]`, `[20]`, `[21]`, `[22]`, `[33]`–`[36]`, `[40]`, `[42]`, `[43]`, `[49]`, `[51]` agar 100% merujuk `warung no offline` (`manifest.json`, `sw.js`, `kasir.php`, `kasir.js`, `ajax_kasir.php`) tanpa contoh kode `sync.php` / `sync-manager.js` / `idb-manager.js` lama.
+   - Memperbaiki pola judul simbol di `build_buku_saku.py` serta 4 header simbol agar kolom kiri/kanan terpisah rapi (`Unmatched symbol headers: []`), membangun ulang PDF menjadi **42 halaman** (`174.949` byte) dengan **56/56** `Kode 4.1`–`Kode 4.56` selaras dan terverifikasi visual.
+
+
 
 
 

@@ -570,7 +570,7 @@ $inventory_value = $stmt->fetch(PDO::FETCH_ASSOC)['total'] ?? 0;
 
 \noindent \textbf{3. Halaman Penjualan - Mode Kasir}
 
-Antarmuka kasir mengoptimalkan kecepatan transaksi dengan pemindai kode batang \texttt{html5-qrcode}, indikator status luring PWA, pencarian produk langsung, serta kalkulasi keranjang dan kembalian otomatis. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_penjualan_mode_kasir}.
+Antarmuka kasir mengoptimalkan kecepatan transaksi dengan pemindai kode batang \texttt{html5-qrcode}, indikator peringatan koneksi peladen (\textit{Pure SQL}), pencarian produk langsung, serta kalkulasi keranjang dan kembalian otomatis. Tampilan antarmuka disajikan pada Gambar~\ref{fig:halaman_penjualan_mode_kasir}.
 
 \begin{figure}[htbp]
     \centering
@@ -1636,7 +1636,7 @@ $randomQuote = $quotes[array_rand($quotes)];
 
 \noindent \textbf{3. Halaman Penjualan - Mode Kasir}
 
-Antarmuka mode kasir menyediakan pemindai kode batang kamera \texttt{html5-qrcode}, indikator koneksi luring PWA, serta pemrosesan keranjang belanja responsif untuk layar desktop maupun tablet.
+Antarmuka mode kasir menyediakan pemindai kode batang kamera \texttt{html5-qrcode}, indikator peringatan putus koneksi peladen (\textit{Pure SQL}), serta pemrosesan keranjang belanja responsif untuk layar desktop maupun tablet.
 
 Halaman memeriksa otorisasi \texttt{LEVEL\_KASIR}, memuat daftar metode bayar aktif serta barang berstok tersedia, dan mengaktifkan modul \texttt{HPBarcodeScanner}. Implementasi programnya dapat dilihat pada \coderef{lst:kode_28}.
 
@@ -2389,26 +2389,58 @@ Functions::logActivity('Logout dari sistem', 'logout', 'auth');
 
 \subsubsection{Implementasi Arsitektur Progressive Web App (PWA)}
 
-\noindent \textbf{1. Konfigurasi Web App Manifest (manifest.json)}
+\noindent \textbf{1. Konfigurasi Web App Manifest Global (manifest.json)}
 
-Berkas \texttt{manifest.json} ditautkan pada elemen \texttt{<head>} kasir sebagai fondasi portabilitas agar satu basis kode web dapat dipasang ke layar utama perangkat desktop maupun seluler dengan tampilan layar penuh (\texttt{"display": "standalone"}), warna tema \texttt{\#0d6efd}, serta ikon resolusi 192x192 dan 512x512 piksel, sebagaimana tercantum pada \coderef{lst:kode_52}.
+Berkas \texttt{manifest.json} ditempatkan di direktori akar proyek dan ditautkan global melalui \texttt{templates/header.php}, \texttt{modules/auth/login.php}, serta \texttt{modules/penjualan/kasir.php} sebagai fondasi portabilitas. Satu basis kode web dapat dipasang pada komputer kasir desktop maupun ponsel pintar Android dengan rute awal terpadu (\texttt{"start\_url": "./index.php"}), mode layar penuh (\texttt{"display": "standalone"}), warna tema \texttt{\#0d6efd}, serta delapan ukuran ikon aplikasi mulai dari 72x72 hingga 512x512 piksel, sebagaimana tercantum pada \coderef{lst:kode_52}.
 
-\begin{lstlisting}[language=HTML, caption={Konfigurasi Web App Manifest (manifest.json)}, label={lst:kode_52}]
+\begin{lstlisting}[language=HTML, caption={Konfigurasi Web App Manifest Global (manifest.json)}, label={lst:kode_52}]
 {
-    "name": "PWA Kasir",
-    "short_name": "Kasir",
-    "start_url": "./kasir.php",
+    "name": "SMANDAMART POS",
+    "short_name": "SMANDAMART",
+    "description": "Sistem Point of Sales Portabel Koperasi SMAN 2 Bandar Lampung",
+    "start_url": "./index.php",
+    "scope": "./",
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#0d6efd",
     "icons": [
         {
-            "src": "../../assets/icons/icon-192x192.png",
+            "src": "assets/icons/icon-72x72.png",
+            "sizes": "72x72",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-96x96.png",
+            "sizes": "96x96",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-128x128.png",
+            "sizes": "128x128",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-144x144.png",
+            "sizes": "144x144",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-152x152.png",
+            "sizes": "152x152",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-192x192.png",
             "sizes": "192x192",
             "type": "image/png"
         },
         {
-            "src": "../../assets/icons/icon-512x512.png",
+            "src": "assets/icons/icon-384x384.png",
+            "sizes": "384x384",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/icons/icon-512x512.png",
             "sizes": "512x512",
             "type": "image/png"
         }
@@ -2417,251 +2449,368 @@ Berkas \texttt{manifest.json} ditautkan pada elemen \texttt{<head>} kasir sebaga
 \end{lstlisting}
 \vspace{0.5em}
 
-\noindent \textbf{2. Registrasi dan Manajemen Cache Service Worker (sw.js)}
+\noindent \textbf{2. Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}
 
-\textit{Service Worker} didaftarkan pada \texttt{kasir.php} melalui \texttt{navigator.serviceWorker.register('sw.js')} dengan konstanta \texttt{CACHE\_NAME = 'kasir-cache-v5'} untuk menyimpan aset statis \textit{App Shell} seperti \texttt{kasir.css}, \texttt{kasir.js}, \texttt{idb-manager.js}, \texttt{sync-manager.js}, \texttt{scan.mp3}, Bootstrap 5, FontAwesome, jQuery, dan \texttt{html5-qrcode} sehingga antarmuka terbuka cepat di berbagai perangkat. Siklus hidupnya menangani tiga \textit{event} utama: \textit{install} untuk menyimpan aset antarmuka ke \textit{Cache Storage} dengan \texttt{self.skipWaiting()}; \textit{activate} untuk menghapus cache lama dan memanggil \texttt{self.clients.claim()}; serta \textit{fetch} yang menerapkan \textit{Network-First} untuk navigasi HTML, \textit{Stale-While-Revalidate} untuk aset statis UI, dan \textit{Network-Only} pada titik akhir transaksi keuangan \texttt{ajax\_kasir.php} serta \texttt{sync.php} agar proses finansial tidak di-\textit{cache} dan tetap menuju peladen SQL, sebagaimana disajikan pada \coderef{lst:kode_53}.
+Berkas \texttt{sw.js} pada direktori akar menggantikan \textit{Service Worker} purwarupa dengan nama cache \texttt{CACHE\_NAME = 'smandamart-appshell-v1'} yang hanya menyimpan aset antarmuka statis (\texttt{style.css}, \texttt{main.js}, \texttt{scan.mp3}, ikon, \texttt{kasir.css}, dan \texttt{kasir.js}) tanpa referensi \texttt{idb-manager.js} maupun \texttt{sync-manager.js}. Pada peristiwa \textit{fetch}, seluruh permintaan non-\texttt{GET}, berkas \texttt{.php}, serta navigasi HTML dijalankan ketat dengan strategi \textit{Network-Only} menuju peladen SQL dan mengembalikan halaman peringatan status \texttt{503} jika jaringan terputus, sedangkan aset statis antarmuka memakai \textit{Stale-While-Revalidate}, sebagaimana disajikan pada \coderef{lst:kode_53}.
 
-\begin{lstlisting}[language=PHP, caption={Implementasi Siklus Hidup dan Strategi Caching Service Worker (sw.js)}, label={lst:kode_53}]
-const CACHE_NAME = 'kasir-cache-v5';
-const STATIC_ASSETS = [
-    'kasir.css', 'kasir.js',
-    'includes/idb-manager.js', 'includes/sync-manager.js',
-    '../../assets/sound/scan.mp3',
-    'https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css',
-    'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css',
-    'https://code.jquery.com/jquery-3.6.0.min.js',
-    'https://unpkg.com/html5-qrcode'
+\begin{lstlisting}[language=PHP, caption={Implementasi Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}, label={lst:kode_53}]
+// sw.js - Global Service Worker App Shell (Pure SQL Architecture, No Offline Transaction Queue)
+const CACHE_NAME = 'smandamart-appshell-v1';
+const APP_SHELL_ASSETS = [
+    './assets/css/style.css',
+    './assets/js/main.js',
+    './assets/sound/scan.mp3',
+    './assets/icons/icon-192x192.png',
+    './assets/icons/icon-512x512.png',
+    './modules/penjualan/kasir.css',
+    './modules/penjualan/kasir.js'
 ];
 
-// 1. Install Event: Menyimpan Aset App Shell ke Cache Storage
 self.addEventListener('install', (event) => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+        caches.open(CACHE_NAME).then((cache) =>
+            Promise.allSettled(APP_SHELL_ASSETS.map((asset) => cache.add(asset)))
+        )
     );
     self.skipWaiting();
 });
 
-// 2. Activate Event: Pembersihan Cache Versi Terdahulu
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((keys) => Promise.all(
-            keys.map((key) => {
-                if (key !== CACHE_NAME) return caches.delete(key);
-            })
-        ))
+        caches.keys().then((keys) =>
+            Promise.all(
+                keys.map((key) => {
+                    if (key !== CACHE_NAME) {
+                        return caches.delete(key);
+                    }
+                    return Promise.resolve();
+                })
+            )
+        )
     );
-    return self.clients.claim();
+    self.clients.claim();
 });
 
-// 3. Fetch Event: Strategi Network-First untuk Navigasi HTML & Stale-While-Revalidate untuk Aset Statis
 self.addEventListener('fetch', (event) => {
-    if (!event.request.url.startsWith('http')) return;
-    if (event.request.method !== 'GET') return;
-    const url = new URL(event.request.url);
+    const req = event.request;
+    if (!req.url.startsWith('http://') && !req.url.startsWith('https://')) return;
 
-    // Endpoint API transaksi diabaikan oleh cache (ditangani JS offline)
-    if (url.pathname.includes('ajax_kasir.php') || url.pathname.includes('sync.php')) return;
+    // 1. Non-GET requests (POST checkout, login, CRUD) wajib langsung ke peladen SQL
+    if (req.method !== 'GET') return;
 
-    // Navigasi HTML Kasir: Network First dengan Fallback Cache
-    if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
+    const url = new URL(req.url);
+
+    // 2. Endpoint PHP dan navigasi halaman dinamis selalu Network-Only demi integritas stok & pembukuan Pure SQL
+    if (
+        url.pathname.endsWith('.php') ||
+        url.pathname.endsWith('/') ||
+        req.mode === 'navigate' ||
+        req.headers.get('accept')?.includes('text/html')
+    ) {
         event.respondWith(
-            fetch(event.request).then((networkResponse) => {
-                if (networkResponse && networkResponse.status === 200) {
-                    const responseClone = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((c) => c.put(event.request, responseClone));
-                }
-                return networkResponse;
-            }).catch(() => caches.match(event.request))
+            fetch(req).catch(() =>
+                new Response(
+                    '<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+                    '<title>Koneksi Terputus - SMANDAMART</title>' +
+                    '<style>body{font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;background:#f8f9fa;color:#212529;padding:16px;}' +
+                    '.box{max-width:440px;background:#fff;border:1px solid #dee2e6;border-radius:10px;padding:24px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);}' +
+                    'button{background:#0d6efd;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:14px;cursor:pointer;margin-top:12px;}</style></head>' +
+                    '<body><div class="box"><h3>Koneksi Peladen Terputus</h3>' +
+                    '<p>Aplikasi SMANDAMART berjalan pada arsitektur <strong>Pure SQL</strong> demi menjamin keutuhan stok dan transaksi keuangan. Silakan sambungkan kembali jaringan Anda lalu muat ulang.</p>' +
+                    '<button onclick="location.reload()">Coba Muat Ulang</button></div></body></html>',
+                    { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+                )
+            )
         );
         return;
     }
 
-    // Aset Statis: Stale-While-Revalidate
+    // 3. Aset statis App Shell (CSS, JS, Ikon, Audio, Font): Stale-While-Revalidate
     event.respondWith(
-        caches.match(event.request).then((cached) => {
-            const fetchPromise = fetch(event.request).then((networkResponse) => {
-                if (networkResponse && networkResponse.status === 200) {
-                    const responseClone = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((c) => c.put(event.request, responseClone));
+        caches.match(req).then((cached) => {
+            const networkFetch = fetch(req).then((networkResponse) => {
+                if (networkResponse && networkResponse.status === 200 && (networkResponse.type === 'basic' || networkResponse.type === 'cors')) {
+                    const clone = networkResponse.clone();
+                    caches.open(CACHE_NAME).then((cache) => cache.put(req, clone)).catch(() => {});
                 }
                 return networkResponse;
-            });
-            return cached || fetchPromise;
+            }).catch(() => cached);
+
+            return cached || networkFetch;
         })
     );
 });
 \end{lstlisting}
 \vspace{0.5em}
 
-\noindent \textbf{3. Manajemen Penyimpanan Sisi Klien IndexedDB pada Purwarupa (idb-manager.js)}
+\noindent \textbf{3. Pembersihan IndexedDB Purwarupa dan Indikator Peringatan Koneksi (kasir.php)}
 
-Modul \texttt{IDBManager} pada \texttt{idb-manager.js} dibangun selama fase purwarupa untuk menguji basis data lokal \texttt{kasir-offline-db} versi 2 dengan tiga \textit{object store}: \texttt{barang}, \texttt{cart}, dan \texttt{sync\_queue} sebagai penyangga sementara sebelum diteruskan ke peladen, sebagaimana tercantum pada \coderef{lst:kode_54}. Setelah evaluasi UAT dan pertimbangan integritas ACID, modul ini dinonaktifkan dari alur produksi pada tahap \textit{Cutover} sehingga sistem beroperasi murni berbasis SQL peladen.
+Setelah evaluasi UAT butir NF04 dan pertimbangan integritas ACID pada tahap \textit{Cutover}, skrip \texttt{idb-manager.js} dan \texttt{sync-manager.js} dihapus total dari proyek. Pada \texttt{modules/penjualan/kasir.php} (dan templat global \texttt{templates/footer.php}), sistem secara otomatis mencabut \textit{Service Worker} purwarupa (\texttt{/modules/penjualan/sw.js}), mendaftarkan \texttt{sw.js} global, membersihkan sisa pangkalan data peramban \texttt{kasir-offline-db} via \texttt{indexedDB.deleteDatabase()}, serta mengganti lencana \texttt{\#offline-indicator} dengan indikator peringatan \texttt{\#connection-warning} yang mengunci tombol bayar saat koneksi terputus, sebagaimana tercantum pada \coderef{lst:kode_54}.
 
-\begin{lstlisting}[language=PHP, caption={Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB}, label={lst:kode_54}]
-const DB_NAME = 'kasir-offline-db';
-const DB_VERSION = 2;
+\begin{lstlisting}[language=PHP, caption={Penghapusan IndexedDB Purwarupa, Registrasi Service Worker Global, dan Indikator Koneksi (kasir.php)}, label={lst:kode_54}]
+<!-- INDIKATOR STATUS KONEKSI PELADEN (PURE SQL) -->
+<div class="navbar-nav mx-auto" id="connection-warning" style="display: none;">
+    <span class="badge bg-danger">
+        <i class="fas fa-wifi-slash me-1"></i> Koneksi Peladen Terputus (Pure SQL Aktif)
+    </span>
+</div>
 
-const IDBManager = {
-    db: null,
-    init: async function() {
-        return new Promise((resolve, reject) => {
-            const request = indexedDB.open(DB_NAME, DB_VERSION);
-            request.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
-            request.onerror = (e) => reject(e.target.error);
-            request.onupgradeneeded = (e) => {
-                const db = e.target.result;
-                if (!db.objectStoreNames.contains('barang')) {
-                    const store = db.createObjectStore('barang', { keyPath: 'id' });
-                    store.createIndex('kode', 'kode', { unique: false });
-                    store.createIndex('nama', 'nama', { unique: false });
-                }
-                if (!db.objectStoreNames.contains('sync_queue')) {
-                    const sync = db.createObjectStore('sync_queue', { keyPath: 'id', autoIncrement: true });
-                    sync.createIndex('created_at', 'created_at', { unique: false });
-                }
-                if (!db.objectStoreNames.contains('cart')) {
-                    db.createObjectStore('cart', { keyPath: 'id_barang' });
-                }
-            };
-        });
-    },
-
-    // Menyimpan transaksi penjualan saat mode luring ke antrean sync_queue
-    saveOfflineTransaction: async function(transactionData) {
-        return new Promise((resolve, reject) => {
-            const tx = this.db.transaction(['sync_queue'], 'readwrite');
-            const store = tx.objectStore('sync_queue');
-            transactionData.created_at = new Date().toISOString();
-            const request = store.add(transactionData);
-            request.onsuccess = () => resolve(request.result);
-            request.onerror = (e) => reject(e.target.error);
-        });
-    }
-};
-\end{lstlisting}
-\vspace{0.5em}
-
-\noindent \textbf{4. Deteksi Konektivitas dan Sinkronisasi Purwarupa (sync-manager.js)}
-
-Modul \texttt{SyncManager} memantau status sambungan ke peladen melalui \textit{event} \texttt{online} dan \texttt{offline} dengan pembaruan lencana visual \texttt{\#connectionBadge} serta spanduk \texttt{\#offline-indicator}. Pada pengujian purwarupa, metode \texttt{syncData()} meneruskan item pada \texttt{sync\_queue} ke \texttt{sync.php} melalui \texttt{fetch()} POST sebelum modul antrean lokal ini dipensiunkan pada arsitektur final \textit{Pure SQL}, sebagaimana disajikan pada \coderef{lst:kode_55}.
-
-\begin{lstlisting}[language=PHP, caption={Implementasi Deteksi Koneksi dan Sinkronisasi Otomatis Antrean Transaksi}, label={lst:kode_55}]
-const SyncManager = {
-    isOnline: navigator.onLine,
-    isSyncing: false,
-
-    init: function() {
-        window.addEventListener('online', () => {
-            this.isOnline = true;
-            this.updateOnlineStatus(true);
-            this.syncData(); // Eksekusi sinkronisasi otomatis saat online
-        });
-        window.addEventListener('offline', () => {
-            this.isOnline = false;
-            this.updateOnlineStatus(false);
-        });
-        this.updateOnlineStatus(this.isOnline);
-        
-        // Pengecekan berkala setiap 60 detik
-        setInterval(() => { if (this.isOnline && !this.isSyncing) this.syncData(); }, 60000);
-    },
-
-    updateOnlineStatus: function(isOnline) {
-        const badge = document.getElementById('connectionBadge');
-        const offlineBanner = document.getElementById('offline-indicator');
-        if (isOnline) {
-            document.body.classList.remove('is-offline');
-            if (offlineBanner) offlineBanner.style.display = 'none';
-            if (badge) { badge.className = 'badge bg-success'; badge.innerHTML = '<i class="fas fa-wifi"></i> Online'; }
-        } else {
-            document.body.classList.add('is-offline');
-            if (offlineBanner) offlineBanner.style.display = 'block';
-            if (badge) { badge.className = 'badge bg-secondary'; badge.innerHTML = '<i class="fas fa-wifi-slash"></i> Offline'; }
-        }
-    },
-
-    syncData: async function() {
-        if (!this.isOnline || this.isSyncing) return;
-        this.isSyncing = true;
-        const queue = await IDBManager.getSyncQueue();
-        if (!queue || queue.length === 0) { this.isSyncing = false; return; }
-
-        for (const item of queue) {
+<!-- Initialize aplikasi dan Global PWA App Shell -->
+<script>
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', async () => {
             try {
-                const response = await fetch('sync.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams({ action: 'sync_transaction', data: JSON.stringify(item) })
-                });
-                const result = await response.json();
-                if (result.success) {
-                    await IDBManager.deleteSyncQueueItem(item.id); // Hapus antrean lokal yang sukses
+                const regs = await navigator.serviceWorker.getRegistrations();
+                for (const reg of regs) {
+                    if (reg.active && reg.active.scriptURL.includes('/modules/penjualan/sw.js')) {
+                        await reg.unregister();
+                    }
                 }
-            } catch (err) {
-                console.error('[Sync] Gagal mengirim transaksi ID:', item.id, err);
-                break; // Hentikan batch jika terjadi kegagalan jaringan
+                await navigator.serviceWorker.register('<?= BASE_URL ?>sw.js', { scope: '<?= BASE_URL ?>' });
+            } catch (error) {
+                console.warn('Service Worker setup skipped:', error);
             }
-        }
-        this.isSyncing = false;
+        });
     }
-};
+
+    if (window.indexedDB && typeof indexedDB.deleteDatabase === 'function') {
+        try { indexedDB.deleteDatabase('kasir-offline-db'); } catch (e) {}
+    }
+
+    function updateConnectionBanner() {
+        const warningEl = document.getElementById('connection-warning');
+        const prosesBtn = document.getElementById('prosesBtn');
+        const online = navigator.onLine;
+        if (warningEl) {
+            warningEl.style.display = online ? 'none' : 'block';
+        }
+        if (!online && prosesBtn) {
+            prosesBtn.disabled = true;
+        } else if (online && typeof updateKembalian === 'function') {
+            updateKembalian();
+        }
+    }
+
+    window.addEventListener('online', updateConnectionBanner);
+    window.addEventListener('offline', updateConnectionBanner);
+</script>
 \end{lstlisting}
 \vspace{0.5em}
 
-\noindent \textbf{5. Titik Akhir Peladen Verifikasi Transaksi (sync.php)}
+\noindent \textbf{4. Pengaman Koneksi Fail-Closed Tanpa Mode Luring Sisi Klien (kasir.js)}
 
-Titik akhir \texttt{sync.php} berfungsi sebagai gerbang peladen yang memvalidasi sesi kasir dan metode HTTP POST, mendekode muatan JSON, membuka transaksi PDO atomik, membangkitkan nomor faktur melalui \texttt{Security::generateNoFaktur()}, menyisipkan data ke tabel \texttt{penjualan} dan \texttt{detail\_penjualan}, serta mengandalkan \textit{database trigger} \texttt{after\_insert\_detail\_penjualan} untuk memotong stok fisik secara konsisten sebelum melakukan \texttt{commit()} atau \texttt{rollBack()} bila terjadi kesalahan, sehingga otoritas penuh atas catatan uang tetap berada pada basis data MySQL peladen, sebagaimana tercantum pada \coderef{lst:kode_56}.
+Pada \texttt{modules/penjualan/kasir.js}, fungsi mode luring seperti \texttt{isOffline()} dan seluruh cadangan penulisan ke \texttt{IDBManager} serta \texttt{SyncManager} telah ditiadakan. Baik penambahan item ke keranjang (\texttt{addToCartAndClose()}) maupun eksekusi pembayaran (\texttt{prosesPembayaran()}) menerapkan penjagaan \textit{fail-closed} via \texttt{if (!navigator.onLine)} dan penangan galat AJAX \texttt{.fail()} agar transaksi tidak pernah diproses secara luring di sisi klien demi keutuhan data peladen, sebagaimana disajikan pada \coderef{lst:kode_55}.
 
-\begin{lstlisting}[language=PHP, caption={Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)}, label={lst:kode_56}]
-session_start();
-header('Content-Type: application/json');
-
-$auth = new Auth();
-if (!$auth->checkAuth()) {
-    http_response_code(401);
-    echo json_encode(['success' => false, 'message' => 'Unauthorized']);
-    exit;
+\begin{lstlisting}[language=PHP, caption={Pengaman Koneksi Fail-Closed Sisi Klien pada Modul Kasir Pure SQL (kasir.js)}, label={lst:kode_55}]
+// AJAX REQUEST FUNCTION (Pure SQL Server-Side)
+function ajaxRequest(action, data = {}) {
+    return $.ajax({
+        url: 'ajax_kasir.php',
+        type: 'POST',
+        data: { ...data, action: action },
+        dataType: 'json',
+        timeout: 10000
+    }).fail(function (xhr, status, error) {
+        console.error('AJAX Error:', status, error);
+    });
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'sync_transaction') {
-    $transaction = json_decode($_POST['data'] ?? '', true);
-    if (!$transaction) {
-        echo json_encode(['success' => false, 'message' => 'Invalid JSON']);
-        exit;
+// FUNCTION ADD TO CART DENGAN PENJAGA FAIL-CLOSED PURE SQL
+function addToCartAndClose(id, kode, nama, harga, stok, is_titipan = 0) {
+    if (!navigator.onLine) {
+        alert('Koneksi jaringan ke peladen terputus. Transaksi membutuhkan koneksi aktif demi integritas Pure SQL.');
+        return;
     }
 
-    $database = new Database();
-    $conn = $database->getConnection();
+    ajaxRequest('tambah_keranjang', { id_barang: id, qty: 1 })
+        .done(function (response) {
+            if (response.success) {
+                playBeep();
+                loadKeranjang();
+                document.getElementById('searchBarang').value = '';
+                document.getElementById('searchResults').style.display = 'none';
+                document.getElementById('searchBarang').focus();
+            } else {
+                alert(response.message || 'Gagal menambahkan barang!');
+            }
+        })
+        .fail(function () {
+            alert('Gagal terhubung ke peladen SQL! Pastikan jaringan aktif lalu coba lagi.');
+        });
+}
+
+// FUNCTION PROSES PEMBAYARAN (PURE SQL ATOMIC)
+function prosesPembayaran() {
+    if (!navigator.onLine) {
+        alert('Koneksi jaringan ke peladen terputus! Demi integritas data Pure SQL, transaksi tidak diproses saat offline.');
+        return;
+    }
+    if (cart.length === 0) {
+        alert('Keranjang kosong!');
+        return;
+    }
+
+    const totalHarga = cart.reduce((sum, item) => sum + (item.harga * item.qty), 0);
+    const totalBayar = parseFloat(document.getElementById('totalBayar').value);
+    const metodeBayar = document.getElementById('metodeBayar').value;
+
+    if (isNaN(totalBayar) || totalBayar < totalHarga) {
+        alert('Uang yang dibayar kurang!');
+        return;
+    }
+
+    if (confirm(`Proses pembayaran sebesar Rp ${totalHarga.toLocaleString('id-ID')}?`)) {
+        playBeep();
+        ajaxRequest('proses_pembayaran', {
+            total_bayar: totalBayar,
+            id_metode_bayar: metodeBayar
+        })
+            .done(function (response) {
+                if (response.success) {
+                    refreshTotalHariIni();
+                    alert('Pembayaran berhasil! No Faktur: ' + response.no_faktur);
+                    window.location.href = 'detail.php?id=' + response.id_penjualan;
+                } else {
+                    alert('Gagal: ' + response.message);
+                    loadKeranjang();
+                }
+            })
+            .fail(function () {
+                alert('Gagal terhubung ke peladen SQL saat memproses pembayaran! Silakan periksa koneksi lalu coba lagi.');
+            });
+    }
+}
+\end{lstlisting}
+\vspace{0.5em}
+
+\noindent \textbf{5. Titik Akhir Peladen Transaksi Atomik Pure SQL (ajax\_kasir.php)}
+
+Berkas purwarupa \texttt{sync.php} telah dihapus dan seluruh pemrosesan transaksi kasir dipusatkan pada \texttt{modules/penjualan/ajax\_kasir.php}. Titik akhir ini memeriksa izin peran \texttt{LEVEL\_KASIR}, mengunci baris komoditas di InnoDB menggunakan \texttt{SELECT ... FOR UPDATE}, menghitung ulang harga jual dan HPP langsung dari basis data peladen, memverifikasi metode pembayaran aktif, membangkitkan nomor faktur anti-bentrok, menyisipkan rincian agar \textit{database trigger} \texttt{after\_insert\_detail\_penjualan} memotong stok serta mencatat \texttt{log\_stok} secara atomik, dan memastikan \texttt{rollBack()} hanya dipanggil bila \texttt{\$db->inTransaction()} aktif, sebagaimana tercantum pada \coderef{lst:kode_56}.
+
+\begin{lstlisting}[language=PHP, caption={Pemrosesan Transaksi Atomik Pure SQL dengan Penguncian Baris pada Peladen (ajax\_kasir.php)}, label={lst:kode_56}]
+// Verifikasi autentikasi dan hak akses Kasir/Admin
+$auth = new Auth();
+if (!$auth->checkPermission(LEVEL_KASIR)) {
+    http_response_code(403);
+    sendResponse(false, 'Akses ditolak atau sesi telah berakhir. Silakan login ulang.');
+}
+
+case 'proses_pembayaran':
+    if (empty($_SESSION['keranjang'])) {
+        sendResponse(false, 'Keranjang belanja kosong');
+    }
+
+    $total_bayar = floatval($_POST['total_bayar'] ?? 0);
+    $id_metode_bayar = intval($_POST['id_metode_bayar'] ?? 1);
+    if ($id_metode_bayar <= 0) {
+        sendResponse(false, 'Metode pembayaran tidak valid');
+    }
+
+    // Start atomic SQL transaction
+    $db->beginTransaction();
 
     try {
-        $conn->beginTransaction();
+        // 1. Kunci baris barang (FOR UPDATE), validasi stok DB, dan hitung ulang harga otoritatif peladen
+        $validated_items = [];
+        $total_harga = 0.0;
+        $stmt_lock = $db->prepare("SELECT id_barang, nama_barang, harga_pokok, harga_jual, stok FROM barang WHERE id_barang = ? FOR UPDATE");
+
+        foreach ($_SESSION['keranjang'] as $item) {
+            $barang_id = intval($item['id'] ?? 0);
+            $qty = intval($item['qty'] ?? 0);
+            if ($barang_id <= 0 || $qty <= 0) {
+                throw new Exception('Data item keranjang tidak valid.');
+            }
+
+            $stmt_lock->execute([$barang_id]);
+            $barang_data = $stmt_lock->fetch(PDO::FETCH_ASSOC);
+            if (!$barang_data) {
+                throw new Exception('Barang tidak ditemukan di basis data.');
+            }
+            if (intval($barang_data['stok']) < $qty) {
+                throw new Exception('Stok tidak mencukupi untuk ' . $barang_data['nama_barang'] . ' (tersisa: ' . intval($barang_data['stok']) . ')');
+            }
+
+            $harga_jual = floatval($barang_data['harga_jual']);
+            $harga_pokok = floatval($barang_data['harga_pokok']);
+            $subtotal = $harga_jual * $qty;
+            $total_harga += $subtotal;
+
+            $validated_items[] = [
+                'id' => $barang_id,
+                'qty' => $qty,
+                'harga_pokok' => $harga_pokok,
+                'harga_jual' => $harga_jual,
+                'subtotal' => $subtotal
+            ];
+        }
+
+        if ($total_harga <= 0) {
+            throw new Exception('Total transaksi tidak valid.');
+        }
+        if ($total_bayar < $total_harga) {
+            throw new Exception('Jumlah bayar kurang dari total belanja.');
+        }
+
+        // 2. Validasi metode bayar aktif dan hitung charge fee
+        $stmt_metode = $db->prepare("SELECT charge_persen, charge_flat, is_aktif FROM metode_bayar WHERE id_metode = ?");
+        $stmt_metode->execute([$id_metode_bayar]);
+        $metode = $stmt_metode->fetch(PDO::FETCH_ASSOC);
+        if (!$metode || intval($metode['is_aktif']) !== 1) {
+            throw new Exception('Metode pembayaran tidak aktif atau tidak ditemukan.');
+        }
+        $charge_fee = ($total_harga * floatval($metode['charge_persen']) / 100) + floatval($metode['charge_flat']);
+
+        // 3. Bangkitkan nomor faktur unik anti-bentrok
         $no_faktur = Security::generateNoFaktur();
+        $stmt_cek_faktur = $db->prepare("SELECT 1 FROM penjualan WHERE no_faktur = ? LIMIT 1");
+        for ($attempt = 0; $attempt < 5; $attempt++) {
+            $stmt_cek_faktur->execute([$no_faktur]);
+            if (!$stmt_cek_faktur->fetchColumn()) {
+                break;
+            }
+            $no_faktur = Security::generateNoFaktur();
+        }
 
-        // 1. Perekaman Nota Penjualan ke Tabel Master Transaksi
-        $stmt = $conn->prepare("INSERT INTO penjualan (no_faktur, id_user, total_harga, total_bayar, kembalian, id_metode_bayar) VALUES (?, ?, ?, ?, ?, ?)");
+        // 4. Insert main sale record
+        $stmt = $db->prepare("
+            INSERT INTO penjualan (no_faktur, id_user, total_harga, total_bayar, kembalian, status, id_metode_bayar, charge_fee)
+            VALUES (?, ?, ?, ?, ?, 'selesai', ?, ?)
+        ");
         $stmt->execute([
-            $no_faktur, $_SESSION['user_id'], $transaction['total_harga'],
-            $transaction['total_bayar'], $transaction['kembalian'], $transaction['id_metode_bayar']
+            $no_faktur, $id_user, $total_harga, $total_bayar,
+            $total_bayar - $total_harga, $id_metode_bayar, $charge_fee
         ]);
-        $id_penjualan = $conn->lastInsertId();
+        $id_penjualan = $db->lastInsertId();
 
-        // 2. Perekaman Rincian Item (Stok Terpotong Otomatis via Trigger MySQL)
-        $stmt_detail = $conn->prepare("INSERT INTO detail_penjualan (id_penjualan, id_barang, qty, harga_pokok, harga_satuan, subtotal) VALUES (?, ?, ?, ?, ?, ?)");
-        foreach ($transaction['cart_items'] as $item) {
+        // 5. Insert sale details - Trigger 'after_insert_detail_penjualan' memotong stok & mencatat log_stok secara atomik
+        $stmt_detail = $db->prepare("
+            INSERT INTO detail_penjualan (id_penjualan, id_barang, qty, harga_pokok, harga_satuan, subtotal)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ");
+        foreach ($validated_items as $v_item) {
             $stmt_detail->execute([
-                $id_penjualan, $item['id_barang'], $item['qty'],
-                $item['harga_pokok'], $item['harga_satuan'], $item['subtotal']
+                $id_penjualan, $v_item['id'], $v_item['qty'],
+                $v_item['harga_pokok'], $v_item['harga_jual'], $v_item['subtotal']
             ]);
         }
 
-        $conn->commit();
-        echo json_encode(['success' => true, 'no_faktur' => $no_faktur]);
+        // 6. Log activity & commit atomik
+        Functions::logActivity(
+            "Memproses penjualan dengan no faktur: $no_faktur, total: Rp " . number_format($total_harga, 0, ',', '.'),
+            'create',
+            'penjualan'
+        );
+        $db->commit();
+        $_SESSION['keranjang'] = [];
+        sendResponse(true, 'Pembayaran berhasil diproses', ['no_faktur' => $no_faktur, 'id_penjualan' => $id_penjualan]);
     } catch (Exception $e) {
-        $conn->rollBack();
-        echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        if (isset($db) && $db->inTransaction()) {
+            $db->rollBack();
+        }
+        sendResponse(false, 'Gagal menyimpan transaksi: ' . $e->getMessage());
     }
-    exit;
-}
+    break;
 \end{lstlisting}
 \vspace{0.5em}
 
@@ -3111,4 +3260,4 @@ Evaluasi UAT berbasis ISO/IEC 25010 pada 4 sesi peran dari 3 staf operasional ko
 \subsection{Penetapan Arsitektur Final Tahap \textit{Cutover}}
 Menindaklanjuti evaluasi UAT pada butir NF04 dan merujuk kerangka penyelesaian siklus RAD tahap \textit{Cutover} \cite{Hermanto2021RAD, Meyliana2024RADWood}, dilakukan penyesuaian arsitektur akhir sebelum serah terima operasional penuh. Meskipun komponen penyangga \textit{IndexedDB} telah lolos uji fungsional F12 pada tahap purwarupa, analisis komparatif basis data menunjukkan bahwa mempertahankan penyimpanan objek bergaya NoSQL di peramban membawa risiko inheren berupa pembaruan stok tertunda, ketidakselarasan saldo antarperangkat kasir, dan keraguan akuntabilitas operator \cite{Silberschatz2020Database, Ramadhan2025SQLNoSQL, Abdellaoui2025SQLNoSQL}. Oleh karena itu, mekanisme antrean luring \textit{IndexedDB} dinonaktifkan dari alur kasir operasional pada tahap \textit{Cutover} agar sistem berjalan sepenuhnya dalam arsitektur \textit{Pure SQL} terpusat pada basis data relasional MySQL di peladen.
 
-Keputusan penyederhanaan menuju \textit{Pure SQL} yang dipadukan dengan PWA \textit{App Shell caching} tersebut memberikan keseimbangan paling kuat antara keutuhan pembukuan dan kecepatan akses. Seluruh transaksi penjualan, pemotongan stok oleh \textit{database trigger}, dan akumulasi utang konsinyasi mitra langsung dijamin konsisten oleh blok transaksi ACID MySQL dalam hitungan milidetik dengan dukungan pengindeksan B-Tree peladen, sementara berkas HTML, CSS, JavaScript, serta ikon antarmuka tetap dimuat seketika lintas desktop dan seluler dari \textit{Cache Storage Service Worker}. Dengan demikian, catatan pengujian \texttt{F12}, kuesioner \texttt{NF04} dan \texttt{NF06}, diagram purwarupa pada Bab III, serta skrip \texttt{idb-manager.js}, \texttt{sync-manager.js}, dan \texttt{sync.php} pada Lampiran tetap terdokumentasi utuh sebagai rekam jejak evaluasi empiris yang melandasi penetapan arsitektur final \textit{Pure SQL}.
+Keputusan penyederhanaan menuju \textit{Pure SQL} yang dipadukan dengan PWA \textit{App Shell caching} tersebut memberikan keseimbangan paling kuat antara keutuhan pembukuan dan kecepatan akses. Seluruh transaksi penjualan, pemotongan stok oleh \textit{database trigger}, dan akumulasi utang konsinyasi mitra langsung dijamin konsisten oleh blok transaksi ACID MySQL dalam hitungan milidetik dengan dukungan pengindeksan B-Tree peladen, sementara berkas CSS, JavaScript, serta ikon antarmuka tetap dimuat seketika lintas desktop dan seluler dari \textit{Cache Storage Service Worker}. Dengan demikian, catatan pengujian \texttt{F12}, kuesioner \texttt{NF04} dan \texttt{NF06}, serta diagram purwarupa pada Bab III tetap terdokumentasi sebagai rekam jejak evaluasi empiris yang melandasi keputusan \textit{Cutover}, sedangkan daftar kode implementasi final (\coderef{lst:kode_52} hingga \coderef{lst:kode_56}) pada Bab IV telah diselaraskan sepenuhnya dengan kode aplikasi operasional berbasis \textit{Pure SQL}.
