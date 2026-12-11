@@ -873,10 +873,10 @@ F11.1 & Pencarian Data Ditemukan & Mengetikkan kata kunci (nama produk atau kode
 
 F11.2 & Pencarian Tidak Ditemukan & Mengetikkan kata kunci pencarian yang tidak terdapat di dalam data sistem. & Sistem menampilkan keterangan notifikasi bahwa data yang dicari tidak ditemukan. \\ \hline
 
-% F12: Portabilitas dan Mekanisme Cadangan PWA
-F12.1 & Antarmuka Portabel \& Penyangga Sesaat & Memuat antarmuka kasir di perangkat desktop maupun seluler serta menguji penyangga cadangan saat koneksi terputus sesaat. & Antarmuka \textit{App Shell} PWA termuat instan lintas perangkat dan data sementara tertampung aman di IndexedDB sebelum validasi peladen. \\ \hline
+% F12: Portabilitas dan Mekanisme Cadangan PWA (Rekam Jejak Purwarupa sebelum Cutover)
+F12.1 & Antarmuka Portabel \& Penyangga Sesaat \textit{(Purwarupa)} & Memuat antarmuka kasir di perangkat desktop maupun seluler serta menguji penyangga cadangan saat koneksi terputus sesaat \textit{(skenario purwarupa sebelum Cutover)}. & Antarmuka \textit{App Shell} PWA termuat instan lintas perangkat dan data sementara tertampung aman di IndexedDB sebelum validasi peladen. \\ \hline
 
-F12.2 & Validasi ke Peladen Saat \textit{Online} & Menghubungkan kembali koneksi internet setelah gangguan sesaat. & Sistem mendeteksi status online dan mengirim data tertunda ke \texttt{sync.php} untuk diverifikasi transaksi atomik MySQL tanpa duplikasi. \\ \hline
+F12.2 & Validasi ke Peladen Saat \textit{Online} \textit{(Purwarupa)} & Menghubungkan kembali koneksi internet setelah gangguan sesaat \textit{(skenario purwarupa sebelum Cutover)}. & Sistem mendeteksi status online dan mengirim data tertunda ke \texttt{sync.php} untuk diverifikasi transaksi atomik MySQL tanpa duplikasi. \\ \hline
 
 % F13: Dashboard Informasi
 F13.1 & Ringkasan Metrik Kasir & Membuka halaman utama sesaat setelah proses autentikasi berhasil. & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara langsung. \\ \hline
