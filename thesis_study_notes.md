@@ -903,6 +903,15 @@ Dokumen dikompilasi ulang secara berantai dengan `pdflatex` sehingga seluruh sit
    - **Bab III `NF04`:** Menyelaraskan rumusan kebutuhan agar mencatat evaluasi cadangan sementara pada purwarupa sebelum disederhanakan menjadi *fail-closed Pure SQL* pada tahap *Cutover*.
    - **Bab IV (`Kode 4.53` & `Tabel 4.4`):** Memperbaiki penjelasan `sw.js` bahwa status `503` berlaku untuk GET `.php`/navigasi HTML (sementara `POST` AJAX ditangani `!navigator.onLine` + `.fail()` pada `kasir.js`, dan pustaka CDN berada di luar `APP_SHELL_ASSETS`), serta memberi keterangan *(Purwarupa)* pada `F12.1` dan `F12.2` di `Tabel 4.4`.
 
+### [2026-12-11 17:28] Perapian 5 Sisa Redaksi & Kualifikasi Purwarupa (`chapter-2.tex`, `chapter-3.tex`, `chapter-4.tex`, `chapter-5.tex`)
+**Summary AI:**
+1. **`chapter-2.tex` baris 93 (`2.2.3.7`):** Mengubah `"atau tertahan sementara"` menjadi `"atau ditolak hingga koneksi pulih"`.
+2. **`chapter-3.tex` baris 251–254 (`Tabel 3.3` `F12`):** Menambahkan penanda `\textit{(Purwarupa)}` pada `F12`, `F12.1`, dan `F12.2`, serta menegaskan bahwa pada arsitektur final pasca-*Cutover* penyangga luring digantikan pengaman *fail-closed* `NF04`.
+3. **`chapter-4.tex` baris 3215 (`4.3.3.2` poin 3):** Menghapus frasa `"dari sisi klien"` menjadi pemrosesan ulang batch transaksi/pemulihan data di peladen.
+4. **`chapter-4.tex` baris 3243 (`Tabel 4.9`):** Memperbaiki `"Seluruh 10 tabel fisik"` menjadi `"Seluruh 11 tabel fisik"` sesuai daftar 11 tabel di dalamnya.
+5. **`chapter-4.tex` baris 3255 & `chapter-5.tex` baris 12:** Memberi kualifikasi *"pada tahap purwarupa sebelum Cutover"* untuk hasil uji `F12`.
+
+
 
 
 

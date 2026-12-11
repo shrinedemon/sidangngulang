@@ -248,9 +248,9 @@ F11 & Pencarian Data \newline {\footnotesize \textit{Aktor: Admin, Kasir, Gudang
 - F11.2: Tampilan informasi komunikatif jika data tidak ditemukan. \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 8, 16)}} \\ \hline
 
-F12 & Portabilitas \& Cadangan Pemulihan PWA \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA yang berfokus pada portabilitas lintas perangkat dan kecepatan muat antarmuka dengan mekanisme cadangan darurat: \par
-- F12.1: Antarmuka kasir portabel melalui \textit{App Shell Service Worker} dan penyangga katalog IndexedDB, disertai penyimpanan cadangan sementara saat gangguan koneksi sesaat. \par
-- F12.2: Verifikasi dan pencatatan ke MySQL peladen secara atomik saat koneksi kembali stabil tanpa duplikasi data. \par
+F12 & Portabilitas \& Cadangan Pemulihan PWA \textit{(Purwarupa)} \newline {\footnotesize \textit{Aktor: Kasir, Sistem}} & Arsitektur PWA yang berfokus pada portabilitas lintas perangkat dan kecepatan muat antarmuka, disertai mekanisme cadangan darurat pada tahap purwarupa sebelum \textit{Cutover}: \par
+- F12.1 \textit{(purwarupa)}: Antarmuka kasir portabel melalui \textit{App Shell Service Worker} dan penyangga katalog IndexedDB, disertai penyimpanan cadangan sementara saat gangguan koneksi sesaat. \par
+- F12.2 \textit{(purwarupa)}: Verifikasi dan pencatatan ke MySQL peladen secara atomik saat koneksi kembali stabil tanpa duplikasi data (pada arsitektur final pasca-\textit{Cutover}, penyangga luring dinonaktifkan dan diganti pengaman \textit{fail-closed} pada NF04). \par
 {\footnotesize \textit{(Rujukan Wawancara: Pertanyaan 20)}} \\ \hline
 
 F13 & Dashboard Informasi \newline {\footnotesize \textit{Aktor: Admin, Kasir}} & Dasbor visual interaktif untuk ringkasan metrik bisnis dan sistem peringatan dini: \par
