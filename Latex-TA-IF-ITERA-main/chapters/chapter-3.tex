@@ -294,7 +294,7 @@ NF07 & & Sistem harus dapat menangani peningkatan jumlah data barang, transaksi,
 
 NF03 & \multirow{3}{=}{\textit{Reliability}} & Sistem harus berjalan stabil dan meminimalkan terjadinya galat saat digunakan dalam operasional harian koperasi. \\ \cline{1-1} \cline{3-3}
 
-NF04 & & Sistem harus tetap dapat memuat antarmuka portabelnya melalui \textit{cache App Shell} serta menyediakan mekanisme cadangan sementara saat terjadi gangguan sinyal sesaat sebelum divalidasi oleh peladen. \\ \cline{1-1} \cline{3-3}
+NF04 & & Sistem memuat aset antarmuka portabel melalui \textit{cache App Shell}; mekanisme cadangan sementara saat sinyal putus dievaluasi pada tahap purwarupa sebelum disederhanakan menjadi \textit{fail-closed Pure SQL} pada tahap \textit{Cutover}. \\ \cline{1-1} \cline{3-3}
 
 NF06 & & Data transaksi yang diteruskan melalui pemulihan cadangan ke peladen MySQL wajib tersimpan konsisten, tervalidasi oleh transaksi atomik peladen, dan bebas duplikasi. \\ \hline
 

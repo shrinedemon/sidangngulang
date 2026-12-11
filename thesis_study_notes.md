@@ -891,6 +891,19 @@ Dokumen dikompilasi ulang secara berantai dengan `pdflatex` sehingga seluruh sit
    - Menyelaraskan contoh kode & uraian pada Kelompok 01, 03, 06, 07, 10, 11, 12, baris `Indeks Pelacakan Kode 4.52–4.56`, serta Bagian 2 modul `[10]`, `[18]`, `[20]`, `[21]`, `[22]`, `[33]`–`[36]`, `[40]`, `[42]`, `[43]`, `[49]`, `[51]` agar 100% merujuk `warung no offline` (`manifest.json`, `sw.js`, `kasir.php`, `kasir.js`, `ajax_kasir.php`) tanpa contoh kode `sync.php` / `sync-manager.js` / `idb-manager.js` lama.
    - Memperbaiki pola judul simbol di `build_buku_saku.py` serta 4 header simbol agar kolom kiri/kanan terpisah rapi (`Unmatched symbol headers: []`), membangun ulang PDF menjadi **42 halaman** (`174.949` byte) dengan **56/56** `Kode 4.1`–`Kode 4.56` selaras dan terverifikasi visual.
 
+### [2026-12-11 14:02] Perbaikan 7 Temuan Konsistensi Tesis & Bug Keamanan Skema SQL (`warung no offline`)
+**Prompt User:** Memeriksa dan memperbaiki 7 ketidakkonsistenan serta bug keamanan: (1) `manifest` di Bab II `2.2.3.5`, (2) label purwarupa di Bab II `2.2.3.4` & `2.2.3.7`, (3) indeks B-Tree `detail_penjualan` di `skema_db.sql`, (4) label purwarupa `F12.1`/`F12.2` di `Tabel 4.4`, (5) rumusan `NF04` Bab III, (6) bug `log_login`/`log_activity` FK + `NOT NULL` yang membuat `isBruteForce()` gagal mencatat login gagal, dan (7) akurasi kalimat `non-GET` / `503` / CDN pada penjelasan `sw.js` Bab IV.
+**Summary AI:**
+1. **Perbaikan Skema SQL & Logging Keamanan (`C:\xampp\htdocs\warung no offline\skema_db.sql` & `includes\functions.php`):**
+   - Menambahkan indeks B-Tree `idx_detail_penjualan (id_penjualan)` dan `idx_detail_barang (id_barang)` pada tabel `detail_penjualan` (`skema_db.sql`) agar sesuai dengan klaim Bab IV `4.3.3.2`.
+   - Memperbaiki `log_login.id_user` menjadi `DEFAULT NULL` + `ON DELETE SET NULL`, serta `log_activity.id_user` menjadi `DEFAULT NULL` + `level_user enum('admin','kasir','gudang','system') NOT NULL DEFAULT 'system'` + `ON DELETE SET NULL`, dan menyesuaikan `Functions::logActivity()` (`functions.php`) agar mengirim `NULL` (bukan `0`) saat belum ada sesi login—sehingga pencatatan gagal login dan proteksi *brute force* `isBruteForce()` berjalan utuh sesuai klaim `F01.3`.
+2. **Penyelarasan Bab II, Bab III, & Bab IV (`chapter-2.tex`, `chapter-3.tex`, `chapter-4.tex`):**
+   - **Bab II `2.2.3.5`:** Menyelaraskan contoh `start_url` ke `./index.php` dan 8 ukuran ikon (`72x72`–`512x512`).
+   - **Bab II `2.2.3.4` & `2.2.3.7`:** Memberi label eksplisit **(Fase Purwarupa)** pada strategi *Network-First* serta alur `SyncManager`/`sync.php`, sambil menegaskan arsitektur final *Pure SQL* (*Network-Only* `503` + *fail-closed*).
+   - **Bab III `NF04`:** Menyelaraskan rumusan kebutuhan agar mencatat evaluasi cadangan sementara pada purwarupa sebelum disederhanakan menjadi *fail-closed Pure SQL* pada tahap *Cutover*.
+   - **Bab IV (`Kode 4.53` & `Tabel 4.4`):** Memperbaiki penjelasan `sw.js` bahwa status `503` berlaku untuk GET `.php`/navigasi HTML (sementara `POST` AJAX ditangani `!navigator.onLine` + `.fail()` pada `kasir.js`, dan pustaka CDN berada di luar `APP_SHELL_ASSETS`), serta memberi keterangan *(Purwarupa)* pada `F12.1` dan `F12.2` di `Tabel 4.4`.
+
+
 
 
 

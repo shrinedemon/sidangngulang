@@ -2451,7 +2451,7 @@ Berkas \texttt{manifest.json} ditempatkan di direktori akar proyek dan ditautkan
 
 \noindent \textbf{2. Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}
 
-Berkas \texttt{sw.js} pada direktori akar menggantikan \textit{Service Worker} purwarupa dengan nama cache \texttt{CACHE\_NAME = 'smandamart-appshell-v1'} yang hanya menyimpan aset antarmuka statis (\texttt{style.css}, \texttt{main.js}, \texttt{scan.mp3}, ikon, \texttt{kasir.css}, dan \texttt{kasir.js}) tanpa referensi \texttt{idb-manager.js} maupun \texttt{sync-manager.js}. Pada peristiwa \textit{fetch}, seluruh permintaan non-\texttt{GET}, berkas \texttt{.php}, serta navigasi HTML dijalankan ketat dengan strategi \textit{Network-Only} menuju peladen SQL dan mengembalikan halaman peringatan status \texttt{503} jika jaringan terputus, sedangkan aset statis antarmuka memakai \textit{Stale-While-Revalidate}, sebagaimana disajikan pada \coderef{lst:kode_53}.
+Berkas \texttt{sw.js} pada direktori akar menggantikan \textit{Service Worker} purwarupa dengan nama cache \texttt{CACHE\_NAME = 'smandamart-appshell-v1'} yang hanya menyimpan aset antarmuka statis (\texttt{style.css}, \texttt{main.js}, \texttt{scan.mp3}, ikon, \texttt{kasir.css}, dan \texttt{kasir.js}) tanpa referensi \texttt{idb-manager.js} maupun \texttt{sync-manager.js}. Pada peristiwa \textit{fetch}, permintaan non-\texttt{GET} (seperti \texttt{POST} AJAX) dilewatkan langsung menuju peladen SQL (ditangani pengaman \texttt{!navigator.onLine} serta \textit{.fail()} pada \texttt{kasir.js}), sementara seluruh berkas \texttt{.php} dan navigasi HTML dijalankan ketat secara \textit{Network-Only} dan mengembalikan halaman peringatan status \texttt{503} bila jaringan terputus. Adapun aset statis lokal memakai \textit{Stale-While-Revalidate}, sedangkan pustaka eksternal (Bootstrap, jQuery, Chart.js) dimuat dari CDN di luar daftar \texttt{APP\_SHELL\_ASSETS}, sebagaimana disajikan pada \coderef{lst:kode_53}.
 
 \begin{lstlisting}[language=PHP, caption={Implementasi Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}, label={lst:kode_53}]
 // sw.js - Global Service Worker App Shell (Pure SQL Architecture, No Offline Transaction Queue)
@@ -2965,10 +2965,10 @@ F11.1 & Pencarian Data Ditemukan & Sistem menyaring data secara langsung (\texti
 
 F11.2 & Pencarian Tidak Ditemukan & Sistem menampilkan keterangan notifikasi bahwa data yang dicari tidak ditemukan. & Tampil pesan informasi \textit{Data tidak ditemukan} pada tabel daftar. & Valid \\ \hline
 
-% F12: Portabilitas & Pemulihan PWA
-F12.1 & Antarmuka Portabel \& Penyangga Sesaat & Antarmuka \textit{App Shell} PWA termuat instan lintas perangkat dan data sementara tertampung di IndexedDB saat sinyal terputus sesaat. & Aplikasi terpasang mulus di desktop serta ponsel dan penyangga lokal berfungsi aman saat koneksi terputus. & Valid \\ \hline
+% F12: Portabilitas & Pemulihan PWA (Rekam Jejak Purwarupa sebelum Cutover)
+F12.1 & Antarmuka Portabel \& Penyangga Sesaat \textit{(Purwarupa)} & Antarmuka \textit{App Shell} PWA termuat instan lintas perangkat dan data sementara tertampung di IndexedDB saat sinyal terputus sesaat \textit{(diuji pada purwarupa sebelum Cutover)}. & Aplikasi terpasang mulus di desktop serta ponsel dan penyangga lokal berfungsi aman saat koneksi terputus. & Valid \textit{(Purwarupa)} \\ \hline
 
-F12.2 & Validasi ke Peladen Saat \textit{Online} & Saat internet terhubung kembali, sistem otomatis mengirimkan data sementara ke \texttt{sync.php} untuk diverifikasi MySQL peladen. & Data transaksi terunggah ke basis data MySQL peladen dan tervalidasi tanpa data duplikat. & Valid \\ \hline
+F12.2 & Validasi ke Peladen Saat \textit{Online} \textit{(Purwarupa)} & Saat internet terhubung kembali, sistem otomatis mengirimkan data sementara ke \texttt{sync.php} untuk diverifikasi MySQL peladen \textit{(diuji pada purwarupa sebelum Cutover)}. & Data transaksi terunggah ke basis data MySQL peladen dan tervalidasi tanpa data duplikat. & Valid \textit{(Purwarupa)} \\ \hline
 
 % F13: Dashboard Informasi
 F13.1 & Ringkasan Metrik Kasir & \textit{Widget dashboard} memuat ringkasan data metrik omzet dan total transaksi secara langsung. & Data statistik pendapatan dan jumlah transaksi berhasil dimuat secara dinamis. & Valid \\ \hline
