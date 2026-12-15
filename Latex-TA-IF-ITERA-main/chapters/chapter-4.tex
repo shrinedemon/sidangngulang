@@ -1743,8 +1743,9 @@ $db = (new Database())->getConnection();
 // Menampung dan memproses parameter filter laporan (tanggal, kasir, metode pembayaran)
 $id_user = $_GET['id_user'] ?? '';
 $id_metode_bayar = $_GET['id_metode_bayar'] ?? '';
-$start_date = $_GET['start_date'] ?? date('Y-m-01');
-$end_date = $_GET['end_date'] ?? date('Y-m-d');
+$today = date('Y-m-d');
+$start_date = $_GET['start_date'] ?? $today;
+$end_date = $_GET['end_date'] ?? $today;
 \end{lstlisting}
 \vspace{0.5em}
 
@@ -2198,7 +2199,7 @@ $stmt = $db->prepare("
     LEFT JOIN pemilik_barang_titipan p ON pt.id_pemilik = p.id_pemilik
     LEFT JOIN user u ON pt.id_user = u.id_user
     WHERE $whereClause
-    ORDER BY pt.tanggal_pembayaran DESC, pt.id_pembayaran DESC
+    ORDER BY pt.tanggal_pembayaran DESC, pt.created_at DESC
     LIMIT $perPage OFFSET $offset
 ");
 $stmt->execute($params);
@@ -2239,11 +2240,11 @@ Selain perangkat desktop, antarmuka kasir dioptimalkan untuk ponsel agar menduku
 
 Tampilan login ponsel menggunakan kartu adaptif ramah sentuhan dengan tombol masuk selebar layar serta tombol pengalih visibilitas sandi.
 
-Berkas \texttt{modules/auth/login.php} menetapkan \texttt{font-size: 16px !important} untuk mencegah pembesaran otomatis peramban ponsel dan menyematkan token CSRF. Implementasi programnya dapat dilihat pada \coderef{lst:kode_46}.
+Berkas \texttt{modules/auth/login.php} menetapkan \texttt{padding-right: 45px} agar ikon mata tidak menimpa teks sandi, sementara ukuran dasar Bootstrap \texttt{1rem} (16px) mencegah pembesaran otomatis peramban ponsel, serta menyematkan token CSRF. Implementasi programnya dapat dilihat pada \coderef{lst:kode_46}.
 
 \begin{lstlisting}[language=HTML, caption={Formulir Autentikasi dan CSS Responsif Login Mobile}, label={lst:kode_46}]
 <!-- File: modules/auth/login.php - Responsif CSS & Form Login Mobile -->
-<style>.form-control-lg { padding-right: 45px; font-size: 16px !important; }</style>
+<style>.form-control-lg { padding-right: 45px; }</style>
 <form method="POST" action="" id="loginForm">
     <input type="hidden" name="csrf_token" value="<?= Security::generateCSRFToken() ?>">
     <div class="mb-3">
@@ -2375,10 +2376,13 @@ Atribut \texttt{onclick="return confirm(...)"} pada \texttt{templates/header.php
 \begin{lstlisting}[language=HTML, caption={Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}, label={lst:kode_51}]
 <!-- File: templates/header.php & modules/auth/logout.php - Konfirmasi & Logout -->
 <nav class="navbar navbar-dark bg-primary fixed-bottom d-lg-none mobile-nav">
-    <div class="container-fluid d-flex justify-content-around">
-        <a class="nav-link" href="kasir.php"><i class="bi bi-cart"></i> Kasir</a>
-        <a class="nav-link" href="history.php"><i class="bi bi-clock"></i> Riwayat</a>
-        <a class="nav-link" href="logout.php" onclick="return confirm('Yakin ingin keluar?');"><i class="bi bi-power"></i> Logout</a>
+    <div class="container-fluid">
+        <div class="navbar-nav w-100 d-flex flex-row justify-content-between">
+            <a class="nav-link text-center" href="<?= BASE_URL ?>index.php"><i class="bi bi-house d-block"></i><small>Beranda</small></a>
+            <a class="nav-link text-center" href="<?= BASE_URL ?>modules/penjualan/kasir.php"><i class="bi bi-cart-plus d-block"></i><small>Kasir</small></a>
+            <a class="nav-link text-center" href="<?= BASE_URL ?>modules/penjualan/history.php"><i class="bi bi-clock-history d-block"></i><small>Riwayat</small></a>
+            <a class="nav-link text-center" href="<?= BASE_URL ?>modules/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar dari sistem?');"><i class="bi bi-power d-block"></i><small>Logout</small></a>
+        </div>
     </div>
 </nav>
 <?php

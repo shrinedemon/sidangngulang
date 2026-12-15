@@ -1,7 +1,7 @@
 # CATATAN BEDAH DAFTAR KODE BAB IV
 ## Kode 4.1 – 4.56 — "Sintaks ini mengubah tampilan yang mana?"
 
-**Objek belajar:** `thesis.pdf` (Bab IV — Implementasi Sistem), proyek `TAweb/`
+**Objek belajar:** `thesis.pdf` (Bab IV — Implementasi Sistem), proyek `warung no offline/` (arsitektur final **Pure SQL + App Shell**)
 **Cara baca:** setiap kode dijelaskan 4 hal: (1) layar/gambar yang terhubung, (2) fungsi, (3) jenis pengaruhnya ke tampilan, (4) baris sintaks penting → apa yang berubah di layar.
 
 ---
@@ -10,9 +10,9 @@
 
 | Label | Arti | Contoh di proyek ini |
 |---|---|---|
-| 🎨 **A — MENGUBAH TAMPILAN** | Kode menulis HTML/CSS/JS yang langsung mengatur bentuk, warna, posisi, atau memunculkan elemen | `sticky-top`, `col-8`, `badge bg-success`, `<style>font-size:16px</style>`, modal scanner, manifest PWA |
+| 🎨 **A — MENGUBAH TAMPILAN** | Kode menulis HTML/CSS/JS yang langsung mengatur bentuk, warna, posisi, atau memunculkan elemen | `sticky-top`, `col-8`, `badge bg-success`, `<style>.form-control-lg{padding-right:45px}</style>`, modal scanner, manifest PWA |
 | 🖼️ **B — MENAMPILKAN DATA** | Desain halaman tetap, tetapi **isi** (angka, baris tabel, grafik, badge) berubah karena hasil kueri SQL/filter | kartu dashboard, tabel log, grafik tren, saldo hutang |
-| ⚙️ **C — FUNGSI SAJA** | Tidak ada perubahan visual saat normal; hanya menjaga logika, keamanan, atau menyimpan data. Kalau gagal, biasanya baru muncul pesan error/redirect | `beginTransaction()`, `password_hash()`, validasi, otorisasi, logout, `sync.php` |
+| ⚙️ **C — FUNGSI SAJA** | Tidak ada perubahan visual saat normal; hanya menjaga logika, keamanan, atau menyimpan data. Kalau gagal, biasanya baru muncul pesan error/redirect | `beginTransaction()`, `password_hash()`, validasi, otorisasi, logout, `Functions::redirect()` |
 
 **Prinsip penting yang sering ditanyakan penguji:**
 1. PHP **tidak menggambar layar**. PHP hanya menghasilkan teks HTML. Yang "menggambar" adalah HTML + CSS (Bootstrap) di browser.
@@ -30,7 +30,7 @@
 | 4.1 | Log Login — filter + ekspor CSV | 🖼️ B | Baris tabel tersaring; klik ekspor → file CSV terunduh |
 | 4.2 | Dashboard Admin — agregasi | 🖼️ B | Angka 4 kartu statistik & peringatan stok |
 | 4.3 | Mode Kasir — inisialisasi | ⚙️ C | Isi dropdown metode bayar & data barang; tombol scan |
-| 4.4 | Void transaksi (admin) | ⚙️ C | Nota hilang dari tabel, stok naik, alert bila bukan admin |
+| 4.4 | Void transaksi (admin) | ⚙️ C | Status nota berubah menjadi **Batal**, stok naik, alert bila bukan admin |
 | 4.5 | Daftar Barang — pencarian | 🖼️ B | Daftar saran (autocomplete) & baris tabel hasil cari |
 | 4.6 | Tambah Barang — simpan | ⚙️ C | Pesan error di form / pindah halaman + notifikasi sukses |
 | 4.7 | Update Stok — AJAX | ⚙️ C | Pesan error/sukses di panel AJAX tanpa reload |
@@ -72,17 +72,17 @@
 | 4.43 | Bayar Pemilik (gudang) | ⚙️ C | Sama seperti 4.11 |
 | 4.44 | History Pembayaran (gudang) | 🖼️ B | Sama seperti 4.12 |
 | 4.45 | Logout gudang | ⚙️ C | Pindah ke login |
-| 4.46 | Login mobile — CSS | 🎨 A | Tinggi input, ukuran font, tombol selebar layar, ikon mata |
+| 4.46 | Login mobile — CSS | 🎨 A | Padding ikon mata, input besar, tombol selebar layar |
 | 4.47 | Dashboard kasir mobile | 🎨 A | Grid tombol 8/6 kolom, sapaan, kutipan, ikon |
 | 4.48 | Transaksi kasir mobile | 🎨 A | Bar biru lengket di atas, badge transaksi, badge keranjang |
 | 4.49 | Modal scanner barcode | 🎨 A | Jendela kamera pop-up + bingkai bidik + tombol |
 | 4.50 | Riwayat kasir mobile | 🖼️ B | Hanya nota hari ini milik kasir tersebut |
-| 4.51 | Navigasi bawah + konfirmasi logout | 🎨 A | Bar navigasi bawah khusus HP + dialog "Yakin ingin keluar?" |
+| 4.51 | Navigasi bawah + konfirmasi logout | 🎨 A | Bar navigasi bawah khusus HP + dialog konfirmasi keluar |
 | 4.52 | manifest.json (PWA) | 🎨 A | Nama app, ikon home screen, warna tema, mode tanpa address bar |
-| 4.53 | Service Worker (sw.js) | ⚙️ C | Halaman tetap terbuka/tercache saat offline |
-| 4.54 | IndexedDB | ⚙️ C | Tidak terlihat; penyimpanan transaksi luring |
-| 4.55 | Deteksi koneksi | 🎨 A | Badge hijau "Online" ↔ abu-abu "Offline" + spanduk peringatan |
-| 4.56 | sync.php | ⚙️ C | Hanya balasan JSON untuk JavaScript |
+| 4.53 | Service Worker App Shell (sw.js) | ⚙️ C | Aset antarmuka di-cache; halaman PHP & transaksi tetap Network-Only; offline → halaman 503 |
+| 4.54 | Registrasi SW & pembersihan IndexedDB purwarupa (kasir.php) | 🎨 A / ⚙️ C | Badge merah "Koneksi Peladen Terputus"; tombol bayar terkunci saat offline |
+| 4.55 | Pengaman fail-closed (kasir.js) | ⚙️ C | Alert penolakan saat offline; transaksi tidak pernah diantrekan di browser |
+| 4.56 | Checkout atomik Pure SQL (ajax_kasir.php) | ⚙️ C | Hanya balasan JSON; nota, detail, stok, dan log tersimpan atomik di peladen |
 
 ---
 
@@ -137,7 +137,7 @@
 - `checkPermission(LEVEL_KASIR)` → jika bukan kasir: `Functions::redirect(...)` membuat layar **berpindah** ke halaman lain + pesan error.
 - `SELECT ... FROM metode_bayar WHERE is_aktif = 1` → **isi dropdown "Metode Bayar"** di panel pembayaran. Metode nonaktif tidak muncul.
 - `SELECT ... FROM barang WHERE stok > 0` → data produk untuk pencarian/keranjang; barang stok 0 tidak bisa dipilih.
-- `require_once 'hpbarcode.php'` + `new HPBarcodeScanner()` → tombol/modal kamera tersedia di halaman (elemen visual baru dimunculkan oleh kelas ini).
+- `require_once __DIR__ . '/../barcode/hpbarcode.php'` + `new HPBarcodeScanner()` → tombol/modal kamera tersedia di halaman (elemen visual baru dimunculkan oleh kelas ini).
 - `exit()` → menghentikan render halaman, sehingga HTML kasir tidak terkirim.
 
 **Kalau diubah:** hapus `is_aktif = 1` → metode bayar nonaktif ikut muncul di kasir. Hapus `stok > 0` → barang habis tetap bisa dijual.
@@ -155,7 +155,7 @@
 - `beginTransaction()` / (di file asli `commit()`) → semua perubahan stok disimpan sekaligus; kalau gagal, tidak ada stok yang berubah setengah.
 - `SELECT d.id_barang, d.qty FROM detail_penjualan` → daftar item yang harus dikembalikan.
 - `UPDATE barang SET stok = stok + ?` → **angka stok di daftar barang naik** setelah void.
-- Setelah nota dihapus/ditandai batal → **baris nota hilang/berubah status** di tabel riwayat.
+- Status nota di tabel `penjualan` diubah menjadi `'batal'` (bukan dihapus) → **badge status pada baris riwayat berubah menjadi Batal**, sedangkan barisnya tetap ada saat filter status `all`.
 
 **Kalau diubah:** hapus pengecekan level → kasir bisa membatalkan nota sendiri (celah otorisasi). Hapus loop update stok → stok fisik dan sistem tidak sinkron.
 
@@ -196,17 +196,18 @@
 ---
 
 ### Kode 4.7 — Transaksi Pembaruan Stok Barang
-**Layar:** Barang – Update Stok (`modules/barang/ajax_update.php` + `update_stok.php`) — Gambar "Halaman Barang – Update Stok" (`figure/updatestokimplementasi.png`)
+**Layar:** Barang – Update Stok (`modules/barang/stok/update.php` + `modules/barang/stok/ajax_update.php`) — Gambar "Halaman Barang – Update Stok" (`figure/updatestokimplementasi.png`)
 **Jenis:** ⚙️ **C — Fungsi saja**
 **Fungsi:** Menyesuaikan stok (stok opname/barang rusak) dan mencatat riwayatnya secara atomik.
 
 **Sintaks → efek di layar**
 - `throw new Exception('Pilih barang terlebih dahulu!')` → pesan error dikirim balik ke AJAX dan tampil di panel/modal, **tanpa reload**.
-- `if ($stok_baru < 0)` → stok minus ditolak; angka di form tidak berubah.
-- `empty($jenis_penyesuaian) || empty($keterangan)` → tombol simpan tidak memproses sebelum alasan diisi (validasi tampil sebagai peringatan).
-- `beginTransaction()` → update `barang` + insert `history_stok` harus sukses bersama.
-- `SELECT stok ... FOR` (pembacaan stok lama) → nilai "stok sebelum" yang dicatat di riwayat.
-- Setelah sukses, **angka stok di tabel berubah** dan **baris baru muncul di Riwayat Stok**.
+- `if ($stokBaru < 0)` → stok minus ditolak; angka di form tidak berubah.
+- `!in_array($jenisPenyesuaian, $allowedJenis, true)` → jenis penyesuaian di luar daftar (`stok_opname`, `restock`, `koreksi`, `rusak`, `expired`, `hilang`, `retur`) ditolak.
+- `mb_strlen(trim($keterangan)) < 5` → keterangan wajib minimal 5 karakter sebelum tombol simpan memproses.
+- `beginTransaction()` → update `barang` + insert `log_stok` harus sukses bersama.
+- `SELECT ... FOR UPDATE` (pembacaan stok lama) → baris dikunci, lalu nilai "stok sebelum" dicatat di `log_stok`.
+- Setelah sukses, **angka stok di tabel berubah** dan **baris baru muncul di Riwayat Stok** (`log_stok`).
 
 **Kalau diubah:** hapus transaksi → stok berubah tetapi riwayat gagal tercatat. Hapus validasi → stok bisa minus.
 
@@ -328,7 +329,7 @@
 ---
 
 ### Kode 4.15 — Deteksi Duplikasi dan Modifikasi Metode Bayar
-**Layar:** Keuangan – Metode Bayar (`modules/pengeluaran/metode_bayar.php`) — Gambar "Iterasi 1 Keuangan – Metode Bayar" (`figure/keuanganmetodebayarimplementasi.png`)
+**Layar:** Keuangan – Metode Bayar (`modules/pembayaran/metode_bayar.php`) — Gambar "Iterasi 1 Keuangan – Metode Bayar" (`figure/keuanganmetodebayarimplementasi.png`)
 **Jenis:** ⚙️ **C — Fungsi saja** (efek tidak langsung ke badge & dropdown kasir)
 **Fungsi:** Menambah/mengubah kanal pembayaran (Tunai, Transfer, QRIS) beserta biaya tambahan.
 
@@ -589,7 +590,7 @@
 - `SELECT ... JOIN barang` → daftar item + nama barang untuk pengembalian stok.
 - `foreach ($details ...) UPDATE barang SET stok = stok + qty` → **stok naik**.
 - `beginTransaction()` → perubahan stok dan status nota harus konsisten.
-- Setelah selesai → baris nota berubah/hilang di tabel.
+- Setelah selesai → **status nota berubah menjadi `batal`** di tabel riwayat, bukan dihapus; stok sudah kembali.
 
 ---
 
@@ -602,7 +603,7 @@
 - `checkAuth()` → belum login = ke halaman login.
 - `!in_array($_SESSION['level'], ['admin','kasir'])` → gudang ditolak: `redirect(..., 'Akses ditolak!', 'error')` → **pindah halaman dengan alert merah**.
 - `new Database()` baru dijalankan setelah lolos → kueri tidak dieksekusi untuk user tak berhak.
-- `$_GET['start_date'] ?? date('Y-m-01')` / `end_date ?? date('Y-m-d')` → **nilai awal kotak tanggal**: awal bulan s/d hari ini.
+- `$_GET['start_date'] ?? $today` / `end_date ?? $today` → **nilai awal kotak tanggal: hari ini s/d hari ini**; `$firstOfMonth` disediakan untuk pintasan rentang bulan berjalan.
 - `$_GET['id_user']`, `$_GET['id_metode_bayar']` → filter yang tampil terpilih di dropdown.
 
 ---
@@ -640,7 +641,7 @@
 
 ---
 
-### Kode 4.34 — Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang
+### Kode 4.34 — Logika Perutean Pasca-Otentikasi Khusus untuk Aktor Gudang pada Modul Login
 **Layar:** Login (`modules/auth/login.php` → dashboard masing-masing)
 **Jenis:** ⚙️ **C — Fungsi saja** (menentukan halaman mana yang terbuka)
 **Fungsi:** Memilih dashboard berdasarkan level user.
@@ -714,7 +715,7 @@
 ---
 
 ### Kode 4.39 — Logika Validasi Penyesuaian Stok Terintegrasi AJAX
-**Layar:** Gudang – Update Stok (`modules/barang/ajax_update.php`) — Gambar "Halaman Update Stok Gudang" (`figure/updatestokgudangimplementasi.png`)
+**Layar:** Gudang – Update Stok (`modules/barang/stok/ajax_update.php`) — Gambar "Halaman Update Stok Gudang" (`figure/updatestokgudangimplementasi.png`)
 **Jenis:** ⚙️ **C — Fungsi saja**
 **Fungsi:** Validasi permintaan `update_stok` sebelum mengubah database.
 
@@ -722,10 +723,10 @@
 - `case 'update_stok':` → endpoint melayani banyak aksi; hanya aksi ini yang diproses.
 - `(int)($_POST['id_barang'] ?? 0)` → ID aman; 0 berarti belum pilih.
 - `Security::sanitize()` → teks jenis/keterangan bersih.
-- `throw new Exception('Pilih referensi barang...')` → pesan dikirim sebagai JSON error dan **ditampilkan di panel AJAX** (tanpa reload).
-- `if ($stok_baru < 0)` → stok minus ditolak.
-- `empty($jenis_penyesuaian)` / `empty($keterangan)` → validasi audit wajib.
-- `beginTransaction()` → update stok + riwayat harus bersama.
+- `throw new Exception('Pilih barang terlebih dahulu!')` → pesan dikirim sebagai JSON error dan **ditampilkan di panel AJAX** (tanpa reload).
+- `if ($stokBaru < 0)` → stok minus ditolak.
+- `!in_array($jenisPenyesuaian, $allowedJenis, true)` dan `mb_strlen(trim($keterangan)) < 5` → jenis penyesuaian harus valid dan keterangan minimal 5 karakter.
+- `beginTransaction()` + `SELECT ... FOR UPDATE` → update stok dan riwayat `log_stok` harus bersama, tanpa race condition.
 
 ---
 
@@ -796,7 +797,7 @@
 - `BETWEEN ? AND ?` → rentang tanggal mengubah baris.
 - filter `id_pemilik` → per mitra.
 - `LEFT JOIN pemilik` & `LEFT JOIN user` → kolom nama mitra, telepon, petugas.
-- `ORDER BY tanggal DESC, id_pembayaran DESC` → terbaru di atas.
+- `ORDER BY pt.tanggal_pembayaran DESC, pt.created_at DESC` → terbaru di atas.
 - `LIMIT/OFFSET` → paginasi.
 
 ---
@@ -808,7 +809,7 @@
 
 **Sintaks → efek di layar**
 - `session_status() === PHP_SESSION_NONE` + `session_start()` → sesi siap.
-- `logActivity('Logout dari sistem (Gudang)', ...)` → teks log berbeda, muncul di Log Aktivitas.
+- `Functions::logActivity('Logout dari sistem', 'logout', 'auth')` → satu teks log yang sama untuk semua peran, muncul di Log Aktivitas.
 - `$auth->logout()` → hapus sesi.
 - `redirect(...login.php)` → halaman login.
 
@@ -824,8 +825,7 @@
 **Fungsi:** Membuat form login nyaman di layar sentuh.
 
 **Sintaks → efek di layar**
-- `<style>.form-control-lg { padding-right: 45px; font-size: 16px !important; }</style>` → **tinggi/ukuran teks input berubah**; `padding-right` menyisakan ruang untuk ikon mata; `!important` memaksa menimpa CSS Bootstrap.
-- `font-size: 16px` khusus → mencegah iPhone/Safari **auto-zoom** saat input difokuskan.
+- `<style>.form-control-lg { padding-right: 45px; }</style>` → **padding kanan input bertambah** agar ikon mata tidak menimpa teks sandi. Berkas `login.php` versi final tidak lagi memakai `font-size: 16px !important`; ukuran dasar Bootstrap `1rem` (16px) sudah cukup mencegah auto-zoom Safari.
 - `<form method="POST" action="" id="loginForm">` → struktur form; `action=""` mengirim ke halaman itu sendiri.
 - `<input type="hidden" name="csrf_token" value="<?= Security::generateCSRFToken() ?>">` → tidak terlihat, tetapi ikut terkirim.
 - `class="form-control form-control-lg"` → kotak input besar khas Bootstrap.
@@ -845,8 +845,8 @@
 - `$quotes = [...]` + `array_rand()` → teks kutipan acak.
 - `<?= $_SESSION['nama_user'] ?>` → **nama kasir** tercetak di judul "Hai, ...!".
 - `<?= $randomQuote ?>` → kalimat kutipan di bawah judul.
-- `class="container-fluid py-3 mb-5 mb-lg-0 text-center"` → padding atas/bawah, teks tengah; `mb-5` memberi ruang agar tidak tertutup navigasi bawah di HP.
-- `class="row g-3 justify-content-center"` → baris grid dengan jarak antar tombol.
+- `class="container-fluid py-3 mb-5 mb-lg-0"` → padding atas/bawah, teks tengah ditangani `.welcome-section`; `mb-5` memberi ruang agar tidak tertutup navigasi bawah di HP.
+- `class="row g-3 mb-4 justify-content-center"` → baris grid dengan jarak antar tombol.
 - `class="col-8"` → tombol **Beranda** selebar 8/12 layar.
 - `class="col-6"` → tombol **Riwayat** dan **Transaksi Baru** masing-masing setengah layar (berdampingan).
 - `class="quick-action-btn"` → gaya tombol khusus (warna/bentuk dari CSS).
@@ -867,9 +867,9 @@
 - `<span class="badge bg-success"><span id="totalTransaksiHariIni">0</span> Transaksi</span>` → **badge hijau** jumlah transaksi; angka 0 diisi ulang oleh JavaScript.
 - `Rp <span id="totalPenjualanHariIni">0</span>` → omzet harian.
 - `<i class="fas fa-shopping-cart">` + `<span class="cart-badge" id="cartBadge">0</span>` → ikon keranjang dengan **angka bulat merah** jumlah item.
-- `class="input-group my-2"` → kolom scan + input menyatu.
+- `class="input-group mb-3"` → kolom scan + input menyatu.
 - `$barcodeScanner->renderScanButton('searchBarang', 'scanCompleteTrigger', 'btn-outline-primary')` → **tombol scan** (ikon kamera) di kiri input.
-- `class="form-control" id="searchBarang" placeholder="Scan barcode atau ketik barang..."` → kotak input dengan teks petunjuk.
+- `class="form-control search-input" id="searchBarang" placeholder="Scan barcode atau ketik nama barang..."` → kotak input dengan teks petunjuk.
 
 ---
 
@@ -881,13 +881,13 @@
 **Sintaks → efek di layar**
 - `<div class="modal fade" id="scanModal" tabindex="-1">` → elemen **tersembunyi** sampai tombol scan memicu `modal.show`; saat muncul ada animasi fade.
 - `modal-dialog-centered` → jendela **di tengah layar**.
-- `modal-content p-3 text-center` → padding & teks tengah.
+- `modal-body text-center` → padding & teks tengah.
 - `<h5 class="modal-title">` + ikon `bi-upc-scan` → judul "Scan Barcode Produk" + ikon.
 - `<div id="reader-container"><div id="reader"></div><div id="scan-frame"></div></div>` → `#reader` tempat video kamera (diisi pustaka Html5Qrcode), `#scan-frame` kotak bingkai bidik di atas video.
-- `class="btn-group w-100 my-2"` → dua tombol berdampingan selebar modal.
+- `class="btn-group w-100"` di dalam `.scanner-controls` → dua tombol berdampingan selebar modal.
 - `onclick="switchCamera()"` → tombol **Ganti Kamera**.
 - `onclick="resetScanner()"` → tombol **Mulai Ulang**.
-- `class="input-group"` + `id="manualBarcode"` + `onclick="processManualBarcode()"` → baris **input barcode manual** + tombol Input (cadangan bila kamera gagal).
+- `class="input-group mt-3"` + `id="manualBarcode"` + `onclick="processManualBarcode()"` → baris **input barcode manual** + tombol Input (cadangan bila kamera gagal).
 
 ---
 
@@ -916,125 +916,134 @@
 
 **Sintaks → efek di layar**
 - `<nav class="navbar navbar-dark bg-primary fixed-bottom d-lg-none mobile-nav">` → **bar biru menempel di bawah layar**; `d-lg-none` menyembunyikannya di desktop (hanya tampil di HP/tablet kecil).
-- `class="container-fluid d-flex justify-content-around"` → tiga menu tersebar rata.
-- `<a class="nav-link" href="kasir.php"><i class="bi bi-cart"></i> Kasir</a>` → ikon + label.
-- `href="history.php"` + `bi-clock` → menu Riwayat.
-- `href="logout.php" onclick="return confirm('Yakin ingin keluar?');"` → saat disentuh muncul **dialog konfirmasi browser**; klik "Cancel" membatalkan navigasi, "OK" melanjutkan logout.
+- `class="container-fluid"` + `class="navbar-nav w-100 d-flex flex-row justify-content-between"` → empat menu tersebar rata kiri–kanan.
+- `<a class="nav-link" href="<?= BASE_URL ?>index.php"><i class="bi bi-house"></i><small>Beranda</small></a>` → menu Beranda.
+- `href="<?= BASE_URL ?>modules/penjualan/kasir.php"` + `bi-cart-plus` → menu Kasir.
+- `href="<?= BASE_URL ?>modules/penjualan/history.php"` + `bi-clock-history` → menu Riwayat.
+- `href="<?= BASE_URL ?>modules/auth/logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar dari sistem?');"` → saat disentuh muncul **dialog konfirmasi browser**; klik "Cancel" membatalkan navigasi, "OK" melanjutkan logout.
 - `Functions::logActivity(...)`, `(new Auth())->logout()`, `redirect(login)` → setelah konfirmasi: sesi dihapus dan **layar pindah ke login**.
 
 ---
 
-### BAGIAN E — PWA (Kode 4.52 – 4.56)
+### BAGIAN E — PWA APP SHELL & PURE SQL (Kode 4.52 – 4.56)
+
+> **Konteks penting:** Bagian ini adalah implementasi **final**. Referensi *IndexedDB*, `sync.php`, `IDBManager`, `SyncManager`, dan antrean transaksi luring hanya milik purwarupa yang sudah dihapus pada tahap *Cutover*. Pada kode final, browser tidak pernah menyimpan transaksi; semua pembukuan diproses atomik oleh MySQL di peladen.
 
 ---
 
-### Kode 4.52 — Konfigurasi Web App Manifest (manifest.json)
+### Kode 4.52 — Konfigurasi Web App Manifest Global (manifest.json)
 **Layar:** Pemasangan PWA di HP/desktop (bukan halaman HTML biasa)
 **Jenis:** 🎨 **A — MENGUBAH TAMPILAN** (tampilan aplikasi setelah dipasang)
-**Fungsi:** Menentukan identitas, ikon, dan mode tampilan aplikasi.
+**Fungsi:** Menentukan identitas, ikon, dan mode tampilan aplikasi. Berkas diletakkan di direktori akar dan ditautkan global melalui `templates/header.php`, `modules/auth/login.php`, serta `modules/penjualan/kasir.php`.
 
 **Sintaks → efek di layar**
-- `"name": "PWA Kasir"` → nama lengkap pada prompt instalasi / daftar aplikasi.
-- `"short_name": "Kasir"` → label pendek di bawah ikon home screen.
-- `"start_url": "./kasir.php"` → halaman pertama yang dibuka saat ikon diketuk.
+- `"name": "SMANDAMART POS"` → nama lengkap pada prompt instalasi / daftar aplikasi.
+- `"short_name": "SMANDAMART"` → label pendek di bawah ikon home screen.
+- `"description": "Sistem Point of Sales Portabel Koperasi SMAN 2 Bandar Lampung"` → keterangan aplikasi pada prompt instalasi.
+- `"start_url": "./index.php"` → halaman pertama yang dibuka saat ikon diketuk; rute awal terpadu untuk desktop dan ponsel.
+- `"scope": "./"` → seluruh aplikasi berada dalam satu cakupan PWA.
 - `"display": "standalone"` → saat dibuka dari ikon, **address bar browser hilang** (terlihat seperti aplikasi native).
 - `"background_color": "#ffffff"` → warna latar **splash screen** saat aplikasi dibuka.
 - `"theme_color": "#0d6efd"` → warna tema (status bar/warna toolbar) biru, senada Bootstrap primary.
-- `"icons": [{ "src": ".../icon-192x192.png", "sizes": "192x192", ... }, { ... 512 ... }]` → **ikon di home screen**; ukuran 512 dipakai untuk splash/instalasi, 192 untuk ikon kecil.
+- `"icons": [ ... ]` → **delapan ikon** (72, 96, 128, 144, 152, 192, 384, 512 piksel) di `assets/icons/`; ukuran 512 dipakai untuk splash/instalasi, 192 untuk ikon kecil.
 - `"type": "image/png"` → browser tahu format gambar.
 
-**Kalau diubah:** hapus `display: standalone` → terbuka di dalam tab browser. Hapus ikon 512 → prompt instalasi bisa gagal/tanpa ikon.
+**Kalau diubah:** hapus `display: standalone` → terbuka di dalam tab browser. Hapus ikon 512 → prompt instalasi bisa gagal/tanpa ikon. Ganti `start_url` ke halaman yang salah → ikon membuka rute yang tidak sesuai.
 
 ---
 
-### Kode 4.53 — Siklus Hidup dan Strategi Caching Service Worker (sw.js)
-**Layar:** Semua halaman kasir PWA (tidak menggambar elemen; mengatur aset yang dimuat)
+### Kode 4.53 — Implementasi Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)
+**Layar:** Semua halaman (tidak menggambar elemen; mengatur aset yang dimuat)
 **Jenis:** ⚙️ **C — Fungsi saja**
-**Fungsi:** Menyimpan aset dan mengatur strategi ambil data saat online/offline.
+**Fungsi:** Menyimpan aset antarmuka statis (App Shell) dan memastikan seluruh halaman PHP serta transaksi selalu menuju peladen SQL, bukan cache.
 
 **Sintaks → efek di layar**
-- `const CACHE_NAME = 'kasir-cache-v5'` → nama "keranjang" cache; ganti versi = cache lama dibuang.
-- `const STATIC_ASSETS = ['kasir.css','kasir.js', ... bootstrap ...]` → daftar file yang dijamin tersedia.
-- `install` + `cache.addAll(STATIC_ASSETS)` → saat pertama dibuka, CSS/JS/gambar disimpan; kunjungan berikutnya **halaman tampil lebih cepat** (bahkan saat jaringan lambat).
+- `const CACHE_NAME = 'smandamart-appshell-v1'` → nama "keranjang" cache; ganti versi = cache lama dibuang.
+- `const APP_SHELL_ASSETS = ['./assets/css/style.css', './assets/js/main.js', './assets/sound/scan.mp3', ikon 192/512, './modules/penjualan/kasir.css', './modules/penjualan/kasir.js']` → hanya aset statis yang dijamin tersedia; tidak ada `idb-manager.js`/`sync-manager.js`.
+- `install` + `Promise.allSettled(APP_SHELL_ASSETS.map(...cache.add))` → aset disimpan saat pertama dibuka; satu aset gagal tidak membatalkan seluruh instalasi.
 - `self.skipWaiting()` → service worker baru langsung aktif, tidak menunggu tab lama ditutup.
-- `activate` + `caches.keys()` + `if (key !== CACHE_NAME) caches.delete(key)` → cache versi lama dihapus; mencegah **CSS lama tetap dipakai** setelah update.
+- `activate` + `caches.keys()` + `if (key !== CACHE_NAME) caches.delete(key)` → cache versi lama dihapus; mencegah **CSS/JS lama tetap dipakai** setelah update.
 - `self.clients.claim()` → halaman yang sudah terbuka langsung dikendalikan SW baru.
-- `if (url.pathname.includes('ajax_kasir.php') || includes('sync.php')) return;` → transaksi keuangan **tidak di-cache**; selalu ke server agar stok/uang tidak basi.
-- `event.request.mode === 'navigate'` → strategi **Network-First**: coba server dulu, kalau gagal (`catch`) pakai `caches.match` → **halaman tetap terbuka saat offline**.
-- Aset statis: `caches.match` dulu lalu `fetch` di belakang (**Stale-While-Revalidate**) → tampilan langsung dari cache, diperbarui diam-diam.
-- `responseClone` + `cache.put` → versi terbaru disimpan.
+- `if (req.method !== 'GET') return;` → **POST AJAX** (checkout, login, CRUD) tidak pernah dicegat/di-cache; langsung ke peladen SQL.
+- `url.pathname.endsWith('.php') || url.pathname.endsWith('/') || req.mode === 'navigate' || accept text/html` → seluruh halaman dinamis **Network-Only**; `fetch(req).catch(... new Response(...))` mengembalikan halaman peringatan **status 503** "Koneksi Peladen Terputus — Pure SQL" saat offline.
+- Aset statis: `caches.match(req)` dulu lalu `fetch` di belakang (**Stale-While-Revalidate**) + `cache.put` → tampilan cepat, pembaruan diam-diam.
+- Pustaka eksternal (Bootstrap, jQuery, Chart.js) tidak masuk `APP_SHELL_ASSETS`; dimuat dari CDN saat dibutuhkan dan tidak dijamin tersedia dari pre-cache.
 
-**Kalau diubah:** hapus `caches.delete` → pengguna bisa melihat tampilan versi lama. Cache `ajax_kasir.php` → data transaksi palsu/basi.
+**Kalau diubah:** hapus `caches.delete` → pengguna bisa melihat tampilan versi lama. Hapus guard `.php`/`navigate` → halaman SQL bisa tersaji dari cache/basi. Cache `ajax_kasir.php` → data transaksi palsu/basi.
 
 ---
 
-### Kode 4.54 — Inisialisasi Object Store dan Penyimpanan Transaksi Luring pada IndexedDB
-**Layar:** Tidak ada tampilan (penyimpanan lokal browser) — hanya purwarupa, dinonaktifkan pada arsitektur final *Pure SQL*
+### Kode 4.54 — Penghapusan IndexedDB Purwarupa, Registrasi Service Worker Global, dan Indikator Koneksi (kasir.php)
+**Layar:** Bar atas halaman kasir (`modules/penjualan/kasir.php`) — badge merah `#connection-warning` dan tombol **BAYAR**
+**Jenis:** 🎨 **A — MENGUBAH TAMPILAN** (badge & tombol) + ⚙️ **C — Fungsi saja** (registrasi SW & pembersihan)
+**Fungsi:** Menuntaskan migrasi dari purwarupa luring ke **Pure SQL**: mencabut service worker modul lama, mendaftarkan `sw.js` global, menghapus sisa database `kasir-offline-db`, dan mengunci pembayaran saat koneksi terputus.
+
+**Sintaks → efek di layar**
+- `<div ... id="connection-warning" style="display: none;">` + `<span class="badge bg-danger"><i class="fas fa-wifi-slash"></i> Koneksi Peladen Terputus (Pure SQL Aktif)</span>` → **badge merah** muncul di bar atas saat offline.
+- `navigator.serviceWorker.getRegistrations()` + `reg.active.scriptURL.includes('/modules/penjualan/sw.js')` → `reg.unregister()` → service worker modul purwarupa dicabut.
+- `navigator.serviceWorker.register('<?= BASE_URL ?>sw.js', { scope: '<?= BASE_URL ?>' })` → service worker global App Shell aktif untuk seluruh aplikasi.
+- `if (window.indexedDB && typeof indexedDB.deleteDatabase === 'function') { indexedDB.deleteDatabase('kasir-offline-db'); }` → **sisa database luring dihapus**; tidak ada lagi antrean transaksi di browser.
+- `updateConnectionBanner()`: `navigator.onLine` → `warningEl.style.display = online ? 'none' : 'block'` → badge muncul/hilang seketika.
+- `prosesBtn.disabled = true` saat offline; saat online kembali `updateKembalian()` dipanggil → **tombol BAYAR terkunci** selama tidak ada koneksi.
+- `window.addEventListener('online', ...)` / `('offline', ...)` → reaksi langsung terhadap perubahan jaringan.
+- `DOMContentLoaded` → `initKasir()` + `loadTotalHariIni()` agar data awal dimuat dari peladen.
+
+**Kalau diubah:** hapus pembersihan SW/IndexedDB → SW atau database purwarupa lama bisa membayangi aplikasi final. Hapus `prosesBtn.disabled` → tombol bayar tetap bisa ditekan saat offline (walaupun `kasir.js` pada Kode 4.55 masih menolak transaksi).
+
+---
+
+### Kode 4.55 — Pengaman Koneksi Fail-Closed Sisi Klien pada Modul Kasir Pure SQL (kasir.js)
+**Layar:** Halaman kasir (`modules/penjualan/kasir.js`) — dialog alert browser saat offline/gagal AJAX
 **Jenis:** ⚙️ **C — Fungsi saja**
-**Fungsi:** Membuat database lokal `kasir-offline-db` berisi `barang`, `cart`, `sync_queue`, dan menyimpan transaksi saat offline.
+**Fungsi:** Menolak penambahan keranjang dan pembayaran sebelum dikirim bila koneksi terputus; tidak ada fallback IndexedDB maupun antrean sinkronisasi.
 
 **Sintaks → efek di layar**
-- `indexedDB.open(DB_NAME, DB_VERSION)` → membuka database lokal; jika belum ada, dibuat.
-- `request.onupgradeneeded` → hanya berjalan saat versi naik/pertama kali; di sinilah struktur dibuat.
-- `db.createObjectStore('barang', { keyPath: 'id' })` → tabel lokal barang (salinan baca).
-- `store.createIndex('kode', 'kode', { unique:false })` → pencarian cepat berdasarkan kode barang.
-- `createObjectStore('sync_queue', { keyPath:'id', autoIncrement:true })` → antrean transaksi offline dengan nomor otomatis.
-- `createObjectStore('cart', { keyPath:'id_barang' })` → keranjang tetap ada walau halaman ditutup.
-- `this.db.transaction(['sync_queue'], 'readwrite')` → mode tulis.
-- `store.add(transactionData)` → transaksi masuk antrean; **tidak ada perubahan visual** sampai disinkronkan.
+- `ajaxRequest(action, data)` → `$.ajax({ url: 'ajax_kasir.php', type: 'POST', data: { ...data, action }, dataType: 'json', timeout: 10000 })`; seluruh operasi keranjang dan checkout menuju peladen.
+- `addToCartAndClose(...)`: `if (!navigator.onLine) { alert('Koneksi jaringan ke peladen terputus...'); return; }` → **barang tidak masuk keranjang** saat offline.
+- `prosesPembayaran()`: guard `if (!navigator.onLine) { alert('... transaksi tidak diproses saat offline.'); return; }` → **pembayaran dibatalkan sebelum ada request**.
+- `.fail(function () { alert('Gagal terhubung ke peladen SQL...'); })` pada penambahan item dan checkout → kegagalan jaringan tidak berakhir diam-diam.
+- Pada checkout sukses: `refreshTotalHariIni()`, `alert('Pembayaran berhasil! No Faktur: ...')`, lalu `window.location.href = 'detail.php?id=...'` → **nota baru tampil di halaman detail**.
+- Keranjang disimpan di `$_SESSION['keranjang']` melalui `ajax_kasir.php` (sisi peladen), bukan di `localStorage`/IndexedDB.
 
-**Kalau diubah:** hapus `onupgradeneeded` → object store tidak terbentuk dan `add()` error. Ini alasan kode ini "tidak ada di screenshot".
+**Kalau diubah:** hapus guard `!navigator.onLine` → AJAX offline gagal tanpa pesan yang jelas. Menambahkan fallback lokal → keluar dari arsitektur *Pure SQL* dan berisiko stok ganda.
 
 ---
 
-### Kode 4.55 — Implementasi Deteksi Koneksi dan Peringatan Status Jaringan
-**Layar:** Bar atas halaman kasir (`kasir.php`) — indikator Online/Offline
-**Jenis:** 🎨 **A — MENGUBAH TAMPILAN** (kelas & style diubah oleh JavaScript)
-**Fungsi:** Menampilkan status jaringan dan menyinkronkan antrean saat kembali online.
-
-**Sintaks → efek di layar**
-- `isOnline: navigator.onLine` → status awal diambil dari browser.
-- `window.addEventListener('online', ...)` → saat jaringan kembali, tampilan langsung diperbarui.
-- `window.addEventListener('offline', ...)` → saat jaringan putus, peringatan muncul seketika.
-- `document.body.classList.add/remove('is-offline')` → mengubah kelas body; CSS dapat meredupkan/menandai halaman.
-- `offlineBanner.style.display = 'none' / 'block'` → **spanduk peringatan muncul/hilang** (inline style).
-- `badge.className = 'badge bg-success'` + `innerHTML = '<i class="fas fa-wifi"></i> Online'` → **badge berubah hijau** dan ikon wifi.
-- `badge.className = 'badge bg-secondary'` + `'<i class="fas fa-wifi-slash"></i> Offline'` → **badge abu-abu** dan ikon wifi dicoret.
-- `IDBManager.getSyncQueue()` + loop `fetch('sync.php', {method:'POST'})` → antrean dikirim satu per satu; yang sukses dihapus; jika gagal `break` (berhenti, coba lagi nanti).
-- `this.isSyncing` → mencegah dua proses sinkron berjalan bersamaan.
-
----
-
-### Kode 4.56 — Prosedur Pemrosesan Sinkronisasi Transaksi Luring pada Sisi Peladen (sync.php)
+### Kode 4.56 — Pemrosesan Transaksi Atomik Pure SQL dengan Penguncian Baris pada Peladen (ajax_kasir.php)
 **Layar:** Tidak ada (endpoint JSON untuk JavaScript)
 **Jenis:** ⚙️ **C — Fungsi saja**
-**Fungsi:** Menerima transaksi dari antrean offline, memvalidasi, dan menyimpannya ke MySQL.
+**Fungsi:** Memproses checkout kasir sepenuhnya di peladen: validasi sesi/peran, kunci stok, hitung ulang harga, simpan nota + detail, potong stok via trigger, dan commit atomik.
 
 **Sintaks → efek di layar**
-- `session_start()` + `new Auth()` + `checkAuth()` → jika tidak login: `http_response_code(401)` + `{"success":false}` — **tidak ada halaman**, hanya balasan.
-- `if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['action'] === 'sync_transaction')` → hanya menerima permintaan yang tepat.
-- `json_decode($_POST['data'], true)` → mengubah teks JSON menjadi array transaksi; jika gagal → `"Invalid JSON"`.
-- `beginTransaction()` → semua insert harus sukses bersama.
-- `Security::generateNoFaktur()` → nomor nota baru; dikembalikan di JSON (`no_faktur`) dan dipakai JS untuk menampilkan notifikasi.
-- `INSERT INTO penjualan (...)` + `lastInsertId()` → data induk nota.
-- `INSERT INTO detail_penjualan (...)` per item → rincian; **stok terpotong otomatis oleh trigger MySQL** `after_insert_detail_penjualan` (bukan oleh PHP).
-- `commit()` → data permanen; transaksi hilang dari antrean lokal (di sisi JS).
-- `catch + rollBack()` + `json_encode(['success'=>false,'message'=>...])` → pesan error untuk JS, **bukan layar putih**.
+- `header('Content-Type: application/json; charset=utf-8')` + `sendResponse()` → balasan selalu JSON, bukan halaman HTML.
+- `$auth->checkPermission(LEVEL_KASIR)` → jika tidak berhak: `http_response_code(403)` + `{"success":false,...}`.
+- `$action = $_POST['action'] ?? $_GET['action']` + `case 'proses_pembayaran':` → endpoint melayani beberapa aksi keranjang; hanya aksi checkout yang memproses penjualan.
+- `$db->beginTransaction()` → seluruh insert dan update harus sukses bersama.
+- `SELECT ... FROM barang WHERE id_barang = ? FOR UPDATE` per item → **baris stok dikunci**; stok divalidasi ulang dan `harga_jual`, `harga_pokok`, `subtotal` dihitung ulang dari database (tidak percaya harga dari browser).
+- `SELECT charge_persen, charge_flat, is_aktif FROM metode_bayar ...` → metode nonaktif ditolak; `charge_fee` dihitung di peladen.
+- `Security::generateNoFaktur()` + loop cek `no_faktur` → nomor nota unik, anti-bentrok.
+- `INSERT INTO penjualan (... status 'selesai', charge_fee)` + `lastInsertId()` → data induk nota.
+- `INSERT INTO detail_penjualan (...)` per item → rincian; **trigger `after_insert_detail_penjualan`** memotong stok dan mencatat `log_stok` secara atomik (bukan PHP).
+- `Functions::logActivity(...)` → jejak audit transaksi.
+- `$db->commit(); $_SESSION['keranjang'] = [];` → data permanen dan keranjang dikosongkan.
+- `catch` + `if ($db->inTransaction()) $db->rollBack();` + `json_encode(['success'=>false,...])` → tidak ada nota setengah jadi; error dikirim sebagai JSON, bukan layar putih.
+
+**Kalau diubah:** hapus `FOR UPDATE` → dua kasir bisa menjual stok yang sama (oversell). Hapus `beginTransaction()` → nota bisa tersimpan tanpa detail/stok. Hapus hitung ulang harga → harga dari browser bisa dimanipulasi. Ini inti arsitektur **Pure SQL**: tidak ada `sync.php` maupun antrean luring.
 
 ---
 
 ## 3. RINGKASAN: KODE YANG "KELIHATAN" vs TIDAK
 
 ### 🎨 A — Kode yang benar-benar mengubah bentuk/warna/posisi (paling relevan dengan gambar)
-`4.46` (CSS login mobile) · `4.47` (grid tombol dasbor) · `4.48` (bar status & badge) · `4.49` (modal kamera) · `4.51` (navigasi bawah + dialog) · `4.52` (manifest PWA) · `4.55` (badge Online/Offline & spanduk)
+`4.46` (CSS login mobile) · `4.47` (grid tombol dasbor) · `4.48` (bar status & badge) · `4.49` (modal kamera) · `4.51` (navigasi bawah + dialog) · `4.52` (manifest PWA) · `4.54` (badge koneksi & tombol bayar terkunci)
 
 ### 🖼️ B — Kode yang mengubah ISI layar (desain tetap)
 `4.1` `4.2` `4.5` `4.8` `4.9` `4.10` `4.12` `4.13` `4.16` `4.17` `4.18` `4.19` `4.20` `4.21` `4.22` `4.24` `4.25` `4.27` `4.29` `4.38` `4.40` `4.41` `4.42` `4.44` `4.50`
 
 ### ⚙️ C — Kode yang tidak mengubah tampilan (fungsi/keamanan/data)
-`4.3` `4.4` `4.6` `4.7` `4.11` `4.14` `4.15` `4.23` `4.26` `4.28` `4.30` `4.31` `4.32` `4.33` `4.34` `4.35` `4.36` `4.37` `4.39` `4.43` `4.45` `4.53` `4.54` `4.56`
+`4.3` `4.4` `4.6` `4.7` `4.11` `4.14` `4.15` `4.23` `4.26` `4.28` `4.30` `4.31` `4.32` `4.33` `4.34` `4.35` `4.36` `4.37` `4.39` `4.43` `4.45` `4.53` `4.55` `4.56`
 
-> Sebagian kode C tetap bisa **memunculkan** sesuatu saat kondisi tertentu: alert penolakan (4.4, 4.30), flash error (4.32), pesan validasi (4.6, 4.7, 4.11, 4.37, 4.39), atau toast sukses (4.6, 4.14). Itu bukan "desain halaman", tetapi umpan balik dari fungsi.
+> Sebagian kode C tetap bisa **memunculkan** sesuatu saat kondisi tertentu: alert penolakan (4.4, 4.30), flash error (4.32), pesan validasi (4.6, 4.7, 4.11, 4.37, 4.39), alert offline (4.55), atau toast sukses (4.6, 4.14). Itu bukan "desain halaman", tetapi umpan balik dari fungsi.
 
 ---
 
@@ -1090,4 +1099,4 @@ Karena satu fitur dipakai oleh dua peran (admin dan gudang) atau dijelaskan pada
 
 ---
 
-*Dokumen ini disusun dari `thesis.pdf` (Daftar Kode 4.1–4.56) dan verifikasi silang file sumber di `TAweb/`. Untuk kode yang di Bab IV hanya berupa potongan, efek yang dijelaskan mengacu pada fitur utuh di file aslinya.*
+*Dokumen ini disusun dari `thesis.pdf` (Daftar Kode 4.1–4.56) dan verifikasi silang file sumber di `warung no offline/` (arsitektur final *Pure SQL + App Shell*). Untuk kode yang di Bab IV hanya berupa potongan, efek yang dijelaskan mengacu pada fitur utuh di file aslinya.*

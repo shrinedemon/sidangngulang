@@ -45,12 +45,12 @@
 \contentsline {lstlisting}{\numberline {4.45}{\ignorespaces Prosedur Penghentian Sesi (Logout) untuk Aktor Gudang}}{212}{lstlisting.4.45}%
 \contentsline {lstlisting}{\numberline {4.46}{\ignorespaces Formulir Autentikasi dan CSS Responsif Login Mobile}}{213}{lstlisting.4.46}%
 \contentsline {lstlisting}{\numberline {4.47}{\ignorespaces Logika PHP dan Grid Tombol Aksi Dasbor Kasir Mobile}}{214}{lstlisting.4.47}%
-\contentsline {lstlisting}{\numberline {4.48}{\ignorespaces Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}}{216}{lstlisting.4.48}%
+\contentsline {lstlisting}{\numberline {4.48}{\ignorespaces Bilah Status Agregasi dan Input Scanner Transaksi Kasir Mobile}}{215}{lstlisting.4.48}%
 \contentsline {lstlisting}{\numberline {4.49}{\ignorespaces Implementasi Modal Pemindai Barcode Kamera Ponsel}}{217}{lstlisting.4.49}%
 \contentsline {lstlisting}{\numberline {4.50}{\ignorespaces Pembatasan Hak Akses Kasir dan Kueri SQL Riwayat Hari Ini}}{218}{lstlisting.4.50}%
 \contentsline {lstlisting}{\numberline {4.51}{\ignorespaces Pemicu Konfirmasi Logout pada Navigasi Bawah dan Penanganan Sesi}}{219}{lstlisting.4.51}%
 \contentsline {lstlisting}{\numberline {4.52}{\ignorespaces Konfigurasi Web App Manifest Global (manifest.json)}}{220}{lstlisting.4.52}%
-\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}}{222}{lstlisting.4.53}%
+\contentsline {lstlisting}{\numberline {4.53}{\ignorespaces Implementasi Service Worker App Shell dan Jalur Network-Only Pure SQL (sw.js)}}{223}{lstlisting.4.53}%
 \contentsline {lstlisting}{\numberline {4.54}{\ignorespaces Penghapusan IndexedDB Purwarupa, Registrasi Service Worker Global, dan Indikator Koneksi (kasir.php)}}{226}{lstlisting.4.54}%
 \contentsline {lstlisting}{\numberline {4.55}{\ignorespaces Pengaman Koneksi Fail-Closed Sisi Klien pada Modul Kasir Pure SQL (kasir.js)}}{228}{lstlisting.4.55}%
 \contentsline {lstlisting}{\numberline {4.56}{\ignorespaces Pemrosesan Transaksi Atomik Pure SQL dengan Penguncian Baris pada Peladen (ajax\_kasir.php)}}{231}{lstlisting.4.56}%
