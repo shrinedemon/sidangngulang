@@ -1,0 +1,531 @@
+/* kasir.css */
+:root {
+    --primary-color: #0d6efd;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-size: 14px;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.cart-item {
+    border-bottom: 1px solid #dee2e6;
+    padding: 12px 15px;
+    transition: background-color 0.2s;
+}
+
+.cart-item:hover {
+    background-color: #f8f9fa;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+
+
+.mobile-optimized {
+    padding-bottom: 130px;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Fixed Bottom Panel - SIMPLE 2 KOLOM */
+.fixed-bottom-action {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 10px 15px;
+    border-top: 2px solid #dee2e6;
+    box-shadow: 0 -2px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+/* Total Display Mobile */
+.total-display-mobile {
+    background: linear-gradient(135deg, #198754, #20c997);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+.total-label {
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.total-amount {
+    font-size: 16px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+/* Form Elements */
+.fixed-bottom-action .form-label {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 50px;
+    margin-bottom: 0;
+    color: #333;
+}
+
+.fixed-bottom-action .form-control-sm {
+    font-size: 12px;
+    padding: 5px 8px;
+    height: 32px;
+}
+
+.fixed-bottom-action .form-select-sm {
+    font-size: 12px;
+    padding: 5px 8px;
+    height: 32px;
+}
+
+.fixed-bottom-action .input-group-sm {
+    height: 32px;
+}
+
+.fixed-bottom-action .input-group-text {
+    font-size: 11px;
+    padding: 5px 8px;
+}
+
+/* Tombol Bayar */
+.btn-bayar {
+    background: linear-gradient(135deg, #198754, #20c997);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 10px 5px;
+    height: 65px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-bayar:hover {
+    background: linear-gradient(135deg, #157347, #1da67a);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(25, 135, 84, 0.3);
+}
+
+.btn-bayar:disabled {
+    background: #6c757d;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-bayar i {
+    font-size: 16px;
+    margin-bottom: 2px;
+}
+
+.btn-bayar div {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.total-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.search-container {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #dee2e6;
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    -webkit-overflow-scrolling: touch;
+}
+
+.search-item {
+    padding: 12px;
+    cursor: pointer;
+    border-bottom: 1px solid #f8f9fa;
+    transition: background-color 0.2s;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+    touch-action: manipulation;
+}
+
+.search-item:active {
+    background-color: #e9ecef;
+    transform: scale(0.98);
+}
+
+.search-item:hover {
+    background-color: #e9ecef;
+}
+
+.search-item:last-child {
+    border-bottom: none;
+}
+
+.beep-success {
+    animation: beepFlash 0.5s ease-in-out;
+}
+
+@keyframes beepFlash {
+    0% {
+        background-color: transparent;
+    }
+
+    50% {
+        background-color: #d4edda;
+    }
+
+    100% {
+        background-color: transparent;
+    }
+}
+
+.badge-titipan {
+    background-color: var(--warning-color);
+    color: #000;
+    font-size: 0.7em;
+}
+
+.btn-action {
+    border-radius: 50px;
+    font-weight: 600;
+    padding: 12px 24px;
+    touch-action: manipulation;
+}
+
+.quantity-btn {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    touch-action: manipulation;
+    font-size: 12px;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger-color);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.toast-alert {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    min-width: 300px;
+}
+
+/* Scanner Mobile Optimization removed */
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+    body {
+        font-size: 13px;
+    }
+
+    .container-fluid {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .card {
+        margin-bottom: 10px;
+        border-radius: 10px;
+    }
+
+    .cart-item {
+        padding: 10px 12px;
+    }
+
+    .btn-action {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .search-results {
+        max-height: 200px;
+    }
+
+    .navbar-brand span {
+        display: none;
+    }
+
+    /* Improve touch targets */
+    .btn,
+    .search-item,
+    .quantity-btn {
+        min-height: 44px;
+    }
+
+    /* Sembunyikan barang tersedia di mobile */
+    .barang-tersedia-mobile {
+        display: none !important;
+    }
+
+    .toast-alert {
+        left: 10px;
+        right: 10px;
+        min-width: auto;
+    }
+
+    /* PERBAIKAN: Fixed Bottom Panel Mobile */
+    .fixed-bottom-action {
+        padding: 8px 10px;
+    }
+
+    .mobile-optimized {
+        padding-bottom: 140px;
+    }
+
+    /* Total Display Mobile */
+    .total-display-mobile {
+        padding: 6px 10px;
+    }
+
+    .total-label {
+        font-size: 11px;
+    }
+
+    .total-amount {
+        font-size: 14px;
+    }
+
+    /* Form Elements Mobile */
+    .fixed-bottom-action .form-label {
+        font-size: 11px;
+        min-width: 45px;
+    }
+
+    .fixed-bottom-action .form-control-sm,
+    .fixed-bottom-action .form-select-sm {
+        font-size: 11px;
+        padding: 4px 6px;
+        height: 30px;
+    }
+
+    .fixed-bottom-action .input-group-sm {
+        height: 30px;
+    }
+
+    /* Tombol Bayar Mobile */
+    .btn-bayar {
+        height: 60px;
+        padding: 8px 4px;
+    }
+
+    .btn-bayar i {
+        font-size: 14px;
+    }
+
+    .btn-bayar div {
+        font-size: 11px;
+    }
+
+    /* Cart items mobile optimization */
+    .quantity-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 11px;
+    }
+
+    .quantity-input {
+        width: 45px;
+        text-align: center;
+        font-size: 12px;
+        padding: 4px;
+    }
+}
+
+@media (min-width: 769px) {
+    .barang-tersedia-mobile {
+        display: block !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .mobile-hidden {
+        display: none !important;
+    }
+
+    .search-item {
+        padding: 15px 12px;
+    }
+
+    /* Fixed panel lebih compact di mobile kecil */
+    .fixed-bottom-action .col-8 {
+        padding-right: 5px;
+    }
+
+    .fixed-bottom-action .col-4 {
+        padding-left: 5px;
+    }
+}
+
+.pulse-animation {
+    animation: pulse 0.6s ease-in-out;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Prevent zoom on input focus for iOS */
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+
+    select,
+    textarea,
+    input {
+        font-size: 16px !important;
+    }
+}
+
+/* Focus style untuk search input */
+.search-input:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.25);
+    border-color: #0d6efd;
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Utility classes */
+.d-none {
+    display: none !important;
+}
+
+.d-block {
+    display: block !important;
+}
+
+.d-flex {
+    display: flex !important;
+}
+
+/* Tambahkan di kasir.css */
+
+/* Input Group Money */
+.input-group-money {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.money-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    min-width: 60px;
+    margin-bottom: 0;
+}
+
+.money-display {
+    flex: 1;
+    padding: 6px 10px;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12px;
+    border: 1px solid #dee2e6;
+}
+
+/* Fixed Bottom Panel Layout Baru */
+.fixed-bottom-action .col-6 {
+    padding: 0 5px;
+}
+
+.fixed-bottom-action .gap-2 {
+    gap: 8px !important;
+}
+
+/* Mobile Optimization untuk Layout Baru */
+@media (max-width: 768px) {
+    .input-group-money {
+        gap: 6px;
+    }
+
+    .money-label {
+        font-size: 11px;
+        min-width: 55px;
+    }
+
+    .money-display {
+        font-size: 11px;
+        padding: 5px 8px;
+    }
+
+    .fixed-bottom-action .form-select-sm {
+        height: 35px;
+    }
+
+    .btn-bayar {
+        height: 35px;
+        font-size: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Desktop view */
+@media (min-width: 769px) {
+    .input-group-money {
+        gap: 10px;
+    }
+
+    .money-label {
+        font-size: 13px;
+        min-width: 70px;
+    }
+}

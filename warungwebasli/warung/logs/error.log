@@ -1,0 +1,2 @@
+[2026-11-28 15:26:07] [CRON_TELEGRAM] Telegram API error (HTTP 400): {"ok":false,"error_code":400,"description":"Bad Request: chat not found"}
+[2026-12-15 16:00:05] [CRON_TELEGRAM] Telegram API error (HTTP 400): {"ok":false,"error_code":400,"description":"Bad Request: not enough rights to send text messages to the chat"}

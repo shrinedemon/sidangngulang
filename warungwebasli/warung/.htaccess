@@ -1,0 +1,45 @@
+############################################
+# WARUNG - Balanced Security Configuration
+############################################
+
+RewriteEngine On
+
+# =========================
+# FORCE HTTPS (Hanya untuk Hosting / Non-Localhost)
+# =========================
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1|192\.168\.|10\.|172\.) [NC]
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# =========================
+# REMOVE WWW
+# =========================
+RewriteCond %{HTTP_HOST} ^www\.warung\.smandabdl\.sch\.id$ [NC]
+RewriteRule ^(.*)$ https://warung.smandabdl.sch.id/$1 [L,R=301]
+
+DirectoryIndex index.php index.html
+
+# =========================
+# SECURITY HEADERS
+# =========================
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https://challenges.cloudflare.com; frame-ancestors 'self';"
+  Header always set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+</IfModule>
+
+# =========================
+# PROTECT FILE SENSITIF
+# =========================
+<FilesMatch "\.(env|log|ini|bak|sql|sh|yml|yaml)$">
+  Require all denied
+</FilesMatch>
+
+Options -Indexes
+
+############################################
+# END
+############################################
